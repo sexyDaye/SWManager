@@ -188,6 +188,9 @@ class ActivityTransition:
                 return True
         if w.tower_cycle.active:return False # Tower finishes its current group and closes its map.
         if s in {'dungeon_home','arena_home_basic','arena_home_repeat'}:
+            # 2026-12-09 19:46 account3(훈익): the village did not reset the unknown-screen budget, so one
+            # animation frame of a forced-stop result paused at once on a clock started 23 min earlier.
+            if t.pop('unknown_since',None) is not None:self.save()
             if t['goal'].startswith('dimension:') and not t.get('background_stopped'):
                 # A folded repeat battle is not an idle village. Open it and
                 # settle the current fight/rewards through the audited path.
