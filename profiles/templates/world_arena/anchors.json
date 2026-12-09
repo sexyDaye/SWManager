@@ -1,0 +1,92 @@
+{
+  "world_title": {
+    "roi": [
+      53,
+      7,
+      200,
+      33
+    ],
+    "threshold": 0.975
+  },
+  "pick_caption": {
+    "roi": [
+      335,
+      15,
+      545,
+      40
+    ],
+    "threshold": 0.975
+  },
+  "wait_caption": {
+    "roi": [
+      350,
+      15,
+      650,
+      40
+    ],
+    "threshold": 0.975
+  },
+  "lobby_title": {
+    "roi": [
+      276,
+      23,
+      398,
+      50
+    ],
+    "threshold": 0.975
+  },
+  "ranking": {
+    "roi": [
+      827,
+      237,
+      899,
+      268
+    ],
+    "threshold": 0.975
+  },
+  "challenge": {
+    "roi": [
+      827,
+      394,
+      898,
+      424
+    ],
+    "threshold": 0.975
+  },
+  "defeat_word": {
+    "roi": [
+      321,
+      66,
+      674,
+      119
+    ],
+    "threshold": 0.975
+  },
+  "result_world": {
+    "roi": [
+      437,
+      125,
+      563,
+      152
+    ],
+    "threshold": 0.975
+  },
+  "lobby_title_v3": {
+    "roi": [
+      214,
+      20,
+      340,
+      52
+    ],
+    "threshold": 0.975
+  },
+  "world_title_practice": {
+    "roi": [
+      53,
+      7,
+      200,
+      33
+    ],
+    "threshold": 0.975
+  }
+}

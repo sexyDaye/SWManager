@@ -1,0 +1,58 @@
+{
+  "account": "account3",
+  "favorites": [
+    "19714",
+    "17014",
+    "14414",
+    "30415",
+    "18314",
+    "32915",
+    "13812",
+    "21414",
+    "21815",
+    "26911",
+    "18611",
+    "16613",
+    "16611",
+    "14512"
+  ],
+  "portraits": {
+    "19714": "profiles/templates/world_arena/rosters/account3/19714.png",
+    "17014": "profiles/templates/world_arena/rosters/account3/17014.png",
+    "14414": "profiles/templates/world_arena/rosters/account3/14414.png",
+    "30415": "profiles/templates/world_arena/rosters/account3/30415.png",
+    "18314": "profiles/templates/world_arena/rosters/account3/18314.png",
+    "32915": "profiles/templates/world_arena/rosters/account3/32915.png",
+    "13812": "profiles/templates/world_arena/rosters/account3/13812.png",
+    "21414": "profiles/templates/world_arena/rosters/account3/21414.png",
+    "21815": "profiles/templates/world_arena/rosters/account3/21815.png",
+    "26911": "profiles/templates/world_arena/rosters/account3/26911.png",
+    "18611": "profiles/templates/world_arena/rosters/account3/18611.png",
+    "16613": "profiles/templates/world_arena/rosters/account3/16613.png",
+    "16611": "profiles/templates/world_arena/rosters/account3/16611.png",
+    "14512": "profiles/templates/world_arena/rosters/account3/14512.png"
+  },
+  "catalog": "data-reference/swarfarm/catalog.json",
+  "skill_icons": "data-reference/swarfarm/icons/skills",
+  "arrow_reference": "qa-native/world-arena-20261030/turn-cooldown.png",
+  "arrow_boxes": [
+    [
+      283,
+      42,
+      320,
+      84
+    ],
+    [
+      458,
+      39,
+      489,
+      80
+    ]
+  ],
+  "source_sha256": "a0caa77bd3749604e9842fac1d29f62f60ac31bfcf88698755cf019191313178",
+  "offline_verified": true,
+  "draft_reference": "qa-native/world-arena-20261030/draft-complete.png",
+  "offline_report": "qa-native/account3-general-20261030/offline-contracts-0.1.102.json",
+  "allow_incomplete_engraving": true,
+  "roster_source": "evidence/account3-roster-20261111/favorites-user.webp (user 2026-11-11: in-game ★ favorites, 14)"
+}

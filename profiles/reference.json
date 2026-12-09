@@ -1,0 +1,182 @@
+{
+  "size": [
+    1536,
+    972
+  ],
+  "live_verified": false,
+  "signals": {
+    "running_reference": {
+      "roi": [
+        40,
+        80,
+        1440,
+        950
+      ],
+      "template": "templates/running_reference.png",
+      "threshold": 0.997
+    },
+    "charge_method_reference": {
+      "roi": [
+        40,
+        80,
+        1440,
+        950
+      ],
+      "template": "templates/charge_method_reference.png",
+      "threshold": 0.997
+    },
+    "shop_reference": {
+      "roi": [
+        40,
+        80,
+        1440,
+        950
+      ],
+      "template": "templates/shop_reference.png",
+      "threshold": 0.997
+    },
+    "purchase_confirm_reference": {
+      "roi": [
+        40,
+        80,
+        1440,
+        950
+      ],
+      "template": "templates/purchase_confirm_reference.png",
+      "threshold": 0.997
+    },
+    "purchase_done_reference": {
+      "roi": [
+        40,
+        80,
+        1440,
+        950
+      ],
+      "template": "templates/purchase_done_reference.png",
+      "threshold": 0.997
+    },
+    "finished_reference": {
+      "roi": [
+        40,
+        80,
+        1440,
+        950
+      ],
+      "template": "templates/finished_reference.png",
+      "threshold": 0.997
+    },
+    "sell_select_reference": {
+      "roi": [
+        40,
+        80,
+        1440,
+        950
+      ],
+      "template": "templates/sell_select_reference.png",
+      "threshold": 0.997
+    },
+    "sell_confirm_reference": {
+      "roi": [
+        40,
+        80,
+        1440,
+        950
+      ],
+      "template": "templates/sell_confirm_reference.png",
+      "threshold": 0.997
+    },
+    "sold_reference": {
+      "roi": [
+        40,
+        80,
+        1440,
+        950
+      ],
+      "template": "templates/sold_reference.png",
+      "threshold": 0.997
+    },
+    "restart_reference": {
+      "roi": [
+        40,
+        80,
+        1440,
+        950
+      ],
+      "template": "templates/restart_reference.png",
+      "threshold": 0.997
+    }
+  },
+  "states": {
+    "running": {
+      "all": [
+        "running_reference"
+      ],
+      "none": [],
+      "facts": {}
+    },
+    "charge_method": {
+      "all": [
+        "charge_method_reference"
+      ],
+      "none": [],
+      "facts": {}
+    },
+    "shop": {
+      "all": [
+        "shop_reference"
+      ],
+      "none": [],
+      "facts": {}
+    },
+    "purchase_confirm": {
+      "all": [
+        "purchase_confirm_reference"
+      ],
+      "none": [],
+      "facts": {}
+    },
+    "purchase_done": {
+      "all": [
+        "purchase_done_reference"
+      ],
+      "none": [],
+      "facts": {}
+    },
+    "finished": {
+      "all": [
+        "finished_reference"
+      ],
+      "none": [],
+      "facts": {}
+    },
+    "sell_select": {
+      "all": [
+        "sell_select_reference"
+      ],
+      "none": [],
+      "facts": {}
+    },
+    "sell_confirm": {
+      "all": [
+        "sell_confirm_reference"
+      ],
+      "none": [],
+      "facts": {}
+    },
+    "sold": {
+      "all": [
+        "sold_reference"
+      ],
+      "none": [],
+      "facts": {}
+    },
+    "restart": {
+      "all": [
+        "restart_reference"
+      ],
+      "none": [],
+      "facts": {}
+    }
+  },
+  "actions": {}
+}

@@ -1,0 +1,288 @@
+"""Which game account is logged in on an emulator slot (design 36).
+
+User 2026-12-09: slot 3 (희옥) is used for another game account (훈익). 희옥 will come back, so nothing of hers may
+change. The slot id (account3) stays: MuMu binding, window, vision and the sale/purchase safety are the emulator's.
+What belongs to the game account - state flags, World Arena results, World Arena roster profile, dungeon choice -
+is kept per identity.
+
+- manager-config.json account entry: ``"identities": {"<key>": {overrides...}}``
+- data-runtime/game-identity.json: ``{"account3": "<key>"}``; missing/empty = the account's own (default) identity.
+- Applied when the manager starts (load_config). A switch needs a restart.
+"""
+import json
+from pathlib import Path
+
+FILE = 'game-identity.json'
+# Overrides that are not account-entry keys.
+META = {'initial_flags'}
+# Slot-wide flags: a user stop and the crystal safety stop hold whoever is logged in.
+SLOT_FLAGS = frozenset({'manual_pause', 'crystal_blocked'})
+
+
+def path(data_dir):
+    return Path(data_dir) / FILE
+
+
+def selected(data_dir):
+    try:
+        value = json.loads(path(data_dir).read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return {}
+    if not isinstance(value, dict):
+        raise ValueError('game_identity_file_invalid')
+    return {k: v for k, v in value.items() if isinstance(v, str) and v}
+
+
+def apply(cfg):
+    """Overlay the selected identity on each account entry. cfg['data_dir'] must already be resolved."""
+    chosen = selected(cfg['data_dir'])
+    for a in cfg.get('accounts', []):
+        key = chosen.get(a.get('id'))
+        if not key:
+            continue
+        table = a.get('identities') or {}
+        if key not in table:
+            raise ValueError(f"game_identity_unknown: {a.get('id')} {key}")
+        override = table[key]
+        a['default_summoner_name'] = a.get('summoner_name')
+        a.update({k: v for k, v in override.items() if k not in META})
+        if 'world_arena_profile' not in override:
+            # Never draft with the other game account's roster: no profile = World Arena engine not attached.
+            a['world_arena_profile'] = None
+        a['identity'] = key
+        a['identity_initial_flags'] = dict(override.get('initial_flags') or {})
+    return cfg
+
+
+def scopes(accounts):
+    return {a['id']: a['identity'] for a in accounts if a.get('identity')}
+
+
+def scoped(account, name, table):
+    key = table.get(account)
+    return account + '#' + key if key and name not in SLOT_FLAGS else account
+
+
+def journal_path(data_dir, account_cfg):
+    key = (account_cfg or {}).get('identity')
+    base = Path(data_dir)
+    if not key:
+        return base / 'world-arena.sqlite3'
+    folder = base / ('identity-' + key)
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / 'world-arena.sqlite3'
+
+
+def seed(store, account_cfg):
+    """initial_flags fill an identity's empty flags once (e.g. 훈익's dungeon = 거인의 던전)."""
+    for name, value in (account_cfg.get('identity_initial_flags') or {}).items():
+        if store.flag(account_cfg['id'], name) is None:
+            store.flag(account_cfg['id'], name, value)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# Nickname watch (user 2026-12-09 14:1x: "훈익이하다가 언제든 희옥으로 넘어갈수도있음 / 3번은 그럼 닉네임 인식해서 돌리게")
+#
+# The village shows the logged-in nickname under 'LV100 MAX' (top left). For an account entry with `identities`,
+# a verified village frame is compared with the name pictures profiles/templates/identity/<id>-<key>.png
+# ('default' = the entry's own account). Two agreeing reads naming another configured game account switch the
+# slot: the worker stops acting, game-identity.json is rewritten, and the manager restarts itself once no account
+# is inside a World Arena match (RESTART_HOLD holds new matchmaking meanwhile). Unknown names only log.
+import logging
+import threading
+import time as _time
+
+LOG = logging.getLogger('swmanager')
+CHECK_SECONDS = 20
+CONFIRM = 2
+MIN_SCORE = 0.80
+MIN_MARGIN = 0.10
+SEARCH = (240, 80, 540, 190)     # 1920x1080 frame
+SWITCH_COOLDOWN = 600            # a second automatic switch this soon means a misread: pause instead
+RESTART_WAIT = 1200
+
+
+def template_dir(cfg):
+    return Path(cfg.get('_config_path', 'manager-config.json')).resolve().parent / 'profiles' / 'templates' / 'identity'
+
+
+def name_templates(cfg, account_cfg):
+    import cv2
+    import numpy as np
+    from PIL import Image
+    out = {}
+    for key in ['default', *sorted(account_cfg.get('identities') or {})]:
+        p = template_dir(cfg) / f"{account_cfg['id']}-{key}.png"
+        if p.is_file():
+            out[key] = cv2.cvtColor(np.asarray(Image.open(p).convert('RGB')), cv2.COLOR_RGB2GRAY)
+    return out
+
+
+def read_name(image, templates):
+    """(key or None, best score, margin) for a 1920x1080-scaled village frame."""
+    import cv2
+    import numpy as np
+    if not templates:
+        return None, 0.0, 0.0
+    im = image.convert('RGB')
+    if im.size != (1920, 1080):
+        im = im.resize((1920, 1080))
+    area = cv2.cvtColor(np.asarray(im.crop(SEARCH)), cv2.COLOR_RGB2GRAY)
+    scores = sorted(((float(cv2.minMaxLoc(cv2.matchTemplate(area, t, cv2.TM_CCOEFF_NORMED))[1]), k)
+                     for k, t in templates.items()), reverse=True)
+    best, key = scores[0]
+    margin = best - (scores[1][0] if len(scores) > 1 else 0.0)
+    if best < MIN_SCORE or margin < MIN_MARGIN:
+        return None, best, margin
+    return key, best, margin
+
+
+def select(data_dir, account, key):
+    chosen = selected(data_dir)
+    if key in (None, '', 'default'):
+        chosen.pop(account, None)
+    else:
+        chosen[account] = key
+    path(data_dir).write_text(json.dumps(chosen, ensure_ascii=False), encoding='utf-8')
+
+
+def _switch_log(data_dir):
+    p = Path(data_dir) / 'game-identity-switches.json'
+    try:
+        return p, json.loads(p.read_text(encoding='utf-8'))
+    except (FileNotFoundError, ValueError):
+        return p, []
+
+
+def watch(w, o, now):
+    """True when this tick stopped the worker for a game-account switch."""
+    acc = getattr(w, 'account', None) or {}
+    if not acc.get('identities') or o.state != 'dungeon_home' or getattr(w, 'streak', 0) < 2:
+        return False
+    st = w.__dict__.setdefault('_identity_watch', {'next': 0.0, 'key': None, 'count': 0, 'warned': 0.0})
+    if now < st['next']:
+        return False
+    st['next'] = now + CHECK_SECONDS
+    image = getattr(w, 'last_image', None)
+    if image is None:
+        return False
+    if 'templates' not in st:
+        st['templates'] = name_templates(w.cfg, acc)
+    key, score, margin = read_name(image, st['templates'])
+    current = acc.get('identity') or 'default'
+    if key is None:
+        st.update(key=None, count=0)
+        if score < 0.6 and now - st['warned'] > 1800:
+            st['warned'] = now
+            LOG.warning('%s village nickname not one of %s (best %.2f); records stay %s', w.id,
+                        sorted(st['templates']), score, current)
+        return False
+    if key == current:
+        st.update(key=None, count=0)
+        return False
+    st['count'] = st['count'] + 1 if st['key'] == key else 1
+    st['key'] = key
+    LOG.info('%s village nickname reads %s (%.2f, margin %.2f) while records are %s [%d/%d]',
+             w.id, key, score, margin, current, st['count'], CONFIRM)
+    if st['count'] < CONFIRM or w.operation or w.store.unresolved(w.id):
+        return False
+    data_dir = w.cfg['data_dir']
+    log_path, history = _switch_log(data_dir)
+    wall = _time.time()
+    recent = [h for h in history if h.get('account') == w.id and wall - h.get('at', 0) < SWITCH_COOLDOWN]
+    name = (acc.get('identities', {}).get(key, {}) or {}).get('summoner_name') if key != 'default' else (
+        acc.get('default_summoner_name') or acc.get('summoner_name'))
+    if recent:
+        LOG.warning('%s nickname switch to %s within %ds of the last one; paused instead', w.id, key, SWITCH_COOLDOWN)
+        w.pause('game_identity_loop')
+        return True
+    history = (history + [{'account': w.id, 'from': current, 'to': key, 'at': wall, 'score': round(score, 3)}])[-50:]
+    log_path.write_text(json.dumps(history, ensure_ascii=False), encoding='utf-8')
+    select(data_dir, w.id, key)
+    LOG.warning('%s game account changed in the game: %s -> %s (%s); restarting the manager with its records',
+                w.id, current, key, name)
+    w.pause('game_identity_switch')
+    manager = getattr(getattr(w, 'challenge', None), 'manager', None)
+    if manager is not None:
+        request_restart(manager, f'{w.id} {current}->{key}')
+    return True
+
+
+_restart_lock = threading.Lock()
+
+
+def request_restart(manager, why):
+    if getattr(manager, '_identity_restart', False):
+        return
+    with _restart_lock:
+        if getattr(manager, '_identity_restart', False):
+            return
+        manager._identity_restart = True
+    threading.Thread(target=_restart_when_idle, args=(manager, why), daemon=True, name='identity-restart').start()
+
+
+def _busy(w):
+    if w.operation or w.store.unresolved(w.id):
+        return True
+    cycle = getattr(w, 'world_cycle', None)
+    if cycle is None or getattr(cycle, 'runtime', None) is None:
+        return False
+    stage = (getattr(cycle, 'last_facts', None) or {}).get('stage')
+    return (not cycle.nothing_in_flight()) or (cycle.active and stage not in (None, 'lobby'))
+
+
+def _restart_when_idle(manager, why):
+    hold = Path(manager.cfg['data_dir']) / 'RESTART_HOLD'
+    hold.write_text('game identity switch ' + why, encoding='utf-8')   # new World Arena matches wait; removed at start-up
+    start = _time.time()
+    while _time.time() - start < RESTART_WAIT:
+        busy = [w.id for w in manager.workers if _busy(w)]
+        if not busy:
+            break
+        _time.sleep(5)
+    else:
+        LOG.warning('game identity restart: still busy after %ds (%s); restarting anyway', RESTART_WAIT, busy)
+    relaunch(manager.cfg)
+
+
+def relaunch(cfg):
+    """Start the detached relauncher, then close our own dashboard window (same as a user closing it)."""
+    import ctypes
+    import os
+    import subprocess
+    import sys
+    root = Path(cfg.get('_config_path', 'manager-config.json')).resolve().parent
+    exe = root / '.venv' / 'Scripts' / 'pythonw.exe'
+    args = [str(exe if exe.is_file() else sys.executable), '-X', 'utf8', str(root / 'tools' / 'relaunch_manager.py'),
+            '--pid', str(os.getpid())]
+    flags = 0x00000008 | 0x00000200   # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
+    try:
+        subprocess.Popen(args, cwd=str(root), creationflags=flags | 0x01000000, close_fds=True)   # + BREAKAWAY_FROM_JOB
+    except OSError:
+        subprocess.Popen(args, cwd=str(root), creationflags=flags, close_fds=True)
+    LOG.warning('game identity: manager restarting (relauncher started)')
+    if not close_own_dashboard():
+        LOG.error('game identity: dashboard window not found; restart the manager by hand')
+
+
+def close_own_dashboard(prefix='Summoners'):
+    import ctypes
+    import os
+    user32 = ctypes.windll.user32
+    found = []
+    proc = os.getpid()
+
+    @ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+    def each(hwnd, _):
+        pid = ctypes.c_ulong()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        if pid.value == proc and user32.IsWindowVisible(hwnd):
+            buf = ctypes.create_unicode_buffer(256)
+            user32.GetWindowTextW(hwnd, buf, 256)
+            if buf.value.startswith(prefix):
+                found.append(hwnd)
+        return True
+    user32.EnumWindows(each, 0)
+    for hwnd in found:
+        user32.PostMessageW(hwnd, 0x0010, 0, 0)   # WM_CLOSE
+    return bool(found)

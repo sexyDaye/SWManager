@@ -1,0 +1,92 @@
+{
+  "account": "account1",
+  "favorites": [
+    "35915",
+    "21214",
+    "16615",
+    "16611",
+    "28915",
+    "35913",
+    "28613",
+    "31311",
+    "21513",
+    "19215",
+    "24512",
+    "14714",
+    "15712",
+    "16613",
+    "16813",
+    "20614",
+    "30414",
+    "16115"
+  ],
+  "portraits": {
+    "35915": "evidence/user-rosters-20261103/portraits/account1-0-1.png",
+    "21214": "evidence/user-rosters-20261103/portraits/account1-0-2.png",
+    "16615": "evidence/user-rosters-20261103/portraits/account1-0-3.png",
+    "16611": "evidence/user-rosters-20261103/portraits/account1-0-4.png",
+    "28915": "evidence/user-rosters-20261103/portraits/account1-0-5.png",
+    "35913": "evidence/user-rosters-20261103/portraits/account1-1-0.png",
+    "28613": "evidence/user-rosters-20261103/portraits/account1-1-1.png",
+    "31311": "evidence/user-rosters-20261103/portraits/account1-1-2.png",
+    "21513": "evidence/user-rosters-20261103/portraits/account1-1-3.png",
+    "19215": "evidence/user-rosters-20261103/portraits/account1-1-4.png",
+    "24512": "evidence/user-rosters-20261103/portraits/account1-1-5.png",
+    "14714": "evidence/user-rosters-20261103/portraits/account1-2-0.png",
+    "15712": "evidence/user-rosters-20261103/portraits/account1-2-1.png",
+    "16613": "evidence/user-rosters-20261103/portraits/account1-2-2.png",
+    "16813": "evidence/user-rosters-20261103/portraits/account1-2-3.png",
+    "20614": "evidence/user-rosters-20261103/portraits/account1-3-1.png",
+    "30414": "evidence/user-rosters-20261103/portraits/account1-3-2.png",
+    "16115": "evidence/user-rosters-20261103/portraits/account1-3-3.png"
+  },
+  "catalog": "data-reference/swarfarm/catalog.json",
+  "skill_icons": "data-reference/swarfarm/icons/skills",
+  "arrow_reference": "qa-native/world-arena-20261030/turn-cooldown.png",
+  "arrow_boxes": [
+    [
+      283,
+      42,
+      320,
+      84
+    ],
+    [
+      458,
+      39,
+      489,
+      80
+    ]
+  ],
+  "offline_verified": false,
+  "draft_reference": "qa-native/world-arena-20261030/draft-complete.png",
+  "offline_report": "qa-native/world-arena-20261031/account1-offline-contracts.json",
+  "allow_incomplete_engraving": true,
+  "live_failure_report": "qa-native/world-start-20261101/live-failure.json",
+  "identity_corrections": [
+    {
+      "from": "16612",
+      "to": "16613",
+      "reason": "stored portrait is wind Leo, not fire Laika",
+      "evidence": "qa-native/world-start-20261101/account1-label-audit.png"
+    }
+  ],
+  "inventory_evidence": "evidence/user-rosters-20261103/account1.png",
+  "whole_inventory_complete": false,
+  "known_builds": {
+    "35915": {
+      "id": "35915",
+      "name": "슈타르크",
+      "element": "Dark",
+      "level": 40,
+      "hp": 50932,
+      "attack": 801,
+      "defense": 1221,
+      "speed": 242,
+      "crit_rate": 46,
+      "crit_damage": 50,
+      "resistance": 64,
+      "accuracy": 20
+    }
+  },
+  "local_draft_protocol": true
+}

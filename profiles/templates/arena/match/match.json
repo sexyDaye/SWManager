@@ -1,0 +1,166 @@
+{
+ "anchors": {
+  "match_tab": {
+   "roi": [
+    112,
+    113,
+    220,
+    152
+   ],
+   "threshold": 0.95
+  },
+  "match_refresh": {
+   "roi": [
+    700,
+    120,
+    840,
+    150
+   ],
+   "threshold": 0.95
+  },
+  "refresh_title": {
+   "roi": [
+    435,
+    98,
+    570,
+    126
+   ],
+   "threshold": 0.95
+  },
+  "refresh_instant": {
+   "roi": [
+    420,
+    355,
+    580,
+    388
+   ],
+   "threshold": 0.95
+  },
+  "nowings_text": {
+   "roi": [
+    330,
+    190,
+    670,
+    240
+   ],
+   "threshold": 0.95
+  },
+  "nowings_shop": {
+   "roi": [
+    345,
+    325,
+    470,
+    372
+   ],
+   "threshold": 0.95
+  },
+  "empty_slot": {
+   "roi": [
+    631,
+    190,
+    657,
+    216
+   ],
+   "threshold": 0.93
+  },
+  "result_vs": {
+   "roi": [
+    468,
+    352,
+    546,
+    410
+   ],
+   "threshold": 0.93
+  },
+  "result_score": {
+   "roi": [
+    152,
+    346,
+    246,
+    378
+   ],
+   "threshold": 0.93
+  },
+  "result_arena": {
+   "roi": [
+    466,
+    127,
+    544,
+    152
+   ],
+   "threshold": 0.93
+  },
+  "streak_free_label": {
+   "roi": [
+    452,
+    293,
+    552,
+    316
+   ],
+   "threshold": 0.93
+  },
+  "streak_keep_label": {
+   "roi": [
+    408,
+    359,
+    528,
+    382
+   ],
+   "threshold": 0.93
+  }
+ },
+ "slots": [
+  [
+   644,
+   203
+  ],
+  [
+   746,
+   149
+  ],
+  [
+   746,
+   258
+  ],
+  [
+   848,
+   203
+  ]
+ ],
+ "refresh_xy": [
+  771,
+  135
+ ],
+ "refresh_close_xy": [
+  733,
+  117
+ ],
+ "nowings_close_xy": [
+  743,
+  156
+ ],
+ "tab_xy": [
+  165,
+  132
+ ],
+ "open_xy": [
+  863,
+  259
+ ],
+ "cancel_xy": [
+  869,
+  497
+ ],
+ "list_close_xy": [
+  880,
+  86
+ ],
+ "result_xy": [
+  500,
+  480
+ ],
+ "streak_free_xy": [
+  500,
+  304
+ ]
+}

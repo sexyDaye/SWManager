@@ -1,0 +1,152 @@
+{
+  "mode": "dry_run",
+  "tesseract_path": null,
+  "data_dir": "data-qa",
+  "session_id": "windows-isolated-qa",
+  "poll_seconds": 2,
+  "stable_frames": 2,
+  "unknown_grace": 15,
+  "loading_grace": 60,
+  "transition_timeout": 30,
+  "accounts": [
+    {
+      "id": "account1",
+      "name": "1번 계정",
+      "enabled": true,
+      "profile": "profiles/account1.json",
+      "sale_conditions_confirmed": true,
+      "recharge": {
+        "enabled": true,
+        "period": "daily",
+        "timezone": "Asia/Seoul",
+        "max_count": null,
+        "max_crystals": null,
+        "automatic_policy": "below_100"
+      },
+      "window": {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^SWM-QA-1$",
+        "client_insets": [
+          0,
+          40,
+          0,
+          0
+        ],
+        "insets_units": "physical",
+        "aspect_ratio": [
+          16,
+          9
+        ],
+        "viewport_verified": false
+      }
+    },
+    {
+      "id": "account2",
+      "name": "2번 계정",
+      "enabled": true,
+      "profile": "profiles/account2.json",
+      "sale_conditions_confirmed": true,
+      "recharge": {
+        "enabled": true,
+        "period": "daily",
+        "timezone": "Asia/Seoul",
+        "max_count": null,
+        "max_crystals": null,
+        "automatic_policy": "below_100"
+      },
+      "window": {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^SWM-QA-2$",
+        "client_insets": [
+          0,
+          40,
+          0,
+          0
+        ],
+        "insets_units": "physical",
+        "aspect_ratio": [
+          16,
+          9
+        ],
+        "viewport_verified": false
+      }
+    },
+    {
+      "id": "account3",
+      "name": "3번 계정",
+      "enabled": true,
+      "profile": "profiles/account3.json",
+      "sale_conditions_confirmed": false,
+      "recharge": {
+        "enabled": false,
+        "period": "daily",
+        "timezone": "Asia/Seoul",
+        "max_count": null,
+        "max_crystals": null,
+        "automatic_policy": "below_100"
+      },
+      "window": {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^SWM-QA-3$",
+        "client_insets": [
+          0,
+          40,
+          0,
+          0
+        ],
+        "insets_units": "physical",
+        "aspect_ratio": [
+          16,
+          9
+        ],
+        "viewport_verified": false
+      }
+    }
+  ],
+  "kakao": {
+    "enabled": false,
+    "client_id": "",
+    "redirect_uri": "http://127.0.0.1:8765/callback",
+    "message_link": "https://pf.kakao.com/_wyDFX",
+    "max_retries": 2,
+    "javascript_key": "",
+    "image_reports": false,
+    "image_bridge_port": 8793
+  },
+  "report_interval_minutes": 15,
+  "recovery_check_seconds": 60,
+  "remote_control": {
+    "enabled": false,
+    "port": 8792,
+    "bot_id": "",
+    "allowed_user_ids": [],
+    "public_url": "",
+    "tunnel_provider": "disabled"
+  },
+  "tap_offset_pixels": 0,
+  "input_backend": "windows",
+  "windows": {
+    "mouse_idle_seconds": 2,
+    "frame_max_age_seconds": 3,
+    "focus_timeout_seconds": 2,
+    "minimum_viewport": [
+      630,
+      354
+    ],
+    "legacy_manager_lock": "C:\\Users\\승준\\Documents\\Codex\\2026-10-12\\c-users-downloads-summonersmumumanager-v0-1\\outputs\\SummonersMuMuManager_v0.1.1\\summoners_manager/data/manager.lock",
+    "protected_windows": [
+      {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^Android Device$"
+      },
+      {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^Android Device-1$"
+      },
+      {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^Android Device-2$"
+      }
+    ]
+  }
+}

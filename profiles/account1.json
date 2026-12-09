@@ -1,0 +1,1562 @@
+{
+  "size": [
+    1920,
+    1080
+  ],
+  "auto_scale_resolution": true,
+  "live_verified": true,
+  "signals": {
+    "finish_message": {
+      "roi": [
+        395,
+        753,
+        890,
+        805
+      ],
+      "template": "templates/live/finish_message.png",
+      "threshold": 0.98,
+      "position_margin": 13
+    },
+    "again_button": {
+      "roi": [
+        905,
+        906,
+        1145,
+        958
+      ],
+      "template": "templates/live/again_button.png",
+      "threshold": 0.98,
+      "position_margin": 13,
+      "alternatives": [
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            492,
+            473,
+            575,
+            498
+          ],
+          "template": "templates/live/again_button_background.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        },
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            492,
+            473,
+            575,
+            498
+          ],
+          "template": "templates/live/again_button_village_live.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        }
+      ]
+    },
+    "result_title": {
+      "roi": [
+        485,
+        328,
+        790,
+        375
+      ],
+      "template": "templates/live/result_title.png",
+      "threshold": 0.97,
+      "position_margin": 13,
+      "alternatives": [
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            255,
+            170,
+            417,
+            196
+          ],
+          "template": "templates/live/result_title_background.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        },
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            255,
+            170,
+            417,
+            196
+          ],
+          "template": "templates/live/result_title_village_live.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        }
+      ]
+    },
+    "selection_button": {
+      "roi": [
+        1380,
+        929,
+        1540,
+        985
+      ],
+      "template": "templates/live/selection_button.png",
+      "threshold": 0.975,
+      "position_margin": 13,
+      "alternatives": [
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            715,
+            487,
+            793,
+            514
+          ],
+          "template": "templates/live/selection_button_background.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        },
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            721,
+            485,
+            802,
+            515
+          ],
+          "template": "templates/live/selection_button_dimension.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        }
+      ]
+    },
+    "selection_cancel": {
+      "roi": [
+        1640,
+        929,
+        1770,
+        985
+      ],
+      "template": "templates/live/selection_cancel.png",
+      "threshold": 0.98,
+      "alternatives": [
+        {
+          "sample_size": [
+            1920,
+            1080
+          ],
+          "roi": [
+            1640,
+            929,
+            1770,
+            985
+          ],
+          "template": "templates/live/selection_cancel_hover.png",
+          "threshold": 0.98,
+          "position_margin": 13
+        },
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            858,
+            487,
+            919,
+            514
+          ],
+          "template": "templates/live/selection_cancel_background.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        },
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            865,
+            485,
+            926,
+            515
+          ],
+          "template": "templates/live/selection_cancel_dimension.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        }
+      ],
+      "position_margin": 13
+    },
+    "selected_mark": {
+      "roi": [
+        1225,
+        385,
+        1835,
+        900
+      ],
+      "template": "templates/live/selected_mark.png",
+      "threshold": 0.92,
+      "search": true,
+      "color_mask": "selected",
+      "value": "1",
+      "absent_value": "0",
+      "search_scales": [
+        0.55,
+        0.65,
+        0.75,
+        0.85,
+        1.0
+      ]
+    },
+    "sold_mark": {
+      "roi": [
+        1225,
+        385,
+        1835,
+        900
+      ],
+      "template": "templates/live/sold_mark.png",
+      "threshold": 0.9,
+      "search": true,
+      "color_mask": "sold",
+      "search_scales": [
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        0.98,
+        1.0,
+        1.02,
+        1.05,
+        1.1
+      ],
+      "alternatives": [
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            640,
+            198,
+            955,
+            450
+          ],
+          "template": "templates/live/sold_mark_background.png",
+          "threshold": 0.9,
+          "search_scales": [
+            0.95,
+            1.0,
+            1.05
+          ]
+        }
+      ]
+    },
+    "sale_question": {
+      "roi": [
+        430,
+        350,
+        1480,
+        490
+      ],
+      "template": "templates/live/sale_question.png",
+      "threshold": 0.98,
+      "search": true,
+      "value": "true"
+    },
+    "sale_yes": {
+      "roi": [
+        716,
+        620,
+        869,
+        686
+      ],
+      "template": "templates/live/sale_yes.png",
+      "threshold": 0.98,
+      "position_margin": 13
+    },
+    "sale_no": {
+      "roi": [
+        1040,
+        620,
+        1210,
+        686
+      ],
+      "template": "templates/live/sale_no.png",
+      "threshold": 0.98,
+      "position_margin": 13
+    },
+    "start_button": {
+      "roi": [
+        1555,
+        750,
+        1770,
+        865
+      ],
+      "template": "templates/live/start_button.png",
+      "threshold": 0.98,
+      "position_margin": 13
+    },
+    "battle_cancel": {
+      "roi": [
+        1555,
+        945,
+        1795,
+        1005
+      ],
+      "template": "templates/live/battle_cancel.png",
+      "threshold": 0.98,
+      "position_margin": 13,
+      "alternatives": [
+        {
+          "sample_size": [
+            1009,
+            567
+          ],
+          "roi": [
+            817,
+            496,
+            943,
+            528
+          ],
+          "template": "templates/live/battle_cancel_resized.png",
+          "threshold": 0.98,
+          "position_margin": 7
+        }
+      ]
+    },
+    "repeat_thirty": {
+      "roi": [
+        1480,
+        645,
+        1810,
+        715
+      ],
+      "template": "templates/live/repeat_thirty.png",
+      "threshold": 0.98,
+      "value": "30",
+      "position_margin": 13
+    },
+    "running_stop": {
+      "roi": [
+        840,
+        904,
+        1105,
+        958
+      ],
+      "template": "templates/live/running_stop.png",
+      "threshold": 0.975,
+      "alternatives": [
+        {
+          "sample_size": [
+            626,
+            352
+          ],
+          "roi": [
+            248,
+            289,
+            384,
+            317
+          ],
+          "template": "templates/live/running_stop_small.png",
+          "threshold": 0.94,
+          "position_margin": 4
+        }
+      ],
+      "position_margin": 13
+    },
+    "running_return": {
+      "roi": [
+        1762,
+        116,
+        1835,
+        190
+      ],
+      "template": "templates/live/running_return.png",
+      "threshold": 0.98,
+      "alternatives": [
+        {
+          "sample_size": [
+            626,
+            352
+          ],
+          "roi": [
+            575,
+            39,
+            598,
+            61
+          ],
+          "template": "templates/live/running_return_small.png",
+          "threshold": 0.94,
+          "position_margin": 4
+        },
+        {
+          "sample_size": [
+            878,
+            494
+          ],
+          "roi": [
+            806,
+            53,
+            839,
+            87
+          ],
+          "template": "templates/live/running_return_hover.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        },
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            919,
+            61,
+            952,
+            97
+          ],
+          "template": "templates/live/running_return_background.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        }
+      ],
+      "position_margin": 13
+    },
+    "running_reserved": {
+      "roi": [
+        845,
+        907,
+        1050,
+        955
+      ],
+      "template": "templates/live/running_reserved.png",
+      "threshold": 0.975,
+      "position_margin": 13
+    },
+    "sale_warning_text": {
+      "roi": [
+        510,
+        285,
+        1410,
+        470
+      ],
+      "template": "templates/live/sale_warning_text.png",
+      "threshold": 0.98,
+      "value": "true",
+      "position_margin": 13,
+      "alternatives": [
+        {
+          "roi": [
+            555,
+            320,
+            1365,
+            512
+          ],
+          "template": "templates/live/sale_warning_text_gems.png",
+          "threshold": 0.98,
+          "position_margin": 13,
+          "sample_size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "roi": [
+            560,
+            320,
+            1370,
+            440
+          ],
+          "template": "templates/live/sale_warning_text_artifact.png",
+          "threshold": 0.98,
+          "position_margin": 13,
+          "sample_size": [
+            1920,
+            1080
+          ]
+        }
+      ]
+    },
+    "sale_warning_yes": {
+      "roi": [
+        710,
+        680,
+        875,
+        740
+      ],
+      "template": "templates/live/sale_warning_yes.png",
+      "threshold": 0.98,
+      "alternatives": [
+        {
+          "sample_size": [
+            1002,
+            564
+          ],
+          "roi": [
+            371,
+            355,
+            457,
+            386
+          ],
+          "template": "templates/live/sale_warning_yes_hover.png",
+          "threshold": 0.98,
+          "position_margin": 7
+        }
+      ],
+      "position_margin": 13
+    },
+    "sale_warning_no": {
+      "roi": [
+        1050,
+        680,
+        1220,
+        740
+      ],
+      "template": "templates/live/sale_warning_no.png",
+      "threshold": 0.98,
+      "position_margin": 13
+    },
+    "finish_complete": {
+      "roi": [
+        340,
+        753,
+        1000,
+        805
+      ],
+      "template": "templates/live/finish_complete.png",
+      "threshold": 0.98,
+      "alternatives": [
+        {
+          "sample_size": [
+            1002,
+            564
+          ],
+          "roi": [
+            177,
+            393,
+            522,
+            420
+          ],
+          "template": "templates/live/finish_complete_windows.png",
+          "threshold": 0.98,
+          "position_margin": 7
+        },
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            283,
+            204,
+            385,
+            231
+          ],
+          "template": "templates/live/finish_complete_background.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        },
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            177,
+            391,
+            570,
+            421
+          ],
+          "template": "templates/live/finish_complete_village_live.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        }
+      ],
+      "position_margin": 13
+    },
+    "finish_energy_shortage": {
+      "roi": [
+        185,
+        750,
+        1100,
+        811
+      ],
+      "template": "templates/live/finish_energy_shortage.png",
+      "threshold": 0.98,
+      "value": "true",
+      "position_margin": 13,
+      "alternatives": [
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            104,
+            392,
+            566,
+            422
+          ],
+          "template": "templates/live/finish_energy_shortage_background.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        }
+      ]
+    },
+    "charge_text": {
+      "roi": [
+        204,
+        122,
+        421,
+        144
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/charge_text.png",
+      "threshold": 0.94,
+      "position_margin": 4
+    },
+    "charge_shop_button": {
+      "roi": [
+        206,
+        199,
+        303,
+        237
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/charge_shop_button.png",
+      "threshold": 0.94,
+      "position_margin": 4
+    },
+    "charge_mail_button": {
+      "roi": [
+        324,
+        199,
+        420,
+        237
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/charge_mail_button.png",
+      "threshold": 0.94,
+      "alternatives": [
+        {
+          "template": "templates/live/charge_mail_disabled.png",
+          "sample_size": [
+            626,
+            352
+          ],
+          "roi": [
+            324,
+            199,
+            420,
+            237
+          ],
+          "threshold": 0.94,
+          "position_margin": 4
+        }
+      ],
+      "position_margin": 4
+    },
+    "shop_title": {
+      "roi": [
+        231,
+        16,
+        393,
+        48
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/shop_title.png",
+      "threshold": 0.94,
+      "position_margin": 4
+    },
+    "product_iii": {
+      "roi": [
+        459,
+        77,
+        557,
+        102
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/product_iii.png",
+      "threshold": 0.94,
+      "value": "III",
+      "alternatives": [
+        {
+          "template": "templates/live/product_iii_native.png",
+          "sample_size": [
+            1920,
+            1080
+          ],
+          "roi": [
+            1408,
+            236,
+            1708,
+            313
+          ],
+          "threshold": 0.97,
+          "position_margin": 13
+        }
+      ],
+      "position_margin": 4
+    },
+    "product_gain": {
+      "roi": [
+        486,
+        193,
+        535,
+        213
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/product_gain.png",
+      "threshold": 0.94,
+      "value": "300",
+      "alternatives": [
+        {
+          "template": "templates/live/product_gain_native.png",
+          "sample_size": [
+            1920,
+            1080
+          ],
+          "roi": [
+            1491,
+            592,
+            1641,
+            654
+          ],
+          "threshold": 0.97,
+          "position_margin": 13
+        }
+      ],
+      "position_margin": 4
+    },
+    "product_price": {
+      "roi": [
+        488,
+        234,
+        538,
+        254
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/product_price.png",
+      "threshold": 0.94,
+      "value": "90",
+      "alternatives": [
+        {
+          "template": "templates/live/product_price_native.png",
+          "sample_size": [
+            1920,
+            1080
+          ],
+          "roi": [
+            1497,
+            718,
+            1650,
+            779
+          ],
+          "threshold": 0.97,
+          "position_margin": 13
+        }
+      ],
+      "position_margin": 4
+    },
+    "purchase_question": {
+      "roi": [
+        218,
+        125,
+        419,
+        150
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/purchase_question.png",
+      "threshold": 0.94,
+      "value": "90",
+      "position_margin": 4
+    },
+    "purchase_yes": {
+      "roi": [
+        216,
+        200,
+        303,
+        230
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/purchase_yes.png",
+      "threshold": 0.94,
+      "position_margin": 4
+    },
+    "purchase_no": {
+      "roi": [
+        321,
+        200,
+        413,
+        230
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/purchase_no.png",
+      "threshold": 0.94,
+      "position_margin": 4
+    },
+    "purchase_done_text": {
+      "roi": [
+        235,
+        124,
+        397,
+        146
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/purchase_done_text.png",
+      "threshold": 0.94,
+      "position_margin": 4,
+      "alternatives": [
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            382,
+            204,
+            620,
+            237
+          ],
+          "template": "templates/live/purchase_done_text_background.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        }
+      ]
+    },
+    "purchase_done_ok": {
+      "roi": [
+        271,
+        195,
+        356,
+        229
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/purchase_done_ok.png",
+      "threshold": 0.94,
+      "position_margin": 4,
+      "alternatives": [
+        {
+          "sample_size": [
+            1000,
+            562
+          ],
+          "roi": [
+            469,
+            322,
+            532,
+            355
+          ],
+          "template": "templates/live/purchase_done_ok_background.png",
+          "threshold": 0.98,
+          "position_margin": 6
+        }
+      ]
+    },
+    "product_from_question": {
+      "roi": [
+        218,
+        125,
+        419,
+        150
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/product_from_question.png",
+      "threshold": 0.94,
+      "value": "III",
+      "position_margin": 4
+    },
+    "gain_from_question": {
+      "roi": [
+        218,
+        125,
+        419,
+        150
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "template": "templates/live/gain_from_question.png",
+      "threshold": 0.94,
+      "value": "300",
+      "position_margin": 4
+    },
+    "recharge_balance": {
+      "roi": [
+        526,
+        284,
+        590,
+        298
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "numeric": true,
+      "numeric_fraction": 0.8,
+      "prefer_numeric_fallbacks": true,
+      "numeric_fallbacks": [
+        {
+          "roi": [
+            1615,
+            876,
+            1810,
+            916
+          ],
+          "sample_size": [
+            1920,
+            1080
+          ],
+          "numeric": "number",
+          "numeric_fraction": 0.85
+        }
+      ]
+    },
+    "recharge_energy": {
+      "roi": [
+        630,
+        876,
+        851,
+        916
+      ],
+      "sample_size": [
+        1920,
+        1080
+      ],
+      "numeric": "energy_ratio",
+      "numeric_fraction": 0.85,
+      "numeric_fallbacks": [
+        {
+          "roi": [
+            205,
+            284,
+            278,
+            298
+          ],
+          "sample_size": [
+            626,
+            352
+          ],
+          "numeric_fraction": 0.85
+        },
+        {
+          "roi": [
+            205,
+            284,
+            278,
+            298
+          ],
+          "sample_size": [
+            626,
+            352
+          ],
+          "numeric_fraction": 0.75
+        },
+        {
+          "roi": [
+            205,
+            284,
+            278,
+            298
+          ],
+          "sample_size": [
+            626,
+            352
+          ],
+          "numeric_fraction": 0.85,
+          "upscale": 2
+        }
+      ],
+      "prefer_numeric_fallbacks": false
+    },
+    "game_energy": {
+      "roi": [
+        300,
+        74,
+        370,
+        90
+      ],
+      "sample_size": [
+        626,
+        352
+      ],
+      "numeric": "energy_ratio",
+      "numeric_fallbacks": [
+        {
+          "roi": [
+            900,
+            235,
+            1126,
+            274
+          ],
+          "sample_size": [
+            1920,
+            1080
+          ],
+          "numeric_fraction": 0.85
+        }
+      ],
+      "prefer_numeric_fallbacks": true
+    },
+    "battle_continue_text": {
+      "sample_size": [
+        1002,
+        564
+      ],
+      "roi": [
+        265,
+        149,
+        741,
+        256
+      ],
+      "template": "templates/live/battle_continue_text.png",
+      "threshold": 0.98,
+      "value": "true",
+      "position_margin": 7
+    },
+    "battle_continue_yes": {
+      "sample_size": [
+        1002,
+        564
+      ],
+      "roi": [
+        367,
+        349,
+        457,
+        393
+      ],
+      "template": "templates/live/battle_continue_yes.png",
+      "threshold": 0.98,
+      "value": "true",
+      "position_margin": 7
+    },
+    "battle_continue_no": {
+      "sample_size": [
+        1002,
+        564
+      ],
+      "roi": [
+        543,
+        349,
+        643,
+        393
+      ],
+      "template": "templates/live/battle_continue_no.png",
+      "threshold": 0.98,
+      "value": "true",
+      "position_margin": 7
+    },
+    "finished_progress_label": {
+      "sample_size": [
+        1000,
+        562
+      ],
+      "roi": [
+        52,
+        123,
+        132,
+        149
+      ],
+      "template": "templates/live/finished_progress_label.png",
+      "threshold": 0.98,
+      "position_margin": 6
+    },
+    "finish_rune_full": {
+      "roi": [
+        170,
+        750,
+        1110,
+        811
+      ],
+      "template": "templates/live/finish_rune_full.png",
+      "threshold": 0.98,
+      "value": "true",
+      "position_margin": 13
+    },
+    "finish_forced_stop": {
+      "roi": [
+        355,
+        750,
+        925,
+        811
+      ],
+      "template": "templates/live/finish_forced_stop.png",
+      "threshold": 0.98,
+      "value": "true",
+      "position_margin": 13
+    },
+    "finish_defeat": {
+      "roi": [
+        290,
+        750,
+        990,
+        811
+      ],
+      "template": "templates/live/finish_defeat.png",
+      "threshold": 0.98,
+      "value": "true",
+      "position_margin": 13
+    },
+    "sale_warning_dont_show_label": {
+      "roi": [
+        800,
+        532,
+        1180,
+        590
+      ],
+      "template": "templates/live/sale_warning_dont_show_label.png",
+      "threshold": 0.97,
+      "value": "true",
+      "position_margin": 10
+    },
+    "sale_warning_dont_show_empty": {
+      "roi": [
+        742,
+        536,
+        792,
+        584
+      ],
+      "template": "templates/live/sale_warning_dont_show_empty.png",
+      "threshold": 0.97,
+      "value": "unchecked",
+      "position_margin": 6
+    }
+  },
+  "states": {
+    "finished": {
+      "all": [
+        "again_button",
+        "result_title"
+      ],
+      "none": [
+        "sold_mark",
+        "charge_text",
+        "finish_rune_full"
+      ],
+      "any": [
+        "finish_message",
+        "finish_complete",
+        "finish_energy_shortage",
+        "finished_progress_label",
+        "finish_forced_stop",
+        "finish_defeat"
+      ],
+      "facts": {
+        "energy_shortage": "finish_energy_shortage",
+        "energy": "game_energy",
+        "repeat_defeated": "finish_defeat"
+      }
+    },
+    "sold": {
+      "all": [
+        "again_button",
+        "sold_mark",
+        "result_title"
+      ],
+      "any": [
+        "finish_message",
+        "finish_complete",
+        "finish_energy_shortage",
+        "finished_progress_label",
+        "finish_forced_stop",
+        "finish_defeat",
+        "finish_rune_full"
+      ],
+      "facts": {
+        "energy_shortage": "finish_energy_shortage",
+        "energy": "game_energy",
+        "repeat_defeated": "finish_defeat",
+        "rune_full": "finish_rune_full"
+      },
+      "none": [
+        "charge_text"
+      ]
+    },
+    "sell_select": {
+      "all": [
+        "selection_button",
+        "selection_cancel"
+      ],
+      "facts": {
+        "targets": "selected_mark"
+      }
+    },
+    "sell_confirm": {
+      "all": [
+        "sale_question",
+        "sale_yes",
+        "sale_no"
+      ],
+      "facts": {
+        "sale_confirmed": "sale_question"
+      }
+    },
+    "restart": {
+      "all": [
+        "start_button",
+        "battle_cancel",
+        "repeat_thirty"
+      ],
+      "facts": {
+        "repeat": "repeat_thirty"
+      }
+    },
+    "running": {
+      "all": [
+        "running_return"
+      ],
+      "any": [
+        "running_stop",
+        "running_reserved"
+      ],
+      "facts": {
+        "energy": "game_energy"
+      },
+      "none": [
+        "charge_text"
+      ]
+    },
+    "sale_warning": {
+      "all": [
+        "sale_warning_text",
+        "sale_warning_yes",
+        "sale_warning_no"
+      ],
+      "facts": {
+        "warning_confirmed": "sale_warning_text",
+        "dont_show_label": "sale_warning_dont_show_label",
+        "dont_show_state": "sale_warning_dont_show_empty"
+      }
+    },
+    "charge_method": {
+      "all": [
+        "charge_text",
+        "charge_shop_button",
+        "charge_mail_button"
+      ]
+    },
+    "shop": {
+      "all": [
+        "shop_title",
+        "product_iii",
+        "product_gain",
+        "product_price"
+      ],
+      "facts": {
+        "product": "product_iii",
+        "gain": "product_gain",
+        "price": "product_price",
+        "balance": "recharge_balance",
+        "energy": "recharge_energy"
+      }
+    },
+    "purchase_confirm": {
+      "all": [
+        "purchase_question",
+        "purchase_yes",
+        "purchase_no"
+      ],
+      "facts": {
+        "product": "product_from_question",
+        "gain": "gain_from_question",
+        "price": "purchase_question",
+        "balance": "recharge_balance",
+        "energy": "recharge_energy"
+      }
+    },
+    "purchase_done": {
+      "all": [
+        "purchase_done_text",
+        "purchase_done_ok"
+      ],
+      "facts": {
+        "balance": "recharge_balance",
+        "energy": "recharge_energy",
+        "completed": "purchase_done_text"
+      }
+    },
+    "battle_continue_confirm": {
+      "all": [
+        "battle_continue_text",
+        "battle_continue_yes",
+        "battle_continue_no"
+      ],
+      "facts": {
+        "confirmed": "battle_continue_text"
+      }
+    },
+    "rune_inventory_full": {
+      "all": [
+        "again_button",
+        "result_title",
+        "finish_rune_full"
+      ],
+      "none": [
+        "sold_mark",
+        "charge_text"
+      ],
+      "facts": {
+        "rune_full": "finish_rune_full",
+        "energy": "game_energy"
+      }
+    }
+  },
+  "actions": {
+    "open_sell": [
+      1680,
+      956
+    ],
+    "sell": [
+      1458,
+      958
+    ],
+    "confirm_sell": [
+      790,
+      650
+    ],
+    "cancel_sell": [
+      1710,
+      958
+    ],
+    "restart": [
+      1020,
+      932
+    ],
+    "start": [
+      1670,
+      810
+    ],
+    "confirm_sale_warning": [
+      790,
+      715
+    ],
+    "open_charge": [
+      1155,
+      255
+    ],
+    "open_remote_charge": [
+      1155,
+      255
+    ],
+    "charge_shop": [
+      779,
+      669
+    ],
+    "select_product": [
+      1564,
+      752
+    ],
+    "confirm_purchase": [
+      797,
+      660
+    ],
+    "cancel_purchase": [
+      1129,
+      660
+    ],
+    "close_purchase": [
+      960,
+      657
+    ],
+    "close_shop": [
+      1856,
+      110
+    ],
+    "confirm_start": [
+      793,
+      714
+    ],
+    "stop_battle": [
+      964,
+      932
+    ],
+    "confirm_stop_battle": [
+      795,
+      659
+    ],
+    "select_dungeon": [
+      257,
+      936
+    ],
+    "open_cairos": [
+      1530,
+      555
+    ],
+    "choose_giant": [
+      488,
+      400
+    ],
+    "choose_dragon": [
+      488,
+      571
+    ],
+    "choose_death": [
+      488,
+      740
+    ],
+    "choose_hard": [
+      1596,
+      922
+    ],
+    "set_repeat_30": [
+      1523,
+      676
+    ],
+    "close_promotion": [
+      1870,
+      127
+    ],
+    "open_repeat": [
+      899,
+      984
+    ],
+    "open_battle_map": [
+      1083,
+      984
+    ],
+    "open_map_cairos": [
+      1056,
+      928
+    ],
+    "close_magic_shop": [
+      1851,
+      83
+    ],
+    "open_active_battle": [
+      845,
+      561
+    ],
+    "cancel_preparation": [
+      1667,
+      980
+    ],
+    "select_battle_facility": [
+      1069,
+      859
+    ],
+    "return_home_map": [
+      1822,
+      1003
+    ],
+    "close_map_list": [
+      1728,
+      100
+    ],
+    "close_repeat_world": [
+      1793,
+      152
+    ],
+    "raid_open": [
+      1548,
+      890
+    ],
+    "raid_difficulty": [
+      1478,
+      746
+    ],
+    "raid_choose_five": [
+      1411,
+      626
+    ],
+    "raid_enter": [
+      1423,
+      882
+    ],
+    "raid_repeat_30": [
+      1551,
+      874
+    ],
+    "raid_start": [
+      1693,
+      992
+    ],
+    "raid_close": [
+      1670,
+      63
+    ],
+    "raid_cancel_preparation": [
+      1866,
+      42
+    ],
+    "check_sale_warning_dont_show": [
+      766,
+      560
+    ]
+  },
+  "progress_reader": {
+    "roi": [
+      320,
+      237,
+      470,
+      282
+    ],
+    "digits": "digits.json"
+  },
+  "numeric_digits": "recharge-digits.json",
+  "direct_recharge": true,
+  "energy_digits": "energy-digits.json",
+  "dungeon_navigation": true
+}

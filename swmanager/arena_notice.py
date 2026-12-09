@@ -1,0 +1,70 @@
+"""Offline Windows Korean OCR for optional equipment notices; no UI inputs."""
+import hashlib
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+import numpy as np
+from PIL import Image
+
+def classify(image,lines):
+    text=''.join(line['text'] for line in lines).replace(' ','')
+    # Never dismiss an arbitrary confirmation, store, authentication or challenge.
+    if not any(word in text for word in ('룬','아티팩트','아티펙트')):return {}
+    if not any(word in text for word in ('미착용','장착하지','장착되지','착용하지','비어','미장착','설정되지','완료되지','각인하지','각인되지')):return {}
+    if any(word in text for word in ('구매','크리스탈','결제','매크로','인증')):return {}
+    today=[line for line in lines if '오늘' in line['text'].replace(' ','') and any(word in line['text'].replace(' ','') for word in ('보지않','다시보지','그만보기'))]
+    if len(today)!=1:return {}
+    words=today[0]['words']
+    # Windows OCR sometimes reads the empty square itself as a leading '口'.
+    # Anchor the search to the actual label, so that square remains on its left.
+    first=next((i for i,w in enumerate(words) if '오늘' in w['text']),None)
+    if first is None:return {}
+    words=words[first:];x=min(w['x'] for w in words);y=min(w['y'] for w in words)
+    h=max(w['y']+w['height'] for w in words)-y
+    # Locate the independent square checkbox immediately left of its label.
+    import cv2
+    a=np.asarray(image.convert('RGB'))
+    region=a[max(0,int(y-h)):int(y+2*h),max(0,int(x-4*h)):int(x)]
+    gray=cv2.cvtColor(region,cv2.COLOR_RGB2GRAY)
+    contours,_=cv2.findContours(cv2.Canny(gray,60,150),cv2.RETR_LIST,cv2.CHAIN_APPROX_SIMPLE)
+    boxes=[]
+    for c in contours:
+        polygon=cv2.approxPolyDP(c,.04*cv2.arcLength(c,True),True)
+        if len(polygon)!=4:continue
+        xx,yy,ww,hh=cv2.boundingRect(c)
+        if .65<=ww/max(1,hh)<=1.4 and h*.65<=hh<=h*2.1:
+            box=(xx+max(0,int(x-4*h)),yy+max(0,int(y-h)),ww,hh)
+            if not any(abs(box[0]-b[0])<4 and abs(box[1]-b[1])<4 for b in boxes):boxes.append(box)
+    if len(boxes)!=1:return {}
+    xx,yy,ww,hh=boxes[0]
+    interior=a[yy+hh//4:yy+3*hh//4,xx+ww//4:xx+3*ww//4]
+    bright=(interior.min(2)>130)|((interior[...,0]>160)&(interior[...,1]>120)&(interior[...,2]<130))
+    checked=np.count_nonzero(bright)>max(4,bright.size*.12)
+    candidates=[]
+    for line in lines:
+        label=line['text'].replace(' ','')
+        if label not in {'확인','예','계속','전투진행','전투시작'}:continue
+        ws=line['words'];left=min(w['x'] for w in ws);top=min(w['y'] for w in ws)
+        right=max(w['x']+w['width'] for w in ws);bottom=max(w['y']+w['height'] for w in ws)
+        if 200<left<800 and 200<top<530:candidates.append([(left+right)/2,(top+bottom)/2])
+    if len(candidates)!=1:return {}
+    return {'state':'arena_notice','today_checked':bool(checked),'today_xy':[xx+ww//2,yy+hh//2],'close_xy':candidates[0]}
+
+class EquipmentNotice:
+    def __init__(self):self.signature=None;self.cached={}
+    def facts(self,image):
+        im=image.resize((1000,562),Image.Resampling.LANCZOS)
+        signature=hashlib.sha256(im.tobytes()).digest()
+        if signature==self.signature:return dict(self.cached)
+        self.signature=signature;self.cached={}
+        try:
+            with tempfile.TemporaryDirectory(prefix='summoners-notice-') as directory:
+                path=Path(directory)/'notice.png';im.save(path)
+                # Use PowerShell's command API; do not change machine policy.
+                source=Path(__file__).with_name('windows_ocr.ps1').read_text(encoding='utf-8')
+                command=source.replace('param([Parameter(Mandatory=$true)][string]$ImagePath)',"$ImagePath='"+str(path).replace("'","''")+"'",1)
+                result=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-Command',command],capture_output=True,timeout=8,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                if result.returncode==0:self.cached=classify(im,json.loads(result.stdout.decode('utf-8-sig')))
+        except (OSError,ValueError,subprocess.TimeoutExpired):pass
+        return dict(self.cached)

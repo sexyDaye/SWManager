@@ -1,0 +1,606 @@
+{
+  "running_active_20261116": {
+    "state": "exploration_running",
+    "anchors": [
+      {
+        "file": "active_running_title_20261116.png",
+        "roi": [
+          74,
+          62,
+          190,
+          91
+        ],
+        "threshold": 0.98
+      },
+      {
+        "file": "active_running_status_20261116.png",
+        "roi": [
+          714,
+          166,
+          882,
+          199
+        ],
+        "threshold": 0.98
+      },
+      {
+        "file": "active_running_active_20261116.png",
+        "roi": [
+          640,
+          434,
+          959,
+          489
+        ],
+        "threshold": 0.98
+      },
+      {
+        "file": "active_running_fold_20261116.png",
+        "roi": [
+          917,
+          60,
+          954,
+          98
+        ],
+        "threshold": 0.98
+      }
+    ],
+    "xy": [
+      933,
+      81
+    ]
+  },
+  "running_reserved_20261116": {
+    "state": "exploration_running",
+    "anchors": [
+      {
+        "file": "reserved_running_title_20261116.png",
+        "roi": [
+          74,
+          62,
+          190,
+          91
+        ],
+        "threshold": 0.98
+      },
+      {
+        "file": "reserved_running_status_20261116.png",
+        "roi": [
+          714,
+          166,
+          882,
+          199
+        ],
+        "threshold": 0.98
+      },
+      {
+        "file": "reserved_running_paused_20261116.png",
+        "roi": [
+          640,
+          434,
+          959,
+          489
+        ],
+        "threshold": 0.98
+      },
+      {
+        "file": "reserved_running_fold_20261116.png",
+        "roi": [
+          917,
+          60,
+          954,
+          98
+        ],
+        "threshold": 0.98
+      }
+    ],
+    "xy": [
+      933,
+      81
+    ]
+  },
+  "reservation": {
+    "anchors": [
+      {
+        "file": "reservation_message_20261116.png",
+        "roi": [
+          260,
+          164,
+          743,
+          226
+        ],
+        "threshold": 0.98
+      },
+      {
+        "file": "reservation_today_20261116.png",
+        "roi": [
+          420,
+          280,
+          614,
+          304
+        ],
+        "threshold": 0.98
+      },
+      {
+        "file": "reservation_yes_20261116.png",
+        "roi": [
+          355,
+          354,
+          463,
+          394
+        ],
+        "threshold": 0.98
+      },
+      {
+        "file": "reservation_no_20261116.png",
+        "roi": [
+          535,
+          354,
+          637,
+          394
+        ],
+        "threshold": 0.98
+      }
+    ],
+    "xy": [
+      413,
+      373
+    ]
+  },
+  "purchase": {
+    "anchors": [
+      {
+        "file": "purchase_0.png",
+        "roi": [
+          349,
+          200,
+          658,
+          240
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "purchase_1.png",
+        "roi": [
+          365,
+          326,
+          463,
+          372
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "purchase_2.png",
+        "roi": [
+          544,
+          326,
+          641,
+          372
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      414,
+      344
+    ],
+    "private": true
+  },
+  "wrong_purchase": {
+    "anchors": [
+      {
+        "file": "wrong_purchase_0.png",
+        "roi": [
+          352,
+          200,
+          649,
+          240
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "wrong_purchase_1.png",
+        "roi": [
+          365,
+          326,
+          463,
+          372
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "wrong_purchase_2.png",
+        "roi": [
+          544,
+          326,
+          641,
+          372
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      587,
+      344
+    ],
+    "private": true
+  },
+  "sale_confirm": {
+    "anchors": [
+      {
+        "file": "sale_confirm_0.png",
+        "roi": [
+          390,
+          202,
+          734,
+          240
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "sale_confirm_1.png",
+        "roi": [
+          365,
+          322,
+          465,
+          370
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "sale_confirm_2.png",
+        "roi": [
+          544,
+          322,
+          646,
+          370
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      414,
+      341
+    ],
+    "private": true
+  },
+  "selection": {
+    "anchors": [
+      {
+        "file": "selection_0.png",
+        "roi": [
+          465,
+          18,
+          542,
+          58
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "selection_1.png",
+        "roi": [
+          607,
+          470,
+          730,
+          514
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "selection_2.png",
+        "roi": [
+          759,
+          470,
+          864,
+          514
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      668,
+      494
+    ],
+    "private": true
+  },
+  "loot": {
+    "anchors": [
+      {
+        "file": "loot_0.png",
+        "roi": [
+          463,
+          18,
+          545,
+          58
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "loot_1.png",
+        "roi": [
+          731,
+          470,
+          856,
+          511
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "loot_2.png",
+        "roi": [
+          51,
+          127,
+          98,
+          157
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      790,
+      491
+    ],
+    "private": true
+  },
+  "loot_sold": {
+    "anchors": [
+      {
+        "file": "loot_sold_0.png",
+        "roi": [
+          463,
+          18,
+          545,
+          58
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "loot_sold_1.png",
+        "roi": [
+          731,
+          470,
+          856,
+          511
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "loot_sold_2.png",
+        "roi": [
+          51,
+          127,
+          98,
+          157
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      790,
+      491
+    ],
+    "private": true
+  },
+  "charge": {
+    "anchors": [
+      {
+        "file": "charge_0.png",
+        "roi": [
+          340,
+          198,
+          662,
+          238
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "charge_1.png",
+        "roi": [
+          369,
+          327,
+          449,
+          369
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "charge_2.png",
+        "roi": [
+          549,
+          327,
+          631,
+          369
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      409,
+      350
+    ],
+    "private": true
+  },
+  "shop": {
+    "anchors": [
+      {
+        "file": "shop_0.png",
+        "roi": [
+          474,
+          33,
+          532,
+          66
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "shop_1.png",
+        "roi": [
+          788,
+          300,
+          868,
+          344
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "shop_2.png",
+        "roi": [
+          799,
+          374,
+          891,
+          412
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      830,
+      389
+    ],
+    "private": true
+  },
+  "preparation": {
+    "anchors": [
+      {
+        "file": "preparation_0.png",
+        "roi": [
+          430,
+          36,
+          582,
+          72
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "preparation_1.png",
+        "roi": [
+          541,
+          189,
+          826,
+          234
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "preparation_2.png",
+        "roi": [
+          438,
+          297,
+          642,
+          332
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      652,
+      483
+    ],
+    "private": false
+  },
+  "result_open": {
+    "anchors": [
+      {
+        "file": "result_open_0.png",
+        "roi": [
+          67,
+          64,
+          208,
+          103
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "result_open_2.png",
+        "roi": [
+          486,
+          469,
+          596,
+          514
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      534,
+      487
+    ],
+    "private": false
+  },
+  "result_closed": {
+    "anchors": [
+      {
+        "file": "result_closed_0.png",
+        "roi": [
+          67,
+          64,
+          208,
+          103
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "result_closed_2.png",
+        "roi": [
+          685,
+          452,
+          931,
+          482
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "result_closed_chest.png",
+        "roi": [
+          262,
+          368,
+          404,
+          394
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      335,
+      303
+    ],
+    "private": false
+  },
+  "lobby": {
+    "anchors": [
+      {
+        "file": "lobby_0.png",
+        "roi": [
+          66,
+          61,
+          210,
+          101
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "lobby_1.png",
+        "roi": [
+          151,
+          290,
+          518,
+          321
+        ],
+        "threshold": 0.973
+      },
+      {
+        "file": "lobby_2.png",
+        "roi": [
+          917,
+          63,
+          948,
+          98
+        ],
+        "threshold": 0.973
+      }
+    ],
+    "xy": [
+      933,
+      81
+    ],
+    "private": true
+  }
+}

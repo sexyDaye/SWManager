@@ -1,0 +1,83 @@
+{
+  "support_notice_body": {
+    "roi": [
+      304,
+      196,
+      702,
+      237
+    ],
+    "threshold": 0.97
+  },
+  "support_notice_confirm": {
+    "roi": [
+      530,
+      319,
+      640,
+      351
+    ],
+    "threshold": 0.97
+  },
+  "engraving_warning_body": {
+    "roi": [
+      280,
+      142,
+      715,
+      226
+    ],
+    "threshold": 0.97
+  },
+  "engraving_warning_cancel": {
+    "roi": [
+      530,
+      370,
+      641,
+      406
+    ],
+    "threshold": 0.97
+  },
+  "spectator_notice_body": {
+    "roi": [
+      260,
+      164,
+      748,
+      269
+    ],
+    "threshold": 0.97
+  },
+  "spectator_notice_yes": {
+    "roi": [
+      348,
+      350,
+      478,
+      399
+    ],
+    "threshold": 0.97
+  },
+  "spectator_notice_no": {
+    "roi": [
+      526,
+      350,
+      656,
+      399
+    ],
+    "threshold": 0.97
+  },
+  "sync_failed_body": {
+    "roi": [
+      284,
+      185,
+      716,
+      252
+    ],
+    "threshold": 0.97
+  },
+  "sync_failed_confirm": {
+    "roi": [
+      436,
+      312,
+      564,
+      364
+    ],
+    "threshold": 0.97
+  }
+}

@@ -1,0 +1,2060 @@
+{
+  "arena_server_notice_ended_text": {
+    "anchors": [
+      {
+        "file": "arena_server_ended_text_20261117_0.png",
+        "roi": [
+          435,
+          379,
+          566,
+          398
+        ],
+        "threshold": 0.965,
+        "match": "light_shape",
+        "margin": 4
+      },
+      {
+        "file": "arena_server_ended_text_20261117_1.png",
+        "roi": [
+          443,
+          401,
+          557,
+          419
+        ],
+        "threshold": 0.965,
+        "match": "light_shape",
+        "margin": 4
+      },
+      {
+        "file": "arena_server_ended_text_20261117_2.png",
+        "roi": [
+          414,
+          423,
+          586,
+          442
+        ],
+        "threshold": 0.965,
+        "match": "light_shape",
+        "margin": 4
+      }
+    ],
+    "action": "arena_server_notice_close",
+    "xy": [
+      500,
+      415
+    ],
+    "wings_roi": null
+  },
+  "arena_draw_offer": {
+    "anchors": [
+      {
+        "file": "arena_draw_offer_0.png",
+        "roi": [
+          44,
+          83,
+          117,
+          107
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_draw_offer_1.png",
+        "roi": [
+          13,
+          501,
+          58,
+          545
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_draw",
+    "xy": [
+      82,
+      95
+    ],
+    "wings_roi": null
+  },
+  "arena_draw_confirm": {
+    "anchors": [
+      {
+        "file": "arena_draw_confirm_0.png",
+        "roi": [
+          305,
+          237,
+          667,
+          263
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_draw_confirm_1.png",
+        "roi": [
+          344,
+          344,
+          479,
+          401
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_draw_confirm_2.png",
+        "roi": [
+          521,
+          344,
+          656,
+          401
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_draw_confirm",
+    "xy": [
+      411,
+      372
+    ],
+    "wings_roi": null
+  },
+  "arena_draw_result": {
+    "anchors": [
+      {
+        "file": "arena_draw_result_0.png",
+        "roi": [
+          401,
+          65,
+          599,
+          120
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias"
+      },
+      {
+        "file": "arena_draw_result_1.png",
+        "roi": [
+          463,
+          125,
+          536,
+          151
+        ],
+        "threshold": 0.965,
+        "match": "light_shape",
+        "overlap": 0.78
+      },
+      {
+        "file": "arena_draw_result_2.png",
+        "roi": [
+          471,
+          187,
+          529,
+          216
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "arena_reward",
+    "xy": [
+      495,
+      502
+    ],
+    "wings_roi": null
+  },
+  "arena_defeat_result": {
+    "anchors": [
+      {
+        "file": "arena_defeat_result_0.png",
+        "roi": [
+          318,
+          62,
+          677,
+          117
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias"
+      },
+      {
+        "file": "arena_defeat_result_1.png",
+        "roi": [
+          463,
+          125,
+          536,
+          151
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_defeat_result_2.png",
+        "roi": [
+          471,
+          187,
+          529,
+          216
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "arena_reward",
+    "xy": [
+      495,
+      502
+    ],
+    "wings_roi": null
+  },
+  "arena_battle_paused": {
+    "anchors": [
+      {
+        "file": "arena_battle_paused_0.png",
+        "roi": [
+          430,
+          225,
+          570,
+          265
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_battle_paused_1.png",
+        "roi": [
+          45,
+          327,
+          145,
+          355
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_battle_paused_2.png",
+        "roi": [
+          45,
+          442,
+          145,
+          470
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "arena_resume",
+    "xy": [
+      500,
+      245
+    ],
+    "wings_roi": null
+  },
+  "arena_battle_on_verified": {
+    "anchors": [
+      {
+        "file": "arena_battle_on_verified_0.png",
+        "roi": [
+          927,
+          10,
+          980,
+          83
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_battle_on_verified_1.png",
+        "roi": [
+          12,
+          497,
+          60,
+          548
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_battle_on_verified_2.png",
+        "roi": [
+          158,
+          504,
+          209,
+          550
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": null,
+    "xy": null,
+    "wings_roi": null
+  },
+  "arena_server_notice_settlement": {
+    "anchors": [
+      {
+        "file": "arena_server_notice_settlement_0.png",
+        "roi": [
+          338,
+          204,
+          491,
+          234
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias",
+        "margin": 4
+      },
+      {
+        "file": "arena_server_notice_settlement_1.png",
+        "roi": [
+          492,
+          204,
+          659,
+          234
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias",
+        "margin": 4
+      },
+      {
+        "file": "arena_server_notice_settlement_2.png",
+        "roi": [
+          475,
+          322,
+          526,
+          354
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias",
+        "margin": 4
+      }
+    ],
+    "action": "arena_server_notice_close",
+    "xy": [
+      500,
+      340
+    ],
+    "wings_roi": null
+  },
+  "arena_server_notice_ending": {
+    "anchors": [
+      {
+        "file": "arena_server_notice_ending_0.png",
+        "roi": [
+          363,
+          187,
+          640,
+          216
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias",
+        "margin": 3
+      },
+      {
+        "file": "arena_server_notice_ending_1.png",
+        "roi": [
+          365,
+          219,
+          638,
+          248
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias",
+        "margin": 3
+      },
+      {
+        "file": "arena_server_notice_ending_2.png",
+        "roi": [
+          475,
+          323,
+          525,
+          354
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias",
+        "margin": 3
+      }
+    ],
+    "action": "arena_server_notice_close",
+    "xy": [
+      500,
+      340
+    ],
+    "wings_roi": null
+  },
+  "arena_rivals": {
+    "anchors": [
+      {
+        "file": "arena_rivals_0.png",
+        "roi": [
+          105,
+          178,
+          205,
+          211
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_rivals_1.png",
+        "roi": [
+          340,
+          123,
+          401,
+          174
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_rivals_2.png",
+        "roi": [
+          765,
+          118,
+          842,
+          177
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_challenge",
+    "xy": [
+      800,
+      148
+    ],
+    "wings_roi": [
+      49,
+      532,
+      120,
+      550
+    ]
+  },
+  "dungeon_energy_result": {
+    "anchors": [
+      {
+        "file": "dungeon_energy_result_0.png",
+        "roi": [
+          250,
+          163,
+          434,
+          200
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_energy_result_1.png",
+        "roi": [
+          100,
+          390,
+          568,
+          422
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_energy_result_2.png",
+        "roi": [
+          913,
+          50,
+          953,
+          94
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "close_energy_result",
+    "xy": [
+      934,
+      80
+    ],
+    "wings_roi": null
+  },
+  "dungeon_rewards_pending": {
+    "anchors": [
+      {
+        "file": "dungeon_rewards_pending_0.png",
+        "roi": [
+          265,
+          201,
+          745,
+          235
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_rewards_pending_1.png",
+        "roi": [
+          344,
+          313,
+          478,
+          369
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_rewards_pending_2.png",
+        "roi": [
+          522,
+          313,
+          657,
+          369
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "cancel_unsettled_rewards",
+    "xy": [
+      587,
+      340
+    ],
+    "wings_roi": null
+  },
+  "dungeon_other_energy_notice": {
+    "anchors": [
+      {
+        "file": "dungeon_other_energy_notice_0.png",
+        "roi": [
+          301,
+          198,
+          697,
+          228
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_other_energy_notice_1.png",
+        "roi": [
+          350,
+          330,
+          443,
+          365
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_other_energy_notice_2.png",
+        "roi": [
+          551,
+          330,
+          636,
+          365
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_other_energy_notice_3.png",
+        "roi": [
+          723,
+          140,
+          757,
+          176
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "close_other_energy_notice",
+    "xy": [
+      740,
+      154
+    ],
+    "wings_roi": null
+  },
+  "dungeon_dimension_world": {
+    "anchors": [
+      {
+        "file": "dungeon_dimension_world_0.png",
+        "roi": [
+          162,
+          285,
+          516,
+          323
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_dimension_world_1.png",
+        "roi": [
+          837,
+          117,
+          918,
+          150
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_dimension_world_2.png",
+        "roi": [
+          771,
+          289,
+          892,
+          323
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "select_world_tab",
+    "xy": [
+      715,
+      130
+    ],
+    "wings_roi": null
+  },
+  "dungeon_energy_notice": {
+    "anchors": [
+      {
+        "file": "dungeon_energy_notice_0.png",
+        "roi": [
+          350,
+          187,
+          655,
+          240
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_energy_notice_1.png",
+        "roi": [
+          360,
+          330,
+          443,
+          365
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_energy_notice_2.png",
+        "roi": [
+          551,
+          330,
+          636,
+          365
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_energy_notice_3.png",
+        "roi": [
+          723,
+          140,
+          757,
+          176
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "close_energy_notice",
+    "xy": [
+      740,
+      154
+    ],
+    "wings_roi": null
+  },
+  "dungeon_energy_notice_resume": {
+    "anchors": [
+      {
+        "file": "dungeon_energy_notice_resume_0.png",
+        "roi": [
+          341,
+          186,
+          666,
+          241
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_energy_notice_resume_1.png",
+        "roi": [
+          350,
+          330,
+          443,
+          365
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_energy_notice_resume_2.png",
+        "roi": [
+          551,
+          330,
+          636,
+          365
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "dungeon_energy_notice_resume_3.png",
+        "roi": [
+          723,
+          140,
+          757,
+          176
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "close_energy_notice",
+    "xy": [
+      740,
+      154
+    ],
+    "wings_roi": null
+  },
+  "arena_lobby": {
+    "anchors": [
+      {
+        "file": "arena_lobby_0.png",
+        "roi": [
+          20,
+          22,
+          205,
+          60
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_lobby_1.png",
+        "roi": [
+          775,
+          327,
+          940,
+          374
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_rivals",
+    "xy": [
+      860,
+      354
+    ],
+    "wings_roi": [
+      49,
+      532,
+      120,
+      550
+    ]
+  },
+  "arena_choice": {
+    "anchors": [
+      {
+        "file": "arena_choice_0.png",
+        "roi": [
+          245,
+          128,
+          427,
+          158
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_choice_1.png",
+        "roi": [
+          542,
+          129,
+          772,
+          161
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_choice_2.png",
+        "roi": [
+          285,
+          363,
+          445,
+          420
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_choose",
+    "xy": [
+      332,
+      260
+    ],
+    "wings_roi": null
+  },
+  "arena_preparation": {
+    "anchors": [
+      {
+        "file": "arena_preparation_0.png",
+        "roi": [
+          459,
+          162,
+          531,
+          206
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_preparation_1.png",
+        "roi": [
+          815,
+          366,
+          927,
+          428
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_preparation_2.png",
+        "roi": [
+          814,
+          482,
+          926,
+          519
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_start",
+    "xy": [
+      867,
+      394
+    ],
+    "wings_roi": null
+  },
+  "arena_battle_off": {
+    "anchors": [
+      {
+        "file": "arena_battle_off_0.png",
+        "roi": [
+          931,
+          16,
+          958,
+          63
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_battle_off_1.png",
+        "roi": [
+          13,
+          501,
+          58,
+          545
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_battle_off_2.png",
+        "roi": [
+          164,
+          511,
+          201,
+          545
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "arena_auto",
+    "xy": [
+      183,
+      528
+    ],
+    "wings_roi": null
+  },
+  "arena_battle_off_resume": {
+    "anchors": [
+      {
+        "file": "arena_battle_off_resume_0.png",
+        "roi": [
+          923,
+          12,
+          956,
+          61
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_battle_off_resume_1.png",
+        "roi": [
+          10,
+          497,
+          58,
+          544
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_battle_off_resume_2.png",
+        "roi": [
+          157,
+          505,
+          208,
+          549
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "arena_auto",
+    "xy": [
+      182,
+      526
+    ],
+    "wings_roi": null
+  },
+  "arena_battle": {
+    "anchors": [
+      {
+        "file": "arena_battle_0.png",
+        "roi": [
+          931,
+          16,
+          958,
+          63
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_battle_1.png",
+        "roi": [
+          13,
+          501,
+          58,
+          545
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_battle_2.png",
+        "roi": [
+          88,
+          513,
+          124,
+          542
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": null,
+    "xy": null,
+    "wings_roi": null
+  },
+  "arena_victory": {
+    "anchors": [
+      {
+        "file": "arena_victory_0.png",
+        "roi": [
+          339,
+          60,
+          660,
+          149
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_victory_1.png",
+        "roi": [
+          437,
+          187,
+          560,
+          218
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_reward",
+    "xy": [
+      495,
+      502
+    ],
+    "wings_roi": null
+  },
+  "arena_home_basic": {
+    "anchors": [
+      {
+        "file": "arena_home_basic_0.png",
+        "roi": [
+          531,
+          500,
+          585,
+          551
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_home_basic_1.png",
+        "roi": [
+          623,
+          500,
+          690,
+          551
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_home_basic_2.png",
+        "roi": [
+          811,
+          500,
+          889,
+          551
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_world",
+    "xy": [
+      563,
+      508
+    ],
+    "wings_roi": [
+      933,
+      87,
+      981,
+      103
+    ]
+  },
+  "arena_home_repeat": {
+    "anchors": [
+      {
+        "file": "arena_home_repeat_0.png",
+        "roi": [
+          430,
+          500,
+          497,
+          551
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_home_repeat_1.png",
+        "roi": [
+          523,
+          500,
+          592,
+          551
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_home_repeat_2.png",
+        "roi": [
+          922,
+          500,
+          987,
+          551
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_deselect",
+    "xy": [
+      218,
+      420
+    ],
+    "wings_roi": [
+      933,
+      87,
+      981,
+      103
+    ]
+  },
+  "arena_home_repeat_active": {
+    "anchors": [
+      {
+        "file": "arena_home_repeat_active_0.png",
+        "roi": [
+          430,
+          500,
+          497,
+          551
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_home_repeat_active_1.png",
+        "roi": [
+          523,
+          500,
+          592,
+          551
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_home_repeat_active_2.png",
+        "roi": [
+          922,
+          500,
+          987,
+          551
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_deselect",
+    "xy": [
+      218,
+      420
+    ],
+    "wings_roi": [
+      933,
+      87,
+      981,
+      103
+    ]
+  },
+  "arena_home_repeat_refresh": {
+    "anchors": [
+      {
+        "file": "arena_home_repeat_refresh_0.png",
+        "roi": [
+          430,
+          500,
+          497,
+          551
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_home_repeat_refresh_1.png",
+        "roi": [
+          811,
+          500,
+          889,
+          551
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_home_repeat_refresh_2.png",
+        "roi": [
+          922,
+          500,
+          987,
+          551
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_deselect",
+    "xy": null,
+    "wings_roi": [
+      933,
+      87,
+      981,
+      103
+    ]
+  },
+  "arena_world": {
+    "anchors": [
+      {
+        "file": "arena_world_0.png",
+        "roi": [
+          43,
+          181,
+          168,
+          221
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_world_1.png",
+        "roi": [
+          459,
+          489,
+          619,
+          527
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_world_2.png",
+        "roi": [
+          914,
+          490,
+          983,
+          547
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_building",
+    "xy": [
+      104,
+      138
+    ],
+    "wings_roi": [
+      79,
+      13,
+      146,
+      36
+    ]
+  },
+  "arena_world_account1": {
+    "anchors": [
+      {
+        "file": "arena_world_account1_0.png",
+        "roi": [
+          43,
+          181,
+          168,
+          221
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_world_account1_1.png",
+        "roi": [
+          459,
+          489,
+          619,
+          527
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_world_account1_2.png",
+        "roi": [
+          914,
+          490,
+          983,
+          547
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_building",
+    "xy": [
+      104,
+      138
+    ],
+    "wings_roi": [
+      79,
+      13,
+      146,
+      36
+    ]
+  },
+  "arena_world_resume": {
+    "anchors": [
+      {
+        "file": "arena_world_resume_0.png",
+        "roi": [
+          45,
+          190,
+          162,
+          230
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_world_resume_1.png",
+        "roi": [
+          465,
+          496,
+          620,
+          539
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_world_resume_2.png",
+        "roi": [
+          921,
+          499,
+          986,
+          550
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_building",
+    "xy": [
+      104,
+      138
+    ],
+    "wings_roi": [
+      79,
+      13,
+      146,
+      36
+    ]
+  },
+  "arena_offer0": {
+    "anchors": [
+      {
+        "file": "arena_offer0_0.png",
+        "roi": [
+          962,
+          48,
+          984,
+          78
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_offer0_1.png",
+        "roi": [
+          23,
+          416,
+          89,
+          445
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_offer0_2.png",
+        "roi": [
+          894,
+          526,
+          979,
+          548
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "close_promotion",
+    "xy": [
+      974,
+      65
+    ],
+    "wings_roi": null
+  },
+  "arena_offer1": {
+    "anchors": [
+      {
+        "file": "arena_offer1_0.png",
+        "roi": [
+          962,
+          48,
+          984,
+          78
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_offer1_1.png",
+        "roi": [
+          23,
+          416,
+          89,
+          445
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_offer1_2.png",
+        "roi": [
+          894,
+          526,
+          979,
+          548
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "close_promotion",
+    "xy": [
+      974,
+      65
+    ],
+    "wings_roi": null
+  },
+  "arena_offer2": {
+    "anchors": [
+      {
+        "file": "arena_offer2_0.png",
+        "roi": [
+          962,
+          48,
+          984,
+          78
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_offer2_1.png",
+        "roi": [
+          23,
+          416,
+          89,
+          445
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_offer2_2.png",
+        "roi": [
+          894,
+          526,
+          979,
+          548
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "close_promotion",
+    "xy": [
+      974,
+      65
+    ],
+    "wings_roi": null
+  },
+  "arena_offer3": {
+    "anchors": [
+      {
+        "file": "arena_offer3_0.png",
+        "roi": [
+          962,
+          48,
+          984,
+          78
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_offer3_1.png",
+        "roi": [
+          23,
+          416,
+          89,
+          445
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_offer3_2.png",
+        "roi": [
+          894,
+          526,
+          979,
+          548
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "close_promotion",
+    "xy": [
+      974,
+      65
+    ],
+    "wings_roi": null
+  },
+  "arena_offer_live": {
+    "anchors": [
+      {
+        "file": "arena_offer_live_0.png",
+        "roi": [
+          962,
+          48,
+          984,
+          78
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_offer_live_1.png",
+        "roi": [
+          200,
+          70,
+          760,
+          112
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_offer_live_2.png",
+        "roi": [
+          17,
+          470,
+          83,
+          497
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "close_promotion",
+    "xy": [
+      974,
+      65
+    ],
+    "wings_roi": null
+  },
+  "arena_battle_off_live": {
+    "anchors": [
+      {
+        "file": "arena_battle_off_live_0.png",
+        "roi": [
+          931,
+          16,
+          958,
+          63
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_battle_off_live_1.png",
+        "roi": [
+          13,
+          501,
+          58,
+          545
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_battle_off_live_2.png",
+        "roi": [
+          164,
+          511,
+          201,
+          545
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "arena_auto",
+    "xy": [
+      183,
+      528
+    ],
+    "wings_roi": null
+  },
+  "arena_world_live": {
+    "anchors": [
+      {
+        "file": "arena_world_live_0.png",
+        "roi": [
+          45,
+          190,
+          162,
+          230
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape"
+      },
+      {
+        "file": "arena_world_live_1.png",
+        "roi": [
+          465,
+          496,
+          620,
+          539
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape"
+      },
+      {
+        "file": "arena_world_live_2.png",
+        "roi": [
+          921,
+          499,
+          986,
+          550
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape"
+      }
+    ],
+    "action": "arena_building",
+    "xy": [
+      104,
+      138
+    ],
+    "wings_roi": [
+      79,
+      13,
+      146,
+      36
+    ]
+  },
+  "arena_victory_scene": {
+    "anchors": [
+      {
+        "file": "arena_victory_scene_0.png",
+        "roi": [
+          347,
+          64,
+          652,
+          117
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias"
+      },
+      {
+        "file": "arena_victory_scene_1.png",
+        "roi": [
+          461,
+          123,
+          539,
+          151
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_victory_scene_2.png",
+        "roi": [
+          470,
+          187,
+          530,
+          217
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "arena_reward",
+    "xy": [
+      495,
+      502
+    ],
+    "wings_roi": null
+  },
+  "dungeon_energy_notice_text": {
+    "anchors": [
+      {
+        "file": "energy_notice_text_line1.png",
+        "roi": [
+          350,
+          187,
+          655,
+          214
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias"
+      },
+      {
+        "file": "energy_notice_text_line2.png",
+        "roi": [
+          340,
+          214,
+          665,
+          243
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias"
+      },
+      {
+        "file": "energy_notice_text_close.png",
+        "roi": [
+          725,
+          140,
+          756,
+          174
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "close_energy_notice",
+    "xy": [
+      740,
+      154
+    ],
+    "wings_roi": null
+  },
+  "arena_world_events": {
+    "anchors": [
+      {
+        "file": "arena_world_events_0.png",
+        "roi": [
+          46,
+          190,
+          160,
+          230
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias"
+      },
+      {
+        "file": "arena_world_events_1.png",
+        "roi": [
+          353,
+          214,
+          444,
+          260
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias"
+      },
+      {
+        "file": "arena_world_events_2.png",
+        "roi": [
+          914,
+          490,
+          983,
+          547
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias"
+      }
+    ],
+    "action": "arena_building",
+    "xy": [
+      104,
+      138
+    ],
+    "wings_roi": [
+      79,
+      13,
+      146,
+      36
+    ]
+  },
+  "arena_choice_live": {
+    "anchors": [
+      {
+        "file": "arena_choice_live_0.png",
+        "roi": [
+          298,
+          132,
+          370,
+          158
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_choice_live_1.png",
+        "roi": [
+          605,
+          132,
+          706,
+          158
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_choice_live_2.png",
+        "roi": [
+          297,
+          274,
+          376,
+          347
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "arena_choose",
+    "xy": [
+      332,
+      260
+    ],
+    "wings_roi": null
+  },
+  "arena_server_notice": {
+    "anchors": [
+      {
+        "file": "arena_server_notice_0.png",
+        "roi": [
+          333,
+          202,
+          500,
+          234
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias",
+        "margin": 16
+      },
+      {
+        "file": "arena_server_notice_1.png",
+        "roi": [
+          525,
+          202,
+          672,
+          234
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias",
+        "margin": 16
+      },
+      {
+        "file": "arena_server_notice_2.png",
+        "roi": [
+          464,
+          320,
+          537,
+          357
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias"
+      }
+    ],
+    "action": "arena_server_notice_close",
+    "xy": [
+      500,
+      340
+    ],
+    "wings_roi": null
+  },
+  "arena_rivals_live": {
+    "anchors": [
+      {
+        "file": "arena_rivals_live_0.png",
+        "roi": [
+          484,
+          61,
+          556,
+          92
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_rivals_live_1.png",
+        "roi": [
+          132,
+          174,
+          204,
+          214
+        ],
+        "threshold": 0.965,
+        "match": "gold_shape_antialias"
+      },
+      {
+        "file": "arena_rivals_live_2.png",
+        "roi": [
+          858,
+          65,
+          906,
+          110
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "arena_challenge",
+    "xy": [
+      800,
+      148
+    ],
+    "wings_roi": [
+      49,
+      532,
+      120,
+      550
+    ]
+  },
+  "arena_world_panned": {
+    "anchors": [
+      {
+        "file": "arena_world_panned_0.png",
+        "roi": [
+          304,
+          206,
+          385,
+          241
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_world_panned_1.png",
+        "roi": [
+          446,
+          265,
+          572,
+          299
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_world_panned_2.png",
+        "roi": [
+          915,
+          495,
+          980,
+          547
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_return_home",
+    "xy": [
+      948,
+      521
+    ],
+    "wings_roi": null
+  },
+  "arena_choice_v3": {
+    "anchors": [
+      {
+        "file": "arena_choice_v3_0.png",
+        "roi": [
+          167,
+          131,
+          244,
+          158
+        ],
+        "threshold": 0.96
+      },
+      {
+        "file": "arena_choice_v3_1.png",
+        "roi": [
+          447,
+          131,
+          553,
+          158
+        ],
+        "threshold": 0.96
+      },
+      {
+        "file": "arena_choice_v3_2.png",
+        "roi": [
+          730,
+          131,
+          844,
+          158
+        ],
+        "threshold": 0.96
+      },
+      {
+        "file": "arena_choice_v3_3.png",
+        "roi": [
+          464,
+          262,
+          536,
+          338
+        ],
+        "threshold": 0.96
+      }
+    ],
+    "action": "arena_choose",
+    "xy": [
+      204,
+      260
+    ],
+    "world_xy": [
+      500,
+      260
+    ],
+    "wings_roi": null
+  },
+  "arena_choice_v3_maintenance": {
+    "anchors": [
+      {
+        "file": "arena_choice_v3_0.png",
+        "roi": [
+          167,
+          131,
+          244,
+          158
+        ],
+        "threshold": 0.96
+      },
+      {
+        "file": "arena_choice_v3_1.png",
+        "roi": [
+          447,
+          131,
+          553,
+          158
+        ],
+        "threshold": 0.96
+      },
+      {
+        "file": "arena_choice_v3_2.png",
+        "roi": [
+          730,
+          131,
+          844,
+          158
+        ],
+        "threshold": 0.96
+      },
+      {
+        "file": "arena_choice_world_maintenance.png",
+        "roi": [
+          466,
+          256,
+          530,
+          280
+        ],
+        "threshold": 0.93
+      }
+    ],
+    "action": "arena_choose",
+    "xy": [
+      204,
+      260
+    ],
+    "world_xy": [
+      500,
+      260
+    ],
+    "wings_roi": null,
+    "note": "2026-11-27 17:11 account2: World/Dimension Arena '점검 중' badge covers the World emblem (v3 anchor 3). Captions match; badge marks the World card unavailable."
+  },
+  "arena_home_repeat_v3": {
+    "anchors": [
+      {
+        "file": "arena_home_repeat_v3_0.png",
+        "roi": [
+          430,
+          500,
+          497,
+          551
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_home_repeat_v3_1.png",
+        "roi": [
+          523,
+          500,
+          592,
+          551
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_home_repeat_v3_2.png",
+        "roi": [
+          922,
+          500,
+          987,
+          551
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_deselect",
+    "xy": [
+      218,
+      420
+    ],
+    "wings_roi": [
+      933,
+      87,
+      981,
+      103
+    ]
+  },
+  "arena_lobby_v3": {
+    "anchors": [
+      {
+        "file": "arena_lobby_v3_0.png",
+        "roi": [
+          24,
+          22,
+          170,
+          52
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_lobby_v3_1.png",
+        "roi": [
+          775,
+          327,
+          940,
+          374
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_rivals",
+    "xy": [
+      860,
+      354
+    ],
+    "wings_roi": [
+      49,
+      532,
+      120,
+      550
+    ]
+  }
+}

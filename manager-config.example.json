@@ -1,0 +1,159 @@
+{
+  "mode": "dry_run",
+  "tesseract_path": null,
+  "data_dir": "data-runtime",
+  "session_id": "windows-mouse-independent-001",
+  "poll_seconds": 5,
+  "stable_frames": 2,
+  "unknown_grace": 15,
+  "loading_grace": 60,
+  "transition_timeout": 30,
+  "accounts": [
+    {
+      "id": "account1",
+      "name": "1번 계정",
+      "enabled": true,
+      "profile": "profiles/account1.json",
+      "sale_conditions_confirmed": true,
+      "recharge": {
+        "enabled": false,
+        "period": "daily",
+        "timezone": "Asia/Seoul",
+        "max_count": null,
+        "max_crystals": null,
+        "automatic_policy": "below_100"
+      },
+      "window": {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^Android Device$",
+        "client_insets": [
+          0,
+          40,
+          0,
+          0
+        ],
+        "insets_units": "physical",
+        "aspect_ratio": [
+          16,
+          9
+        ],
+        "viewport_verified": false
+      },
+      "serial": "127.0.0.1:16384",
+      "vm_config": "C:/Program Files/Netease/MuMuPlayer/vms/MuMuPlayerGlobal-12.0-0/configs/vm_config.json",
+      "world_arena_profile": "profiles/rta-local-account1.json",
+      "activity_mode": "normal"
+    },
+    {
+      "id": "account2",
+      "name": "2번 계정",
+      "enabled": true,
+      "profile": "profiles/account2.json",
+      "sale_conditions_confirmed": true,
+      "recharge": {
+        "enabled": true,
+        "period": "daily",
+        "timezone": "Asia/Seoul",
+        "max_count": null,
+        "max_crystals": null,
+        "automatic_policy": "below_100"
+      },
+      "window": {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^Android Device-1$",
+        "client_insets": [
+          0,
+          40,
+          0,
+          0
+        ],
+        "insets_units": "physical",
+        "aspect_ratio": [
+          16,
+          9
+        ],
+        "viewport_verified": false
+      },
+      "serial": "127.0.0.1:16416",
+      "vm_config": "C:/Program Files/Netease/MuMuPlayer/vms/MuMuPlayerGlobal-12.0-1/configs/vm_config.json",
+      "world_arena_profile": "profiles/rta-local-account2.json",
+      "activity_mode": "normal"
+    },
+    {
+      "id": "account3",
+      "name": "3번 계정",
+      "enabled": false,
+      "profile": "profiles/account3.json",
+      "sale_conditions_confirmed": false,
+      "recharge": {
+        "enabled": false,
+        "period": "daily",
+        "timezone": "Asia/Seoul",
+        "max_count": null,
+        "max_crystals": null,
+        "automatic_policy": "below_100"
+      },
+      "window": {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^Android Device-2$",
+        "client_insets": [
+          0,
+          40,
+          0,
+          0
+        ],
+        "insets_units": "physical",
+        "aspect_ratio": [
+          16,
+          9
+        ],
+        "viewport_verified": false
+      },
+      "activity_mode": "normal"
+    }
+  ],
+  "kakao": {
+    "enabled": false
+  },
+  "report_interval_minutes": 15,
+  "recovery_check_seconds": 60,
+  "remote_control": {
+    "enabled": false
+  },
+  "tap_offset_pixels": 0,
+  "input_backend": "mumu_direct",
+  "windows": {
+    "mouse_idle_seconds": 2,
+    "frame_max_age_seconds": 3,
+    "focus_timeout_seconds": 2,
+    "minimum_viewport": [
+      630,
+      354
+    ],
+    "legacy_manager_lock": "C:\\Users\\승준\\Documents\\Codex\\2026-10-12\\c-users-downloads-summonersmumumanager-v0-1\\outputs\\SummonersMuMuManager_v0.1.1\\summoners_manager/data/manager.lock",
+    "protected_windows": [
+      {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^Android Device$"
+      },
+      {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^Android Device-1$"
+      },
+      {
+        "process_name": "MuMuNxDevice.exe",
+        "title_regex": "^Android Device-2$"
+      }
+    ],
+    "allow_user_activity": true
+  },
+  "auto_initial_dragon": true,
+  "adb_executable": "C:/Program Files/Netease/MuMuPlayer/nx_device/12.0/shell/adb.exe",
+  "mumu": {
+    "frame_max_age_seconds": 2
+  },
+  "channel_notifications": {
+    "enabled": false
+  },
+  "recharge_min_crystals": 2000
+}

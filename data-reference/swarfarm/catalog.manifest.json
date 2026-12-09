@@ -1,0 +1,21 @@
+{
+  "snapshot": "20261030T082919Z",
+  "fetched_at": "2026-10-30T08:29:19.384804+00:00",
+  "catalog_sha256": "c19b13c706bee10746d8837eb181dbc2a5cdda40210f9ddfc1318aa5c737cf3f",
+  "overrides_sha256": "dd5eb770a095df8e8409eefc37095c0b80c75460973ae19627f99473b3170f90",
+  "monsters": 3141,
+  "skills": 5418,
+  "targets": {
+    "passive": 866,
+    "enemy": 3781,
+    "self": 89,
+    "ally": 113,
+    "allies": 195,
+    "unknown": 374
+  },
+  "review_skills": 1087,
+  "compiled_sha256": "0acb944484dfdfd4dc2520d1fb8894d53ab4566e1e6a241e5a6a727f27508dd5",
+  "balance_patches": [
+    "2026-11-27"
+  ]
+}

@@ -1,0 +1,179 @@
+{
+ "threat": {
+  "r0": 0.15,
+  "r0_fast": 0.35,
+  "gamma": 1.5,
+  "main_weight": 1.5,
+  "neutral_base": 20.0,
+  "skill_norm": 4.0,
+  "disabled_factor": 0.3,
+  "our_low_hp_bonus": 4.0,
+  "low_hp_burst_bonus": 10.0,
+  "second_form_bonus": 6.0
+ },
+ "dealer_danger": {
+  "D1": 40,
+  "D2": 32,
+  "D3": 24
+ },
+ "duration": {
+  "1": 1.0,
+  "2": 1.3,
+  "3": 1.5
+ },
+ "power": {
+  "disabled": 0.3,
+  "silenced_or_provoked": 0.6,
+  "theirs_scale": 0.5,
+  "strip_relief": 0.5,
+  "cleanse_relief": 0.5,
+  "offense": {
+   "attack_up": 1.25,
+   "crit_up": 1.1,
+   "berserk": 1.3,
+   "attack_break": 0.75,
+   "glancing": 0.85
+  }
+ },
+ "status": {
+  "attack_up": {
+   "threat": 6
+  },
+  "defense_up": {
+   "ehp": 1.6
+  },
+  "crit_up": {
+   "threat": 4
+  },
+  "crit_resist_up": {
+   "ehp": 1.15
+  },
+  "speed_up": {
+   "threat": 3
+  },
+  "recovery": {
+   "ehp": 1.15
+  },
+  "counter": {
+   "threat": 2
+  },
+  "immunity": {},
+  "invincible": {},
+  "reflect": {},
+  "shield": {
+   "ehp": 1.25
+  },
+  "endure": {},
+  "defend": {},
+  "soul_protection": {},
+  "threat": {},
+  "knowledge": {
+   "threat": 2
+  },
+  "mana_fury": {
+   "threat": 4
+  },
+  "vampire": {
+   "ehp": 1.1
+  },
+  "berserk": {
+   "threat": 6
+  },
+  "soul_stone": {},
+  "magic_reflect": {},
+  "stealth": {},
+  "glancing": {
+   "threat": -3
+  },
+  "attack_break": {
+   "threat": -5
+  },
+  "defense_break": {
+   "ehp": 0.5
+  },
+  "slow": {
+   "threat": -3
+  },
+  "block_buffs": {},
+  "bomb": {
+   "ehp": 0.85
+  },
+  "provoke": {
+   "threat": -6
+  },
+  "sleep": {},
+  "dot": {
+   "ehp": 0.9
+  },
+  "freeze": {},
+  "stun": {},
+  "unrecoverable": {
+   "ehp": 0.9
+  },
+  "silence": {
+   "threat": -8
+  },
+  "brand": {
+   "ehp": 0.8
+  },
+  "oblivion": {
+   "threat": -2,
+   "ehp": 0.9
+  },
+  "cleanse_block": {},
+  "suppress": {
+   "threat": -3
+  },
+  "death_curse": {
+   "ehp": 0.9
+  },
+  "irresistible": {},
+  "seal": {
+   "threat": -3
+  },
+  "unrevivable": {},
+  "mark": {
+   "ehp": 0.9
+  }
+ },
+ "version": 1,
+ "source": "code defaults 2026-11-25",
+ "updated": "2026-11-25",
+ "note": "Edit or replace with tools/fit_power_weights.py output (needs >= 50 matches).",
+ "portrait": {
+  "enabled": true,
+  "min_score": 0.75,
+  "min_margin": 0.02,
+  "hue_margin": 0.03,
+  "note": "2026-11-25 measured on our 38 pool portraits (game crops): 37 right, 1 held back (Nobara elemental variant), 0 wrong; 0.17 s per portrait, cached per match"
+ },
+ "learning": {
+  "review_hold": false,
+  "review_hold_note": "2026-11-28 user away (\"3개계정 모두 30판돌려서 수집\"): per-match review hold off; match_review auto corrections continue; wa_audit records every match.",
+  "corrections_frozen": true,
+  "corrections_frozen_note": "2026-12-01 design 33: threat_adj/calibration/category_mult frozen at qa-native/okjeol-baseline-20261201; change only via offline gate."
+ },
+ "banner": {
+  "fps": 20.0,
+  "note_20261129": "사용자 '프레임을 두 배 캡처해서라도 인식률·반응': 10→20fps. 우리 턴·다른 계정 우리 턴엔 감시가 쉰다(banner_watch.other_turn)."
+ },
+ "replay_prior": {
+  "weight": 12.0,
+  "cap": 12.0,
+  "shrink": 4.0,
+  "cc_spread": true,
+  "note": "2026-11-30 03:20: 303 replays (1,761 single-target choices). Agreement with top players first target: W0 28%, W6 29%, W12~31%, W15 33%, W30 35% (in-sample); 12 chosen so 옥절 threat_adj keeps weight."
+ },
+ "rta": {
+  "fast_dispatch_age": 0.75,
+  "fast_dispatch_note": "2026-11-30 10:46: describe takes 0.4-0.9 s per frame, so a 0.3 s limit never applied; 0.75 = the guard's own fresh-frame age limit."
+ },
+ "kill": {
+  "low_hp_class_bump": 0,
+  "low_hp_class_bump_note": "2026-11-30 17:05 OFF (was .60 at 15:20): winner-vs-loser paired check (462 replays, tools/claude/replay_winner_diff.py) — lowest-HP picks are the same for winners and losers (-1.2%p), winners pick the top-danger enemy more (+5.8%p, CI>0). Re-decide on the cleaned action data (AoE/passive excluded)."
+ },
+ "draft": {
+  "syn_extra": 5.0,
+  "_note_syn_extra": "2026-12-04 23:4x user \"상대픽에 따라서 내픽이 달라져야하는데 지금 그냥 고정픽처럼 다박고있잖아\": synergy with our own picks 13 -> 5 so visible-opponent matchup leads; 120 recent 옥절 scenes: top pick changes 34/120. Undo: delete this key (code default 13). docs/okjeol/pick-plan-20261204.md"
+ }
+}

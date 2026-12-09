@@ -1,0 +1,38 @@
+[
+  {
+    "base": "repeat_left_post_20261023.png",
+    "post": "repeat_right_post_20261023.png",
+    "offset": [
+      153,
+      0
+    ],
+    "click_offset": [
+      91,
+      22
+    ]
+  },
+  {
+    "base": "idle_facility_base_20261020.png",
+    "post": "idle_facility_post_20261020.png",
+    "offset": [
+      -57,
+      -38
+    ],
+    "click_offset": [
+      30,
+      -31
+    ]
+  },
+  {
+    "base": "repeat_left_post_20261020.png",
+    "post": "repeat_right_post_20261020.png",
+    "offset": [
+      135,
+      0
+    ],
+    "click_offset": [
+      79,
+      15
+    ]
+  }
+]

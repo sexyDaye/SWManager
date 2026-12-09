@@ -1,0 +1,1541 @@
+{
+  "world_text": {
+    "roi": [
+      166,
+      291,
+      500,
+      319
+    ],
+    "threshold": 0.95
+  },
+  "world_cairos": {
+    "roi": [
+      750,
+      269,
+      918,
+      304
+    ],
+    "threshold": 0.95
+  },
+  "world_text_actual": {
+    "roi": [
+      166,
+      291,
+      500,
+      319
+    ],
+    "threshold": 0.95
+  },
+  "world_cairos_actual": {
+    "roi": [
+      750,
+      269,
+      918,
+      304
+    ],
+    "threshold": 0.95
+  },
+  "list_title": {
+    "roi": [
+      425,
+      39,
+      573,
+      64
+    ],
+    "threshold": 0.95
+  },
+  "list_names": {
+    "roi": [
+      222,
+      194,
+      346,
+      222
+    ],
+    "threshold": 0.95
+  },
+  "selected_giant": {
+    "roi": [
+      379,
+      187,
+      400,
+      219
+    ],
+    "threshold": 0.95
+  },
+  "selected_dragon": {
+    "roi": [
+      379,
+      275,
+      400,
+      307
+    ],
+    "threshold": 0.95
+  },
+  "selected_death": {
+    "roi": [
+      379,
+      363,
+      400,
+      395
+    ],
+    "threshold": 0.95
+  },
+  "hard_text": {
+    "roi": [
+      525,
+      452,
+      634,
+      480
+    ],
+    "threshold": 0.95
+  },
+  "hard_text_locked": {
+    "roi": [
+      525,
+      452,
+      634,
+      480
+    ],
+    "threshold": 0.95
+  },
+  "hard_button": {
+    "roi": [
+      800,
+      453,
+      854,
+      506
+    ],
+    "threshold": 0.95
+  },
+  "hard_locked": {
+    "roi": [
+      807,
+      458,
+      847,
+      501
+    ],
+    "threshold": 0.95
+  },
+  "restart_vs": {
+    "roi": [
+      463,
+      167,
+      535,
+      208
+    ],
+    "threshold": 0.95
+  },
+  "restart_cancel": {
+    "roi": [
+      823,
+      496,
+      919,
+      529
+    ],
+    "threshold": 0.95
+  },
+  "boss_giant": {
+    "roi": [
+      703,
+      177,
+      803,
+      240
+    ],
+    "threshold": 0.96
+  },
+  "boss_75_giant": {
+    "roi": [
+      778,
+      247,
+      802,
+      265
+    ],
+    "threshold": 0.975
+  },
+  "boss_death": {
+    "roi": [
+      703,
+      177,
+      803,
+      240
+    ],
+    "threshold": 0.96
+  },
+  "boss_75_death": {
+    "roi": [
+      778,
+      247,
+      802,
+      265
+    ],
+    "threshold": 0.975
+  },
+  "repeat_30": {
+    "roi": [
+      846,
+      394,
+      920,
+      418
+    ],
+    "threshold": 0.95
+  },
+  "repeat_10": {
+    "roi": [
+      846,
+      394,
+      920,
+      418
+    ],
+    "threshold": 0.95
+  },
+  "restart_cancel_3": {
+    "roi": [
+      823,
+      496,
+      919,
+      529
+    ],
+    "threshold": 0.95
+  },
+  "boss_dragon": {
+    "roi": [
+      703,
+      177,
+      803,
+      240
+    ],
+    "threshold": 0.96
+  },
+  "boss_75_dragon": {
+    "roi": [
+      778,
+      247,
+      802,
+      265
+    ],
+    "threshold": 0.975
+  },
+  "stop_text": {
+    "roi": [
+      342,
+      185,
+      660,
+      212
+    ],
+    "threshold": 0.95
+  },
+  "stop_after": {
+    "roi": [
+      369,
+      247,
+      628,
+      274
+    ],
+    "threshold": 0.95
+  },
+  "stop_yes": {
+    "roi": [
+      374,
+      326,
+      449,
+      352
+    ],
+    "threshold": 0.95
+  },
+  "stop_no": {
+    "roi": [
+      545,
+      326,
+      631,
+      352
+    ],
+    "threshold": 0.95
+  },
+  "stop_text_actual": {
+    "roi": [
+      342,
+      185,
+      660,
+      212
+    ],
+    "threshold": 0.95
+  },
+  "stop_after_actual": {
+    "roi": [
+      369,
+      247,
+      628,
+      274
+    ],
+    "threshold": 0.95
+  },
+  "stop_yes_actual": {
+    "roi": [
+      374,
+      326,
+      449,
+      352
+    ],
+    "threshold": 0.95
+  },
+  "stop_no_actual": {
+    "roi": [
+      545,
+      326,
+      631,
+      352
+    ],
+    "threshold": 0.95
+  },
+  "list_title_2": {
+    "roi": [
+      425,
+      39,
+      573,
+      64
+    ],
+    "threshold": 0.95
+  },
+  "list_names_2": {
+    "roi": [
+      222,
+      194,
+      346,
+      222
+    ],
+    "threshold": 0.94
+  },
+  "hard_text_2": {
+    "roi": [
+      525,
+      452,
+      634,
+      480
+    ],
+    "threshold": 0.95
+  },
+  "hard_button_2": {
+    "roi": [
+      800,
+      453,
+      854,
+      506
+    ],
+    "threshold": 0.95
+  },
+  "selected_dragon_2": {
+    "roi": [
+      379,
+      275,
+      400,
+      307
+    ],
+    "threshold": 0.95
+  },
+  "selected_giant_2": {
+    "roi": [
+      379,
+      187,
+      400,
+      219
+    ],
+    "threshold": 0.95
+  },
+  "selected_death_2": {
+    "roi": [
+      379,
+      363,
+      400,
+      395
+    ],
+    "threshold": 0.95
+  },
+  "restart_vs_2": {
+    "roi": [
+      463,
+      167,
+      535,
+      208
+    ],
+    "threshold": 0.95
+  },
+  "restart_cancel_2": {
+    "roi": [
+      823,
+      496,
+      919,
+      529
+    ],
+    "threshold": 0.95
+  },
+  "repeat_30_2": {
+    "roi": [
+      846,
+      394,
+      920,
+      418
+    ],
+    "threshold": 0.95
+  },
+  "restart_vs_actual": {
+    "roi": [
+      463,
+      167,
+      535,
+      208
+    ],
+    "threshold": 0.95
+  },
+  "restart_cancel_actual": {
+    "roi": [
+      823,
+      496,
+      919,
+      529
+    ],
+    "threshold": 0.95
+  },
+  "boss_death_actual": {
+    "roi": [
+      703,
+      177,
+      803,
+      240
+    ],
+    "threshold": 0.96
+  },
+  "boss_75_death_actual": {
+    "roi": [
+      778,
+      247,
+      802,
+      265
+    ],
+    "threshold": 0.95
+  },
+  "repeat_10_actual": {
+    "roi": [
+      846,
+      394,
+      920,
+      418
+    ],
+    "threshold": 0.95
+  },
+  "restart_vs_actual_dragon": {
+    "roi": [
+      463,
+      167,
+      535,
+      208
+    ],
+    "threshold": 0.95
+  },
+  "restart_cancel_actual_dragon": {
+    "roi": [
+      823,
+      496,
+      919,
+      529
+    ],
+    "threshold": 0.95
+  },
+  "boss_dragon_actual_dragon": {
+    "roi": [
+      703,
+      177,
+      803,
+      240
+    ],
+    "threshold": 0.96
+  },
+  "boss_75_dragon_actual_dragon": {
+    "roi": [
+      778,
+      247,
+      802,
+      265
+    ],
+    "threshold": 0.95
+  },
+  "repeat_30_actual_dragon": {
+    "roi": [
+      846,
+      394,
+      920,
+      418
+    ],
+    "threshold": 0.95
+  },
+  "title_hard_giant_0": {
+    "roi": [
+      365,
+      0,
+      640,
+      35
+    ],
+    "threshold": 0.95
+  },
+  "hard_header_giant_0": {
+    "roi": [
+      505,
+      0,
+      615,
+      34
+    ],
+    "threshold": 0.95
+  },
+  "title_hard_dragon_0": {
+    "roi": [
+      365,
+      0,
+      640,
+      35
+    ],
+    "threshold": 0.95
+  },
+  "hard_header_dragon_0": {
+    "roi": [
+      505,
+      0,
+      615,
+      34
+    ],
+    "threshold": 0.95
+  },
+  "title_hard_dragon_1": {
+    "roi": [
+      365,
+      0,
+      640,
+      35
+    ],
+    "threshold": 0.95
+  },
+  "hard_header_dragon_1": {
+    "roi": [
+      505,
+      0,
+      615,
+      34
+    ],
+    "threshold": 0.95
+  },
+  "title_hard_dragon_2": {
+    "roi": [
+      365,
+      0,
+      640,
+      35
+    ],
+    "threshold": 0.95
+  },
+  "hard_header_dragon_2": {
+    "roi": [
+      505,
+      0,
+      615,
+      34
+    ],
+    "threshold": 0.95
+  },
+  "restart_vs_account1": {
+    "roi": [
+      463,
+      167,
+      535,
+      208
+    ],
+    "threshold": 0.95
+  },
+  "restart_cancel_account1": {
+    "roi": [
+      823,
+      496,
+      919,
+      529
+    ],
+    "threshold": 0.95
+  },
+  "boss_dragon_account1": {
+    "roi": [
+      703,
+      177,
+      803,
+      240
+    ],
+    "threshold": 0.96
+  },
+  "boss_75_dragon_account1": {
+    "roi": [
+      778,
+      247,
+      802,
+      265
+    ],
+    "threshold": 0.95
+  },
+  "repeat_30_account1": {
+    "roi": [
+      846,
+      394,
+      920,
+      418
+    ],
+    "threshold": 0.95
+  },
+  "title_hard_death_0": {
+    "roi": [
+      365,
+      0,
+      640,
+      35
+    ],
+    "threshold": 0.95
+  },
+  "hard_header_death_0": {
+    "roi": [
+      505,
+      0,
+      615,
+      34
+    ],
+    "threshold": 0.95
+  },
+  "title_hard_death_1": {
+    "roi": [
+      365,
+      0,
+      640,
+      35
+    ],
+    "threshold": 0.95
+  },
+  "hard_header_death_1": {
+    "roi": [
+      505,
+      0,
+      615,
+      34
+    ],
+    "threshold": 0.95
+  },
+  "title_hard_death_2": {
+    "roi": [
+      365,
+      0,
+      640,
+      35
+    ],
+    "threshold": 0.95
+  },
+  "hard_header_death_2": {
+    "roi": [
+      505,
+      0,
+      615,
+      34
+    ],
+    "threshold": 0.95
+  },
+  "boss_death_account1": {
+    "roi": [
+      703,
+      177,
+      803,
+      240
+    ],
+    "threshold": 0.95
+  },
+  "boss_75_death_account1": {
+    "roi": [
+      778,
+      247,
+      802,
+      265
+    ],
+    "threshold": 0.95
+  },
+  "title_hard_death_3": {
+    "roi": [
+      365,
+      0,
+      640,
+      35
+    ],
+    "threshold": 0.95
+  },
+  "hard_header_death_3": {
+    "roi": [
+      505,
+      0,
+      615,
+      34
+    ],
+    "threshold": 0.95
+  },
+  "pass_body": {
+    "roi": [
+      174,
+      109,
+      661,
+      143
+    ],
+    "threshold": 0.94
+  },
+  "pass_premium": {
+    "roi": [
+      181,
+      307,
+      329,
+      332
+    ],
+    "threshold": 0.94
+  },
+  "pass_close": {
+    "roi": [
+      963,
+      53,
+      985,
+      78
+    ],
+    "threshold": 0.94
+  },
+  "event_close": {
+    "roi": [
+      952,
+      40,
+      990,
+      78
+    ],
+    "threshold": 0.95
+  },
+  "event_back": {
+    "roi": [
+      10,
+      10,
+      53,
+      55
+    ],
+    "threshold": 0.95
+  },
+  "event_label": {
+    "roi": [
+      451,
+      337,
+      559,
+      368
+    ],
+    "threshold": 0.95
+  },
+  "village_repeat": {
+    "roi": [
+      428,
+      525,
+      506,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_explore": {
+    "roi": [
+      526,
+      525,
+      606,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_info": {
+    "roi": [
+      826,
+      526,
+      877,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_edit": {
+    "roi": [
+      925,
+      526,
+      969,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_resource": {
+    "roi": [
+      836,
+      40,
+      869,
+      73
+    ],
+    "threshold": 0.94
+  },
+  "village_battle": {
+    "roi": [
+      540,
+      526,
+      585,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_monster": {
+    "roi": [
+      626,
+      526,
+      696,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_community": {
+    "roi": [
+      810,
+      526,
+      893,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "map_back": {
+    "roi": [
+      925,
+      495,
+      968,
+      541
+    ],
+    "threshold": 0.94
+  },
+  "map_mountain": {
+    "roi": [
+      578,
+      80,
+      677,
+      108
+    ],
+    "threshold": 0.94
+  },
+  "map_forest": {
+    "roi": [
+      773,
+      170,
+      868,
+      197
+    ],
+    "threshold": 0.94
+  },
+  "magic_title": {
+    "roi": [
+      730,
+      28,
+      850,
+      61
+    ],
+    "threshold": 0.94
+  },
+  "magic_refresh": {
+    "roi": [
+      861,
+      90,
+      946,
+      118
+    ],
+    "threshold": 0.94
+  },
+  "magic_close": {
+    "roi": [
+      945,
+      22,
+      986,
+      66
+    ],
+    "threshold": 0.94
+  },
+  "active_repeat_icon": {
+    "roi": [
+      418,
+      276,
+      462,
+      308
+    ],
+    "threshold": 0.94
+  },
+  "scenario_title": {
+    "roi": [
+      350,
+      0,
+      658,
+      34
+    ],
+    "threshold": 0.94
+  },
+  "single_start": {
+    "roi": [
+      820,
+      356,
+      919,
+      406
+    ],
+    "threshold": 0.94
+  },
+  "restart_vs_single": {
+    "roi": [
+      463,
+      167,
+      535,
+      208
+    ],
+    "threshold": 0.94
+  },
+  "restart_cancel_single": {
+    "roi": [
+      823,
+      480,
+      919,
+      513
+    ],
+    "threshold": 0.94
+  },
+  "map_list_rank": {
+    "roi": [
+      494,
+      103,
+      592,
+      130
+    ],
+    "threshold": 0.94
+  },
+  "map_list_info": {
+    "roi": [
+      625,
+      103,
+      720,
+      130
+    ],
+    "threshold": 0.94
+  },
+  "map_list_close": {
+    "roi": [
+      882,
+      35,
+      921,
+      73
+    ],
+    "threshold": 0.94
+  },
+  "facility_body": {
+    "roi": [
+      517,
+      420,
+      600,
+      474
+    ],
+    "threshold": 0.94
+  },
+  "hard_text_map": {
+    "roi": [
+      528,
+      455,
+      652,
+      481
+    ],
+    "threshold": 0.94
+  },
+  "hard_button_map": {
+    "roi": [
+      800,
+      453,
+      854,
+      506
+    ],
+    "threshold": 0.94
+  },
+  "village_repeat_actual": {
+    "roi": [
+      428,
+      525,
+      506,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_explore_actual": {
+    "roi": [
+      526,
+      525,
+      606,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_info_actual": {
+    "roi": [
+      826,
+      526,
+      877,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "promotion_close_generic": {
+    "roi": [
+      963,
+      55,
+      986,
+      79
+    ],
+    "threshold": 0.85
+  },
+  "facility_progress_swords": {
+    "roi": [
+      670,
+      162,
+      704,
+      190
+    ],
+    "threshold": 0.92
+  },
+  "facility_progress_swords_user": {
+    "roi": [
+      496,
+      234,
+      532,
+      266
+    ],
+    "threshold": 0.92
+  },
+  "village_repeat_hover": {
+    "roi": [
+      428,
+      525,
+      506,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_explore_hover": {
+    "roi": [
+      526,
+      525,
+      606,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_info_hover": {
+    "roi": [
+      826,
+      526,
+      877,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_repeat_event": {
+    "roi": [
+      428,
+      525,
+      506,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_explore_event": {
+    "roi": [
+      526,
+      525,
+      606,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "village_info_event": {
+    "roi": [
+      826,
+      526,
+      877,
+      550
+    ],
+    "threshold": 0.94
+  },
+  "rune_inspect_title": {
+    "roi": [
+      461,
+      26,
+      541,
+      64
+    ],
+    "threshold": 0.973
+  },
+  "rune_inspect_close": {
+    "roi": [
+      831,
+      33,
+      873,
+      78
+    ],
+    "threshold": 0.973
+  },
+  "rune_inspect_done": {
+    "roi": [
+      440,
+      505,
+      559,
+      540
+    ],
+    "threshold": 0.973
+  },
+  "siege_result_prefix": {
+    "roi": [
+      370,
+      282,
+      467,
+      306
+    ],
+    "threshold": 0.97
+  },
+  "siege_result_suffix": {
+    "roi": [
+      485,
+      282,
+      630,
+      306
+    ],
+    "threshold": 0.97
+  },
+  "siege_result_guild_label": {
+    "roi": [
+      377,
+      432,
+      448,
+      454
+    ],
+    "threshold": 0.97
+  },
+  "siege_result_crystal_label": {
+    "roi": [
+      563,
+      432,
+      626,
+      454
+    ],
+    "threshold": 0.97
+  },
+  "skill_event_title": {
+    "roi": [
+      152,
+      1,
+      327,
+      55
+    ],
+    "threshold": 0.97
+  },
+  "skill_event_prompt": {
+    "roi": [
+      112,
+      135,
+      372,
+      184
+    ],
+    "threshold": 0.97
+  },
+  "skill_event_close": {
+    "roi": [
+      941,
+      35,
+      982,
+      80
+    ],
+    "threshold": 0.97
+  },
+  "siege_attack_defeat_banner": {
+    "roi": [
+      320,
+      220,
+      680,
+      270
+    ],
+    "threshold": 0.95
+  },
+  "siege_attack_defeat_text": {
+    "roi": [
+      378,
+      282,
+      624,
+      307
+    ],
+    "threshold": 0.95
+  },
+  "siege_attack_score_icon": {
+    "roi": [
+      408,
+      349,
+      452,
+      386
+    ],
+    "threshold": 0.95
+  },
+  "complete30_title": {
+    "roi": [
+      252,
+      169,
+      445,
+      205
+    ],
+    "threshold": 0.95
+  },
+  "complete30_message": {
+    "roi": [
+      181,
+      390,
+      491,
+      419
+    ],
+    "threshold": 0.95
+  },
+  "complete30_again": {
+    "roi": [
+      488,
+      470,
+      564,
+      504
+    ],
+    "threshold": 0.95
+  },
+  "restart_vs_account3_oct31": {
+    "roi": [
+      463,
+      167,
+      535,
+      208
+    ],
+    "threshold": 0.96
+  },
+  "restart_cancel_account3_oct31": {
+    "roi": [
+      823,
+      496,
+      919,
+      529
+    ],
+    "threshold": 0.96
+  },
+  "boss_giant_account3_oct31": {
+    "roi": [
+      703,
+      177,
+      803,
+      240
+    ],
+    "threshold": 0.96
+  },
+  "boss_75_giant_account3_oct31": {
+    "roi": [
+      778,
+      247,
+      802,
+      270
+    ],
+    "threshold": 0.96
+  },
+  "repeat_30_account3_oct31": {
+    "roi": [
+      846,
+      394,
+      920,
+      418
+    ],
+    "threshold": 0.96
+  },
+  "title_hard_giant_account3_oct31": {
+    "roi": [
+      365,
+      0,
+      640,
+      35
+    ],
+    "threshold": 0.96
+  },
+  "hard_header_giant_account3_oct31": {
+    "roi": [
+      505,
+      0,
+      615,
+      34
+    ],
+    "threshold": 0.96
+  },
+  "siege_result_prefix_v20261103": {
+    "roi": [
+      380,
+      282,
+      473,
+      308
+    ],
+    "threshold": 0.955
+  },
+  "siege_result_suffix_v20261103": {
+    "roi": [
+      524,
+      282,
+      627,
+      308
+    ],
+    "threshold": 0.955
+  },
+  "siege_result_guild_label_v20261103": {
+    "roi": [
+      378,
+      432,
+      450,
+      456
+    ],
+    "threshold": 0.955
+  },
+  "siege_result_crystal_label_v20261103": {
+    "roi": [
+      564,
+      432,
+      628,
+      456
+    ],
+    "threshold": 0.955
+  },
+  "attendance_title": {
+    "roi": [
+      467,
+      41,
+      593,
+      68
+    ],
+    "threshold": 0.96
+  },
+  "attendance_pass": {
+    "roi": [
+      756,
+      102,
+      823,
+      123
+    ],
+    "threshold": 0.94
+  },
+  "attendance_close": {
+    "roi": [
+      886,
+      20,
+      915,
+      49
+    ],
+    "threshold": 0.96
+  },
+  "village_dimension_move": {
+    "roi": [
+      622,
+      525,
+      697,
+      549
+    ],
+    "threshold": 0.94
+  },
+  "siege_attack_victory_banner": {
+    "roi": [
+      320,
+      220,
+      680,
+      270
+    ],
+    "threshold": 0.97
+  },
+  "siege_attack_victory_text": {
+    "roi": [
+      378,
+      282,
+      624,
+      307
+    ],
+    "threshold": 0.97
+  },
+  "siege_attack_victory_score": {
+    "roi": [
+      408,
+      349,
+      452,
+      386
+    ],
+    "threshold": 0.97
+  },
+  "title_hard_steel": {
+    "roi": [
+      361,
+      7,
+      610,
+      35
+    ],
+    "threshold": 0.975
+  },
+  "hard_header_steel": {
+    "roi": [
+      520,
+      7,
+      610,
+      35
+    ],
+    "threshold": 0.975
+  },
+  "boss_steel": {
+    "roi": [
+      711,
+      160,
+      794,
+      228
+    ],
+    "threshold": 0.975
+  },
+  "boss_75_steel": {
+    "roi": [
+      772,
+      245,
+      809,
+      267
+    ],
+    "threshold": 0.975
+  },
+  "title_hard_punisher": {
+    "roi": [
+      361,
+      7,
+      610,
+      35
+    ],
+    "threshold": 0.975
+  },
+  "hard_header_punisher": {
+    "roi": [
+      520,
+      7,
+      610,
+      35
+    ],
+    "threshold": 0.975
+  },
+  "boss_punisher": {
+    "roi": [
+      711,
+      160,
+      794,
+      228
+    ],
+    "threshold": 0.975
+  },
+  "boss_75_punisher": {
+    "roi": [
+      772,
+      245,
+      809,
+      267
+    ],
+    "threshold": 0.975
+  },
+  "repeat_30_cost8": {
+    "roi": [
+      877,
+      394,
+      920,
+      418
+    ],
+    "threshold": 0.975
+  },
+  "repeat_10_cost8": {
+    "roi": [
+      877,
+      394,
+      920,
+      418
+    ],
+    "threshold": 0.975
+  },
+  "facility_body_vortex_20261121": {
+    "roi": [
+      531,
+      425,
+      614,
+      479
+    ],
+    "threshold": 0.94
+  },
+  "facility_body_explored_20261206": {
+    "roi": [
+      612,
+      401,
+      695,
+      455
+    ],
+    "threshold": 0.94
+  },
+  "facility_body_exploring_20261130": {
+    "roi": [
+      403,
+      228,
+      486,
+      282
+    ],
+    "threshold": 0.94
+  },
+  "prep_single_start_20261130": {
+    "roi": [
+      826,
+      398,
+      916,
+      428
+    ],
+    "threshold": 0.95
+  },
+  "prep_single_cancel_20261130": {
+    "roi": [
+      826,
+      483,
+      916,
+      513
+    ],
+    "threshold": 0.95
+  },
+  "attendance_double": {
+    "roi": [
+      734,
+      144,
+      854,
+      184
+    ],
+    "threshold": 0.94
+  },
+  "arena_weekly_title": {
+    "roi": [
+      440,
+      56,
+      560,
+      77
+    ],
+    "threshold": 0.96
+  },
+  "arena_weekly_label": {
+    "roi": [
+      410,
+      270,
+      592,
+      291
+    ],
+    "threshold": 0.96
+  },
+  "arena_weekly_ok": {
+    "roi": [
+      470,
+      416,
+      530,
+      441
+    ],
+    "threshold": 0.96
+  }
+}

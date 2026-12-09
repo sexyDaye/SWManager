@@ -1,0 +1,234 @@
+{
+  "world_raid": {
+    "roi": [
+      761,
+      444,
+      886,
+      478
+    ],
+    "threshold": 0.965
+  },
+  "world_cairos": {
+    "roi": [
+      759,
+      267,
+      906,
+      301
+    ],
+    "threshold": 0.965
+  },
+  "world_title": {
+    "roi": [
+      81,
+      64,
+      180,
+      90
+    ],
+    "threshold": 0.965
+  },
+  "raid_title": {
+    "roi": [
+      436,
+      19,
+      566,
+      46
+    ],
+    "threshold": 0.965
+  },
+  "chaos_name": {
+    "roi": [
+      165,
+      371,
+      380,
+      398
+    ],
+    "threshold": 0.965
+  },
+  "raid_fight": {
+    "roi": [
+      698,
+      444,
+      782,
+      473
+    ],
+    "threshold": 0.965
+  },
+  "level_five": {
+    "roi": [
+      736,
+      378,
+      752,
+      398
+    ],
+    "match": "gold_shape",
+    "threshold": 0.82
+  },
+  "level_one": {
+    "roi": [
+      736,
+      378,
+      752,
+      398
+    ],
+    "match": "gold_shape",
+    "threshold": 0.82
+  },
+  "options_one": {
+    "roi": [
+      696,
+      118,
+      778,
+      147
+    ],
+    "threshold": 0.965
+  },
+  "options_five": {
+    "roi": [
+      696,
+      312,
+      778,
+      340
+    ],
+    "threshold": 0.965
+  },
+  "prep_title": {
+    "roi": [
+      59,
+      6,
+      321,
+      29
+    ],
+    "threshold": 0.965
+  },
+  "prep_five": {
+    "roi": [
+      352,
+      7,
+      366,
+      29
+    ],
+    "threshold": 0.965
+  },
+  "prep_repeat_label": {
+    "roi": [
+      835,
+      444,
+      954,
+      465
+    ],
+    "threshold": 0.965
+  },
+  "prep_cost30": {
+    "roi": [
+      858,
+      487,
+      925,
+      514
+    ],
+    "threshold": 0.965
+  },
+  "prep_cost10": {
+    "roi": [
+      858,
+      487,
+      925,
+      514
+    ],
+    "threshold": 0.965
+  },
+  "prep_start": {
+    "roi": [
+      842,
+      520,
+      922,
+      546
+    ],
+    "threshold": 0.965
+  },
+  "prep_checked": {
+    "roi": [
+      794,
+      434,
+      825,
+      465
+    ],
+    "match": "gold_shape",
+    "threshold": 0.82
+  },
+  "gem_warning_text": {
+    "roi": [
+      293,
+      151,
+      711,
+      241
+    ],
+    "threshold": 0.97
+  },
+  "gem_warning_yes": {
+    "roi": [
+      400,
+      365,
+      428,
+      387
+    ],
+    "match": "dark_shape",
+    "threshold": 0.85
+  },
+  "gem_warning_no": {
+    "roi": [
+      546,
+      352,
+      625,
+      389
+    ],
+    "threshold": 0.97
+  },
+  "energy_notice_text": {
+    "file": "energy_notice_text.png",
+    "roi": [
+      352,
+      190,
+      650,
+      240
+    ],
+    "threshold": 0.96
+  },
+  "energy_notice_shop": {
+    "file": "energy_notice_shop.png",
+    "roi": [
+      379,
+      333,
+      431,
+      365
+    ],
+    "threshold": 0.96
+  },
+  "energy_notice_close": {
+    "file": "energy_notice_close.png",
+    "roi": [
+      727,
+      140,
+      752,
+      169
+    ],
+    "threshold": 0.96
+  },
+  "energy_notice_dragon": {
+    "roi": [
+      123,
+      254,
+      235,
+      340
+    ],
+    "threshold": 0.974
+  },
+  "energy_notice_dragon_hard": {
+    "roi": [
+      421,
+      437,
+      629,
+      486
+    ],
+    "threshold": 0.974
+  }
+}

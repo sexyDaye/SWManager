@@ -1,0 +1,2432 @@
+{
+  "package_shop_generic_20261116": {
+    "anchors": [
+      {
+        "file": "package_ad_shop_20261116.png",
+        "roi": [
+          16,
+          416,
+          107,
+          451
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "package_ad_footer_20261116.png",
+        "roi": [
+          24,
+          527,
+          857,
+          549
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "package_ad_close_20261116.png",
+        "roi": [
+          961,
+          52,
+          987,
+          80
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "state": "dungeon_promotion",
+    "facts": {
+      "close_verified": true,
+      "close_xy": [
+        974,
+        66
+      ],
+      "overlay": "package_shop"
+    }
+  },
+  "tower_manual_play_live_20261116": {
+    "anchors": [
+      {
+        "file": "tower_auto70_stage_20261116.png",
+        "roi": [
+          876,
+          37,
+          934,
+          59
+        ],
+        "threshold": 0.98,
+        "glyph": true,
+        "glyph_threshold": 0.85,
+        "margin": 5
+      },
+      {
+        "file": "tower_auto70_play_20261116.png",
+        "roi": [
+          167,
+          504,
+          209,
+          549
+        ],
+        "threshold": 0.98
+      },
+      {
+        "file": "tower_auto70_speed_20261116.png",
+        "roi": [
+          88,
+          504,
+          134,
+          549
+        ],
+        "threshold": 0.98
+      }
+    ],
+    "state": "tower_battle",
+    "facts": {
+      "auto_off": true
+    },
+    "active_only": true
+  },
+  "tower_world_return_20261116": {
+    "anchors": [
+      {
+        "file": "tower_return_world_back_20261116.png",
+        "roi": [
+          922,
+          503,
+          976,
+          545
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_return_world_ragon_20261116.png",
+        "roi": [
+          488,
+          77,
+          591,
+          103
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_return_world_cabir_20261116.png",
+        "roi": [
+          445,
+          250,
+          555,
+          280
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "state": "dungeon_map",
+    "facts": {
+      "tower_back_xy": [
+        948,
+        520
+      ]
+    }
+  },
+  "tower_offer_stable_headers_20261116": {
+    "anchors": [
+      {
+        "file": "tower_offer_normal_20261116.png",
+        "roi": [
+          285,
+          140,
+          477,
+          163
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_offer_hard_20261116.png",
+        "roi": [
+          608,
+          140,
+          772,
+          163
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_offer_close_20261116.png",
+        "roi": [
+          847,
+          13,
+          884,
+          45
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {
+      "close_verified": true,
+      "close_xy": [
+        866,
+        29
+      ],
+      "trial_offer": true
+    },
+    "state": "dungeon_promotion"
+  },
+  "tower_menu_selected_normal_20261115": {
+    "anchors": [
+      {
+        "file": "tower_menu_white_hard_20261115.png",
+        "roi": [
+          303,
+          399,
+          370,
+          424
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_menu_white_hell_20261115.png",
+        "roi": [
+          313,
+          465,
+          366,
+          491
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {},
+    "state": "tower_modes"
+  },
+  "tower_menu_selected_hard_20261115": {
+    "anchors": [
+      {
+        "file": "tower_menu_white_normal_20261115.png",
+        "roi": [
+          291,
+          330,
+          378,
+          356
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_menu_white_hell_20261115.png",
+        "roi": [
+          313,
+          465,
+          366,
+          491
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {},
+    "state": "tower_modes"
+  },
+  "tower_menu_selected_hell_20261115": {
+    "anchors": [
+      {
+        "file": "tower_menu_white_normal_20261115.png",
+        "roi": [
+          291,
+          330,
+          378,
+          356
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_menu_white_hard_20261115.png",
+        "roi": [
+          303,
+          399,
+          370,
+          424
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {},
+    "state": "tower_modes"
+  },
+  "tower_reward_info_any_20261115": {
+    "state": "tower_loot",
+    "active_only": true,
+    "anchors": [
+      {
+        "file": "tower_reward_info_victory_20261115.png",
+        "roi": [
+          344,
+          65,
+          651,
+          107
+        ],
+        "threshold": 0.97,
+        "glyph": true,
+        "glyph_threshold": 0.85
+      },
+      {
+        "file": "tower_reward_info_20261115_1.png",
+        "roi": [
+          674,
+          121,
+          702,
+          149
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_reward_info_20261115_2.png",
+        "roi": [
+          466,
+          458,
+          534,
+          483
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {
+      "confirm_xy": [
+        500,
+        470
+      ],
+      "reward_info_verified": true
+    }
+  },
+  "tower_charge_cancel_preparation_20261115": {
+    "anchors": [
+      {
+        "file": "tower_charge_cancel_preparation_20261115_0.png",
+        "roi": [
+          416,
+          8,
+          501,
+          31
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_charge_cancel_preparation_20261115_1.png",
+        "roi": [
+          826,
+          398,
+          920,
+          431
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_charge_cancel_preparation_20261115_2.png",
+        "roi": [
+          828,
+          480,
+          919,
+          508
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {
+      "auto_progress": false,
+      "single_start_verified": true,
+      "interrupted_auto": true
+    },
+    "state": "tower_preparation",
+    "active_only": false
+  },
+  "tower_manual_auto_off_20261115": {
+    "anchors": [
+      {
+        "file": "tower_manual_auto_off_20261115_0.png",
+        "roi": [
+          875,
+          37,
+          937,
+          58
+        ],
+        "threshold": 0.97,
+        "glyph": true,
+        "glyph_threshold": 0.85,
+        "margin": 40
+      },
+      {
+        "file": "tower_manual_auto_off_20261115_1.png",
+        "roi": [
+          169,
+          510,
+          198,
+          540
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {
+      "auto_off": true
+    },
+    "state": "tower_battle",
+    "active_only": true
+  },
+  "tower_manual_auto_on_20261115": {
+    "anchors": [
+      {
+        "file": "tower_manual_auto_off_20261115_0.png",
+        "roi": [
+          875,
+          37,
+          937,
+          58
+        ],
+        "threshold": 0.97,
+        "glyph": true,
+        "glyph_threshold": 0.85,
+        "margin": 40
+      },
+      {
+        "file": "tower_manual_auto_on_20261115_0.png",
+        "roi": [
+          169,
+          510,
+          198,
+          540
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {
+      "manual_auto": true
+    },
+    "state": "tower_battle",
+    "active_only": true
+  },
+  "tower_reward_info_20261115": {
+    "anchors": [
+      {
+        "file": "tower_reward_info_20261115_0.png",
+        "roi": [
+          391,
+          145,
+          574,
+          178
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_reward_info_20261115_1.png",
+        "roi": [
+          674,
+          121,
+          702,
+          149
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_reward_info_20261115_2.png",
+        "roi": [
+          466,
+          458,
+          534,
+          483
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {
+      "confirm_xy": [
+        500,
+        470
+      ],
+      "reward_info_verified": true
+    },
+    "state": "tower_loot",
+    "active_only": false
+  },
+  "tower_battle_stable_effect_20261115": {
+    "anchors": [
+      {
+        "file": "tower_battle_stage_20261115_2.png",
+        "roi": [
+          895,
+          37,
+          956,
+          58
+        ],
+        "threshold": 0.97,
+        "glyph": true,
+        "glyph_threshold": 0.85,
+        "margin": 40
+      },
+      {
+        "file": "tower_battle_stable_20261115_1.png",
+        "roi": [
+          866,
+          85,
+          942,
+          103
+        ],
+        "threshold": 0.97,
+        "glyph": true,
+        "glyph_threshold": 0.85,
+        "margin": 3
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_battle_stable_20261115": {
+    "anchors": [
+      {
+        "file": "tower_battle_stable_20261115_0.png",
+        "roi": [
+          899,
+          37,
+          960,
+          58
+        ],
+        "threshold": 0.97,
+        "glyph": true,
+        "glyph_threshold": 0.85,
+        "margin": 40
+      },
+      {
+        "file": "tower_battle_stable_20261115_1.png",
+        "roi": [
+          866,
+          85,
+          942,
+          103
+        ],
+        "threshold": 0.97,
+        "glyph": true,
+        "glyph_threshold": 0.85,
+        "margin": 3
+      },
+      {
+        "file": "tower_battle_stable_20261115_2.png",
+        "roi": [
+          17,
+          509,
+          61,
+          541
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_modes_20261115": {
+    "anchors": [
+      {
+        "file": "tower_modes_20261115_0.png",
+        "roi": [
+          291,
+          330,
+          378,
+          356
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_modes_20261115_1.png",
+        "roi": [
+          303,
+          399,
+          370,
+          424
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_modes_20261115_2.png",
+        "roi": [
+          313,
+          465,
+          366,
+          491
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {},
+    "state": "tower_modes"
+  },
+  "tower_completed_world_live": {
+    "anchors": [
+      {
+        "file": "tower_completed_world_live_0.png",
+        "roi": [
+          489,
+          80,
+          597,
+          107
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_completed_world_live_1.png",
+        "roi": [
+          679,
+          171,
+          787,
+          201
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_completed_world_live_2.png",
+        "roi": [
+          918,
+          497,
+          979,
+          547
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "tower_back_xy": [
+        948,
+        520
+      ]
+    },
+    "state": "dungeon_map"
+  },
+  "tower_pass_offer_final_live": {
+    "anchors": [
+      {
+        "file": "tower_pass_offer_final_live_0.png",
+        "roi": [
+          253,
+          29,
+          755,
+          62
+        ],
+        "threshold": 0.95
+      },
+      {
+        "file": "tower_pass_offer_final_live_1.png",
+        "roi": [
+          315,
+          63,
+          691,
+          88
+        ],
+        "threshold": 0.95
+      },
+      {
+        "file": "tower_pass_offer_final_live_2.png",
+        "roi": [
+          850,
+          9,
+          890,
+          49
+        ],
+        "threshold": 0.95
+      }
+    ],
+    "facts": {
+      "close_verified": true,
+      "close_xy": [
+        866,
+        29
+      ],
+      "trial_offer": true
+    },
+    "state": "dungeon_promotion"
+  },
+  "tower_loot_item100_border": {
+    "anchors": [
+      {
+        "file": "tower_loot_item100_border_0.png",
+        "roi": [
+          305,
+          234,
+          696,
+          339
+        ],
+        "threshold": 0.95
+      },
+      {
+        "file": "tower_loot_item100_border_1.png",
+        "roi": [
+          391,
+          145,
+          644,
+          178
+        ],
+        "threshold": 0.965,
+        "glyph": true,
+        "glyph_threshold": 0.65
+      },
+      {
+        "file": "tower_loot_item100_border_2.png",
+        "roi": [
+          466,
+          455,
+          535,
+          488
+        ],
+        "threshold": 0.965,
+        "glyph": true,
+        "glyph_threshold": 0.65
+      },
+      {
+        "file": "tower_loot_item100_border_3.png",
+        "roi": [
+          674,
+          121,
+          702,
+          149
+        ],
+        "threshold": 0.94
+      }
+    ],
+    "facts": {
+      "confirm_xy": [
+        500,
+        470
+      ]
+    },
+    "state": "tower_loot"
+  },
+  "tower_energy_stop": {
+    "anchors": [
+      {
+        "file": "tower_energy_stop_0.png",
+        "roi": [
+          345,
+          65,
+          650,
+          116
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_energy_stop_1.png",
+        "roi": [
+          330,
+          500,
+          493,
+          518
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_energy_stop_2.png",
+        "roi": [
+          494,
+          500,
+          674,
+          518
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "energy_shortage": true
+    },
+    "state": "tower_result"
+  },
+  "tower_choice": {
+    "anchors": [
+      {
+        "file": "tower_choice_0.png",
+        "roi": [
+          298,
+          120,
+          385,
+          148
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_choice_1.png",
+        "roi": [
+          545,
+          350,
+          740,
+          416
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_choice_2.png",
+        "roi": [
+          239,
+          350,
+          440,
+          417
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_choice"
+  },
+  "tower_choice_user_20261015": {
+    "anchors": [
+      {
+        "file": "tower_choice_user_20261015_0.png",
+        "roi": [
+          298,
+          120,
+          385,
+          148
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_choice_user_20261015_1.png",
+        "roi": [
+          610,
+          120,
+          705,
+          148
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_choice_user_20261015_2.png",
+        "roi": [
+          239,
+          350,
+          440,
+          417
+        ],
+        "threshold": 0.965,
+        "glyph": true,
+        "glyph_threshold": 0.68
+      }
+    ],
+    "facts": {},
+    "state": "tower_choice"
+  },
+  "tower_pass_offer": {
+    "anchors": [
+      {
+        "file": "tower_pass_offer_0.png",
+        "roi": [
+          272,
+          28,
+          758,
+          61
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_pass_offer_1.png",
+        "roi": [
+          292,
+          139,
+          505,
+          165
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_pass_offer_2.png",
+        "roi": [
+          844,
+          13,
+          889,
+          52
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "close_verified": true,
+      "close_xy": [
+        866,
+        29
+      ],
+      "trial_offer": true
+    },
+    "state": "dungeon_promotion"
+  },
+  "trial_charge_method": {
+    "anchors": [
+      {
+        "file": "trial_charge_method_0.png",
+        "roi": [
+          367,
+          191,
+          635,
+          242
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "trial_charge_method_1.png",
+        "roi": [
+          356,
+          329,
+          452,
+          365
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "trial_charge_method_2.png",
+        "roi": [
+          726,
+          139,
+          760,
+          172
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "trial_energy": true
+    },
+    "state": "charge_method"
+  },
+  "tower_pause": {
+    "anchors": [
+      {
+        "file": "tower_pause_0.png",
+        "roi": [
+          439,
+          231,
+          562,
+          267
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_pause_1.png",
+        "roi": [
+          48,
+          209,
+          157,
+          236
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_pause_2.png",
+        "roi": [
+          49,
+          268,
+          153,
+          293
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_pause"
+  },
+  "tower_pause_live_20261016": {
+    "anchors": [
+      {
+        "file": "tower_pause_live_20261016_0.png",
+        "roi": [
+          439,
+          231,
+          562,
+          267
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_pause_live_20261016_1.png",
+        "roi": [
+          48,
+          209,
+          157,
+          236
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_pause_live_20261016_2.png",
+        "roi": [
+          49,
+          268,
+          153,
+          293
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {},
+    "state": "tower_pause"
+  },
+  "tower_modes_complete": {
+    "anchors": [
+      {
+        "file": "tower_modes_complete_0.png",
+        "roi": [
+          289,
+          326,
+          387,
+          357
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_modes_complete_1.png",
+        "roi": [
+          303,
+          395,
+          374,
+          426
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_modes_complete_2.png",
+        "roi": [
+          307,
+          462,
+          369,
+          491
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_modes"
+  },
+  "tower_modes": {
+    "anchors": [
+      {
+        "file": "tower_modes_0.png",
+        "roi": [
+          293,
+          323,
+          375,
+          359
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_modes_1.png",
+        "roi": [
+          301,
+          393,
+          372,
+          427
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_modes_2.png",
+        "roi": [
+          308,
+          459,
+          369,
+          491
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_modes"
+  },
+  "tower_map_normal_complete": {
+    "anchors": [
+      {
+        "file": "tower_map_normal_complete_0.png",
+        "roi": [
+          432,
+          34,
+          563,
+          64
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_normal_complete_1.png",
+        "roi": [
+          136,
+          499,
+          229,
+          521
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_normal_complete_2.png",
+        "roi": [
+          327,
+          103,
+          423,
+          239
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_normal_complete_3.png",
+        "roi": [
+          470,
+          142,
+          541,
+          206
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "mode": "normal",
+      "mode_complete": true
+    },
+    "state": "tower_map"
+  },
+  "tower_map_normal": {
+    "anchors": [
+      {
+        "file": "tower_map_normal_0.png",
+        "roi": [
+          432,
+          34,
+          563,
+          64
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_normal_1.png",
+        "roi": [
+          127,
+          73,
+          240,
+          104
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_normal_2.png",
+        "roi": [
+          136,
+          499,
+          229,
+          521
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "mode": "normal"
+    },
+    "state": "tower_map"
+  },
+  "tower_map_normal_capture": {
+    "anchors": [
+      {
+        "file": "tower_map_normal_capture_0.png",
+        "roi": [
+          432,
+          34,
+          563,
+          64
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_normal_capture_1.png",
+        "roi": [
+          127,
+          73,
+          240,
+          104
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_normal_capture_2.png",
+        "roi": [
+          136,
+          499,
+          229,
+          521
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "mode": "normal"
+    },
+    "state": "tower_map"
+  },
+  "tower_map_hard": {
+    "anchors": [
+      {
+        "file": "tower_map_hard_0.png",
+        "roi": [
+          432,
+          34,
+          563,
+          64
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_hard_1.png",
+        "roi": [
+          127,
+          73,
+          240,
+          104
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_hard_2.png",
+        "roi": [
+          136,
+          499,
+          229,
+          521
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "mode": "hard"
+    },
+    "state": "tower_map"
+  },
+  "tower_map_hard_start": {
+    "anchors": [
+      {
+        "file": "tower_map_hard_start_0.png",
+        "roi": [
+          432,
+          34,
+          563,
+          64
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_hard_start_1.png",
+        "roi": [
+          127,
+          73,
+          240,
+          104
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_map_hard_start_2.png",
+        "roi": [
+          136,
+          499,
+          229,
+          521
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "mode": "hard"
+    },
+    "state": "tower_map"
+  },
+  "tower_preparation": {
+    "anchors": [
+      {
+        "file": "tower_preparation_0.png",
+        "roi": [
+          816,
+          472,
+          920,
+          495
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_preparation_1.png",
+        "roi": [
+          463,
+          163,
+          532,
+          211
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_preparation_2.png",
+        "roi": [
+          844,
+          65,
+          965,
+          90
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_preparation"
+  },
+  "tower_preparation_capture": {
+    "anchors": [
+      {
+        "file": "tower_preparation_capture_0.png",
+        "roi": [
+          816,
+          472,
+          920,
+          495
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_preparation_capture_1.png",
+        "roi": [
+          463,
+          163,
+          532,
+          211
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_preparation_capture_2.png",
+        "roi": [
+          844,
+          65,
+          965,
+          90
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_preparation"
+  },
+  "tower_preparation_small_20261016": {
+    "anchors": [
+      {
+        "file": "tower_preparation_small_20261016_0.png",
+        "roi": [
+          815,
+          472,
+          925,
+          495
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_preparation_small_20261016_1.png",
+        "roi": [
+          463,
+          163,
+          532,
+          211
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_preparation_small_20261016_2.png",
+        "roi": [
+          844,
+          65,
+          965,
+          90
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {},
+    "state": "tower_preparation"
+  },
+  "tower_preparation_final_retry": {
+    "anchors": [
+      {
+        "file": "tower_preparation_final_retry_0.png",
+        "roi": [
+          462,
+          163,
+          532,
+          211
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_preparation_final_retry_1.png",
+        "roi": [
+          816,
+          398,
+          923,
+          429
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_preparation_final_retry_2.png",
+        "roi": [
+          815,
+          472,
+          925,
+          503
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_preparation_final_retry_3.png",
+        "roi": [
+          408,
+          5,
+          520,
+          35
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {
+      "auto_progress": false,
+      "single_start_verified": true
+    },
+    "state": "tower_preparation"
+  },
+  "tower_battle": {
+    "anchors": [
+      {
+        "file": "tower_battle_0.png",
+        "roi": [
+          867,
+          86,
+          960,
+          103
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_1.png",
+        "roi": [
+          22,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_battle_final_single": {
+    "anchors": [
+      {
+        "file": "tower_battle_final_single_0.png",
+        "roi": [
+          853,
+          35,
+          918,
+          63
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_final_single_1.png",
+        "roi": [
+          21,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_final_single_2.png",
+        "roi": [
+          174,
+          510,
+          198,
+          539
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_battle_boss": {
+    "anchors": [
+      {
+        "file": "tower_battle_boss_0.png",
+        "roi": [
+          867,
+          166,
+          960,
+          183
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_boss_1.png",
+        "roi": [
+          22,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_battle_boss_bar_80": {
+    "anchors": [
+      {
+        "file": "tower_battle_boss_bar_80_0.png",
+        "roi": [
+          875,
+          112,
+          939,
+          141
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_boss_bar_80_1.png",
+        "roi": [
+          21,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_boss_bar_80_2.png",
+        "roi": [
+          30,
+          10,
+          950,
+          13
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_battle_boss_bar_100": {
+    "anchors": [
+      {
+        "file": "tower_battle_boss_bar_100_0.png",
+        "roi": [
+          854,
+          110,
+          920,
+          142
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_boss_bar_100_1.png",
+        "roi": [
+          21,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_boss_bar_100_2.png",
+        "roi": [
+          30,
+          10,
+          950,
+          13
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_summary": {
+    "anchors": [
+      {
+        "file": "tower_summary_0.png",
+        "roi": [
+          259,
+          291,
+          337,
+          319
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_summary_1.png",
+        "roi": [
+          640,
+          291,
+          744,
+          319
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "next_available": true
+    },
+    "state": "tower_summary"
+  },
+  "tower_summary_settled": {
+    "anchors": [
+      {
+        "file": "tower_summary_settled_0.png",
+        "roi": [
+          260,
+          291,
+          337,
+          319
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_summary_settled_1.png",
+        "roi": [
+          632,
+          291,
+          733,
+          319
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "next_available": true
+    },
+    "state": "tower_summary"
+  },
+  "tower_summary_common": {
+    "anchors": [
+      {
+        "file": "tower_summary_common_0.png",
+        "roi": [
+          632,
+          291,
+          733,
+          319
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_summary_common_1.png",
+        "roi": [
+          675,
+          475,
+          740,
+          511
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_summary"
+  },
+  "tower_summary_small_20261016": {
+    "anchors": [
+      {
+        "file": "tower_summary_small_20261016_0.png",
+        "roi": [
+          260,
+          291,
+          337,
+          319
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_summary_small_20261016_1.png",
+        "roi": [
+          632,
+          291,
+          733,
+          319
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {
+      "next_available": true
+    },
+    "state": "tower_summary"
+  },
+  "tower_summary_live_20261016": {
+    "anchors": [
+      {
+        "file": "tower_summary_live_20261016_0.png",
+        "roi": [
+          260,
+          291,
+          337,
+          319
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_summary_live_20261016_1.png",
+        "roi": [
+          632,
+          291,
+          733,
+          319
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {
+      "next_available": true
+    },
+    "state": "tower_summary"
+  },
+  "tower_loot_item100": {
+    "anchors": [
+      {
+        "file": "tower_loot_item100_0.png",
+        "roi": [
+          305,
+          234,
+          696,
+          339
+        ],
+        "threshold": 0.95
+      },
+      {
+        "file": "tower_loot_item100_1.png",
+        "roi": [
+          391,
+          145,
+          644,
+          178
+        ],
+        "threshold": 0.965,
+        "glyph": true,
+        "glyph_threshold": 0.65
+      },
+      {
+        "file": "tower_loot_item100_2.png",
+        "roi": [
+          466,
+          455,
+          535,
+          488
+        ],
+        "threshold": 0.965,
+        "glyph": true,
+        "glyph_threshold": 0.65
+      },
+      {
+        "file": "tower_loot_item100_3.png",
+        "roi": [
+          674,
+          121,
+          702,
+          149
+        ],
+        "threshold": 0.94
+      }
+    ],
+    "facts": {
+      "confirm_xy": [
+        500,
+        470
+      ]
+    },
+    "state": "tower_loot"
+  },
+  "tower_loot": {
+    "anchors": [
+      {
+        "file": "tower_loot_0.png",
+        "roi": [
+          449,
+          102,
+          558,
+          130
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_loot_1.png",
+        "roi": [
+          452,
+          440,
+          545,
+          470
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_loot_2.png",
+        "roi": [
+          756,
+          104,
+          788,
+          140
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_loot"
+  },
+  "tower_loot_small_live": {
+    "anchors": [
+      {
+        "file": "tower_loot_small_live_0.png",
+        "roi": [
+          449,
+          102,
+          558,
+          130
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_loot_small_live_1.png",
+        "roi": [
+          452,
+          440,
+          545,
+          470
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_loot_small_live_2.png",
+        "roi": [
+          756,
+          104,
+          788,
+          140
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {},
+    "state": "tower_loot"
+  },
+  "tower_chest": {
+    "anchors": [
+      {
+        "file": "tower_chest_0.png",
+        "roi": [
+          345,
+          65,
+          650,
+          116
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_chest_1.png",
+        "roi": [
+          473,
+          186,
+          529,
+          218
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_chest_2.png",
+        "roi": [
+          426,
+          273,
+          531,
+          339
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_chest"
+  },
+  "tower_result": {
+    "anchors": [
+      {
+        "file": "tower_result_0.png",
+        "roi": [
+          176,
+          264,
+          220,
+          316
+        ],
+        "threshold": 0.965,
+        "margin": 25
+      },
+      {
+        "file": "tower_result_1.png",
+        "roi": [
+          837,
+          154,
+          887,
+          211
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_result"
+  },
+  "tower_result_capture": {
+    "anchors": [
+      {
+        "file": "tower_result_capture_0.png",
+        "roi": [
+          345,
+          65,
+          650,
+          116
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_result_capture_1.png",
+        "roi": [
+          473,
+          186,
+          529,
+          218
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_result_capture_2.png",
+        "roi": [
+          837,
+          154,
+          887,
+          211
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_result"
+  },
+  "tower_result_90_capture": {
+    "anchors": [
+      {
+        "file": "tower_result_90_capture_0.png",
+        "roi": [
+          345,
+          65,
+          650,
+          116
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_result_90_capture_1.png",
+        "roi": [
+          473,
+          186,
+          529,
+          218
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_result_90_capture_2.png",
+        "roi": [
+          837,
+          154,
+          887,
+          211
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_result"
+  },
+  "tower_result_100_capture": {
+    "anchors": [
+      {
+        "file": "tower_result_100_capture_0.png",
+        "roi": [
+          345,
+          65,
+          650,
+          116
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_result_100_capture_1.png",
+        "roi": [
+          473,
+          150,
+          529,
+          179
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_result_100_capture_2.png",
+        "roi": [
+          837,
+          112,
+          887,
+          172
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_result"
+  },
+  "tower_result_hard_capture": {
+    "anchors": [
+      {
+        "file": "tower_result_hard_capture_0.png",
+        "roi": [
+          345,
+          65,
+          650,
+          116
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_result_hard_capture_1.png",
+        "roi": [
+          473,
+          186,
+          529,
+          218
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_result_hard_capture_2.png",
+        "roi": [
+          837,
+          154,
+          887,
+          211
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_result"
+  },
+  "tower_chest_hard_capture": {
+    "anchors": [
+      {
+        "file": "tower_chest_hard_capture_0.png",
+        "roi": [
+          345,
+          65,
+          650,
+          116
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_chest_hard_capture_1.png",
+        "roi": [
+          473,
+          186,
+          529,
+          218
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_chest_hard_capture_2.png",
+        "roi": [
+          837,
+          154,
+          887,
+          211
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_result"
+  },
+  "tower_battle_hard_capture": {
+    "anchors": [
+      {
+        "file": "tower_battle_hard_capture_0.png",
+        "roi": [
+          867,
+          86,
+          960,
+          103
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_hard_capture_1.png",
+        "roi": [
+          22,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_battle_99_capture": {
+    "anchors": [
+      {
+        "file": "tower_battle_99_capture_0.png",
+        "roi": [
+          867,
+          86,
+          960,
+          103
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_99_capture_1.png",
+        "roi": [
+          22,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_battle_small_20261016": {
+    "anchors": [
+      {
+        "file": "tower_battle_small_20261016_0.png",
+        "roi": [
+          854,
+          86,
+          983,
+          107
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_small_20261016_1.png",
+        "roi": [
+          21,
+          514,
+          48,
+          541
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_loot_100": {
+    "anchors": [
+      {
+        "file": "tower_loot_100_0.png",
+        "roi": [
+          449,
+          102,
+          558,
+          130
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_loot_100_1.png",
+        "roi": [
+          452,
+          440,
+          545,
+          470
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_loot_100_2.png",
+        "roi": [
+          756,
+          104,
+          788,
+          140
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_loot"
+  },
+  "tower_loot_capture": {
+    "anchors": [
+      {
+        "file": "tower_loot_capture_0.png",
+        "roi": [
+          449,
+          102,
+          558,
+          130
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_loot_capture_1.png",
+        "roi": [
+          452,
+          440,
+          545,
+          470
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_loot_capture_2.png",
+        "roi": [
+          756,
+          104,
+          788,
+          140
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_loot"
+  },
+  "tower_summary_capture": {
+    "anchors": [
+      {
+        "file": "tower_summary_capture_0.png",
+        "roi": [
+          260,
+          291,
+          337,
+          319
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_summary_capture_1.png",
+        "roi": [
+          632,
+          291,
+          733,
+          319
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "next_available": true
+    },
+    "state": "tower_summary"
+  },
+  "tower_summary_hard_capture": {
+    "anchors": [
+      {
+        "file": "tower_summary_hard_capture_0.png",
+        "roi": [
+          260,
+          291,
+          337,
+          319
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "tower_summary_hard_capture_1.png",
+        "roi": [
+          632,
+          291,
+          733,
+          319
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {
+      "next_available": true
+    },
+    "state": "tower_summary"
+  },
+  "battle_repeat_complete": {
+    "anchors": [
+      {
+        "file": "battle_repeat_complete_0.png",
+        "roi": [
+          22,
+          508,
+          49,
+          538
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "battle_repeat_complete_1.png",
+        "roi": [
+          95,
+          508,
+          123,
+          538
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "battle_repeat_complete_2.png",
+        "roi": [
+          175,
+          508,
+          198,
+          538
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "battle_repeat_complete"
+  },
+  "tower_battle_auto_20261115": {
+    "anchors": [
+      {
+        "file": "tower_battle_20261115_0.png",
+        "roi": [
+          856,
+          28,
+          942,
+          57
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_battle_20261115_1.png",
+        "roi": [
+          866,
+          82,
+          960,
+          109
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_choice_reset_20261115": {
+    "anchors": [
+      {
+        "file": "tower_choice_reset_20261115_0.png",
+        "roi": [
+          299,
+          124,
+          385,
+          149
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_choice_reset_20261115_1.png",
+        "roi": [
+          611,
+          124,
+          703,
+          149
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_choice_reset_20261115_2.png",
+        "roi": [
+          239,
+          360,
+          440,
+          421
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {},
+    "state": "tower_choice"
+  },
+  "tower_map_hell_20261115": {
+    "anchors": [
+      {
+        "file": "tower_map_hell_20261115_0.png",
+        "roi": [
+          453,
+          39,
+          550,
+          65
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_map_hell_20261115_1.png",
+        "roi": [
+          156,
+          497,
+          199,
+          519
+        ],
+        "threshold": 0.97
+      },
+      {
+        "file": "tower_map_hell_20261115_2.png",
+        "roi": [
+          856,
+          41,
+          895,
+          70
+        ],
+        "threshold": 0.97
+      }
+    ],
+    "facts": {
+      "mode": "hell"
+    },
+    "state": "tower_map"
+  }
+}

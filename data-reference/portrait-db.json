@@ -1,0 +1,6550 @@
+{
+"schema": 1,
+"entries": {
+"14212": {
+"cid": "14212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_1_0.png"
+},
+"18212": {
+"cid": "18212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_1_2.png"
+},
+"12812": {
+"cid": "12812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_1_1.png"
+},
+"10812": {
+"cid": "10812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_1_0.png"
+},
+"10912": {
+"cid": "10912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_1_2.png"
+},
+"12112": {
+"cid": "12112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0009_1_2.png"
+},
+"10612": {
+"cid": "10612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0002_1_1.png"
+},
+"13212": {
+"cid": "13212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0013_1_1.png"
+},
+"10212": {
+"cid": "10212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0000_1_3.png"
+},
+"10312": {
+"cid": "10312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_1_0.png"
+},
+"10712": {
+"cid": "10712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0002_1_3.png"
+},
+"10412": {
+"cid": "10412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_1_2.png"
+},
+"14211": {
+"cid": "14211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_0_0.png"
+},
+"18211": {
+"cid": "18211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_0_2.png"
+},
+"12811": {
+"cid": "12811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_0_1.png"
+},
+"10811": {
+"cid": "10811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_0_0.png"
+},
+"10911": {
+"cid": "10911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_0_2.png"
+},
+"12111": {
+"cid": "12111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0009_0_2.png"
+},
+"10611": {
+"cid": "10611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0002_0_1.png"
+},
+"13211": {
+"cid": "13211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0013_0_1.png"
+},
+"10211": {
+"cid": "10211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0000_0_3.png"
+},
+"10311": {
+"cid": "10311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_0_0.png"
+},
+"11111": {
+"cid": "11111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0004_0_1.png"
+},
+"15211": {
+"cid": "15211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_0_0.png"
+},
+"10411": {
+"cid": "10411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_0_2.png"
+},
+"14213": {
+"cid": "14213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_2_0.png"
+},
+"18213": {
+"cid": "18213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_2_2.png"
+},
+"12813": {
+"cid": "12813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_2_1.png"
+},
+"10813": {
+"cid": "10813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_2_0.png"
+},
+"10113": {
+"cid": "10113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0000_2_1.png"
+},
+"10913": {
+"cid": "10913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_2_2.png"
+},
+"12113": {
+"cid": "12113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0009_2_2.png"
+},
+"10613": {
+"cid": "10613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0002_2_1.png"
+},
+"13213": {
+"cid": "13213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0013_2_1.png"
+},
+"10213": {
+"cid": "10213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0000_2_3.png"
+},
+"10313": {
+"cid": "10313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_2_0.png"
+},
+"11113": {
+"cid": "11113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0004_2_1.png"
+},
+"15213": {
+"cid": "15213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_2_0.png"
+},
+"10713": {
+"cid": "10713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0002_2_3.png"
+},
+"10413": {
+"cid": "10413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_2_2.png"
+},
+"14215": {
+"cid": "14215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_4_0.png"
+},
+"18215": {
+"cid": "18215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_4_2.png"
+},
+"12815": {
+"cid": "12815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_4_1.png"
+},
+"10115": {
+"cid": "10115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0000_4_1.png"
+},
+"10915": {
+"cid": "10915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_4_2.png"
+},
+"13215": {
+"cid": "13215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0013_4_1.png"
+},
+"10215": {
+"cid": "10215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0000_4_3.png"
+},
+"10315": {
+"cid": "10315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_4_0.png"
+},
+"11115": {
+"cid": "11115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0004_4_1.png"
+},
+"10715": {
+"cid": "10715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0002_4_3.png"
+},
+"14214": {
+"cid": "14214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_3_0.png"
+},
+"18214": {
+"cid": "18214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_3_2.png"
+},
+"10614": {
+"cid": "10614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0002_3_1.png"
+},
+"13214": {
+"cid": "13214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0013_3_1.png"
+},
+"10214": {
+"cid": "10214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0000_3_3.png"
+},
+"10314": {
+"cid": "10314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_3_0.png"
+},
+"11114": {
+"cid": "11114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0004_3_1.png"
+},
+"14814": {
+"cid": "14814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_3_1.png"
+},
+"10414": {
+"cid": "10414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_3_2.png"
+},
+"12814": {
+"cid": "12814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_3_1.png"
+},
+"14912": {
+"cid": "14912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_1_0.png"
+},
+"19012": {
+"cid": "19012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0033_1_1.png"
+},
+"13712": {
+"cid": "13712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_1_0.png"
+},
+"18512": {
+"cid": "18512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_1_4.png"
+},
+"15612": {
+"cid": "15612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_1_2.png"
+},
+"19312": {
+"cid": "19312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_1_4.png"
+},
+"17212": {
+"cid": "17212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0026_1_3.png"
+},
+"10112": {
+"cid": "10112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0000_1_1.png"
+},
+"11412": {
+"cid": "11412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_1_2.png"
+},
+"11512": {
+"cid": "11512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_1_4.png"
+},
+"16012": {
+"cid": "16012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_1_4.png"
+},
+"10512": {
+"cid": "10512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_1_4.png"
+},
+"12012": {
+"cid": "12012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_1_4.png"
+},
+"15812": {
+"cid": "15812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_1_1.png"
+},
+"11712": {
+"cid": "11712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0006_1_3.png"
+},
+"11012": {
+"cid": "11012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_1_4.png"
+},
+"16512": {
+"cid": "16512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_1_2.png"
+},
+"17812": {
+"cid": "17812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_1_2.png"
+},
+"15412": {
+"cid": "15412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0020_1_3.png"
+},
+"15012": {
+"cid": "15012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_1_2.png"
+},
+"17712": {
+"cid": "17712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0027_1_4.png"
+},
+"15912": {
+"cid": "15912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_1_3.png"
+},
+"18712": {
+"cid": "18712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0031_1_3.png"
+},
+"11112": {
+"cid": "11112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0004_1_1.png"
+},
+"11312": {
+"cid": "11312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_1_0.png"
+},
+"18412": {
+"cid": "18412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_1_0.png"
+},
+"15212": {
+"cid": "15212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_1_0.png"
+},
+"14812": {
+"cid": "14812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_1_1.png"
+},
+"14012": {
+"cid": "14012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0015_1_1.png"
+},
+"18812": {
+"cid": "18812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_1_0.png"
+},
+"18012": {
+"cid": "18012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_1_4.png"
+},
+"16212": {
+"cid": "16212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0024_1_3.png"
+},
+"15312": {
+"cid": "15312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0020_1_1.png"
+},
+"13412": {
+"cid": "13412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_1_2.png"
+},
+"18112": {
+"cid": "18112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0029_1_1.png"
+},
+"17312": {
+"cid": "17312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0008_1_4.png"
+},
+"16312": {
+"cid": "16312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0024_1_1.png"
+},
+"11212": {
+"cid": "11212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0004_1_3.png"
+},
+"13512": {
+"cid": "13512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0013_1_3.png"
+},
+"14112": {
+"cid": "14112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0015_1_3.png"
+},
+"13912": {
+"cid": "13912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_1_4.png"
+},
+"15512": {
+"cid": "15512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_1_4.png"
+},
+"16912": {
+"cid": "16912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0026_1_1.png"
+},
+"18312": {
+"cid": "18312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0029_1_3.png"
+},
+"13312": {
+"cid": "13312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_1_3.png"
+},
+"11812": {
+"cid": "11812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_1_0.png"
+},
+"11912": {
+"cid": "11912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0009_1_4.png"
+},
+"11612": {
+"cid": "11612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0006_1_1.png"
+},
+"14712": {
+"cid": "14712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0016_1_2.png"
+},
+"17012": {
+"cid": "17012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_1_2.png"
+},
+"17412": {
+"cid": "17412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0027_1_1.png"
+},
+"14612": {
+"cid": "14612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_1_2.png"
+},
+"14412": {
+"cid": "14412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0016_1_0.png"
+},
+"16612": {
+"cid": "16612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_1_0.png"
+},
+"17912": {
+"cid": "17912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_1_1.png"
+},
+"19212": {
+"cid": "19212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_1_2.png"
+},
+"16812": {
+"cid": "16812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_1_4.png"
+},
+"16112": {
+"cid": "16112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0022_1_4.png"
+},
+"15712": {
+"cid": "15712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0022_1_1.png"
+},
+"14512": {
+"cid": "14512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_1_3.png"
+},
+"18612": {
+"cid": "18612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0031_1_1.png"
+},
+"18912": {
+"cid": "18912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0033_1_3.png"
+},
+"13812": {
+"cid": "13812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_1_2.png"
+},
+"14911": {
+"cid": "14911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_0_0.png"
+},
+"19011": {
+"cid": "19011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0033_0_1.png"
+},
+"13711": {
+"cid": "13711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_0_0.png"
+},
+"18511": {
+"cid": "18511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_0_4.png"
+},
+"15611": {
+"cid": "15611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_0_2.png"
+},
+"19311": {
+"cid": "19311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_0_4.png"
+},
+"17211": {
+"cid": "17211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0026_0_3.png"
+},
+"15311": {
+"cid": "15311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0020_0_1.png"
+},
+"10111": {
+"cid": "10111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0000_0_1.png"
+},
+"11411": {
+"cid": "11411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_0_2.png"
+},
+"11511": {
+"cid": "11511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_0_4.png"
+},
+"16011": {
+"cid": "16011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_0_4.png"
+},
+"10511": {
+"cid": "10511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_0_4.png"
+},
+"12011": {
+"cid": "12011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_0_4.png"
+},
+"15811": {
+"cid": "15811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_0_1.png"
+},
+"11711": {
+"cid": "11711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0006_0_3.png"
+},
+"11011": {
+"cid": "11011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_0_4.png"
+},
+"16511": {
+"cid": "16511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_0_2.png"
+},
+"17811": {
+"cid": "17811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_0_2.png"
+},
+"15411": {
+"cid": "15411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0020_0_3.png"
+},
+"15011": {
+"cid": "15011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_0_2.png"
+},
+"17711": {
+"cid": "17711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0027_0_4.png"
+},
+"15911": {
+"cid": "15911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_0_3.png"
+},
+"18711": {
+"cid": "18711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0031_0_3.png"
+},
+"11311": {
+"cid": "11311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_0_0.png"
+},
+"10711": {
+"cid": "10711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0002_0_3.png"
+},
+"14011": {
+"cid": "14011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0015_0_1.png"
+},
+"14913": {
+"cid": "14913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_2_0.png"
+},
+"19013": {
+"cid": "19013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0033_2_1.png"
+},
+"13713": {
+"cid": "13713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_2_0.png"
+},
+"18513": {
+"cid": "18513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_2_4.png"
+},
+"15613": {
+"cid": "15613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_2_2.png"
+},
+"19313": {
+"cid": "19313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_2_4.png"
+},
+"17213": {
+"cid": "17213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0026_2_3.png"
+},
+"15313": {
+"cid": "15313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0020_2_1.png"
+},
+"11413": {
+"cid": "11413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_2_2.png"
+},
+"11513": {
+"cid": "11513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_2_4.png"
+},
+"16013": {
+"cid": "16013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_2_4.png"
+},
+"10513": {
+"cid": "10513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_2_4.png"
+},
+"12013": {
+"cid": "12013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_2_4.png"
+},
+"15813": {
+"cid": "15813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_2_1.png"
+},
+"11713": {
+"cid": "11713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0006_2_3.png"
+},
+"11013": {
+"cid": "11013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_2_4.png"
+},
+"16513": {
+"cid": "16513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_2_2.png"
+},
+"17813": {
+"cid": "17813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_2_2.png"
+},
+"15413": {
+"cid": "15413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0020_2_3.png"
+},
+"15013": {
+"cid": "15013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_2_2.png"
+},
+"17713": {
+"cid": "17713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0027_2_4.png"
+},
+"15913": {
+"cid": "15913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_2_3.png"
+},
+"18713": {
+"cid": "18713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0031_2_3.png"
+},
+"11313": {
+"cid": "11313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_2_0.png"
+},
+"14013": {
+"cid": "14013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0015_2_1.png"
+},
+"14914": {
+"cid": "14914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_3_0.png"
+},
+"19014": {
+"cid": "19014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0033_3_1.png"
+},
+"13714": {
+"cid": "13714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_3_0.png"
+},
+"18514": {
+"cid": "18514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_3_4.png"
+},
+"15614": {
+"cid": "15614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_3_2.png"
+},
+"19314": {
+"cid": "19314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_3_4.png"
+},
+"17214": {
+"cid": "17214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0026_3_3.png"
+},
+"10814": {
+"cid": "10814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_3_0.png"
+},
+"10114": {
+"cid": "10114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0000_3_1.png"
+},
+"19114": {
+"cid": "19114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_4_0.png"
+},
+"10914": {
+"cid": "10914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_3_2.png"
+},
+"11414": {
+"cid": "11414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_3_2.png"
+},
+"11514": {
+"cid": "11514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_3_4.png"
+},
+"16014": {
+"cid": "16014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_3_4.png"
+},
+"12114": {
+"cid": "12114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0009_3_2.png"
+},
+"10514": {
+"cid": "10514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_3_4.png"
+},
+"12014": {
+"cid": "12014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_3_4.png"
+},
+"15814": {
+"cid": "15814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_3_1.png"
+},
+"11714": {
+"cid": "11714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0006_3_3.png"
+},
+"11014": {
+"cid": "11014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_3_4.png"
+},
+"16514": {
+"cid": "16514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_3_2.png"
+},
+"17814": {
+"cid": "17814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_3_2.png"
+},
+"15014": {
+"cid": "15014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_3_2.png"
+},
+"17714": {
+"cid": "17714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0027_3_4.png"
+},
+"15914": {
+"cid": "15914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_3_3.png"
+},
+"18714": {
+"cid": "18714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0031_3_3.png"
+},
+"11314": {
+"cid": "11314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_3_0.png"
+},
+"15214": {
+"cid": "15214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_3_0.png"
+},
+"10714": {
+"cid": "10714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0002_3_3.png"
+},
+"14014": {
+"cid": "14014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0015_3_1.png"
+},
+"14915": {
+"cid": "14915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_4_0.png"
+},
+"19015": {
+"cid": "19015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0033_4_1.png"
+},
+"13715": {
+"cid": "13715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_4_0.png"
+},
+"18515": {
+"cid": "18515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_4_4.png"
+},
+"15615": {
+"cid": "15615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_4_2.png"
+},
+"19315": {
+"cid": "19315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_4_4.png"
+},
+"17215": {
+"cid": "17215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0026_4_3.png"
+},
+"10815": {
+"cid": "10815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_4_0.png"
+},
+"15315": {
+"cid": "15315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0020_4_1.png"
+},
+"11415": {
+"cid": "11415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_4_2.png"
+},
+"11515": {
+"cid": "11515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_4_4.png"
+},
+"16015": {
+"cid": "16015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_4_4.png"
+},
+"12115": {
+"cid": "12115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0009_4_2.png"
+},
+"10515": {
+"cid": "10515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_4_4.png"
+},
+"10615": {
+"cid": "10615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0002_4_1.png"
+},
+"12015": {
+"cid": "12015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_4_4.png"
+},
+"15815": {
+"cid": "15815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_4_1.png"
+},
+"11715": {
+"cid": "11715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0006_4_3.png"
+},
+"11015": {
+"cid": "11015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0003_4_4.png"
+},
+"16515": {
+"cid": "16515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_4_2.png"
+},
+"17815": {
+"cid": "17815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_4_2.png"
+},
+"15015": {
+"cid": "15015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0018_4_2.png"
+},
+"17715": {
+"cid": "17715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0027_4_4.png"
+},
+"15915": {
+"cid": "15915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_4_3.png"
+},
+"11315": {
+"cid": "11315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0005_4_0.png"
+},
+"18415": {
+"cid": "18415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_4_0.png"
+},
+"15215": {
+"cid": "15215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_4_0.png"
+},
+"14815": {
+"cid": "14815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_4_1.png"
+},
+"14015": {
+"cid": "14015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0015_4_1.png"
+},
+"18813": {
+"cid": "18813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_2_0.png"
+},
+"18013": {
+"cid": "18013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_2_4.png"
+},
+"16213": {
+"cid": "16213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0024_2_3.png"
+},
+"13413": {
+"cid": "13413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_2_2.png"
+},
+"18113": {
+"cid": "18113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0029_2_1.png"
+},
+"17313": {
+"cid": "17313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0008_2_4.png"
+},
+"16313": {
+"cid": "16313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0024_2_1.png"
+},
+"11213": {
+"cid": "11213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0004_2_3.png"
+},
+"13513": {
+"cid": "13513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0013_2_3.png"
+},
+"14113": {
+"cid": "14113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0015_2_3.png"
+},
+"13913": {
+"cid": "13913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_2_4.png"
+},
+"15513": {
+"cid": "15513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_2_4.png"
+},
+"16913": {
+"cid": "16913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0026_2_1.png"
+},
+"18313": {
+"cid": "18313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0029_2_3.png"
+},
+"11813": {
+"cid": "11813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_2_0.png"
+},
+"11913": {
+"cid": "11913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0009_2_4.png"
+},
+"18413": {
+"cid": "18413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_2_0.png"
+},
+"11613": {
+"cid": "11613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0006_2_1.png"
+},
+"14713": {
+"cid": "14713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0016_2_2.png"
+},
+"17013": {
+"cid": "17013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_2_2.png"
+},
+"17413": {
+"cid": "17413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0027_2_1.png"
+},
+"14613": {
+"cid": "14613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_2_2.png"
+},
+"14413": {
+"cid": "14413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0016_2_0.png"
+},
+"16613": {
+"cid": "16613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_2_0.png"
+},
+"17913": {
+"cid": "17913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_2_1.png"
+},
+"19213": {
+"cid": "19213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_2_2.png"
+},
+"16813": {
+"cid": "16813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_2_4.png"
+},
+"16113": {
+"cid": "16113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0022_2_4.png"
+},
+"15713": {
+"cid": "15713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0022_2_1.png"
+},
+"14513": {
+"cid": "14513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_2_3.png"
+},
+"18613": {
+"cid": "18613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0031_2_1.png"
+},
+"18913": {
+"cid": "18913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0033_2_3.png"
+},
+"13813": {
+"cid": "13813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_2_2.png"
+},
+"18811": {
+"cid": "18811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_0_0.png"
+},
+"18011": {
+"cid": "18011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_0_4.png"
+},
+"16211": {
+"cid": "16211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0024_0_3.png"
+},
+"13411": {
+"cid": "13411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_0_2.png"
+},
+"18111": {
+"cid": "18111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0029_0_1.png"
+},
+"17311": {
+"cid": "17311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0008_0_4.png"
+},
+"16311": {
+"cid": "16311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0024_0_1.png"
+},
+"11211": {
+"cid": "11211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0004_0_3.png"
+},
+"13511": {
+"cid": "13511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0013_0_3.png"
+},
+"14111": {
+"cid": "14111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0015_0_3.png"
+},
+"13911": {
+"cid": "13911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_0_4.png"
+},
+"15511": {
+"cid": "15511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_0_4.png"
+},
+"16911": {
+"cid": "16911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0026_0_1.png"
+},
+"18311": {
+"cid": "18311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0029_0_3.png"
+},
+"13311": {
+"cid": "13311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_0_3.png"
+},
+"11811": {
+"cid": "11811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_0_0.png"
+},
+"11911": {
+"cid": "11911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0009_0_4.png"
+},
+"18411": {
+"cid": "18411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_0_0.png"
+},
+"11611": {
+"cid": "11611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0006_0_1.png"
+},
+"14711": {
+"cid": "14711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0016_0_2.png"
+},
+"17011": {
+"cid": "17011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_0_2.png"
+},
+"17411": {
+"cid": "17411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0027_0_1.png"
+},
+"14611": {
+"cid": "14611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_0_2.png"
+},
+"14411": {
+"cid": "14411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0016_0_0.png"
+},
+"16611": {
+"cid": "16611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_0_0.png"
+},
+"17911": {
+"cid": "17911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_0_1.png"
+},
+"19211": {
+"cid": "19211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_0_2.png"
+},
+"16811": {
+"cid": "16811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_0_4.png"
+},
+"16111": {
+"cid": "16111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0022_0_4.png"
+},
+"15711": {
+"cid": "15711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0022_0_1.png"
+},
+"14511": {
+"cid": "14511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_0_3.png"
+},
+"18611": {
+"cid": "18611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0031_0_1.png"
+},
+"18911": {
+"cid": "18911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0033_0_3.png"
+},
+"13811": {
+"cid": "13811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_0_2.png"
+},
+"18814": {
+"cid": "18814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_3_0.png"
+},
+"18014": {
+"cid": "18014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_3_4.png"
+},
+"16214": {
+"cid": "16214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0024_3_3.png"
+},
+"15314": {
+"cid": "15314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0020_3_1.png"
+},
+"13414": {
+"cid": "13414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_3_2.png"
+},
+"18114": {
+"cid": "18114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0029_3_1.png"
+},
+"17314": {
+"cid": "17314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0008_3_4.png"
+},
+"16314": {
+"cid": "16314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0024_3_1.png"
+},
+"15414": {
+"cid": "15414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0020_3_3.png"
+},
+"11214": {
+"cid": "11214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0004_3_3.png"
+},
+"13514": {
+"cid": "13514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0013_3_3.png"
+},
+"14114": {
+"cid": "14114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0015_3_3.png"
+},
+"13914": {
+"cid": "13914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_3_4.png"
+},
+"15514": {
+"cid": "15514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_3_4.png"
+},
+"16914": {
+"cid": "16914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0026_3_1.png"
+},
+"13314": {
+"cid": "13314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_3_3.png"
+},
+"11814": {
+"cid": "11814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_3_0.png"
+},
+"11914": {
+"cid": "11914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0009_3_4.png"
+},
+"18414": {
+"cid": "18414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0030_3_0.png"
+},
+"11614": {
+"cid": "11614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0006_3_1.png"
+},
+"17014": {
+"cid": "17014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_3_2.png"
+},
+"17414": {
+"cid": "17414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0027_3_1.png"
+},
+"14614": {
+"cid": "14614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_3_2.png"
+},
+"14414": {
+"cid": "14414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0016_3_0.png"
+},
+"16614": {
+"cid": "16614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_3_0.png"
+},
+"17914": {
+"cid": "17914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_3_1.png"
+},
+"19214": {
+"cid": "19214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_3_2.png"
+},
+"16814": {
+"cid": "16814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_3_4.png"
+},
+"16114": {
+"cid": "16114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0022_3_4.png"
+},
+"15714": {
+"cid": "15714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0022_3_1.png"
+},
+"14514": {
+"cid": "14514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_3_3.png"
+},
+"18614": {
+"cid": "18614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0031_3_1.png"
+},
+"18914": {
+"cid": "18914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0033_3_3.png"
+},
+"18314": {
+"cid": "18314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0029_3_3.png"
+},
+"13814": {
+"cid": "13814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_3_2.png"
+},
+"14714": {
+"cid": "14714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0016_3_2.png"
+},
+"18815": {
+"cid": "18815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_4_0.png"
+},
+"18015": {
+"cid": "18015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0028_4_4.png"
+},
+"16215": {
+"cid": "16215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0024_4_3.png"
+},
+"13415": {
+"cid": "13415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_4_2.png"
+},
+"18115": {
+"cid": "18115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0029_4_1.png"
+},
+"17315": {
+"cid": "17315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0008_4_4.png"
+},
+"16315": {
+"cid": "16315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0024_4_1.png"
+},
+"15415": {
+"cid": "15415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0020_4_3.png"
+},
+"11215": {
+"cid": "11215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0004_4_3.png"
+},
+"14115": {
+"cid": "14115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0015_4_3.png"
+},
+"13915": {
+"cid": "13915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_4_4.png"
+},
+"15515": {
+"cid": "15515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0021_4_4.png"
+},
+"16915": {
+"cid": "16915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0026_4_1.png"
+},
+"18315": {
+"cid": "18315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0029_4_3.png"
+},
+"13315": {
+"cid": "13315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_4_3.png"
+},
+"11815": {
+"cid": "11815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0007_4_0.png"
+},
+"11915": {
+"cid": "11915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0009_4_4.png"
+},
+"11615": {
+"cid": "11615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0006_4_1.png"
+},
+"17415": {
+"cid": "17415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0027_4_1.png"
+},
+"14615": {
+"cid": "14615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_4_2.png"
+},
+"14415": {
+"cid": "14415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0016_4_0.png"
+},
+"16615": {
+"cid": "16615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_4_0.png"
+},
+"17915": {
+"cid": "17915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_4_1.png"
+},
+"19215": {
+"cid": "19215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0032_4_2.png"
+},
+"16815": {
+"cid": "16815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0025_4_4.png"
+},
+"13515": {
+"cid": "13515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0013_4_3.png"
+},
+"16115": {
+"cid": "16115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0022_4_4.png"
+},
+"15715": {
+"cid": "15715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0022_4_1.png"
+},
+"14515": {
+"cid": "14515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_4_3.png"
+},
+"18615": {
+"cid": "18615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0031_4_1.png"
+},
+"18915": {
+"cid": "18915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0033_4_3.png"
+},
+"13815": {
+"cid": "13815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0014_4_2.png"
+},
+"14715": {
+"cid": "14715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0016_4_2.png"
+},
+"14314": {
+"cid": "14314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0012_4_0.png"
+},
+"14813": {
+"cid": "14813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_2_1.png"
+},
+"17015": {
+"cid": "17015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_4_2.png"
+},
+"18715": {
+"cid": "18715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0031_4_3.png"
+},
+"13313": {
+"cid": "13313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0011_2_3.png"
+},
+"14811": {
+"cid": "14811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0017_0_1.png"
+},
+"10415": {
+"cid": "10415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0001_4_2.png"
+},
+"19512": {
+"cid": "19512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0034_1_2.png"
+},
+"19511": {
+"cid": "19511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0034_0_2.png"
+},
+"19513": {
+"cid": "19513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0034_2_2.png"
+},
+"19515": {
+"cid": "19515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0034_4_2.png"
+},
+"19514": {
+"cid": "19514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0034_3_2.png"
+},
+"19412": {
+"cid": "19412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0034_1_0.png"
+},
+"19411": {
+"cid": "19411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0034_0_0.png"
+},
+"19413": {
+"cid": "19413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0034_2_0.png"
+},
+"19414": {
+"cid": "19414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0034_3_0.png"
+},
+"19415": {
+"cid": "19415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0034_4_0.png"
+},
+"19612": {
+"cid": "19612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0035_1_0.png"
+},
+"19611": {
+"cid": "19611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0035_0_0.png"
+},
+"19613": {
+"cid": "19613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0035_2_0.png"
+},
+"19614": {
+"cid": "19614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0035_3_0.png"
+},
+"19615": {
+"cid": "19615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0035_4_0.png"
+},
+"19712": {
+"cid": "19712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0035_1_3.png"
+},
+"19711": {
+"cid": "19711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0035_0_3.png"
+},
+"19713": {
+"cid": "19713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0035_2_3.png"
+},
+"19714": {
+"cid": "19714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0035_3_3.png"
+},
+"19715": {
+"cid": "19715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0035_4_3.png"
+},
+"19812": {
+"cid": "19812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_1_4.png"
+},
+"19811": {
+"cid": "19811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_0_4.png"
+},
+"19813": {
+"cid": "19813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_2_4.png"
+},
+"19814": {
+"cid": "19814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_3_4.png"
+},
+"19815": {
+"cid": "19815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_4_4.png"
+},
+"16714": {
+"cid": "16714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0023_4_4.png"
+},
+"19912": {
+"cid": "19912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_1_2.png"
+},
+"19911": {
+"cid": "19911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_0_2.png"
+},
+"19913": {
+"cid": "19913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_2_2.png"
+},
+"19914": {
+"cid": "19914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_3_2.png"
+},
+"19915": {
+"cid": "19915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_4_2.png"
+},
+"20112": {
+"cid": "20112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0037_1_1.png"
+},
+"20111": {
+"cid": "20111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0037_0_1.png"
+},
+"20113": {
+"cid": "20113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0037_2_1.png"
+},
+"20114": {
+"cid": "20114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0037_3_1.png"
+},
+"20115": {
+"cid": "20115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0037_4_1.png"
+},
+"20212": {
+"cid": "20212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0037_1_3.png"
+},
+"20211": {
+"cid": "20211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0037_0_3.png"
+},
+"20213": {
+"cid": "20213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0037_2_3.png"
+},
+"20214": {
+"cid": "20214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0037_3_3.png"
+},
+"20215": {
+"cid": "20215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0037_4_3.png"
+},
+"20012": {
+"cid": "20012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_1_0.png"
+},
+"20011": {
+"cid": "20011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_0_0.png"
+},
+"20013": {
+"cid": "20013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_2_0.png"
+},
+"20014": {
+"cid": "20014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_3_0.png"
+},
+"20015": {
+"cid": "20015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0036_4_0.png"
+},
+"20312": {
+"cid": "20312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0038_1_3.png"
+},
+"20311": {
+"cid": "20311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0038_0_3.png"
+},
+"20313": {
+"cid": "20313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0038_2_3.png"
+},
+"20314": {
+"cid": "20314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0038_3_3.png"
+},
+"20315": {
+"cid": "20315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0038_4_3.png"
+},
+"20415": {
+"cid": "20415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0038_4_1.png"
+},
+"20414": {
+"cid": "20414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0038_3_1.png"
+},
+"20413": {
+"cid": "20413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0038_2_1.png"
+},
+"20411": {
+"cid": "20411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0038_0_1.png"
+},
+"20412": {
+"cid": "20412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0038_1_1.png"
+},
+"20615": {
+"cid": "20615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_4_0.png"
+},
+"20614": {
+"cid": "20614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_3_0.png"
+},
+"20613": {
+"cid": "20613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_2_0.png"
+},
+"20611": {
+"cid": "20611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_0_0.png"
+},
+"20612": {
+"cid": "20612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_1_0.png"
+},
+"20515": {
+"cid": "20515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_4_2.png"
+},
+"20514": {
+"cid": "20514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_3_2.png"
+},
+"20513": {
+"cid": "20513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_2_2.png"
+},
+"20511": {
+"cid": "20511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_0_2.png"
+},
+"20512": {
+"cid": "20512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_1_2.png"
+},
+"20812": {
+"cid": "20812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_1_4.png"
+},
+"20811": {
+"cid": "20811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_0_4.png"
+},
+"20813": {
+"cid": "20813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_2_4.png"
+},
+"20814": {
+"cid": "20814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_3_4.png"
+},
+"20815": {
+"cid": "20815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0039_4_4.png"
+},
+"20712": {
+"cid": "20712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0040_1_1.png"
+},
+"20711": {
+"cid": "20711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0040_0_1.png"
+},
+"20713": {
+"cid": "20713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0040_2_1.png"
+},
+"20714": {
+"cid": "20714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0040_3_1.png"
+},
+"20715": {
+"cid": "20715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0040_4_1.png"
+},
+"20912": {
+"cid": "20912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_1_1.png"
+},
+"20911": {
+"cid": "20911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_0_1.png"
+},
+"20913": {
+"cid": "20913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_2_1.png"
+},
+"20914": {
+"cid": "20914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_3_1.png"
+},
+"20915": {
+"cid": "20915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_4_1.png"
+},
+"21015": {
+"cid": "21015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_4_2.png"
+},
+"21014": {
+"cid": "21014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_3_2.png"
+},
+"21013": {
+"cid": "21013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_2_2.png"
+},
+"21011": {
+"cid": "21011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_0_2.png"
+},
+"21012": {
+"cid": "21012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_1_2.png"
+},
+"21115": {
+"cid": "21115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0040_4_3.png"
+},
+"21114": {
+"cid": "21114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0040_3_3.png"
+},
+"21113": {
+"cid": "21113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0040_2_3.png"
+},
+"21111": {
+"cid": "21111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0040_0_3.png"
+},
+"21112": {
+"cid": "21112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0040_1_3.png"
+},
+"21212": {
+"cid": "21212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_1_4.png"
+},
+"21211": {
+"cid": "21211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_0_4.png"
+},
+"21213": {
+"cid": "21213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_2_4.png"
+},
+"21214": {
+"cid": "21214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_3_4.png"
+},
+"21215": {
+"cid": "21215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0041_4_4.png"
+},
+"21312": {
+"cid": "21312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_1_0.png"
+},
+"21311": {
+"cid": "21311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_0_0.png"
+},
+"21313": {
+"cid": "21313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_2_0.png"
+},
+"21314": {
+"cid": "21314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_3_0.png"
+},
+"21315": {
+"cid": "21315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_4_0.png"
+},
+"21411": {
+"cid": "21411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_0_2.png"
+},
+"21412": {
+"cid": "21412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_1_2.png"
+},
+"21413": {
+"cid": "21413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_2_2.png"
+},
+"21414": {
+"cid": "21414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_3_2.png"
+},
+"21415": {
+"cid": "21415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_4_2.png"
+},
+"21515": {
+"cid": "21515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_4_4.png"
+},
+"21512": {
+"cid": "21512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_1_4.png"
+},
+"21514": {
+"cid": "21514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_3_4.png"
+},
+"21511": {
+"cid": "21511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_0_4.png"
+},
+"21513": {
+"cid": "21513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0043_2_4.png"
+},
+"17111": {
+"cid": "17111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_0_4.png"
+},
+"17112": {
+"cid": "17112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_1_4.png"
+},
+"17113": {
+"cid": "17113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_2_4.png"
+},
+"17114": {
+"cid": "17114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_3_4.png"
+},
+"17115": {
+"cid": "17115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0019_4_4.png"
+},
+"21714": {
+"cid": "21714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0044_5_0.png"
+},
+"21811": {
+"cid": "21811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0044_0_4.png"
+},
+"21812": {
+"cid": "21812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0044_1_4.png"
+},
+"21813": {
+"cid": "21813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0044_2_4.png"
+},
+"21814": {
+"cid": "21814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0044_3_4.png"
+},
+"21815": {
+"cid": "21815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0044_4_4.png"
+},
+"21911": {
+"cid": "21911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0045_0_1.png"
+},
+"21912": {
+"cid": "21912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0045_1_1.png"
+},
+"21913": {
+"cid": "21913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0045_2_1.png"
+},
+"21914": {
+"cid": "21914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0045_3_1.png"
+},
+"21915": {
+"cid": "21915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0045_4_1.png"
+},
+"22011": {
+"cid": "22011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0045_0_3.png"
+},
+"22012": {
+"cid": "22012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0045_1_3.png"
+},
+"22013": {
+"cid": "22013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0045_2_3.png"
+},
+"22014": {
+"cid": "22014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0045_3_3.png"
+},
+"22015": {
+"cid": "22015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0045_4_3.png"
+},
+"22111": {
+"cid": "22111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0046_0_1.png"
+},
+"22112": {
+"cid": "22112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0046_1_1.png"
+},
+"22113": {
+"cid": "22113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0046_2_1.png"
+},
+"22114": {
+"cid": "22114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0046_3_1.png"
+},
+"22115": {
+"cid": "22115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0046_4_1.png"
+},
+"22211": {
+"cid": "22211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0046_0_2.png"
+},
+"22212": {
+"cid": "22212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0046_1_2.png"
+},
+"22213": {
+"cid": "22213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0046_2_2.png"
+},
+"22214": {
+"cid": "22214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0046_3_2.png"
+},
+"22215": {
+"cid": "22215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0046_4_2.png"
+},
+"22411": {
+"cid": "22411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0047_0_0.png"
+},
+"22412": {
+"cid": "22412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0047_1_0.png"
+},
+"22413": {
+"cid": "22413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0047_2_0.png"
+},
+"22414": {
+"cid": "22414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0047_3_0.png"
+},
+"22415": {
+"cid": "22415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0047_4_0.png"
+},
+"22611": {
+"cid": "22611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0047_0_2.png"
+},
+"22612": {
+"cid": "22612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0047_1_2.png"
+},
+"22613": {
+"cid": "22613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0047_2_2.png"
+},
+"22614": {
+"cid": "22614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0047_3_2.png"
+},
+"22615": {
+"cid": "22615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0047_4_2.png"
+},
+"22711": {
+"cid": "22711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0048_0_1.png"
+},
+"22712": {
+"cid": "22712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0048_1_1.png"
+},
+"22713": {
+"cid": "22713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0048_2_1.png"
+},
+"22714": {
+"cid": "22714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0048_3_1.png"
+},
+"22715": {
+"cid": "22715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0048_4_1.png"
+},
+"22911": {
+"cid": "22911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0049_0_4.png"
+},
+"22912": {
+"cid": "22912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0049_1_4.png"
+},
+"22913": {
+"cid": "22913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0049_2_4.png"
+},
+"22914": {
+"cid": "22914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0049_3_4.png"
+},
+"22915": {
+"cid": "22915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0049_4_4.png"
+},
+"23015": {
+"cid": "23015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0050_0_2.png"
+},
+"10131": {
+"cid": "10131",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_0_0.png"
+},
+"10132": {
+"cid": "10132",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_1_0.png"
+},
+"10133": {
+"cid": "10133",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_2_0.png"
+},
+"10134": {
+"cid": "10134",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_3_0.png"
+},
+"10135": {
+"cid": "10135",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_4_0.png"
+},
+"10331": {
+"cid": "10331",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_0_1.png"
+},
+"10332": {
+"cid": "10332",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_1_1.png"
+},
+"10333": {
+"cid": "10333",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_2_1.png"
+},
+"10334": {
+"cid": "10334",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_3_1.png"
+},
+"10335": {
+"cid": "10335",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_4_1.png"
+},
+"10731": {
+"cid": "10731",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_0_2.png"
+},
+"10732": {
+"cid": "10732",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_1_2.png"
+},
+"10733": {
+"cid": "10733",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_2_2.png"
+},
+"10734": {
+"cid": "10734",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_3_2.png"
+},
+"10735": {
+"cid": "10735",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_4_2.png"
+},
+"11031": {
+"cid": "11031",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_0_3.png"
+},
+"11032": {
+"cid": "11032",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_1_3.png"
+},
+"11033": {
+"cid": "11033",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_2_3.png"
+},
+"11034": {
+"cid": "11034",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_3_3.png"
+},
+"11035": {
+"cid": "11035",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0051_4_3.png"
+},
+"23111": {
+"cid": "23111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_0_4.png"
+},
+"23112": {
+"cid": "23112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_1_4.png"
+},
+"23113": {
+"cid": "23113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_2_4.png"
+},
+"23114": {
+"cid": "23114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_3_4.png"
+},
+"23115": {
+"cid": "23115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_4_4.png"
+},
+"23311": {
+"cid": "23311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_0_2.png"
+},
+"23312": {
+"cid": "23312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_1_2.png"
+},
+"23313": {
+"cid": "23313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_2_2.png"
+},
+"23314": {
+"cid": "23314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_3_2.png"
+},
+"23315": {
+"cid": "23315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_4_2.png"
+},
+"14031": {
+"cid": "14031",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0053_0_1.png"
+},
+"14032": {
+"cid": "14032",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0053_1_1.png"
+},
+"14033": {
+"cid": "14033",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0053_2_1.png"
+},
+"14034": {
+"cid": "14034",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0053_3_1.png"
+},
+"14035": {
+"cid": "14035",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0053_4_1.png"
+},
+"15031": {
+"cid": "15031",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0053_0_2.png"
+},
+"15032": {
+"cid": "15032",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0053_1_2.png"
+},
+"15033": {
+"cid": "15033",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0053_2_2.png"
+},
+"15034": {
+"cid": "15034",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0053_3_2.png"
+},
+"15035": {
+"cid": "15035",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0053_4_2.png"
+},
+"23511": {
+"cid": "23511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0054_0_0.png"
+},
+"23512": {
+"cid": "23512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0054_1_0.png"
+},
+"23513": {
+"cid": "23513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0054_2_0.png"
+},
+"23514": {
+"cid": "23514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0054_3_0.png"
+},
+"23515": {
+"cid": "23515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0054_4_0.png"
+},
+"23611": {
+"cid": "23611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0054_0_1.png"
+},
+"23612": {
+"cid": "23612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0054_1_1.png"
+},
+"23613": {
+"cid": "23613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0054_2_1.png"
+},
+"23614": {
+"cid": "23614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0054_3_1.png"
+},
+"23615": {
+"cid": "23615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0054_4_1.png"
+},
+"23211": {
+"cid": "23211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_0_4.png"
+},
+"23215": {
+"cid": "23215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_4_4.png"
+},
+"23411": {
+"cid": "23411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_0_2.png"
+},
+"23412": {
+"cid": "23412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_1_2.png"
+},
+"23413": {
+"cid": "23413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_2_2.png"
+},
+"23414": {
+"cid": "23414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_3_2.png"
+},
+"23415": {
+"cid": "23415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0052_4_2.png"
+},
+"11531": {
+"cid": "11531",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0055_0_0.png"
+},
+"11532": {
+"cid": "11532",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0055_0_1.png"
+},
+"11533": {
+"cid": "11533",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0055_0_2.png"
+},
+"11534": {
+"cid": "11534",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0055_0_3.png"
+},
+"11535": {
+"cid": "11535",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0055_0_4.png"
+},
+"23711": {
+"cid": "23711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0056_1_1.png"
+},
+"23712": {
+"cid": "23712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0056_1_2.png"
+},
+"23713": {
+"cid": "23713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0056_1_3.png"
+},
+"23714": {
+"cid": "23714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0056_1_4.png"
+},
+"23715": {
+"cid": "23715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0056_1_5.png"
+},
+"23911": {
+"cid": "23911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0057_1_1.png"
+},
+"23912": {
+"cid": "23912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0057_1_2.png"
+},
+"23913": {
+"cid": "23913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0057_1_3.png"
+},
+"23914": {
+"cid": "23914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0057_1_4.png"
+},
+"23915": {
+"cid": "23915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0057_1_5.png"
+},
+"24011": {
+"cid": "24011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0059_1_1.png"
+},
+"24012": {
+"cid": "24012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0059_1_2.png"
+},
+"24013": {
+"cid": "24013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0059_1_3.png"
+},
+"24014": {
+"cid": "24014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0059_1_4.png"
+},
+"24015": {
+"cid": "24015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0059_1_5.png"
+},
+"24112": {
+"cid": "24112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0060_1_2.png"
+},
+"24211": {
+"cid": "24211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0061_1_1.png"
+},
+"24212": {
+"cid": "24212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0061_1_2.png"
+},
+"24213": {
+"cid": "24213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0061_1_3.png"
+},
+"24214": {
+"cid": "24214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0061_1_4.png"
+},
+"24215": {
+"cid": "24215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0061_1_5.png"
+},
+"24311": {
+"cid": "24311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0063_1_1.png"
+},
+"24312": {
+"cid": "24312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0063_1_2.png"
+},
+"24313": {
+"cid": "24313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0063_1_3.png"
+},
+"24314": {
+"cid": "24314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0063_1_4.png"
+},
+"24315": {
+"cid": "24315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0063_1_5.png"
+},
+"24411": {
+"cid": "24411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0062_1_1.png"
+},
+"24412": {
+"cid": "24412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0062_1_2.png"
+},
+"24413": {
+"cid": "24413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0062_1_3.png"
+},
+"24414": {
+"cid": "24414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0062_1_4.png"
+},
+"24415": {
+"cid": "24415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0062_1_5.png"
+},
+"24511": {
+"cid": "24511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0066_1_1.png"
+},
+"24512": {
+"cid": "24512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0066_1_2.png"
+},
+"24513": {
+"cid": "24513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0066_1_3.png"
+},
+"24514": {
+"cid": "24514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0066_1_4.png"
+},
+"24515": {
+"cid": "24515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0066_1_5.png"
+},
+"24612": {
+"cid": "24612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0067_1_2.png"
+},
+"24711": {
+"cid": "24711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0068_1_1.png"
+},
+"24712": {
+"cid": "24712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0068_1_2.png"
+},
+"24713": {
+"cid": "24713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0068_1_3.png"
+},
+"24714": {
+"cid": "24714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0068_1_4.png"
+},
+"24715": {
+"cid": "24715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0068_1_5.png"
+},
+"24811": {
+"cid": "24811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0064_1_1.png"
+},
+"24812": {
+"cid": "24812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0064_1_2.png"
+},
+"24813": {
+"cid": "24813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0064_1_3.png"
+},
+"24814": {
+"cid": "24814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0064_1_4.png"
+},
+"24815": {
+"cid": "24815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0064_1_5.png"
+},
+"24911": {
+"cid": "24911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0065_1_1.png"
+},
+"24912": {
+"cid": "24912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0065_1_2.png"
+},
+"24913": {
+"cid": "24913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0065_1_3.png"
+},
+"24914": {
+"cid": "24914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0065_1_4.png"
+},
+"24915": {
+"cid": "24915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0065_1_5.png"
+},
+"13231": {
+"cid": "13231",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0070_3_0.png"
+},
+"13232": {
+"cid": "13232",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0070_3_1.png"
+},
+"13233": {
+"cid": "13233",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0070_3_2.png"
+},
+"13234": {
+"cid": "13234",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0070_3_3.png"
+},
+"13235": {
+"cid": "13235",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0070_3_4.png"
+},
+"16031": {
+"cid": "16031",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0071_3_0.png"
+},
+"16032": {
+"cid": "16032",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0071_3_1.png"
+},
+"16033": {
+"cid": "16033",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0071_3_2.png"
+},
+"16034": {
+"cid": "16034",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0071_3_3.png"
+},
+"16035": {
+"cid": "16035",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0071_3_4.png"
+},
+"25011": {
+"cid": "25011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0072_1_1.png"
+},
+"25012": {
+"cid": "25012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0072_1_2.png"
+},
+"25013": {
+"cid": "25013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0072_1_3.png"
+},
+"25014": {
+"cid": "25014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0072_1_4.png"
+},
+"25015": {
+"cid": "25015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0072_1_5.png"
+},
+"25111": {
+"cid": "25111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0073_1_1.png"
+},
+"25112": {
+"cid": "25112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0073_1_2.png"
+},
+"25113": {
+"cid": "25113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0073_1_3.png"
+},
+"25114": {
+"cid": "25114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0073_1_4.png"
+},
+"25115": {
+"cid": "25115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0073_1_5.png"
+},
+"12031": {
+"cid": "12031",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0074_3_1.png"
+},
+"12032": {
+"cid": "12032",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0074_3_2.png"
+},
+"12033": {
+"cid": "12033",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0074_3_3.png"
+},
+"12034": {
+"cid": "12034",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0074_3_4.png"
+},
+"12035": {
+"cid": "12035",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0074_3_5.png"
+},
+"25211": {
+"cid": "25211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0075_1_1.png"
+},
+"25212": {
+"cid": "25212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0075_1_2.png"
+},
+"25213": {
+"cid": "25213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0075_1_3.png"
+},
+"25214": {
+"cid": "25214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0075_1_4.png"
+},
+"25215": {
+"cid": "25215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0075_1_5.png"
+},
+"25311": {
+"cid": "25311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0076_1_1.png"
+},
+"25312": {
+"cid": "25312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0076_1_2.png"
+},
+"25313": {
+"cid": "25313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0076_1_3.png"
+},
+"25314": {
+"cid": "25314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0076_1_4.png"
+},
+"25315": {
+"cid": "25315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0076_1_5.png"
+},
+"25411": {
+"cid": "25411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0077_1_1.png"
+},
+"25412": {
+"cid": "25412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0077_1_2.png"
+},
+"25413": {
+"cid": "25413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0077_1_3.png"
+},
+"25414": {
+"cid": "25414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0077_1_4.png"
+},
+"25415": {
+"cid": "25415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0077_1_5.png"
+},
+"25511": {
+"cid": "25511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0077_1_1.png"
+},
+"25611": {
+"cid": "25611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0078_1_1.png"
+},
+"25612": {
+"cid": "25612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0078_1_2.png"
+},
+"25613": {
+"cid": "25613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0078_1_3.png"
+},
+"25614": {
+"cid": "25614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0078_1_4.png"
+},
+"25615": {
+"cid": "25615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0078_1_5.png"
+},
+"25711": {
+"cid": "25711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0080_1_1.png"
+},
+"25712": {
+"cid": "25712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0080_1_2.png"
+},
+"25713": {
+"cid": "25713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0080_1_3.png"
+},
+"25714": {
+"cid": "25714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0080_1_4.png"
+},
+"25715": {
+"cid": "25715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0080_1_5.png"
+},
+"25811": {
+"cid": "25811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0081_1_1.png"
+},
+"25812": {
+"cid": "25812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0081_1_2.png"
+},
+"25813": {
+"cid": "25813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0081_1_3.png"
+},
+"25814": {
+"cid": "25814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0081_1_4.png"
+},
+"25815": {
+"cid": "25815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0081_1_5.png"
+},
+"15231": {
+"cid": "15231",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0082_3_1.png"
+},
+"15232": {
+"cid": "15232",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0082_3_2.png"
+},
+"15233": {
+"cid": "15233",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0082_3_3.png"
+},
+"15234": {
+"cid": "15234",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0082_3_4.png"
+},
+"15235": {
+"cid": "15235",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0082_3_5.png"
+},
+"15931": {
+"cid": "15931",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0083_3_1.png"
+},
+"15932": {
+"cid": "15932",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0083_3_2.png"
+},
+"15933": {
+"cid": "15933",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0083_3_3.png"
+},
+"15934": {
+"cid": "15934",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0083_3_4.png"
+},
+"15935": {
+"cid": "15935",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0083_3_5.png"
+},
+"25911": {
+"cid": "25911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0086_1_1.png"
+},
+"25912": {
+"cid": "25912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0086_1_2.png"
+},
+"25913": {
+"cid": "25913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0086_1_3.png"
+},
+"25914": {
+"cid": "25914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0086_1_4.png"
+},
+"25915": {
+"cid": "25915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0086_1_5.png"
+},
+"26011": {
+"cid": "26011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0085_1_1.png"
+},
+"26012": {
+"cid": "26012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0085_1_2.png"
+},
+"26013": {
+"cid": "26013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0085_1_3.png"
+},
+"26014": {
+"cid": "26014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0085_1_4.png"
+},
+"26015": {
+"cid": "26015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0085_1_5.png"
+},
+"26111": {
+"cid": "26111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0087_1_1.png"
+},
+"26112": {
+"cid": "26112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0087_1_2.png"
+},
+"26113": {
+"cid": "26113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0087_1_3.png"
+},
+"26114": {
+"cid": "26114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0087_1_4.png"
+},
+"26115": {
+"cid": "26115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0087_1_5.png"
+},
+"26213": {
+"cid": "26213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0089_1_3.png"
+},
+"26311": {
+"cid": "26311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0093_1_1.png"
+},
+"26312": {
+"cid": "26312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0093_1_2.png"
+},
+"26313": {
+"cid": "26313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0093_1_3.png"
+},
+"26314": {
+"cid": "26314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0093_1_4.png"
+},
+"26315": {
+"cid": "26315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0093_1_5.png"
+},
+"26411": {
+"cid": "26411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0092_1_1.png"
+},
+"26412": {
+"cid": "26412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0092_1_2.png"
+},
+"26413": {
+"cid": "26413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0092_1_3.png"
+},
+"26414": {
+"cid": "26414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0092_1_4.png"
+},
+"26415": {
+"cid": "26415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0092_1_5.png"
+},
+"26511": {
+"cid": "26511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0090_1_1.png"
+},
+"26512": {
+"cid": "26512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0090_1_2.png"
+},
+"26513": {
+"cid": "26513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0090_1_3.png"
+},
+"26514": {
+"cid": "26514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0090_1_4.png"
+},
+"26515": {
+"cid": "26515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0090_1_5.png"
+},
+"26611": {
+"cid": "26611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0091_1_1.png"
+},
+"26612": {
+"cid": "26612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0091_1_2.png"
+},
+"26613": {
+"cid": "26613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0091_1_3.png"
+},
+"26614": {
+"cid": "26614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0091_1_4.png"
+},
+"26615": {
+"cid": "26615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0091_1_5.png"
+},
+"26713": {
+"cid": "26713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0096_1_3.png"
+},
+"26811": {
+"cid": "26811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0099_1_1.png"
+},
+"26812": {
+"cid": "26812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0099_1_2.png"
+},
+"26813": {
+"cid": "26813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0099_1_3.png"
+},
+"26814": {
+"cid": "26814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0099_1_4.png"
+},
+"26815": {
+"cid": "26815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0099_1_5.png"
+},
+"26911": {
+"cid": "26911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0097_1_1.png"
+},
+"26912": {
+"cid": "26912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0097_1_2.png"
+},
+"26913": {
+"cid": "26913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0097_1_3.png"
+},
+"26914": {
+"cid": "26914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0097_1_4.png"
+},
+"26915": {
+"cid": "26915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0097_1_5.png"
+},
+"27011": {
+"cid": "27011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0100_1_1.png"
+},
+"27012": {
+"cid": "27012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0100_1_2.png"
+},
+"27013": {
+"cid": "27013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0100_1_3.png"
+},
+"27014": {
+"cid": "27014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0100_1_4.png"
+},
+"27015": {
+"cid": "27015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0100_1_5.png"
+},
+"27111": {
+"cid": "27111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0098_1_1.png"
+},
+"27112": {
+"cid": "27112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0098_1_2.png"
+},
+"27113": {
+"cid": "27113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0098_1_3.png"
+},
+"27114": {
+"cid": "27114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0098_1_4.png"
+},
+"27115": {
+"cid": "27115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0098_1_5.png"
+},
+"27211": {
+"cid": "27211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0106_1_1.png"
+},
+"27212": {
+"cid": "27212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0106_1_2.png"
+},
+"27213": {
+"cid": "27213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0106_1_3.png"
+},
+"27214": {
+"cid": "27214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0106_1_4.png"
+},
+"27215": {
+"cid": "27215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0106_1_5.png"
+},
+"27314": {
+"cid": "27314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0111_1_4.png"
+},
+"27411": {
+"cid": "27411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0109_1_1.png"
+},
+"27412": {
+"cid": "27412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0109_1_2.png"
+},
+"27413": {
+"cid": "27413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0109_1_3.png"
+},
+"27414": {
+"cid": "27414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0109_1_4.png"
+},
+"27415": {
+"cid": "27415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0109_1_5.png"
+},
+"27511": {
+"cid": "27511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0110_1_1.png"
+},
+"27512": {
+"cid": "27512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0110_1_2.png"
+},
+"27513": {
+"cid": "27513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0110_1_3.png"
+},
+"27514": {
+"cid": "27514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0110_1_4.png"
+},
+"27515": {
+"cid": "27515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0110_1_5.png"
+},
+"27611": {
+"cid": "27611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0108_1_1.png"
+},
+"27612": {
+"cid": "27612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0108_1_2.png"
+},
+"27613": {
+"cid": "27613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0108_1_3.png"
+},
+"27614": {
+"cid": "27614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0108_1_4.png"
+},
+"27615": {
+"cid": "27615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0108_1_5.png"
+},
+"27711": {
+"cid": "27711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0107_1_1.png"
+},
+"27712": {
+"cid": "27712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0107_1_2.png"
+},
+"27713": {
+"cid": "27713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0107_1_3.png"
+},
+"27714": {
+"cid": "27714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0107_1_4.png"
+},
+"27715": {
+"cid": "27715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0107_1_5.png"
+},
+"27814": {
+"cid": "27814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0113_1_4.png"
+},
+"27911": {
+"cid": "27911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0114_1_1.png"
+},
+"27912": {
+"cid": "27912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0114_1_2.png"
+},
+"27913": {
+"cid": "27913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0114_1_3.png"
+},
+"27914": {
+"cid": "27914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0114_1_4.png"
+},
+"27915": {
+"cid": "27915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0114_1_5.png"
+},
+"28011": {
+"cid": "28011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0115_1_1.png"
+},
+"28012": {
+"cid": "28012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0115_1_2.png"
+},
+"28013": {
+"cid": "28013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0115_1_3.png"
+},
+"28014": {
+"cid": "28014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0115_1_4.png"
+},
+"28015": {
+"cid": "28015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0115_1_5.png"
+},
+"28111": {
+"cid": "28111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0116_1_1.png"
+},
+"28112": {
+"cid": "28112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0116_1_2.png"
+},
+"28113": {
+"cid": "28113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0116_1_3.png"
+},
+"28114": {
+"cid": "28114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0116_1_4.png"
+},
+"28115": {
+"cid": "28115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0116_1_5.png"
+},
+"28211": {
+"cid": "28211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0117_1_1.png"
+},
+"28212": {
+"cid": "28212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0117_1_2.png"
+},
+"28213": {
+"cid": "28213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0117_1_3.png"
+},
+"28214": {
+"cid": "28214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0117_1_4.png"
+},
+"28215": {
+"cid": "28215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0117_1_5.png"
+},
+"28311": {
+"cid": "28311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0118_1_1.png"
+},
+"28312": {
+"cid": "28312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0118_1_2.png"
+},
+"28313": {
+"cid": "28313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0118_1_3.png"
+},
+"28314": {
+"cid": "28314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0118_1_4.png"
+},
+"28315": {
+"cid": "28315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0118_1_5.png"
+},
+"28511": {
+"cid": "28511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0119_1_1.png"
+},
+"28512": {
+"cid": "28512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0119_1_2.png"
+},
+"28513": {
+"cid": "28513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0119_1_3.png"
+},
+"28514": {
+"cid": "28514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0119_1_4.png"
+},
+"28515": {
+"cid": "28515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0119_1_5.png"
+},
+"16531": {
+"cid": "16531",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0125_3_1.png"
+},
+"16532": {
+"cid": "16532",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0125_3_2.png"
+},
+"16533": {
+"cid": "16533",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0125_3_3.png"
+},
+"16534": {
+"cid": "16534",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0125_3_4.png"
+},
+"16535": {
+"cid": "16535",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0125_3_5.png"
+},
+"20831": {
+"cid": "20831",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0126_3_1.png"
+},
+"20832": {
+"cid": "20832",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0126_3_2.png"
+},
+"20833": {
+"cid": "20833",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0126_3_3.png"
+},
+"20834": {
+"cid": "20834",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0126_3_4.png"
+},
+"20835": {
+"cid": "20835",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0126_3_5.png"
+},
+"28611": {
+"cid": "28611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0127_1_1.png"
+},
+"28612": {
+"cid": "28612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0127_1_2.png"
+},
+"28613": {
+"cid": "28613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0127_1_3.png"
+},
+"28614": {
+"cid": "28614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0127_1_4.png"
+},
+"28615": {
+"cid": "28615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0127_1_5.png"
+},
+"28911": {
+"cid": "28911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0133_1_1.png"
+},
+"28912": {
+"cid": "28912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0133_1_2.png"
+},
+"28913": {
+"cid": "28913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0133_1_3.png"
+},
+"28914": {
+"cid": "28914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0133_1_4.png"
+},
+"28915": {
+"cid": "28915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0133_1_5.png"
+},
+"29011": {
+"cid": "29011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0132_1_1.png"
+},
+"29012": {
+"cid": "29012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0132_1_2.png"
+},
+"29013": {
+"cid": "29013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0132_1_3.png"
+},
+"29014": {
+"cid": "29014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0132_1_4.png"
+},
+"29015": {
+"cid": "29015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0132_1_5.png"
+},
+"29111": {
+"cid": "29111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0136_1_1.png"
+},
+"29112": {
+"cid": "29112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0136_1_2.png"
+},
+"29113": {
+"cid": "29113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0136_1_3.png"
+},
+"29114": {
+"cid": "29114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0136_1_4.png"
+},
+"29115": {
+"cid": "29115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0136_1_5.png"
+},
+"29211": {
+"cid": "29211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0141_1_1.png"
+},
+"29212": {
+"cid": "29212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0141_1_2.png"
+},
+"29213": {
+"cid": "29213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0141_1_3.png"
+},
+"29214": {
+"cid": "29214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0141_1_4.png"
+},
+"29215": {
+"cid": "29215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0141_1_5.png"
+},
+"29311": {
+"cid": "29311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0142_1_1.png"
+},
+"29312": {
+"cid": "29312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0142_1_2.png"
+},
+"29313": {
+"cid": "29313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0142_1_3.png"
+},
+"29314": {
+"cid": "29314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0142_1_4.png"
+},
+"29315": {
+"cid": "29315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0142_1_5.png"
+},
+"29411": {
+"cid": "29411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0143_1_1.png"
+},
+"29412": {
+"cid": "29412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0143_1_2.png"
+},
+"29413": {
+"cid": "29413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0143_1_3.png"
+},
+"29414": {
+"cid": "29414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0143_1_4.png"
+},
+"29415": {
+"cid": "29415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0143_1_5.png"
+},
+"29511": {
+"cid": "29511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0144_1_1.png"
+},
+"29512": {
+"cid": "29512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0144_1_2.png"
+},
+"29513": {
+"cid": "29513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0144_1_3.png"
+},
+"29514": {
+"cid": "29514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0144_1_4.png"
+},
+"29515": {
+"cid": "29515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0144_1_5.png"
+},
+"30011": {
+"cid": "30011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0146_1_1.png"
+},
+"30012": {
+"cid": "30012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0146_1_2.png"
+},
+"30013": {
+"cid": "30013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0146_1_3.png"
+},
+"30014": {
+"cid": "30014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0146_1_4.png"
+},
+"30015": {
+"cid": "30015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0146_1_5.png"
+},
+"30111": {
+"cid": "30111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0145_1_1.png"
+},
+"30112": {
+"cid": "30112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0145_1_2.png"
+},
+"30113": {
+"cid": "30113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0145_1_3.png"
+},
+"30114": {
+"cid": "30114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0145_1_4.png"
+},
+"30115": {
+"cid": "30115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0145_1_5.png"
+},
+"29611": {
+"cid": "29611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0150_1_1.png"
+},
+"29612": {
+"cid": "29612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0150_1_2.png"
+},
+"29613": {
+"cid": "29613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0150_1_3.png"
+},
+"29614": {
+"cid": "29614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0150_1_4.png"
+},
+"29615": {
+"cid": "29615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0150_1_5.png"
+},
+"29711": {
+"cid": "29711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0151_1_1.png"
+},
+"29712": {
+"cid": "29712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0151_1_2.png"
+},
+"29713": {
+"cid": "29713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0151_1_3.png"
+},
+"29714": {
+"cid": "29714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0151_1_4.png"
+},
+"29715": {
+"cid": "29715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0151_1_5.png"
+},
+"29811": {
+"cid": "29811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0152_1_1.png"
+},
+"29812": {
+"cid": "29812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0152_1_2.png"
+},
+"29813": {
+"cid": "29813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0152_1_3.png"
+},
+"29814": {
+"cid": "29814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0152_1_4.png"
+},
+"29815": {
+"cid": "29815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0152_1_5.png"
+},
+"29911": {
+"cid": "29911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0153_1_1.png"
+},
+"29912": {
+"cid": "29912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0153_1_2.png"
+},
+"29913": {
+"cid": "29913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0153_1_3.png"
+},
+"29914": {
+"cid": "29914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0153_1_4.png"
+},
+"29915": {
+"cid": "29915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0153_1_5.png"
+},
+"30215": {
+"cid": "30215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0154_1_5.png"
+},
+"30311": {
+"cid": "30311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0158_1_1.png"
+},
+"30312": {
+"cid": "30312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0158_1_2.png"
+},
+"30313": {
+"cid": "30313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0158_1_3.png"
+},
+"30314": {
+"cid": "30314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0158_1_4.png"
+},
+"30315": {
+"cid": "30315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0158_1_5.png"
+},
+"30411": {
+"cid": "30411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0155_1_1.png"
+},
+"30412": {
+"cid": "30412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0155_1_2.png"
+},
+"30413": {
+"cid": "30413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0155_1_3.png"
+},
+"30414": {
+"cid": "30414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0155_1_4.png"
+},
+"30415": {
+"cid": "30415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0155_1_5.png"
+},
+"30511": {
+"cid": "30511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0157_1_1.png"
+},
+"30512": {
+"cid": "30512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0157_1_2.png"
+},
+"30513": {
+"cid": "30513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0157_1_3.png"
+},
+"30514": {
+"cid": "30514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0157_1_4.png"
+},
+"30515": {
+"cid": "30515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0157_1_5.png"
+},
+"30611": {
+"cid": "30611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0156_1_1.png"
+},
+"30612": {
+"cid": "30612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0156_1_2.png"
+},
+"30613": {
+"cid": "30613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0156_1_3.png"
+},
+"30614": {
+"cid": "30614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0156_1_4.png"
+},
+"30615": {
+"cid": "30615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0156_1_5.png"
+},
+"12131": {
+"cid": "12131",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0160_3_1.png"
+},
+"12132": {
+"cid": "12132",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0160_3_2.png"
+},
+"12133": {
+"cid": "12133",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0160_3_3.png"
+},
+"12134": {
+"cid": "12134",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0160_3_4.png"
+},
+"12135": {
+"cid": "12135",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0160_3_5.png"
+},
+"30711": {
+"cid": "30711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0161_1_1.png"
+},
+"30712": {
+"cid": "30712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0161_1_2.png"
+},
+"30713": {
+"cid": "30713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0161_1_3.png"
+},
+"30714": {
+"cid": "30714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0161_1_4.png"
+},
+"30715": {
+"cid": "30715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0161_1_5.png"
+},
+"30815": {
+"cid": "30815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0162_1_5.png"
+},
+"30911": {
+"cid": "30911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0166_1_1.png"
+},
+"30912": {
+"cid": "30912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0166_1_2.png"
+},
+"30913": {
+"cid": "30913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0166_1_3.png"
+},
+"30914": {
+"cid": "30914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0166_1_4.png"
+},
+"30915": {
+"cid": "30915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0166_1_5.png"
+},
+"31011": {
+"cid": "31011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0163_1_1.png"
+},
+"31012": {
+"cid": "31012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0163_1_2.png"
+},
+"31013": {
+"cid": "31013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0163_1_3.png"
+},
+"31014": {
+"cid": "31014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0163_1_4.png"
+},
+"31015": {
+"cid": "31015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0163_1_5.png"
+},
+"31111": {
+"cid": "31111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0165_1_1.png"
+},
+"31112": {
+"cid": "31112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0165_1_2.png"
+},
+"31113": {
+"cid": "31113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0165_1_3.png"
+},
+"31114": {
+"cid": "31114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0165_1_4.png"
+},
+"31115": {
+"cid": "31115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0165_1_5.png"
+},
+"31211": {
+"cid": "31211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0164_1_1.png"
+},
+"31212": {
+"cid": "31212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0164_1_2.png"
+},
+"31213": {
+"cid": "31213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0164_1_3.png"
+},
+"31214": {
+"cid": "31214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0164_1_4.png"
+},
+"31215": {
+"cid": "31215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0164_1_5.png"
+},
+"31311": {
+"cid": "31311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0175_1_1.png"
+},
+"31312": {
+"cid": "31312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0175_1_2.png"
+},
+"31313": {
+"cid": "31313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0175_1_3.png"
+},
+"31314": {
+"cid": "31314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0175_1_4.png"
+},
+"31315": {
+"cid": "31315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0175_1_5.png"
+},
+"31411": {
+"cid": "31411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0176_1_1.png"
+},
+"31412": {
+"cid": "31412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0176_1_2.png"
+},
+"31413": {
+"cid": "31413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0176_1_3.png"
+},
+"31414": {
+"cid": "31414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0176_1_4.png"
+},
+"31415": {
+"cid": "31415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0176_1_5.png"
+},
+"31713": {
+"cid": "31713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0171_1_3.png"
+},
+"31811": {
+"cid": "31811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0167_1_1.png"
+},
+"31812": {
+"cid": "31812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0167_1_2.png"
+},
+"31813": {
+"cid": "31813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0167_1_3.png"
+},
+"31814": {
+"cid": "31814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0167_1_4.png"
+},
+"31815": {
+"cid": "31815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0167_1_5.png"
+},
+"31911": {
+"cid": "31911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0168_1_1.png"
+},
+"31912": {
+"cid": "31912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0168_1_2.png"
+},
+"31913": {
+"cid": "31913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0168_1_3.png"
+},
+"31914": {
+"cid": "31914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0168_1_4.png"
+},
+"31915": {
+"cid": "31915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0168_1_5.png"
+},
+"32111": {
+"cid": "32111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0170_1_1.png"
+},
+"32112": {
+"cid": "32112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0170_1_2.png"
+},
+"32113": {
+"cid": "32113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0170_1_3.png"
+},
+"32114": {
+"cid": "32114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0170_1_4.png"
+},
+"32115": {
+"cid": "32115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0170_1_5.png"
+},
+"32211": {
+"cid": "32211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0169_1_1.png"
+},
+"32212": {
+"cid": "32212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0169_1_2.png"
+},
+"32213": {
+"cid": "32213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0169_1_3.png"
+},
+"32214": {
+"cid": "32214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0169_1_4.png"
+},
+"32215": {
+"cid": "32215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0169_1_5.png"
+},
+"32413": {
+"cid": "32413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0183_1_3.png"
+},
+"32511": {
+"cid": "32511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0179_1_1.png"
+},
+"32512": {
+"cid": "32512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0179_1_2.png"
+},
+"32513": {
+"cid": "32513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0179_1_3.png"
+},
+"32514": {
+"cid": "32514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0179_1_4.png"
+},
+"32515": {
+"cid": "32515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0179_1_5.png"
+},
+"32611": {
+"cid": "32611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0180_1_1.png"
+},
+"32612": {
+"cid": "32612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0180_1_2.png"
+},
+"32613": {
+"cid": "32613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0180_1_3.png"
+},
+"32614": {
+"cid": "32614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0180_1_4.png"
+},
+"32615": {
+"cid": "32615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0180_1_5.png"
+},
+"32811": {
+"cid": "32811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0182_1_1.png"
+},
+"32812": {
+"cid": "32812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0182_1_2.png"
+},
+"32813": {
+"cid": "32813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0182_1_3.png"
+},
+"32814": {
+"cid": "32814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0182_1_4.png"
+},
+"32815": {
+"cid": "32815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0182_1_5.png"
+},
+"32911": {
+"cid": "32911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0181_1_1.png"
+},
+"32912": {
+"cid": "32912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0181_1_2.png"
+},
+"32913": {
+"cid": "32913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0181_1_3.png"
+},
+"32914": {
+"cid": "32914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0181_1_4.png"
+},
+"32915": {
+"cid": "32915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0181_1_5.png"
+},
+"32311": {
+"cid": "32311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0177_1_1.png"
+},
+"32312": {
+"cid": "32312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0177_1_2.png"
+},
+"32313": {
+"cid": "32313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0177_1_3.png"
+},
+"32314": {
+"cid": "32314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0177_1_4.png"
+},
+"32315": {
+"cid": "32315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0177_1_5.png"
+},
+"33012": {
+"cid": "33012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0188_1_2.png"
+},
+"33111": {
+"cid": "33111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0187_1_1.png"
+},
+"33112": {
+"cid": "33112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0187_1_2.png"
+},
+"33113": {
+"cid": "33113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0187_1_3.png"
+},
+"33114": {
+"cid": "33114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0187_1_4.png"
+},
+"33115": {
+"cid": "33115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0187_1_5.png"
+},
+"33211": {
+"cid": "33211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0185_1_1.png"
+},
+"33212": {
+"cid": "33212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0185_1_2.png"
+},
+"33213": {
+"cid": "33213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0185_1_3.png"
+},
+"33214": {
+"cid": "33214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0185_1_4.png"
+},
+"33215": {
+"cid": "33215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0185_1_5.png"
+},
+"33311": {
+"cid": "33311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0186_1_1.png"
+},
+"33312": {
+"cid": "33312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0186_1_2.png"
+},
+"33313": {
+"cid": "33313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0186_1_3.png"
+},
+"33314": {
+"cid": "33314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0186_1_4.png"
+},
+"33315": {
+"cid": "33315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0186_1_5.png"
+},
+"33411": {
+"cid": "33411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0184_1_1.png"
+},
+"33412": {
+"cid": "33412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0184_1_2.png"
+},
+"33413": {
+"cid": "33413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0184_1_3.png"
+},
+"33414": {
+"cid": "33414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0184_1_4.png"
+},
+"33415": {
+"cid": "33415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0184_1_5.png"
+},
+"34011": {
+"cid": "34011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0192_1_1.png"
+},
+"34012": {
+"cid": "34012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0192_1_2.png"
+},
+"34013": {
+"cid": "34013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0192_1_3.png"
+},
+"34014": {
+"cid": "34014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0192_1_4.png"
+},
+"34015": {
+"cid": "34015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0192_1_5.png"
+},
+"34111": {
+"cid": "34111",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0193_1_1.png"
+},
+"34112": {
+"cid": "34112",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0193_1_2.png"
+},
+"34113": {
+"cid": "34113",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0193_1_3.png"
+},
+"34114": {
+"cid": "34114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0193_1_4.png"
+},
+"34115": {
+"cid": "34115",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0193_1_5.png"
+},
+"33512": {
+"cid": "33512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0201_1_2.png"
+},
+"33611": {
+"cid": "33611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0200_1_1.png"
+},
+"33612": {
+"cid": "33612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0200_1_2.png"
+},
+"33613": {
+"cid": "33613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0200_1_3.png"
+},
+"33614": {
+"cid": "33614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0200_1_4.png"
+},
+"33615": {
+"cid": "33615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0200_1_5.png"
+},
+"33711": {
+"cid": "33711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0198_1_1.png"
+},
+"33712": {
+"cid": "33712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0198_1_2.png"
+},
+"33713": {
+"cid": "33713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0198_1_3.png"
+},
+"33714": {
+"cid": "33714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0198_1_4.png"
+},
+"33715": {
+"cid": "33715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0198_1_5.png"
+},
+"33811": {
+"cid": "33811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0199_1_1.png"
+},
+"33812": {
+"cid": "33812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0199_1_2.png"
+},
+"33813": {
+"cid": "33813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0199_1_3.png"
+},
+"33814": {
+"cid": "33814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0199_1_4.png"
+},
+"33815": {
+"cid": "33815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0199_1_5.png"
+},
+"33911": {
+"cid": "33911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0197_1_1.png"
+},
+"33912": {
+"cid": "33912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0197_1_2.png"
+},
+"33913": {
+"cid": "33913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0197_1_3.png"
+},
+"33914": {
+"cid": "33914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0197_1_4.png"
+},
+"33915": {
+"cid": "33915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0197_1_5.png"
+},
+"34211": {
+"cid": "34211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0202_1_1.png"
+},
+"34212": {
+"cid": "34212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0202_1_2.png"
+},
+"34213": {
+"cid": "34213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0202_1_3.png"
+},
+"34214": {
+"cid": "34214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0202_1_4.png"
+},
+"34215": {
+"cid": "34215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0202_1_5.png"
+},
+"34311": {
+"cid": "34311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0203_1_1.png"
+},
+"34411": {
+"cid": "34411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0204_1_1.png"
+},
+"34412": {
+"cid": "34412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0204_1_2.png"
+},
+"34413": {
+"cid": "34413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0204_1_3.png"
+},
+"34414": {
+"cid": "34414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0204_1_4.png"
+},
+"34415": {
+"cid": "34415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0204_1_5.png"
+},
+"34514": {
+"cid": "34514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0204_1_4.png"
+},
+"34611": {
+"cid": "34611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0206_1_1.png"
+},
+"34612": {
+"cid": "34612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0206_1_2.png"
+},
+"34613": {
+"cid": "34613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0206_1_3.png"
+},
+"34614": {
+"cid": "34614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0206_1_4.png"
+},
+"34615": {
+"cid": "34615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0206_1_5.png"
+},
+"34711": {
+"cid": "34711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0205_1_1.png"
+},
+"34712": {
+"cid": "34712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0205_1_2.png"
+},
+"34713": {
+"cid": "34713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0205_1_3.png"
+},
+"34714": {
+"cid": "34714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0205_1_4.png"
+},
+"34715": {
+"cid": "34715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0205_1_5.png"
+},
+"34811": {
+"cid": "34811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0207_1_1.png"
+},
+"34812": {
+"cid": "34812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0207_1_2.png"
+},
+"34813": {
+"cid": "34813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0207_1_3.png"
+},
+"34814": {
+"cid": "34814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0207_1_4.png"
+},
+"34815": {
+"cid": "34815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0207_1_5.png"
+},
+"10631": {
+"cid": "10631",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0211_3_1.png"
+},
+"10632": {
+"cid": "10632",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0211_3_2.png"
+},
+"10633": {
+"cid": "10633",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0211_3_3.png"
+},
+"10634": {
+"cid": "10634",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0211_3_4.png"
+},
+"10635": {
+"cid": "10635",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0211_3_5.png"
+},
+"11731": {
+"cid": "11731",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0212_3_1.png"
+},
+"11732": {
+"cid": "11732",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0212_3_2.png"
+},
+"11733": {
+"cid": "11733",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0212_3_3.png"
+},
+"11734": {
+"cid": "11734",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0212_3_4.png"
+},
+"11735": {
+"cid": "11735",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0212_3_5.png"
+},
+"35511": {
+"cid": "35511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0214_1_1.png"
+},
+"35512": {
+"cid": "35512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0214_1_2.png"
+},
+"35513": {
+"cid": "35513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0214_1_3.png"
+},
+"35514": {
+"cid": "35514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0214_1_4.png"
+},
+"35515": {
+"cid": "35515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0214_1_5.png"
+},
+"34911": {
+"cid": "34911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0219_1_1.png"
+},
+"35011": {
+"cid": "35011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0215_1_1.png"
+},
+"35012": {
+"cid": "35012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0215_1_2.png"
+},
+"35013": {
+"cid": "35013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0215_1_3.png"
+},
+"35014": {
+"cid": "35014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0215_1_4.png"
+},
+"35015": {
+"cid": "35015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0215_1_5.png"
+},
+"35114": {
+"cid": "35114",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0215_1_4.png"
+},
+"35211": {
+"cid": "35211",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0216_1_1.png"
+},
+"35212": {
+"cid": "35212",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0216_1_2.png"
+},
+"35213": {
+"cid": "35213",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0216_1_3.png"
+},
+"35214": {
+"cid": "35214",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0216_1_4.png"
+},
+"35215": {
+"cid": "35215",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0216_1_5.png"
+},
+"35311": {
+"cid": "35311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0218_1_1.png"
+},
+"35312": {
+"cid": "35312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0218_1_2.png"
+},
+"35313": {
+"cid": "35313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0218_1_3.png"
+},
+"35314": {
+"cid": "35314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0218_1_4.png"
+},
+"35315": {
+"cid": "35315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0218_1_5.png"
+},
+"35411": {
+"cid": "35411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0217_1_1.png"
+},
+"35412": {
+"cid": "35412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0217_1_2.png"
+},
+"35413": {
+"cid": "35413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0217_1_3.png"
+},
+"35414": {
+"cid": "35414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0217_1_4.png"
+},
+"35415": {
+"cid": "35415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0217_1_5.png"
+},
+"35611": {
+"cid": "35611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0224_1_1.png"
+},
+"35711": {
+"cid": "35711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0220_1_1.png"
+},
+"35712": {
+"cid": "35712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0220_1_2.png"
+},
+"35713": {
+"cid": "35713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0220_1_3.png"
+},
+"35714": {
+"cid": "35714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0220_1_4.png"
+},
+"35715": {
+"cid": "35715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0220_1_5.png"
+},
+"35811": {
+"cid": "35811",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0222_1_1.png"
+},
+"35812": {
+"cid": "35812",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0222_1_2.png"
+},
+"35813": {
+"cid": "35813",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0222_1_3.png"
+},
+"35814": {
+"cid": "35814",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0222_1_4.png"
+},
+"35815": {
+"cid": "35815",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0222_1_5.png"
+},
+"35911": {
+"cid": "35911",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0221_1_1.png"
+},
+"35912": {
+"cid": "35912",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0221_1_2.png"
+},
+"35913": {
+"cid": "35913",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0221_1_3.png"
+},
+"35914": {
+"cid": "35914",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0221_1_4.png"
+},
+"35915": {
+"cid": "35915",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0221_1_5.png"
+},
+"36011": {
+"cid": "36011",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0223_1_1.png"
+},
+"36012": {
+"cid": "36012",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0223_1_2.png"
+},
+"36013": {
+"cid": "36013",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0223_1_3.png"
+},
+"36014": {
+"cid": "36014",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0223_1_4.png"
+},
+"36015": {
+"cid": "36015",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0223_1_5.png"
+},
+"36711": {
+"cid": "36711",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0228_1_1.png"
+},
+"36712": {
+"cid": "36712",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0228_1_2.png"
+},
+"36713": {
+"cid": "36713",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0228_1_3.png"
+},
+"36714": {
+"cid": "36714",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0228_1_4.png"
+},
+"36715": {
+"cid": "36715",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0228_1_5.png"
+},
+"36311": {
+"cid": "36311",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0229_1_1.png"
+},
+"36312": {
+"cid": "36312",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0229_1_2.png"
+},
+"36313": {
+"cid": "36313",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0229_1_3.png"
+},
+"36314": {
+"cid": "36314",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0229_1_4.png"
+},
+"36315": {
+"cid": "36315",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0229_1_5.png"
+},
+"36411": {
+"cid": "36411",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0231_1_1.png"
+},
+"36412": {
+"cid": "36412",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0231_1_2.png"
+},
+"36413": {
+"cid": "36413",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0231_1_3.png"
+},
+"36414": {
+"cid": "36414",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0231_1_4.png"
+},
+"36415": {
+"cid": "36415",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0231_1_5.png"
+},
+"36511": {
+"cid": "36511",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0230_1_1.png"
+},
+"36512": {
+"cid": "36512",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0230_1_2.png"
+},
+"36513": {
+"cid": "36513",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0230_1_3.png"
+},
+"36514": {
+"cid": "36514",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0230_1_4.png"
+},
+"36515": {
+"cid": "36515",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0230_1_5.png"
+},
+"36611": {
+"cid": "36611",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0232_1_1.png"
+},
+"36612": {
+"cid": "36612",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0232_1_2.png"
+},
+"36613": {
+"cid": "36613",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0232_1_3.png"
+},
+"36614": {
+"cid": "36614",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0232_1_4.png"
+},
+"36615": {
+"cid": "36615",
+"source": "swarfarm",
+"path": "data-reference/monster-icons-swarfarm/unit_icon_0232_1_5.png"
+},
+"11615@skin1": {
+"cid": "11615",
+"source": "skin",
+"path": "data-reference/portrait-skins/11615@skin1.png"
+},
+"13515@skin1": {
+"cid": "13515",
+"source": "skin",
+"path": "data-reference/portrait-skins/13515@skin1.png"
+},
+"13812@skin1": {
+"cid": "13812",
+"source": "skin",
+"path": "data-reference/portrait-skins/13812@skin1.png"
+},
+"14411@skin1": {
+"cid": "14411",
+"source": "skin",
+"path": "data-reference/portrait-skins/14411@skin1.png"
+},
+"14413@skin1": {
+"cid": "14413",
+"source": "skin",
+"path": "data-reference/portrait-skins/14413@skin1.png"
+},
+"14414@skin1": {
+"cid": "14414",
+"source": "skin",
+"path": "data-reference/portrait-skins/14414@skin1.png"
+},
+"14512@skin1": {
+"cid": "14512",
+"source": "skin",
+"path": "data-reference/portrait-skins/14512@skin1.png"
+},
+"14514@skin1": {
+"cid": "14514",
+"source": "skin",
+"path": "data-reference/portrait-skins/14514@skin1.png"
+},
+"14615@skin1": {
+"cid": "14615",
+"source": "skin",
+"path": "data-reference/portrait-skins/14615@skin1.png"
+},
+"14712@skin1": {
+"cid": "14712",
+"source": "skin",
+"path": "data-reference/portrait-skins/14712@skin1.png"
+},
+"14714@skin1": {
+"cid": "14714",
+"source": "skin",
+"path": "data-reference/portrait-skins/14714@skin1.png"
+},
+"15712@skin1": {
+"cid": "15712",
+"source": "skin",
+"path": "data-reference/portrait-skins/15712@skin1.png"
+},
+"15713@skin1": {
+"cid": "15713",
+"source": "skin",
+"path": "data-reference/portrait-skins/15713@skin1.png"
+},
+"15714@skin1": {
+"cid": "15714",
+"source": "skin",
+"path": "data-reference/portrait-skins/15714@skin1.png"
+},
+"15715@skin1": {
+"cid": "15715",
+"source": "skin",
+"path": "data-reference/portrait-skins/15715@skin1.png"
+},
+"16111@skin1": {
+"cid": "16111",
+"source": "skin",
+"path": "data-reference/portrait-skins/16111@skin1.png"
+},
+"16113@skin1": {
+"cid": "16113",
+"source": "skin",
+"path": "data-reference/portrait-skins/16113@skin1.png"
+},
+"16114@skin1": {
+"cid": "16114",
+"source": "skin",
+"path": "data-reference/portrait-skins/16114@skin1.png"
+},
+"16811@skin1": {
+"cid": "16811",
+"source": "skin",
+"path": "data-reference/portrait-skins/16811@skin1.png"
+},
+"16812@skin1": {
+"cid": "16812",
+"source": "skin",
+"path": "data-reference/portrait-skins/16812@skin1.png"
+},
+"16813@skin1": {
+"cid": "16813",
+"source": "skin",
+"path": "data-reference/portrait-skins/16813@skin1.png"
+},
+"16815@skin1": {
+"cid": "16815",
+"source": "skin",
+"path": "data-reference/portrait-skins/16815@skin1.png"
+},
+"17012@skin1": {
+"cid": "17012",
+"source": "skin",
+"path": "data-reference/portrait-skins/17012@skin1.png"
+},
+"17014@skin1": {
+"cid": "17014",
+"source": "skin",
+"path": "data-reference/portrait-skins/17014@skin1.png"
+},
+"17411@skin1": {
+"cid": "17411",
+"source": "skin",
+"path": "data-reference/portrait-skins/17411@skin1.png"
+},
+"17913@skin1": {
+"cid": "17913",
+"source": "skin",
+"path": "data-reference/portrait-skins/17913@skin1.png"
+},
+"17915@skin1": {
+"cid": "17915",
+"source": "skin",
+"path": "data-reference/portrait-skins/17915@skin1.png"
+},
+"18314@skin1": {
+"cid": "18314",
+"source": "skin",
+"path": "data-reference/portrait-skins/18314@skin1.png"
+},
+"18315@skin1": {
+"cid": "18315",
+"source": "skin",
+"path": "data-reference/portrait-skins/18315@skin1.png"
+},
+"18611@skin1": {
+"cid": "18611",
+"source": "skin",
+"path": "data-reference/portrait-skins/18611@skin1.png"
+},
+"18612@skin1": {
+"cid": "18612",
+"source": "skin",
+"path": "data-reference/portrait-skins/18612@skin1.png"
+},
+"18614@skin1": {
+"cid": "18614",
+"source": "skin",
+"path": "data-reference/portrait-skins/18614@skin1.png"
+},
+"18615@skin1": {
+"cid": "18615",
+"source": "skin",
+"path": "data-reference/portrait-skins/18615@skin1.png"
+},
+"18913@skin1": {
+"cid": "18913",
+"source": "skin",
+"path": "data-reference/portrait-skins/18913@skin1.png"
+},
+"18914@skin1": {
+"cid": "18914",
+"source": "skin",
+"path": "data-reference/portrait-skins/18914@skin1.png"
+},
+"19212@skin1": {
+"cid": "19212",
+"source": "skin",
+"path": "data-reference/portrait-skins/19212@skin1.png"
+},
+"19214@skin1": {
+"cid": "19214",
+"source": "skin",
+"path": "data-reference/portrait-skins/19214@skin1.png"
+},
+"19215@skin1": {
+"cid": "19215",
+"source": "skin",
+"path": "data-reference/portrait-skins/19215@skin1.png"
+},
+"19712@skin1": {
+"cid": "19712",
+"source": "skin",
+"path": "data-reference/portrait-skins/19712@skin1.png"
+},
+"19713@skin1": {
+"cid": "19713",
+"source": "skin",
+"path": "data-reference/portrait-skins/19713@skin1.png"
+},
+"19714@skin1": {
+"cid": "19714",
+"source": "skin",
+"path": "data-reference/portrait-skins/19714@skin1.png"
+},
+"20415@skin1": {
+"cid": "20415",
+"source": "skin",
+"path": "data-reference/portrait-skins/20415@skin1.png"
+},
+"20512@skin1": {
+"cid": "20512",
+"source": "skin",
+"path": "data-reference/portrait-skins/20512@skin1.png"
+},
+"20513@skin1": {
+"cid": "20513",
+"source": "skin",
+"path": "data-reference/portrait-skins/20513@skin1.png"
+},
+"20514@skin1": {
+"cid": "20514",
+"source": "skin",
+"path": "data-reference/portrait-skins/20514@skin1.png"
+},
+"20515@skin1": {
+"cid": "20515",
+"source": "skin",
+"path": "data-reference/portrait-skins/20515@skin1.png"
+},
+"20614@skin1": {
+"cid": "20614",
+"source": "skin",
+"path": "data-reference/portrait-skins/20614@skin1.png"
+},
+"20714@skin1": {
+"cid": "20714",
+"source": "skin",
+"path": "data-reference/portrait-skins/20714@skin1.png"
+},
+"21012@skin1": {
+"cid": "21012",
+"source": "skin",
+"path": "data-reference/portrait-skins/21012@skin1.png"
+},
+"21111@skin1": {
+"cid": "21111",
+"source": "skin",
+"path": "data-reference/portrait-skins/21111@skin1.png"
+},
+"21112@skin1": {
+"cid": "21112",
+"source": "skin",
+"path": "data-reference/portrait-skins/21112@skin1.png"
+},
+"21113@skin1": {
+"cid": "21113",
+"source": "skin",
+"path": "data-reference/portrait-skins/21113@skin1.png"
+},
+"21114@skin1": {
+"cid": "21114",
+"source": "skin",
+"path": "data-reference/portrait-skins/21114@skin1.png"
+},
+"21115@skin1": {
+"cid": "21115",
+"source": "skin",
+"path": "data-reference/portrait-skins/21115@skin1.png"
+},
+"21211@skin1": {
+"cid": "21211",
+"source": "skin",
+"path": "data-reference/portrait-skins/21211@skin1.png"
+},
+"21213@skin1": {
+"cid": "21213",
+"source": "skin",
+"path": "data-reference/portrait-skins/21213@skin1.png"
+},
+"21214@skin1": {
+"cid": "21214",
+"source": "skin",
+"path": "data-reference/portrait-skins/21214@skin1.png"
+},
+"21311@skin1": {
+"cid": "21311",
+"source": "skin",
+"path": "data-reference/portrait-skins/21311@skin1.png"
+},
+"21314@skin1": {
+"cid": "21314",
+"source": "skin",
+"path": "data-reference/portrait-skins/21314@skin1.png"
+},
+"21415@skin1": {
+"cid": "21415",
+"source": "skin",
+"path": "data-reference/portrait-skins/21415@skin1.png"
+},
+"21512@skin1": {
+"cid": "21512",
+"source": "skin",
+"path": "data-reference/portrait-skins/21512@skin1.png"
+},
+"21513@skin1": {
+"cid": "21513",
+"source": "skin",
+"path": "data-reference/portrait-skins/21513@skin1.png"
+},
+"21514@skin1": {
+"cid": "21514",
+"source": "skin",
+"path": "data-reference/portrait-skins/21514@skin1.png"
+},
+"21811@skin1": {
+"cid": "21811",
+"source": "skin",
+"path": "data-reference/portrait-skins/21811@skin1.png"
+},
+"22211@skin1": {
+"cid": "22211",
+"source": "skin",
+"path": "data-reference/portrait-skins/22211@skin1.png"
+},
+"22214@skin1": {
+"cid": "22214",
+"source": "skin",
+"path": "data-reference/portrait-skins/22214@skin1.png"
+},
+"22215@skin1": {
+"cid": "22215",
+"source": "skin",
+"path": "data-reference/portrait-skins/22215@skin1.png"
+},
+"22611@skin1": {
+"cid": "22611",
+"source": "skin",
+"path": "data-reference/portrait-skins/22611@skin1.png"
+},
+"22913@skin1": {
+"cid": "22913",
+"source": "skin",
+"path": "data-reference/portrait-skins/22913@skin1.png"
+},
+"22915@skin1": {
+"cid": "22915",
+"source": "skin",
+"path": "data-reference/portrait-skins/22915@skin1.png"
+},
+"23111@skin1": {
+"cid": "23111",
+"source": "skin",
+"path": "data-reference/portrait-skins/23111@skin1.png"
+},
+"23114@skin1": {
+"cid": "23114",
+"source": "skin",
+"path": "data-reference/portrait-skins/23114@skin1.png"
+},
+"23115@skin1": {
+"cid": "23115",
+"source": "skin",
+"path": "data-reference/portrait-skins/23115@skin1.png"
+},
+"23512@skin1": {
+"cid": "23512",
+"source": "skin",
+"path": "data-reference/portrait-skins/23512@skin1.png"
+},
+"23514@skin1": {
+"cid": "23514",
+"source": "skin",
+"path": "data-reference/portrait-skins/23514@skin1.png"
+},
+"23711@skin1": {
+"cid": "23711",
+"source": "skin",
+"path": "data-reference/portrait-skins/23711@skin1.png"
+},
+"23712@skin1": {
+"cid": "23712",
+"source": "skin",
+"path": "data-reference/portrait-skins/23712@skin1.png"
+},
+"25011@skin1": {
+"cid": "25011",
+"source": "skin",
+"path": "data-reference/portrait-skins/25011@skin1.png"
+},
+"25012@skin1": {
+"cid": "25012",
+"source": "skin",
+"path": "data-reference/portrait-skins/25012@skin1.png"
+},
+"25013@skin1": {
+"cid": "25013",
+"source": "skin",
+"path": "data-reference/portrait-skins/25013@skin1.png"
+},
+"25014@skin1": {
+"cid": "25014",
+"source": "skin",
+"path": "data-reference/portrait-skins/25014@skin1.png"
+},
+"25015@skin1": {
+"cid": "25015",
+"source": "skin",
+"path": "data-reference/portrait-skins/25015@skin1.png"
+},
+"25115@skin1": {
+"cid": "25115",
+"source": "skin",
+"path": "data-reference/portrait-skins/25115@skin1.png"
+},
+"25211@skin1": {
+"cid": "25211",
+"source": "skin",
+"path": "data-reference/portrait-skins/25211@skin1.png"
+},
+"25311@skin1": {
+"cid": "25311",
+"source": "skin",
+"path": "data-reference/portrait-skins/25311@skin1.png"
+},
+"25313@skin1": {
+"cid": "25313",
+"source": "skin",
+"path": "data-reference/portrait-skins/25313@skin1.png"
+},
+"25413@skin1": {
+"cid": "25413",
+"source": "skin",
+"path": "data-reference/portrait-skins/25413@skin1.png"
+},
+"25414@skin1": {
+"cid": "25414",
+"source": "skin",
+"path": "data-reference/portrait-skins/25414@skin1.png"
+},
+"25415@skin1": {
+"cid": "25415",
+"source": "skin",
+"path": "data-reference/portrait-skins/25415@skin1.png"
+},
+"25613@skin1": {
+"cid": "25613",
+"source": "skin",
+"path": "data-reference/portrait-skins/25613@skin1.png"
+},
+"25614@skin1": {
+"cid": "25614",
+"source": "skin",
+"path": "data-reference/portrait-skins/25614@skin1.png"
+},
+"25712@skin1": {
+"cid": "25712",
+"source": "skin",
+"path": "data-reference/portrait-skins/25712@skin1.png"
+},
+"25715@skin1": {
+"cid": "25715",
+"source": "skin",
+"path": "data-reference/portrait-skins/25715@skin1.png"
+},
+"25911@skin1": {
+"cid": "25911",
+"source": "skin",
+"path": "data-reference/portrait-skins/25911@skin1.png"
+},
+"26113@skin1": {
+"cid": "26113",
+"source": "skin",
+"path": "data-reference/portrait-skins/26113@skin1.png"
+},
+"27211@skin1": {
+"cid": "27211",
+"source": "skin",
+"path": "data-reference/portrait-skins/27211@skin1.png"
+},
+"27213@skin1": {
+"cid": "27213",
+"source": "skin",
+"path": "data-reference/portrait-skins/27213@skin1.png"
+},
+"27215@skin1": {
+"cid": "27215",
+"source": "skin",
+"path": "data-reference/portrait-skins/27215@skin1.png"
+},
+"28112@skin1": {
+"cid": "28112",
+"source": "skin",
+"path": "data-reference/portrait-skins/28112@skin1.png"
+},
+"28311@skin1": {
+"cid": "28311",
+"source": "skin",
+"path": "data-reference/portrait-skins/28311@skin1.png"
+},
+"28312@skin1": {
+"cid": "28312",
+"source": "skin",
+"path": "data-reference/portrait-skins/28312@skin1.png"
+},
+"28313@skin1": {
+"cid": "28313",
+"source": "skin",
+"path": "data-reference/portrait-skins/28313@skin1.png"
+},
+"28315@skin1": {
+"cid": "28315",
+"source": "skin",
+"path": "data-reference/portrait-skins/28315@skin1.png"
+},
+"28611@skin1": {
+"cid": "28611",
+"source": "skin",
+"path": "data-reference/portrait-skins/28611@skin1.png"
+},
+"28613@skin1": {
+"cid": "28613",
+"source": "skin",
+"path": "data-reference/portrait-skins/28613@skin1.png"
+},
+"28615@skin1": {
+"cid": "28615",
+"source": "skin",
+"path": "data-reference/portrait-skins/28615@skin1.png"
+},
+"28911@skin1": {
+"cid": "28911",
+"source": "skin",
+"path": "data-reference/portrait-skins/28911@skin1.png"
+},
+"28915@skin1": {
+"cid": "28915",
+"source": "skin",
+"path": "data-reference/portrait-skins/28915@skin1.png"
+},
+"29111@skin1": {
+"cid": "29111",
+"source": "skin",
+"path": "data-reference/portrait-skins/29111@skin1.png"
+},
+"29112@skin1": {
+"cid": "29112",
+"source": "skin",
+"path": "data-reference/portrait-skins/29112@skin1.png"
+},
+"29114@skin1": {
+"cid": "29114",
+"source": "skin",
+"path": "data-reference/portrait-skins/29114@skin1.png"
+},
+"29115@skin1": {
+"cid": "29115",
+"source": "skin",
+"path": "data-reference/portrait-skins/29115@skin1.png"
+},
+"30012@skin1": {
+"cid": "30012",
+"source": "skin",
+"path": "data-reference/portrait-skins/30012@skin1.png"
+},
+"30014@skin1": {
+"cid": "30014",
+"source": "skin",
+"path": "data-reference/portrait-skins/30014@skin1.png"
+},
+"30015@skin1": {
+"cid": "30015",
+"source": "skin",
+"path": "data-reference/portrait-skins/30015@skin1.png"
+},
+"31311@skin1": {
+"cid": "31311",
+"source": "skin",
+"path": "data-reference/portrait-skins/31311@skin1.png"
+},
+"31313@skin1": {
+"cid": "31313",
+"source": "skin",
+"path": "data-reference/portrait-skins/31313@skin1.png"
+},
+"31315@skin1": {
+"cid": "31315",
+"source": "skin",
+"path": "data-reference/portrait-skins/31315@skin1.png"
+},
+"32112@skin1": {
+"cid": "32112",
+"source": "skin",
+"path": "data-reference/portrait-skins/32112@skin1.png"
+},
+"32311@skin1": {
+"cid": "32311",
+"source": "skin",
+"path": "data-reference/portrait-skins/32311@skin1.png"
+},
+"33414@skin1": {
+"cid": "33414",
+"source": "skin",
+"path": "data-reference/portrait-skins/33414@skin1.png"
+},
+"34615@skin1": {
+"cid": "34615",
+"source": "skin",
+"path": "data-reference/portrait-skins/34615@skin1.png"
+},
+"35813@skin1": {
+"cid": "35813",
+"source": "skin",
+"path": "data-reference/portrait-skins/35813@skin1.png"
+},
+"35814@skin1": {
+"cid": "35814",
+"source": "skin",
+"path": "data-reference/portrait-skins/35814@skin1.png"
+}
+}
+}

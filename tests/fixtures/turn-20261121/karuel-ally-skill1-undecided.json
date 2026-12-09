@@ -1,0 +1,185 @@
+{
+  "event": "observed_stage_or_turn",
+  "frame": {
+    "account": "account3",
+    "match_id": "4dd2906ed23c4d03b7ed06b0b2bf71d0",
+    "captured_at": 184124.625,
+    "size": [
+      1920,
+      1080
+    ],
+    "stage": "turn",
+    "stage_id": "turn:1832",
+    "verified": true,
+    "controls": {
+      "skill": {
+        "1": [
+          1438,
+          994
+        ]
+      },
+      "target": {
+        "ally:0": [
+          244,
+          655
+        ],
+        "ally:1": [
+          586,
+          780
+        ],
+        "ally:2": [
+          998,
+          790
+        ],
+        "ally:3": [
+          1461,
+          742
+        ]
+      }
+    },
+    "own_turn": true,
+    "actor_id": "29112",
+    "timer_evidence": {
+      "present": true,
+      "frame_verified": true,
+      "fill": 0.9604938271604938,
+      "source": "top_border",
+      "top_coverage": 1.0,
+      "bottom_coverage": 1.0,
+      "right_cap_coverage": 0.8823529411764706
+    },
+    "actor_com2us_id": "29112",
+    "monster_identity_verified": true,
+    "combat_state_verified": true,
+    "actor_state": {
+      "id": "29112",
+      "hp": null
+    },
+    "allies": [],
+    "enemies": [],
+    "ready_skills": {
+      "4056": true
+    },
+    "selected_skill": 1,
+    "valid_skill_targets": null,
+    "target_fallback": null,
+    "force_basic_attack": false
+  },
+  "session": {
+    "account": "account3",
+    "request_id": "b4700d9591c54a1c8606e147ea0dad81",
+    "current": {
+      "id": "4dd2906ed23c4d03b7ed06b0b2bf71d0",
+      "day": "2026-11-21",
+      "adopted": false,
+      "before_lives": 3,
+      "reserved_at": 1795227199.5624878,
+      "draft": {
+        "sequence": [
+          {
+            "n": 1,
+            "side": "opp",
+            "slot": "opponent:0",
+            "id": "13812"
+          },
+          {
+            "n": 2,
+            "side": "opp",
+            "slot": "opponent:3",
+            "id": "16812"
+          },
+          {
+            "n": 3,
+            "side": "own",
+            "id": "16813"
+          },
+          {
+            "n": 4,
+            "side": "own",
+            "id": "16111"
+          },
+          {
+            "n": 5,
+            "side": "opp",
+            "slot": "opponent:1",
+            "id": "33714"
+          },
+          {
+            "n": 6,
+            "side": "own",
+            "id": "16611"
+          },
+          {
+            "n": 7,
+            "side": "own",
+            "id": "29112"
+          },
+          {
+            "n": 8,
+            "side": "opp",
+            "slot": "opponent:2",
+            "id": "14712"
+          },
+          {
+            "n": 9,
+            "side": "opp",
+            "slot": "opponent:4",
+            "id": "25613"
+          },
+          {
+            "n": 10,
+            "side": "own",
+            "id": "20512"
+          }
+        ],
+        "slot_ids": {
+          "opponent:0": "13812",
+          "opponent:3": "16812",
+          "opponent:1": "33714",
+          "opponent:2": "14712",
+          "opponent:4": "25613"
+        },
+        "own": [
+          "16813",
+          "16611",
+          "20512",
+          "16111",
+          "29112"
+        ],
+        "opponent": [
+          "13812",
+          "33714",
+          "14712",
+          "16812",
+          "25613"
+        ],
+        "our_ban": "13812",
+        "remaining": [
+          "16813",
+          "20512",
+          "16111",
+          "29112"
+        ],
+        "their_ban": "16611",
+        "leader": "16813"
+      },
+      "entered": true
+    },
+    "pending": null,
+    "phase": "in_match",
+    "selection": {
+      "token": "4dd2906ed23c4d03b7ed06b0b2bf71d0:turn:1831",
+      "slot": 2,
+      "skill_id": 4076,
+      "reason": "무적 제외 → 딸피(30%) 우선 → 방깎 → 낮은 체력 / 행동 제어",
+      "at": 1795227423.9545343
+    },
+    "ban_intent": {
+      "match": "4dd2906ed23c4d03b7ed06b0b2bf71d0",
+      "target": "opponent:0",
+      "reason": "fixed_until_confirm"
+    },
+    "completed": 157,
+    "continuous": true
+  }
+}

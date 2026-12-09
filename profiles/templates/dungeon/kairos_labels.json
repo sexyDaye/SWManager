@@ -1,0 +1,45 @@
+{
+  "header": {
+    "file": "kairos_header.png",
+    "mode": "dark"
+  },
+  "close": {
+    "file": "kairos_close.png",
+    "mode": "light"
+  },
+  "label_giant": {
+    "file": "kairos_label_giant.png",
+    "mode": "dark"
+  },
+  "label_dragon": {
+    "file": "kairos_label_dragon.png",
+    "mode": "dark"
+  },
+  "label_death": {
+    "file": "kairos_label_death.png",
+    "mode": "dark"
+  },
+  "label_spirit": {
+    "file": "kairos_label_spirit.png",
+    "mode": "dark"
+  },
+  "label_steel": {
+    "file": "kairos_label_steel.png",
+    "mode": "dark"
+  },
+  "label_punisher": {
+    "file": "kairos_label_punisher.png",
+    "mode": "dark"
+  },
+  "selected_arrow": {
+    "file": "kairos_selected_arrow.png"
+  },
+  "hard": {
+    "file": "kairos_hard.png",
+    "mode": "light"
+  },
+  "fight": {
+    "file": "kairos_fight.png",
+    "mode": "dark"
+  }
+}

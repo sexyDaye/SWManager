@@ -1,0 +1,146 @@
+"""Bounded login-only actions, explicitly separate from stopped management."""
+import json,logging,subprocess,threading,time
+from pathlib import Path
+from rta_local.device import MuMuDevice,DeviceError,InputUncertain
+from .mumu_launcher import LaunchError
+
+# 2026-12-03 08:30~08:35: 다에·희옥 logins failed four times with a bare 'TimeoutExpired' while the three
+# devices and games were loading together (a 5 s screen read / helper command ran over once). One slow read
+# discarded the whole login and the account waited 2 min to start over. A failed READ is retried after 2 s
+# (input is never retried: InputUncertain still stops); 10 in a row ends the attempt as before.
+TRANSIENT_READ=(subprocess.TimeoutExpired,TimeoutError,OSError,DeviceError)
+READ_RETRY_LIMIT=10
+
+def transient(exc):
+    return isinstance(exc,TRANSIENT_READ) and not isinstance(exc,InputUncertain) and str(exc)!='Stopped'
+from .startup import open_store,STORE_OPEN_DELAY
+
+LOGIN_ACTIONS=frozenset({'startup_notice_today','startup_notice_close','startup_start','startup_mail_close',
+                        'startup_performance_today','startup_performance_close','startup_download_accept',
+                        'startup_update_confirm','startup_store_update','startup_store_play',
+                        'startup_player_ad_close'})   # 2026-11-22 forced update; 2026-12-07 MuMu player ad
+LOG=logging.getLogger(__name__)
+CLOSE_ACTIONS=LOGIN_ACTIONS-{'startup_start','startup_download_accept','startup_update_confirm','startup_store_update','startup_store_play'} | {'login_close_promotion'}
+
+def screen(w,image):
+    facts=dict(w.rec.startup.facts(image))
+    if facts:return facts
+    navigation=getattr(w.rec,'navigation',None)
+    if navigation:
+        facts=dict(navigation.facts(image))
+        if facts.get('state')=='dungeon_home':return facts
+        # Never collect rewards or dismiss battle results through this route.
+        if facts.get('state')=='dungeon_promotion' and facts.get('close_verified') and facts.get('close_xy'):
+            if facts.get('overlay') not in {'siege_result','siege_attack_result','rune_inspection'}:
+                return {**facts,'startup_action':'login_close_promotion','startup_xy':facts['close_xy']}
+    boss_vision=getattr(w.rec,'world_boss',None)
+    boss=getattr(w,'world_boss',None)
+    activity=getattr(w,'activity',None)
+    owned_boss=(getattr(boss,'active',False) or
+                getattr(activity,'active',False) and activity.task.get('goal')=='world_boss')
+    # A restored Boss job owns its result/shop before the normal worker's first
+    # tick enables that detector. This is observation only; restore its switch.
+    previous_boss_enabled=boss_vision.enabled if boss_vision is not None else False
+    try:
+        if boss_vision is not None and owned_boss:boss_vision.enabled=True
+        observation=w.rec.recognize(image) if hasattr(w.rec,'recognize') else None
+    finally:
+        if boss_vision is not None:boss_vision.enabled=previous_boss_enabled
+    if observation and (observation.state in {'running','finished','sold','arena_battle','arena_battle_off','arena_victory',
+            'arena_preparation','arena_lobby','arena_rivals','arena_match','arena_match_result','tower_battle','tower_result','tower_summary',
+            'dimension_running','dimension_finished','exploration_running','shop','charge_method','energy_required',
+            'restart','dungeon_restart','sell_select','sell_confirm','sale_warning',
+            'dungeon_map','dungeon_world','dungeon_list','dungeon_return'} or observation.state.startswith('wb_')):
+        return {'state':observation.state,'existing_game':True}
+    # Normal recognition does not own RTA screens. Inspect its visual evidence
+    # directly: observe_preflight can rearm a waiting batch and must not run here.
+    world=getattr(w,'world_cycle',None)
+    if world is not None:
+        vision=getattr(world,'preflight_vision',None)
+        if vision is None:
+            from .world_arena_live import WorldVision
+            vision=world.preflight_vision=WorldVision(w.rec.path.parent,w.rec.energy_bank)
+        facts=vision.facts(image)
+        if facts.get('stage') in {'lobby','support_notice','engraving_warning','spectator_notice'}:
+            return {'state':'world_arena_'+facts['stage'],'existing_game':True}
+    return {}
+
+def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extra_actions=frozenset(),run_id=None):
+    # 2026-12-05 카톡 '재로그인'(swmanager/relogin.py): extra(image) reads screens this route does not know
+    # (로그인 만료 창, Hive 계정 선택) first; extra_actions are the only extra taps it may return. Default = unchanged.
+    def look(image):
+        return (extra(image) if extra else None) or screen(w,image)
+    device=transport or MuMuDevice(cfg['adb_executable'],w.account['vm_config'],w.account['serial'],threading.Event(),timeout=5)
+    device.max_frame_age=cfg.get('mumu',{}).get('frame_max_age_seconds',2)
+    device.connect();deadline=time.monotonic()+timeout
+    signature=None;stable=0;last_input=float('-inf');attempts={};update_at=None;store_opened=False
+    evidence=Path(cfg['data_dir'])/'startup-login-evidence'/w.id/(run_id or getattr(w,'daily_startup',{}).get('run_id') or str(time.time_ns()))
+    evidence.mkdir(parents=True,exist_ok=True)
+    unknown_since=None;unknown_saved=0;unknown_saved_at=float('-inf')
+    read_failures=0
+    while time.monotonic()<deadline:
+        if not allowed():raise LaunchError('접속 준비 취소 · 새 정지 또는 상태 변경')
+        with w.control:
+            if not allowed():raise LaunchError('접속 준비 취소 · 새 정지 또는 상태 변경')
+            try:
+                image=device.capture();facts=look(image)
+            except Exception as exc:
+                if not transient(exc):raise
+                read_failures+=1
+                LOG.warning('%s login-only screen read failed (%d/%d): %s',w.id,read_failures,READ_RETRY_LIMIT,
+                            type(exc).__name__,exc_info=read_failures==1)
+                if read_failures>=READ_RETRY_LIMIT:raise LaunchError('접속 화면 읽기 반복 실패 · '+type(exc).__name__) from exc
+                signature=None;stable=0
+                if stop.wait(2):raise LaunchError('관리자 종료')
+                continue
+            read_failures=0
+            key=json.dumps(facts,sort_keys=True);stable=stable+1 if key==signature else 1;signature=key
+            state=facts.get('state','unknown');action=facts.get('startup_action','')
+            if facts.get('state') in ('startup_store_update','startup_store_wait','startup_store_play'):update_at=None
+            elif not facts and update_at is not None and not store_opened and time.monotonic()-update_at>=STORE_OPEN_DELAY:
+                store_opened=True
+                try:LOG.info('%s login-only update: Google Play page opened for %s',w.id,open_store(cfg['adb_executable'],w.account['serial']))
+                except Exception as exc:LOG.warning('%s login-only update: store page could not be opened: %s',w.id,exc)
+            w.last_image=image;w.last_seen=w.last_image_seen=time.time()
+            w.state=state;w.frame={'state':state,'facts':{k:v for k,v in facts.items() if k!='state'},'evidence':{'login_only':True}}
+            # 2026-12-01: an unregistered popup (12월 출석 이벤트) held all three
+            # logins 10 minutes with no log/frame. Record it (observation only).
+            if facts:unknown_since=None
+            elif unknown_since is None:unknown_since=time.monotonic()
+            elif (time.monotonic()-unknown_since>=60 and unknown_saved<5
+                    and time.monotonic()-unknown_saved_at>=120):
+                unknown_saved+=1;unknown_saved_at=time.monotonic()
+                image.save(evidence/f'unrecognized-{unknown_saved}.png')
+                LOG.warning('%s login-only screen unrecognized for %ds (frame saved)',w.id,time.monotonic()-unknown_since)
+            if (state=='dungeon_home' or facts.get('existing_game')) and stable>=2:
+                LOG.info('%s login-only game screen verified (%s); management state preserved',w.id,state)
+                image.save(evidence/'ready.png');return
+            if facts and stable>=2 and action and time.monotonic()-last_input>=5:
+                if action not in LOGIN_ACTIONS and action!='login_close_promotion' and action not in extra_actions:raise LaunchError('허용되지 않은 접속 동작')
+                count=attempts.get(action,0)
+                # Ads/mail can appear any number of times in one login. Every
+                # close still needs two observations and a matching fresh frame.
+                if action not in CLOSE_ACTIONS and count>=3:raise LaunchError('접속 화면 전환 확인 필요 · 반복 입력 중단')
+                try:
+                    fresh=device.capture();current=look(fresh)
+                except Exception as exc:
+                    # No input without a matching fresh frame; look again next round.
+                    if not transient(exc):raise
+                    LOG.warning('%s login-only confirm read failed before %s: %s',w.id,action,type(exc).__name__)
+                    fresh=current=None
+                if current is not None and current==facts and allowed():
+                    point=current.get('startup_xy')
+                    if not isinstance(point,(list,tuple)) or len(point)!=2:raise LaunchError('접속 버튼 확인 필요')
+                    fresh.save(evidence/(action+f'-{count+1}.png'))
+                    device.tap(tuple(round(value*fresh.size[i]/(1000,562)[i]) for i,value in enumerate(point)))
+                    attempts[action]=count+1;last_input=time.monotonic();stable=0
+                    if action=='startup_update_confirm':update_at=time.monotonic();store_opened=False
+                    w.history.append((time.time(),action))
+                    LOG.info('%s login-only action=%s',w.id,action)
+                    progress('game_wait',{'startup_start':'게임 접속 중','startup_mail_close':'우편함 닫는 중',
+                              'startup_notice_close':'시작 광고 닫는 중','startup_notice_today':'오늘 광고 숨김 설정 중',
+                              'login_close_promotion':'게임 광고 닫는 중','startup_player_ad_close':'플레이어 광고 닫는 중','startup_update_confirm':'게임 업데이트 안내 확인',
+                              'startup_store_update':'구글 플레이 업데이트 중','startup_store_play':'업데이트 후 게임 실행'}.get(action,'게임 접속 준비 중'))
+        if stop.wait(1):raise LaunchError('관리자 종료')
+    if 'image' in locals():image.save(evidence/'timeout.png')
+    raise LaunchError('게임 접속 준비 제한시간 초과')

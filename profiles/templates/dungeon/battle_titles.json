@@ -1,0 +1,160 @@
+[
+  {
+    "name": "레이드 · 혼돈의 마수 5단계",
+    "supported": true,
+    "anchors": [
+      {
+        "file": "chaos_repeat_title_0.png",
+        "roi": [
+          234,
+          64,
+          328,
+          88
+        ]
+      },
+      {
+        "file": "chaos_repeat_title_1.png",
+        "roi": [
+          330,
+          64,
+          397,
+          88
+        ]
+      }
+    ],
+    "dungeon": "raid",
+    "difficulty": "5"
+  },
+  {
+    "name": "용던 · 심연 하드",
+    "supported": true,
+    "dungeon": "dragon",
+    "difficulty": "hard",
+    "anchors": [
+      {
+        "file": "dragon_repeat_title_0.png",
+        "roi": [
+          207,
+          65,
+          272,
+          88
+        ]
+      },
+      {
+        "file": "dragon_repeat_title_1.png",
+        "roi": [
+          275,
+          65,
+          389,
+          88
+        ]
+      }
+    ]
+  },
+  {
+    "name": "거던 · 심연 하드",
+    "supported": true,
+    "dungeon": "giant",
+    "difficulty": "hard",
+    "anchors": [
+      {
+        "file": "giant_repeat_title_0.png",
+        "roi": [
+          211,
+          65,
+          313,
+          88
+        ]
+      },
+      {
+        "file": "giant_repeat_title_1.png",
+        "roi": [
+          316,
+          65,
+          409,
+          88
+        ]
+      }
+    ]
+  },
+  {
+    "name": "죽던 · 심연 하드",
+    "supported": true,
+    "dungeon": "death",
+    "difficulty": "hard",
+    "anchors": [
+      {
+        "file": "death_repeat_title_0.png",
+        "roi": [
+          208,
+          64,
+          312,
+          89
+        ]
+      },
+      {
+        "file": "death_repeat_title_1.png",
+        "roi": [
+          313,
+          64,
+          410,
+          89
+        ]
+      }
+    ]
+  },
+  {
+    "name": "강철의 던전 · 12층(심연 Hard)",
+    "supported": true,
+    "dungeon": "steel",
+    "difficulty": "hard",
+    "floor": 12,
+    "anchors": [
+      {
+        "file": "steel_repeat_title_0.png",
+        "roi": [
+          211,
+          65,
+          313,
+          89
+        ]
+      },
+      {
+        "file": "steel_repeat_title_1.png",
+        "roi": [
+          316,
+          65,
+          410,
+          89
+        ]
+      }
+    ]
+  },
+  {
+    "name": "심판의 던전 · 12층(심연 Hard)",
+    "supported": true,
+    "dungeon": "punisher",
+    "difficulty": "hard",
+    "floor": 12,
+    "anchors": [
+      {
+        "file": "punisher_repeat_title_0.png",
+        "roi": [
+          211,
+          65,
+          313,
+          89
+        ]
+      },
+      {
+        "file": "punisher_repeat_title_1.png",
+        "roi": [
+          316,
+          65,
+          410,
+          89
+        ]
+      }
+    ]
+  }
+]

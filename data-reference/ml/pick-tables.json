@@ -1,0 +1,7170 @@
+{
+"games": 3755,
+"first_picker_win": 0.499,
+"by_pick": {
+"1": [
+{
+"cid": "25011",
+"name": "시즈카",
+"games": 52,
+"win": 0.615,
+"win_shrunk": 0.583
+},
+{
+"cid": "13515",
+"name": "13515",
+"games": 42,
+"win": 0.619,
+"win_shrunk": 0.581
+},
+{
+"cid": "30014",
+"name": "30014",
+"games": 12,
+"win": 0.667,
+"win_shrunk": 0.562
+},
+{
+"cid": "16815",
+"name": "육이미후",
+"games": 48,
+"win": 0.583,
+"win_shrunk": 0.559
+},
+{
+"cid": "14034",
+"name": "에쉬르",
+"games": 14,
+"win": 0.643,
+"win_shrunk": 0.559
+},
+{
+"cid": "29111",
+"name": "라마엘과 주디아",
+"games": 120,
+"win": 0.567,
+"win_shrunk": 0.557
+},
+{
+"cid": "18611",
+"name": "우사",
+"games": 93,
+"win": 0.559,
+"win_shrunk": 0.549
+},
+{
+"cid": "24511",
+"name": "무어",
+"games": 35,
+"win": 0.571,
+"win_shrunk": 0.545
+},
+{
+"cid": "31112",
+"name": "테츠야",
+"games": 24,
+"win": 0.583,
+"win_shrunk": 0.545
+},
+{
+"cid": "27214",
+"name": "코바르시",
+"games": 82,
+"win": 0.549,
+"win_shrunk": 0.539
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 128,
+"win": 0.539,
+"win_shrunk": 0.534
+},
+{
+"cid": "24714",
+"name": "크레이그",
+"games": 85,
+"win": 0.541,
+"win_shrunk": 0.533
+},
+{
+"cid": "18314",
+"name": "18314",
+"games": 39,
+"win": 0.538,
+"win_shrunk": 0.525
+},
+{
+"cid": "28215",
+"name": "시그리드",
+"games": 41,
+"win": 0.537,
+"win_shrunk": 0.525
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 62,
+"win": 0.532,
+"win_shrunk": 0.524
+},
+{
+"cid": "15714",
+"name": "라이마",
+"games": 62,
+"win": 0.532,
+"win_shrunk": 0.524
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 74,
+"win": 0.527,
+"win_shrunk": 0.521
+},
+{
+"cid": "18315",
+"name": "월영",
+"games": 42,
+"win": 0.524,
+"win_shrunk": 0.516
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 410,
+"win": 0.515,
+"win_shrunk": 0.514
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 162,
+"win": 0.512,
+"win_shrunk": 0.511
+},
+{
+"cid": "34615",
+"name": "아라곤",
+"games": 55,
+"win": 0.509,
+"win_shrunk": 0.507
+},
+{
+"cid": "28915",
+"name": "갑수",
+"games": 28,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "30513",
+"name": "후시구로 메구미",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "20515",
+"name": "네프티스",
+"games": 18,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "27211",
+"name": "지발라",
+"games": 16,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "15715",
+"name": "기아나",
+"games": 20,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "35215",
+"name": "나이트팽",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 141,
+"win": 0.496,
+"win_shrunk": 0.497
+},
+{
+"cid": "17411",
+"name": "산드라",
+"games": 115,
+"win": 0.496,
+"win_shrunk": 0.496
+},
+{
+"cid": "20614",
+"name": "우제트",
+"games": 65,
+"win": 0.492,
+"win_shrunk": 0.494
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 325,
+"win": 0.492,
+"win_shrunk": 0.493
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 187,
+"win": 0.492,
+"win_shrunk": 0.493
+},
+{
+"cid": "16114",
+"name": "16114",
+"games": 21,
+"win": 0.476,
+"win_shrunk": 0.488
+},
+{
+"cid": "33312",
+"name": "폴 피닉스",
+"games": 23,
+"win": 0.478,
+"win_shrunk": 0.488
+},
+{
+"cid": "30314",
+"name": "고죠 사토루",
+"games": 19,
+"win": 0.474,
+"win_shrunk": 0.487
+},
+{
+"cid": "32111",
+"name": "하시비라 이노스케",
+"games": 15,
+"win": 0.467,
+"win_shrunk": 0.486
+},
+{
+"cid": "26813",
+"name": "안젤라",
+"games": 52,
+"win": 0.462,
+"win_shrunk": 0.472
+},
+{
+"cid": "25614",
+"name": "25614",
+"games": 16,
+"win": 0.438,
+"win_shrunk": 0.472
+},
+{
+"cid": "24712",
+"name": "카르날",
+"games": 16,
+"win": 0.438,
+"win_shrunk": 0.472
+},
+{
+"cid": "35915",
+"name": "슈타르크",
+"games": 31,
+"win": 0.452,
+"win_shrunk": 0.471
+},
+{
+"cid": "30512",
+"name": "메구미",
+"games": 12,
+"win": 0.417,
+"win_shrunk": 0.469
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 243,
+"win": 0.465,
+"win_shrunk": 0.468
+},
+{
+"cid": "16614",
+"name": "16614",
+"games": 25,
+"win": 0.44,
+"win_shrunk": 0.467
+},
+{
+"cid": "28315",
+"name": "데바라자",
+"games": 10,
+"win": 0.4,
+"win_shrunk": 0.467
+},
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 280,
+"win": 0.457,
+"win_shrunk": 0.46
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 39,
+"win": 0.436,
+"win_shrunk": 0.458
+},
+{
+"cid": "30914",
+"name": "베르너",
+"games": 24,
+"win": 0.417,
+"win_shrunk": 0.455
+},
+{
+"cid": "24011",
+"name": "24011",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "33812",
+"name": "듀크",
+"games": 12,
+"win": 0.333,
+"win_shrunk": 0.438
+},
+{
+"cid": "25715",
+"name": "막시밀리언",
+"games": 8,
+"win": 0.25,
+"win_shrunk": 0.429
+},
+{
+"cid": "21113",
+"name": "가니메데",
+"games": 28,
+"win": 0.357,
+"win_shrunk": 0.417
+},
+{
+"cid": "31315",
+"name": "벨라스카",
+"games": 57,
+"win": 0.333,
+"win_shrunk": 0.377
+},
+{
+"cid": "14414",
+"name": "제라스",
+"games": 10,
+"win": 0.1,
+"win_shrunk": 0.367
+}
+],
+"2-3": [
+{
+"cid": "17012",
+"name": "벨라쥬엘",
+"games": 53,
+"win": 0.679,
+"win_shrunk": 0.63
+},
+{
+"cid": "26114",
+"name": "베로니카",
+"games": 43,
+"win": 0.674,
+"win_shrunk": 0.619
+},
+{
+"cid": "28311",
+"name": "파르잔야",
+"games": 16,
+"win": 0.75,
+"win_shrunk": 0.611
+},
+{
+"cid": "18914",
+"name": "엘레노아",
+"games": 8,
+"win": 0.875,
+"win_shrunk": 0.607
+},
+{
+"cid": "33812",
+"name": "듀크",
+"games": 22,
+"win": 0.682,
+"win_shrunk": 0.595
+},
+{
+"cid": "15715",
+"name": "기아나",
+"games": 160,
+"win": 0.588,
+"win_shrunk": 0.578
+},
+{
+"cid": "13515",
+"name": "13515",
+"games": 63,
+"win": 0.603,
+"win_shrunk": 0.578
+},
+{
+"cid": "28315",
+"name": "데바라자",
+"games": 27,
+"win": 0.63,
+"win_shrunk": 0.574
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 192,
+"win": 0.578,
+"win_shrunk": 0.571
+},
+{
+"cid": "34411",
+"name": "간달프",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "25614",
+"name": "25614",
+"games": 38,
+"win": 0.605,
+"win_shrunk": 0.569
+},
+{
+"cid": "25613",
+"name": "라일리",
+"games": 10,
+"win": 0.7,
+"win_shrunk": 0.567
+},
+{
+"cid": "30914",
+"name": "베르너",
+"games": 56,
+"win": 0.589,
+"win_shrunk": 0.566
+},
+{
+"cid": "26813",
+"name": "안젤라",
+"games": 74,
+"win": 0.581,
+"win_shrunk": 0.564
+},
+{
+"cid": "14712",
+"name": "베르데하일",
+"games": 12,
+"win": 0.667,
+"win_shrunk": 0.562
+},
+{
+"cid": "22611",
+"name": "볼베르크",
+"games": 12,
+"win": 0.667,
+"win_shrunk": 0.562
+},
+{
+"cid": "26815",
+"name": "엘레나",
+"games": 32,
+"win": 0.594,
+"win_shrunk": 0.558
+},
+{
+"cid": "27512",
+"name": "바예크",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+},
+{
+"cid": "18315",
+"name": "월영",
+"games": 58,
+"win": 0.569,
+"win_shrunk": 0.551
+},
+{
+"cid": "18314",
+"name": "18314",
+"games": 114,
+"win": 0.553,
+"win_shrunk": 0.545
+},
+{
+"cid": "18611",
+"name": "우사",
+"games": 195,
+"win": 0.549,
+"win_shrunk": 0.544
+},
+{
+"cid": "31112",
+"name": "테츠야",
+"games": 52,
+"win": 0.558,
+"win_shrunk": 0.542
+},
+{
+"cid": "14413",
+"name": "자미르",
+"games": 17,
+"win": 0.588,
+"win_shrunk": 0.541
+},
+{
+"cid": "34615",
+"name": "아라곤",
+"games": 73,
+"win": 0.548,
+"win_shrunk": 0.538
+},
+{
+"cid": "29111",
+"name": "라마엘과 주디아",
+"games": 120,
+"win": 0.542,
+"win_shrunk": 0.536
+},
+{
+"cid": "25012",
+"name": "토모에",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "30014",
+"name": "30014",
+"games": 40,
+"win": 0.55,
+"win_shrunk": 0.533
+},
+{
+"cid": "30512",
+"name": "메구미",
+"games": 42,
+"win": 0.548,
+"win_shrunk": 0.532
+},
+{
+"cid": "29114",
+"name": "미르엘과 그라시아",
+"games": 12,
+"win": 0.583,
+"win_shrunk": 0.531
+},
+{
+"cid": "13811",
+"name": "카일라",
+"games": 12,
+"win": 0.583,
+"win_shrunk": 0.531
+},
+{
+"cid": "25011",
+"name": "시즈카",
+"games": 84,
+"win": 0.536,
+"win_shrunk": 0.529
+},
+{
+"cid": "25013",
+"name": "기오우",
+"games": 31,
+"win": 0.548,
+"win_shrunk": 0.529
+},
+{
+"cid": "26113",
+"name": "소니아",
+"games": 31,
+"win": 0.548,
+"win_shrunk": 0.529
+},
+{
+"cid": "35215",
+"name": "나이트팽",
+"games": 18,
+"win": 0.556,
+"win_shrunk": 0.526
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 251,
+"win": 0.526,
+"win_shrunk": 0.524
+},
+{
+"cid": "31115",
+"name": "테츠야",
+"games": 22,
+"win": 0.545,
+"win_shrunk": 0.524
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 418,
+"win": 0.524,
+"win_shrunk": 0.523
+},
+{
+"cid": "32111",
+"name": "하시비라 이노스케",
+"games": 24,
+"win": 0.542,
+"win_shrunk": 0.523
+},
+{
+"cid": "35915",
+"name": "슈타르크",
+"games": 45,
+"win": 0.533,
+"win_shrunk": 0.523
+},
+{
+"cid": "16114",
+"name": "16114",
+"games": 53,
+"win": 0.528,
+"win_shrunk": 0.521
+},
+{
+"cid": "21214",
+"name": "21214",
+"games": 28,
+"win": 0.536,
+"win_shrunk": 0.521
+},
+{
+"cid": "17913",
+"name": "에트나",
+"games": 30,
+"win": 0.533,
+"win_shrunk": 0.52
+},
+{
+"cid": "17411",
+"name": "산드라",
+"games": 134,
+"win": 0.522,
+"win_shrunk": 0.519
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 213,
+"win": 0.521,
+"win_shrunk": 0.519
+},
+{
+"cid": "14615",
+"name": "제라투",
+"games": 11,
+"win": 0.545,
+"win_shrunk": 0.516
+},
+{
+"cid": "21113",
+"name": "가니메데",
+"games": 85,
+"win": 0.518,
+"win_shrunk": 0.514
+},
+{
+"cid": "30012",
+"name": "30012",
+"games": 15,
+"win": 0.533,
+"win_shrunk": 0.514
+},
+{
+"cid": "28911",
+"name": "정남",
+"games": 15,
+"win": 0.533,
+"win_shrunk": 0.514
+},
+{
+"cid": "24712",
+"name": "카르날",
+"games": 15,
+"win": 0.533,
+"win_shrunk": 0.514
+},
+{
+"cid": "21512",
+"name": "헬레나",
+"games": 19,
+"win": 0.526,
+"win_shrunk": 0.513
+},
+{
+"cid": "25014",
+"name": "세이메이",
+"games": 21,
+"win": 0.524,
+"win_shrunk": 0.512
+},
+{
+"cid": "20614",
+"name": "우제트",
+"games": 76,
+"win": 0.513,
+"win_shrunk": 0.51
+},
+{
+"cid": "29112",
+"name": "카르엘과 라노아",
+"games": 61,
+"win": 0.508,
+"win_shrunk": 0.506
+},
+{
+"cid": "28215",
+"name": "시그리드",
+"games": 52,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "20515",
+"name": "네프티스",
+"games": 40,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "34611",
+"name": "34611",
+"games": 22,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "34712",
+"name": "레골라스",
+"games": 30,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "25311",
+"name": "마일즈",
+"games": 16,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "28613",
+"name": "라일라",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "28012",
+"name": "아슈르",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "33914",
+"name": "33914",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "24511",
+"name": "무어",
+"games": 59,
+"win": 0.492,
+"win_shrunk": 0.494
+},
+{
+"cid": "24714",
+"name": "크레이그",
+"games": 124,
+"win": 0.492,
+"win_shrunk": 0.493
+},
+{
+"cid": "27211",
+"name": "지발라",
+"games": 47,
+"win": 0.489,
+"win_shrunk": 0.493
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 226,
+"win": 0.491,
+"win_shrunk": 0.492
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 251,
+"win": 0.49,
+"win_shrunk": 0.491
+},
+{
+"cid": "15714",
+"name": "라이마",
+"games": 96,
+"win": 0.49,
+"win_shrunk": 0.491
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 366,
+"win": 0.489,
+"win_shrunk": 0.49
+},
+{
+"cid": "34415",
+"name": "간달프",
+"games": 23,
+"win": 0.478,
+"win_shrunk": 0.488
+},
+{
+"cid": "23712",
+"name": "23712",
+"games": 23,
+"win": 0.478,
+"win_shrunk": 0.488
+},
+{
+"cid": "21012",
+"name": "라쿠니",
+"games": 21,
+"win": 0.476,
+"win_shrunk": 0.488
+},
+{
+"cid": "22211",
+"name": "아벨리오",
+"games": 15,
+"win": 0.467,
+"win_shrunk": 0.486
+},
+{
+"cid": "16111",
+"name": "애너벨",
+"games": 15,
+"win": 0.467,
+"win_shrunk": 0.486
+},
+{
+"cid": "14714",
+"name": "율리안",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "16613",
+"name": "16613",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "24011",
+"name": "24011",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 156,
+"win": 0.481,
+"win_shrunk": 0.483
+},
+{
+"cid": "33211",
+"name": "화랑",
+"games": 34,
+"win": 0.471,
+"win_shrunk": 0.481
+},
+{
+"cid": "28611",
+"name": "일레느",
+"games": 28,
+"win": 0.464,
+"win_shrunk": 0.479
+},
+{
+"cid": "33312",
+"name": "폴 피닉스",
+"games": 62,
+"win": 0.468,
+"win_shrunk": 0.476
+},
+{
+"cid": "16812",
+"name": "미후왕",
+"games": 22,
+"win": 0.455,
+"win_shrunk": 0.476
+},
+{
+"cid": "16615",
+"name": "16615",
+"games": 41,
+"win": 0.463,
+"win_shrunk": 0.475
+},
+{
+"cid": "33214",
+"name": "화랑",
+"games": 16,
+"win": 0.438,
+"win_shrunk": 0.472
+},
+{
+"cid": "18913",
+"name": "티아나",
+"games": 14,
+"win": 0.429,
+"win_shrunk": 0.471
+},
+{
+"cid": "29115",
+"name": "자드엘과 에이피아",
+"games": 12,
+"win": 0.417,
+"win_shrunk": 0.469
+},
+{
+"cid": "23512",
+"name": "마사",
+"games": 12,
+"win": 0.417,
+"win_shrunk": 0.469
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 354,
+"win": 0.463,
+"win_shrunk": 0.465
+},
+{
+"cid": "16614",
+"name": "16614",
+"games": 66,
+"win": 0.455,
+"win_shrunk": 0.465
+},
+{
+"cid": "31315",
+"name": "벨라스카",
+"games": 107,
+"win": 0.458,
+"win_shrunk": 0.465
+},
+{
+"cid": "35312",
+"name": "엘더혼",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "14514",
+"name": "엘루디아",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "16815",
+"name": "육이미후",
+"games": 127,
+"win": 0.457,
+"win_shrunk": 0.463
+},
+{
+"cid": "27214",
+"name": "코바르시",
+"games": 125,
+"win": 0.456,
+"win_shrunk": 0.462
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 205,
+"win": 0.459,
+"win_shrunk": 0.462
+},
+{
+"cid": "25715",
+"name": "막시밀리언",
+"games": 30,
+"win": 0.433,
+"win_shrunk": 0.46
+},
+{
+"cid": "14034",
+"name": "에쉬르",
+"games": 74,
+"win": 0.446,
+"win_shrunk": 0.457
+},
+{
+"cid": "20513",
+"name": "하토르",
+"games": 15,
+"win": 0.4,
+"win_shrunk": 0.457
+},
+{
+"cid": "35713",
+"name": "프리렌",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "31015",
+"name": "31015",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 132,
+"win": 0.439,
+"win_shrunk": 0.447
+},
+{
+"cid": "24713",
+"name": "사가르",
+"games": 18,
+"win": 0.389,
+"win_shrunk": 0.447
+},
+{
+"cid": "26811",
+"name": "아드리아나",
+"games": 18,
+"win": 0.389,
+"win_shrunk": 0.447
+},
+{
+"cid": "30314",
+"name": "고죠 사토루",
+"games": 36,
+"win": 0.417,
+"win_shrunk": 0.446
+},
+{
+"cid": "20415",
+"name": "테베",
+"games": 14,
+"win": 0.357,
+"win_shrunk": 0.441
+},
+{
+"cid": "29812",
+"name": "타르니샤",
+"games": 12,
+"win": 0.333,
+"win_shrunk": 0.438
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 341,
+"win": 0.431,
+"win_shrunk": 0.435
+},
+{
+"cid": "32315",
+"name": "악테온",
+"games": 10,
+"win": 0.3,
+"win_shrunk": 0.433
+},
+{
+"cid": "14414",
+"name": "제라스",
+"games": 17,
+"win": 0.353,
+"win_shrunk": 0.432
+},
+{
+"cid": "21811",
+"name": "조세핀",
+"games": 43,
+"win": 0.395,
+"win_shrunk": 0.429
+},
+{
+"cid": "28915",
+"name": "갑수",
+"games": 91,
+"win": 0.407,
+"win_shrunk": 0.423
+},
+{
+"cid": "15712",
+"name": "주노",
+"games": 18,
+"win": 0.333,
+"win_shrunk": 0.421
+},
+{
+"cid": "21314",
+"name": "타블로",
+"games": 11,
+"win": 0.273,
+"win_shrunk": 0.419
+},
+{
+"cid": "34412",
+"name": "간달프",
+"games": 14,
+"win": 0.286,
+"win_shrunk": 0.412
+},
+{
+"cid": "31311",
+"name": "라미에라",
+"games": 24,
+"win": 0.333,
+"win_shrunk": 0.409
+},
+{
+"cid": "33711",
+"name": "태백",
+"games": 12,
+"win": 0.25,
+"win_shrunk": 0.406
+},
+{
+"cid": "33714",
+"name": "태백",
+"games": 17,
+"win": 0.235,
+"win_shrunk": 0.378
+}
+],
+"4-5": [
+{
+"cid": "17012",
+"name": "벨라쥬엘",
+"games": 60,
+"win": 0.7,
+"win_shrunk": 0.65
+},
+{
+"cid": "26113",
+"name": "소니아",
+"games": 85,
+"win": 0.635,
+"win_shrunk": 0.61
+},
+{
+"cid": "17411",
+"name": "산드라",
+"games": 23,
+"win": 0.696,
+"win_shrunk": 0.605
+},
+{
+"cid": "34615",
+"name": "아라곤",
+"games": 76,
+"win": 0.632,
+"win_shrunk": 0.604
+},
+{
+"cid": "28215",
+"name": "시그리드",
+"games": 30,
+"win": 0.667,
+"win_shrunk": 0.6
+},
+{
+"cid": "14712",
+"name": "베르데하일",
+"games": 35,
+"win": 0.657,
+"win_shrunk": 0.6
+},
+{
+"cid": "25012",
+"name": "토모에",
+"games": 15,
+"win": 0.733,
+"win_shrunk": 0.6
+},
+{
+"cid": "29114",
+"name": "미르엘과 그라시아",
+"games": 12,
+"win": 0.75,
+"win_shrunk": 0.594
+},
+{
+"cid": "22215",
+"name": "파테르",
+"games": 14,
+"win": 0.714,
+"win_shrunk": 0.588
+},
+{
+"cid": "14413",
+"name": "자미르",
+"games": 14,
+"win": 0.714,
+"win_shrunk": 0.588
+},
+{
+"cid": "28611",
+"name": "일레느",
+"games": 64,
+"win": 0.609,
+"win_shrunk": 0.583
+},
+{
+"cid": "32812",
+"name": "백호 무사",
+"games": 16,
+"win": 0.688,
+"win_shrunk": 0.583
+},
+{
+"cid": "26313",
+"name": "퓨어바닐라 쿠키",
+"games": 11,
+"win": 0.727,
+"win_shrunk": 0.581
+},
+{
+"cid": "13515",
+"name": "13515",
+"games": 30,
+"win": 0.633,
+"win_shrunk": 0.58
+},
+{
+"cid": "19215",
+"name": "베라모스",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "31115",
+"name": "테츠야",
+"games": 22,
+"win": 0.636,
+"win_shrunk": 0.571
+},
+{
+"cid": "13811",
+"name": "카일라",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "21811",
+"name": "조세핀",
+"games": 142,
+"win": 0.577,
+"win_shrunk": 0.568
+},
+{
+"cid": "16613",
+"name": "16613",
+"games": 42,
+"win": 0.595,
+"win_shrunk": 0.565
+},
+{
+"cid": "27215",
+"name": "제니세크",
+"games": 12,
+"win": 0.667,
+"win_shrunk": 0.562
+},
+{
+"cid": "22611",
+"name": "볼베르크",
+"games": 37,
+"win": 0.595,
+"win_shrunk": 0.561
+},
+{
+"cid": "21514",
+"name": "엘레노어",
+"games": 14,
+"win": 0.643,
+"win_shrunk": 0.559
+},
+{
+"cid": "30515",
+"name": "후시구로 메구미",
+"games": 16,
+"win": 0.625,
+"win_shrunk": 0.556
+},
+{
+"cid": "30314",
+"name": "고죠 사토루",
+"games": 16,
+"win": 0.625,
+"win_shrunk": 0.556
+},
+{
+"cid": "16812",
+"name": "미후왕",
+"games": 54,
+"win": 0.574,
+"win_shrunk": 0.554
+},
+{
+"cid": "19212",
+"name": "테사리온",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+},
+{
+"cid": "28313",
+"name": "샤크라",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+},
+{
+"cid": "33812",
+"name": "듀크",
+"games": 29,
+"win": 0.586,
+"win_shrunk": 0.551
+},
+{
+"cid": "29412",
+"name": "예니퍼",
+"games": 20,
+"win": 0.6,
+"win_shrunk": 0.55
+},
+{
+"cid": "21113",
+"name": "가니메데",
+"games": 62,
+"win": 0.565,
+"win_shrunk": 0.549
+},
+{
+"cid": "18611",
+"name": "우사",
+"games": 146,
+"win": 0.555,
+"win_shrunk": 0.548
+},
+{
+"cid": "18913",
+"name": "티아나",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "24712",
+"name": "카르날",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "30914",
+"name": "베르너",
+"games": 33,
+"win": 0.576,
+"win_shrunk": 0.547
+},
+{
+"cid": "21215",
+"name": "비영",
+"games": 13,
+"win": 0.615,
+"win_shrunk": 0.545
+},
+{
+"cid": "29115",
+"name": "자드엘과 에이피아",
+"games": 13,
+"win": 0.615,
+"win_shrunk": 0.545
+},
+{
+"cid": "34412",
+"name": "간달프",
+"games": 59,
+"win": 0.559,
+"win_shrunk": 0.544
+},
+{
+"cid": "18315",
+"name": "월영",
+"games": 21,
+"win": 0.571,
+"win_shrunk": 0.537
+},
+{
+"cid": "32315",
+"name": "악테온",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "32615",
+"name": "주작 무희",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "28112",
+"name": "페데리카",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "15715",
+"name": "기아나",
+"games": 234,
+"win": 0.538,
+"win_shrunk": 0.535
+},
+{
+"cid": "14615",
+"name": "제라투",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "34415",
+"name": "간달프",
+"games": 42,
+"win": 0.548,
+"win_shrunk": 0.532
+},
+{
+"cid": "25614",
+"name": "25614",
+"games": 46,
+"win": 0.543,
+"win_shrunk": 0.53
+},
+{
+"cid": "32112",
+"name": "이노스케",
+"games": 14,
+"win": 0.571,
+"win_shrunk": 0.529
+},
+{
+"cid": "16815",
+"name": "육이미후",
+"games": 103,
+"win": 0.534,
+"win_shrunk": 0.528
+},
+{
+"cid": "16115",
+"name": "니키",
+"games": 16,
+"win": 0.562,
+"win_shrunk": 0.528
+},
+{
+"cid": "29112",
+"name": "카르엘과 라노아",
+"games": 73,
+"win": 0.534,
+"win_shrunk": 0.527
+},
+{
+"cid": "25211",
+"name": "나나",
+"games": 22,
+"win": 0.545,
+"win_shrunk": 0.524
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 126,
+"win": 0.524,
+"win_shrunk": 0.521
+},
+{
+"cid": "28012",
+"name": "아슈르",
+"games": 28,
+"win": 0.536,
+"win_shrunk": 0.521
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 115,
+"win": 0.522,
+"win_shrunk": 0.519
+},
+{
+"cid": "25013",
+"name": "기오우",
+"games": 34,
+"win": 0.529,
+"win_shrunk": 0.519
+},
+{
+"cid": "31915",
+"name": "주작 무희",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "18314",
+"name": "18314",
+"games": 131,
+"win": 0.519,
+"win_shrunk": 0.517
+},
+{
+"cid": "33112",
+"name": "카자마 진",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "18612",
+"name": "18612",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "33612",
+"name": "카이",
+"games": 11,
+"win": 0.545,
+"win_shrunk": 0.516
+},
+{
+"cid": "23114",
+"name": "루시퍼",
+"games": 13,
+"win": 0.538,
+"win_shrunk": 0.515
+},
+{
+"cid": "23713",
+"name": "청풍",
+"games": 13,
+"win": 0.538,
+"win_shrunk": 0.515
+},
+{
+"cid": "31315",
+"name": "벨라스카",
+"games": 50,
+"win": 0.52,
+"win_shrunk": 0.514
+},
+{
+"cid": "29111",
+"name": "라마엘과 주디아",
+"games": 15,
+"win": 0.533,
+"win_shrunk": 0.514
+},
+{
+"cid": "26114",
+"name": "베로니카",
+"games": 66,
+"win": 0.515,
+"win_shrunk": 0.512
+},
+{
+"cid": "35915",
+"name": "슈타르크",
+"games": 21,
+"win": 0.524,
+"win_shrunk": 0.512
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 70,
+"win": 0.514,
+"win_shrunk": 0.511
+},
+{
+"cid": "19214",
+"name": "엘샤리온",
+"games": 29,
+"win": 0.517,
+"win_shrunk": 0.51
+},
+{
+"cid": "26811",
+"name": "아드리아나",
+"games": 35,
+"win": 0.514,
+"win_shrunk": 0.509
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 151,
+"win": 0.51,
+"win_shrunk": 0.509
+},
+{
+"cid": "33312",
+"name": "폴 피닉스",
+"games": 45,
+"win": 0.511,
+"win_shrunk": 0.508
+},
+{
+"cid": "15714",
+"name": "라이마",
+"games": 124,
+"win": 0.508,
+"win_shrunk": 0.507
+},
+{
+"cid": "14034",
+"name": "에쉬르",
+"games": 113,
+"win": 0.504,
+"win_shrunk": 0.504
+},
+{
+"cid": "27512",
+"name": "바예크",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "22913",
+"name": "크리스티나",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "23512",
+"name": "마사",
+"games": 18,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "14414",
+"name": "제라스",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "28315",
+"name": "데바라자",
+"games": 18,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "21314",
+"name": "타블로",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "28115",
+"name": "키아라",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "28914",
+"name": "28914",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "16113",
+"name": "샬롯",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "21515",
+"name": "알렉산드라",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "29413",
+"name": "예니퍼",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "21012",
+"name": "라쿠니",
+"games": 73,
+"win": 0.493,
+"win_shrunk": 0.495
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 77,
+"win": 0.494,
+"win_shrunk": 0.495
+},
+{
+"cid": "20513",
+"name": "하토르",
+"games": 49,
+"win": 0.49,
+"win_shrunk": 0.493
+},
+{
+"cid": "25014",
+"name": "세이메이",
+"games": 39,
+"win": 0.487,
+"win_shrunk": 0.492
+},
+{
+"cid": "26815",
+"name": "엘레나",
+"games": 43,
+"win": 0.488,
+"win_shrunk": 0.492
+},
+{
+"cid": "28911",
+"name": "정남",
+"games": 66,
+"win": 0.485,
+"win_shrunk": 0.488
+},
+{
+"cid": "25011",
+"name": "시즈카",
+"games": 56,
+"win": 0.482,
+"win_shrunk": 0.487
+},
+{
+"cid": "16114",
+"name": "16114",
+"games": 58,
+"win": 0.483,
+"win_shrunk": 0.487
+},
+{
+"cid": "24511",
+"name": "무어",
+"games": 52,
+"win": 0.481,
+"win_shrunk": 0.486
+},
+{
+"cid": "25613",
+"name": "라일리",
+"games": 15,
+"win": 0.467,
+"win_shrunk": 0.486
+},
+{
+"cid": "29812",
+"name": "타르니샤",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "21513",
+"name": "다이아나",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 104,
+"win": 0.481,
+"win_shrunk": 0.484
+},
+{
+"cid": "21111",
+"name": "프사마테",
+"games": 11,
+"win": 0.455,
+"win_shrunk": 0.484
+},
+{
+"cid": "27211",
+"name": "지발라",
+"games": 40,
+"win": 0.475,
+"win_shrunk": 0.483
+},
+{
+"cid": "17015",
+"name": "페르미온",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "13814",
+"name": "아크로마",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "33214",
+"name": "화랑",
+"games": 32,
+"win": 0.469,
+"win_shrunk": 0.481
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 310,
+"win": 0.477,
+"win_shrunk": 0.479
+},
+{
+"cid": "26813",
+"name": "안젤라",
+"games": 70,
+"win": 0.471,
+"win_shrunk": 0.478
+},
+{
+"cid": "31311",
+"name": "라미에라",
+"games": 47,
+"win": 0.468,
+"win_shrunk": 0.478
+},
+{
+"cid": "16111",
+"name": "애너벨",
+"games": 47,
+"win": 0.468,
+"win_shrunk": 0.478
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 89,
+"win": 0.472,
+"win_shrunk": 0.477
+},
+{
+"cid": "16614",
+"name": "16614",
+"games": 91,
+"win": 0.473,
+"win_shrunk": 0.477
+},
+{
+"cid": "27214",
+"name": "코바르시",
+"games": 66,
+"win": 0.47,
+"win_shrunk": 0.477
+},
+{
+"cid": "18615",
+"name": "운사",
+"games": 45,
+"win": 0.467,
+"win_shrunk": 0.477
+},
+{
+"cid": "14411",
+"name": "베라드",
+"games": 20,
+"win": 0.45,
+"win_shrunk": 0.475
+},
+{
+"cid": "16615",
+"name": "16615",
+"games": 73,
+"win": 0.466,
+"win_shrunk": 0.473
+},
+{
+"cid": "35312",
+"name": "엘더혼",
+"games": 16,
+"win": 0.438,
+"win_shrunk": 0.472
+},
+{
+"cid": "30512",
+"name": "메구미",
+"games": 65,
+"win": 0.462,
+"win_shrunk": 0.471
+},
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 218,
+"win": 0.468,
+"win_shrunk": 0.471
+},
+{
+"cid": "33313",
+"name": "폴 피닉스",
+"games": 14,
+"win": 0.429,
+"win_shrunk": 0.471
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 250,
+"win": 0.468,
+"win_shrunk": 0.47
+},
+{
+"cid": "34712",
+"name": "레골라스",
+"games": 97,
+"win": 0.464,
+"win_shrunk": 0.47
+},
+{
+"cid": "28311",
+"name": "파르잔야",
+"games": 29,
+"win": 0.448,
+"win_shrunk": 0.469
+},
+{
+"cid": "28915",
+"name": "갑수",
+"games": 105,
+"win": 0.457,
+"win_shrunk": 0.464
+},
+{
+"cid": "15712",
+"name": "주노",
+"games": 92,
+"win": 0.457,
+"win_shrunk": 0.464
+},
+{
+"cid": "35813",
+"name": "35813",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "20714",
+"name": "미스티",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "25414",
+"name": "25414",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "20614",
+"name": "우제트",
+"games": 47,
+"win": 0.447,
+"win_shrunk": 0.463
+},
+{
+"cid": "34714",
+"name": "레골라스",
+"games": 21,
+"win": 0.429,
+"win_shrunk": 0.463
+},
+{
+"cid": "24713",
+"name": "사가르",
+"games": 32,
+"win": 0.438,
+"win_shrunk": 0.462
+},
+{
+"cid": "30012",
+"name": "30012",
+"games": 52,
+"win": 0.442,
+"win_shrunk": 0.458
+},
+{
+"cid": "21512",
+"name": "헬레나",
+"games": 26,
+"win": 0.423,
+"win_shrunk": 0.457
+},
+{
+"cid": "28214",
+"name": "베르그힐드",
+"games": 15,
+"win": 0.4,
+"win_shrunk": 0.457
+},
+{
+"cid": "31015",
+"name": "31015",
+"games": 13,
+"win": 0.385,
+"win_shrunk": 0.455
+},
+{
+"cid": "20415",
+"name": "테베",
+"games": 13,
+"win": 0.385,
+"win_shrunk": 0.455
+},
+{
+"cid": "30014",
+"name": "30014",
+"games": 44,
+"win": 0.432,
+"win_shrunk": 0.453
+},
+{
+"cid": "33711",
+"name": "태백",
+"games": 20,
+"win": 0.4,
+"win_shrunk": 0.45
+},
+{
+"cid": "34611",
+"name": "34611",
+"games": 29,
+"win": 0.414,
+"win_shrunk": 0.449
+},
+{
+"cid": "13815",
+"name": "트리니티",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "33714",
+"name": "태백",
+"games": 23,
+"win": 0.391,
+"win_shrunk": 0.442
+},
+{
+"cid": "23712",
+"name": "23712",
+"games": 32,
+"win": 0.406,
+"win_shrunk": 0.442
+},
+{
+"cid": "14514",
+"name": "엘루디아",
+"games": 14,
+"win": 0.357,
+"win_shrunk": 0.441
+},
+{
+"cid": "22211",
+"name": "아벨리오",
+"games": 37,
+"win": 0.405,
+"win_shrunk": 0.439
+},
+{
+"cid": "34411",
+"name": "간달프",
+"games": 12,
+"win": 0.333,
+"win_shrunk": 0.438
+},
+{
+"cid": "17913",
+"name": "에트나",
+"games": 51,
+"win": 0.412,
+"win_shrunk": 0.437
+},
+{
+"cid": "28613",
+"name": "라일라",
+"games": 35,
+"win": 0.4,
+"win_shrunk": 0.436
+},
+{
+"cid": "21214",
+"name": "21214",
+"games": 56,
+"win": 0.411,
+"win_shrunk": 0.434
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 237,
+"win": 0.426,
+"win_shrunk": 0.432
+},
+{
+"cid": "27513",
+"name": "바예크",
+"games": 8,
+"win": 0.25,
+"win_shrunk": 0.429
+},
+{
+"cid": "35814",
+"name": "35814",
+"games": 8,
+"win": 0.25,
+"win_shrunk": 0.429
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 88,
+"win": 0.409,
+"win_shrunk": 0.426
+},
+{
+"cid": "31112",
+"name": "테츠야",
+"games": 48,
+"win": 0.396,
+"win_shrunk": 0.426
+},
+{
+"cid": "33211",
+"name": "화랑",
+"games": 77,
+"win": 0.403,
+"win_shrunk": 0.423
+},
+{
+"cid": "14714",
+"name": "율리안",
+"games": 42,
+"win": 0.381,
+"win_shrunk": 0.419
+},
+{
+"cid": "28013",
+"name": "샤하트",
+"games": 11,
+"win": 0.273,
+"win_shrunk": 0.419
+},
+{
+"cid": "16611",
+"name": "차우",
+"games": 28,
+"win": 0.357,
+"win_shrunk": 0.417
+},
+{
+"cid": "24714",
+"name": "크레이그",
+"games": 57,
+"win": 0.386,
+"win_shrunk": 0.416
+},
+{
+"cid": "35912",
+"name": "슈타르크",
+"games": 14,
+"win": 0.286,
+"win_shrunk": 0.412
+},
+{
+"cid": "32111",
+"name": "하시비라 이노스케",
+"games": 25,
+"win": 0.32,
+"win_shrunk": 0.4
+},
+{
+"cid": "20515",
+"name": "네프티스",
+"games": 34,
+"win": 0.324,
+"win_shrunk": 0.389
+},
+{
+"cid": "19713",
+"name": "트리톤",
+"games": 25,
+"win": 0.28,
+"win_shrunk": 0.378
+},
+{
+"cid": "25715",
+"name": "막시밀리언",
+"games": 40,
+"win": 0.275,
+"win_shrunk": 0.35
+},
+{
+"cid": "25311",
+"name": "마일즈",
+"games": 29,
+"win": 0.241,
+"win_shrunk": 0.347
+}
+],
+"6-7": [
+{
+"cid": "27512",
+"name": "바예크",
+"games": 11,
+"win": 0.909,
+"win_shrunk": 0.645
+},
+{
+"cid": "33112",
+"name": "카자마 진",
+"games": 18,
+"win": 0.778,
+"win_shrunk": 0.632
+},
+{
+"cid": "20615",
+"name": "암두아트",
+"games": 9,
+"win": 0.889,
+"win_shrunk": 0.621
+},
+{
+"cid": "14715",
+"name": "카디스",
+"games": 11,
+"win": 0.818,
+"win_shrunk": 0.613
+},
+{
+"cid": "30015",
+"name": "30015",
+"games": 11,
+"win": 0.818,
+"win_shrunk": 0.613
+},
+{
+"cid": "21113",
+"name": "가니메데",
+"games": 16,
+"win": 0.75,
+"win_shrunk": 0.611
+},
+{
+"cid": "35912",
+"name": "슈타르크",
+"games": 8,
+"win": 0.875,
+"win_shrunk": 0.607
+},
+{
+"cid": "29111",
+"name": "라마엘과 주디아",
+"games": 20,
+"win": 0.7,
+"win_shrunk": 0.6
+},
+{
+"cid": "29812",
+"name": "타르니샤",
+"games": 19,
+"win": 0.684,
+"win_shrunk": 0.59
+},
+{
+"cid": "25314",
+"name": "다니엘",
+"games": 9,
+"win": 0.778,
+"win_shrunk": 0.586
+},
+{
+"cid": "30314",
+"name": "고죠 사토루",
+"games": 9,
+"win": 0.778,
+"win_shrunk": 0.586
+},
+{
+"cid": "31213",
+"name": "31213",
+"games": 9,
+"win": 0.778,
+"win_shrunk": 0.586
+},
+{
+"cid": "14714",
+"name": "율리안",
+"games": 21,
+"win": 0.667,
+"win_shrunk": 0.585
+},
+{
+"cid": "14413",
+"name": "자미르",
+"games": 21,
+"win": 0.667,
+"win_shrunk": 0.585
+},
+{
+"cid": "16815",
+"name": "육이미후",
+"games": 83,
+"win": 0.602,
+"win_shrunk": 0.583
+},
+{
+"cid": "29112",
+"name": "카르엘과 라노아",
+"games": 16,
+"win": 0.688,
+"win_shrunk": 0.583
+},
+{
+"cid": "21512",
+"name": "헬레나",
+"games": 28,
+"win": 0.643,
+"win_shrunk": 0.583
+},
+{
+"cid": "24713",
+"name": "사가르",
+"games": 25,
+"win": 0.64,
+"win_shrunk": 0.578
+},
+{
+"cid": "21811",
+"name": "조세핀",
+"games": 181,
+"win": 0.586,
+"win_shrunk": 0.577
+},
+{
+"cid": "18314",
+"name": "18314",
+"games": 65,
+"win": 0.6,
+"win_shrunk": 0.576
+},
+{
+"cid": "20415",
+"name": "테베",
+"games": 13,
+"win": 0.692,
+"win_shrunk": 0.576
+},
+{
+"cid": "31115",
+"name": "테츠야",
+"games": 20,
+"win": 0.65,
+"win_shrunk": 0.575
+},
+{
+"cid": "15714",
+"name": "라이마",
+"games": 109,
+"win": 0.587,
+"win_shrunk": 0.574
+},
+{
+"cid": "20515",
+"name": "네프티스",
+"games": 41,
+"win": 0.61,
+"win_shrunk": 0.574
+},
+{
+"cid": "25015",
+"name": "도우만",
+"games": 15,
+"win": 0.667,
+"win_shrunk": 0.571
+},
+{
+"cid": "17014",
+"name": "아르타미엘",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "32615",
+"name": "주작 무희",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "19214",
+"name": "엘샤리온",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "28613",
+"name": "라일라",
+"games": 66,
+"win": 0.591,
+"win_shrunk": 0.57
+},
+{
+"cid": "21114",
+"name": "오베론",
+"games": 10,
+"win": 0.7,
+"win_shrunk": 0.567
+},
+{
+"cid": "30014",
+"name": "30014",
+"games": 10,
+"win": 0.7,
+"win_shrunk": 0.567
+},
+{
+"cid": "20714",
+"name": "미스티",
+"games": 33,
+"win": 0.606,
+"win_shrunk": 0.566
+},
+{
+"cid": "23713",
+"name": "청풍",
+"games": 12,
+"win": 0.667,
+"win_shrunk": 0.562
+},
+{
+"cid": "13815",
+"name": "트리니티",
+"games": 12,
+"win": 0.667,
+"win_shrunk": 0.562
+},
+{
+"cid": "26313",
+"name": "퓨어바닐라 쿠키",
+"games": 14,
+"win": 0.643,
+"win_shrunk": 0.559
+},
+{
+"cid": "28915",
+"name": "갑수",
+"games": 88,
+"win": 0.568,
+"win_shrunk": 0.556
+},
+{
+"cid": "26114",
+"name": "베로니카",
+"games": 61,
+"win": 0.574,
+"win_shrunk": 0.556
+},
+{
+"cid": "20513",
+"name": "하토르",
+"games": 74,
+"win": 0.568,
+"win_shrunk": 0.553
+},
+{
+"cid": "17012",
+"name": "벨라쥬엘",
+"games": 47,
+"win": 0.574,
+"win_shrunk": 0.552
+},
+{
+"cid": "30012",
+"name": "30012",
+"games": 60,
+"win": 0.567,
+"win_shrunk": 0.55
+},
+{
+"cid": "34411",
+"name": "간달프",
+"games": 20,
+"win": 0.6,
+"win_shrunk": 0.55
+},
+{
+"cid": "21214",
+"name": "21214",
+"games": 40,
+"win": 0.575,
+"win_shrunk": 0.55
+},
+{
+"cid": "13814",
+"name": "아크로마",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 183,
+"win": 0.552,
+"win_shrunk": 0.547
+},
+{
+"cid": "34415",
+"name": "간달프",
+"games": 46,
+"win": 0.565,
+"win_shrunk": 0.545
+},
+{
+"cid": "25013",
+"name": "기오우",
+"games": 24,
+"win": 0.583,
+"win_shrunk": 0.545
+},
+{
+"cid": "15712",
+"name": "주노",
+"games": 190,
+"win": 0.547,
+"win_shrunk": 0.543
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 28,
+"win": 0.571,
+"win_shrunk": 0.542
+},
+{
+"cid": "16614",
+"name": "16614",
+"games": 89,
+"win": 0.551,
+"win_shrunk": 0.541
+},
+{
+"cid": "24011",
+"name": "24011",
+"games": 17,
+"win": 0.588,
+"win_shrunk": 0.541
+},
+{
+"cid": "30914",
+"name": "베르너",
+"games": 17,
+"win": 0.588,
+"win_shrunk": 0.541
+},
+{
+"cid": "26813",
+"name": "안젤라",
+"games": 67,
+"win": 0.552,
+"win_shrunk": 0.54
+},
+{
+"cid": "19713",
+"name": "트리톤",
+"games": 56,
+"win": 0.554,
+"win_shrunk": 0.539
+},
+{
+"cid": "21513",
+"name": "다이아나",
+"games": 32,
+"win": 0.562,
+"win_shrunk": 0.538
+},
+{
+"cid": "26812",
+"name": "루치아",
+"games": 19,
+"win": 0.579,
+"win_shrunk": 0.538
+},
+{
+"cid": "35312",
+"name": "엘더혼",
+"games": 21,
+"win": 0.571,
+"win_shrunk": 0.537
+},
+{
+"cid": "20614",
+"name": "우제트",
+"games": 21,
+"win": 0.571,
+"win_shrunk": 0.537
+},
+{
+"cid": "36513",
+"name": "슈포르테",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "26111",
+"name": "엠버",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "29115",
+"name": "자드엘과 에이피아",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "27513",
+"name": "바예크",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 66,
+"win": 0.545,
+"win_shrunk": 0.535
+},
+{
+"cid": "25014",
+"name": "세이메이",
+"games": 53,
+"win": 0.547,
+"win_shrunk": 0.534
+},
+{
+"cid": "35714",
+"name": "프리렌",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "25211",
+"name": "나나",
+"games": 29,
+"win": 0.552,
+"win_shrunk": 0.531
+},
+{
+"cid": "14615",
+"name": "제라투",
+"games": 12,
+"win": 0.583,
+"win_shrunk": 0.531
+},
+{
+"cid": "25911",
+"name": "미나토",
+"games": 12,
+"win": 0.583,
+"win_shrunk": 0.531
+},
+{
+"cid": "21314",
+"name": "타블로",
+"games": 12,
+"win": 0.583,
+"win_shrunk": 0.531
+},
+{
+"cid": "28311",
+"name": "파르잔야",
+"games": 46,
+"win": 0.543,
+"win_shrunk": 0.53
+},
+{
+"cid": "35712",
+"name": "프리렌",
+"games": 16,
+"win": 0.562,
+"win_shrunk": 0.528
+},
+{
+"cid": "18611",
+"name": "우사",
+"games": 98,
+"win": 0.531,
+"win_shrunk": 0.525
+},
+{
+"cid": "14411",
+"name": "베라드",
+"games": 20,
+"win": 0.55,
+"win_shrunk": 0.525
+},
+{
+"cid": "16615",
+"name": "16615",
+"games": 83,
+"win": 0.53,
+"win_shrunk": 0.524
+},
+{
+"cid": "33812",
+"name": "듀크",
+"games": 28,
+"win": 0.536,
+"win_shrunk": 0.521
+},
+{
+"cid": "22611",
+"name": "볼베르크",
+"games": 36,
+"win": 0.528,
+"win_shrunk": 0.518
+},
+{
+"cid": "25913",
+"name": "25913",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "25414",
+"name": "25414",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 133,
+"win": 0.519,
+"win_shrunk": 0.516
+},
+{
+"cid": "29412",
+"name": "예니퍼",
+"games": 19,
+"win": 0.526,
+"win_shrunk": 0.513
+},
+{
+"cid": "27215",
+"name": "제니세크",
+"games": 21,
+"win": 0.524,
+"win_shrunk": 0.512
+},
+{
+"cid": "23512",
+"name": "마사",
+"games": 33,
+"win": 0.515,
+"win_shrunk": 0.509
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 43,
+"win": 0.512,
+"win_shrunk": 0.508
+},
+{
+"cid": "16812",
+"name": "미후왕",
+"games": 120,
+"win": 0.508,
+"win_shrunk": 0.507
+},
+{
+"cid": "34714",
+"name": "레골라스",
+"games": 16,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "30715",
+"name": "드라카르",
+"games": 18,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "25115",
+"name": "온교우키",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "32311",
+"name": "기데온",
+"games": 18,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "14034",
+"name": "에쉬르",
+"games": 80,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "28313",
+"name": "샤크라",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "19215",
+"name": "베라모스",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "28215",
+"name": "시그리드",
+"games": 18,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "24515",
+"name": "밴클리프",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "33914",
+"name": "33914",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "28214",
+"name": "베르그힐드",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "15715",
+"name": "기아나",
+"games": 187,
+"win": 0.497,
+"win_shrunk": 0.498
+},
+{
+"cid": "16611",
+"name": "차우",
+"games": 97,
+"win": 0.495,
+"win_shrunk": 0.496
+},
+{
+"cid": "16613",
+"name": "16613",
+"games": 99,
+"win": 0.495,
+"win_shrunk": 0.496
+},
+{
+"cid": "28611",
+"name": "일레느",
+"games": 77,
+"win": 0.494,
+"win_shrunk": 0.495
+},
+{
+"cid": "26113",
+"name": "소니아",
+"games": 152,
+"win": 0.493,
+"win_shrunk": 0.494
+},
+{
+"cid": "14712",
+"name": "베르데하일",
+"games": 51,
+"win": 0.49,
+"win_shrunk": 0.493
+},
+{
+"cid": "21215",
+"name": "비영",
+"games": 27,
+"win": 0.481,
+"win_shrunk": 0.489
+},
+{
+"cid": "25613",
+"name": "라일리",
+"games": 21,
+"win": 0.476,
+"win_shrunk": 0.488
+},
+{
+"cid": "25311",
+"name": "마일즈",
+"games": 21,
+"win": 0.476,
+"win_shrunk": 0.488
+},
+{
+"cid": "34611",
+"name": "34611",
+"games": 23,
+"win": 0.478,
+"win_shrunk": 0.488
+},
+{
+"cid": "33214",
+"name": "화랑",
+"games": 19,
+"win": 0.474,
+"win_shrunk": 0.487
+},
+{
+"cid": "25012",
+"name": "토모에",
+"games": 19,
+"win": 0.474,
+"win_shrunk": 0.487
+},
+{
+"cid": "35915",
+"name": "슈타르크",
+"games": 15,
+"win": 0.467,
+"win_shrunk": 0.486
+},
+{
+"cid": "24714",
+"name": "크레이그",
+"games": 17,
+"win": 0.471,
+"win_shrunk": 0.486
+},
+{
+"cid": "16113",
+"name": "샬롯",
+"games": 15,
+"win": 0.467,
+"win_shrunk": 0.486
+},
+{
+"cid": "25315",
+"name": "잭슨",
+"games": 15,
+"win": 0.467,
+"win_shrunk": 0.486
+},
+{
+"cid": "25712",
+"name": "칼로스",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "18315",
+"name": "월영",
+"games": 11,
+"win": 0.455,
+"win_shrunk": 0.484
+},
+{
+"cid": "27612",
+"name": "카산드라",
+"games": 11,
+"win": 0.455,
+"win_shrunk": 0.484
+},
+{
+"cid": "23111",
+"name": "벨리알",
+"games": 11,
+"win": 0.455,
+"win_shrunk": 0.484
+},
+{
+"cid": "31313",
+"name": "오르피나",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "25415",
+"name": "25415",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "18614",
+"name": "뇌공",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "25715",
+"name": "막시밀리언",
+"games": 34,
+"win": 0.471,
+"win_shrunk": 0.481
+},
+{
+"cid": "21514",
+"name": "엘레노어",
+"games": 32,
+"win": 0.469,
+"win_shrunk": 0.481
+},
+{
+"cid": "13515",
+"name": "13515",
+"games": 28,
+"win": 0.464,
+"win_shrunk": 0.479
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 70,
+"win": 0.471,
+"win_shrunk": 0.478
+},
+{
+"cid": "18612",
+"name": "18612",
+"games": 26,
+"win": 0.462,
+"win_shrunk": 0.478
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 68,
+"win": 0.471,
+"win_shrunk": 0.477
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 146,
+"win": 0.473,
+"win_shrunk": 0.476
+},
+{
+"cid": "17913",
+"name": "에트나",
+"games": 85,
+"win": 0.471,
+"win_shrunk": 0.476
+},
+{
+"cid": "24511",
+"name": "무어",
+"games": 64,
+"win": 0.469,
+"win_shrunk": 0.476
+},
+{
+"cid": "17411",
+"name": "산드라",
+"games": 22,
+"win": 0.455,
+"win_shrunk": 0.476
+},
+{
+"cid": "34615",
+"name": "아라곤",
+"games": 43,
+"win": 0.465,
+"win_shrunk": 0.476
+},
+{
+"cid": "32111",
+"name": "하시비라 이노스케",
+"games": 18,
+"win": 0.444,
+"win_shrunk": 0.474
+},
+{
+"cid": "32812",
+"name": "백호 무사",
+"games": 18,
+"win": 0.444,
+"win_shrunk": 0.474
+},
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 128,
+"win": 0.469,
+"win_shrunk": 0.473
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 252,
+"win": 0.468,
+"win_shrunk": 0.471
+},
+{
+"cid": "26913",
+"name": "26913",
+"games": 14,
+"win": 0.429,
+"win_shrunk": 0.471
+},
+{
+"cid": "31915",
+"name": "주작 무희",
+"games": 14,
+"win": 0.429,
+"win_shrunk": 0.471
+},
+{
+"cid": "21211",
+"name": "묵룡",
+"games": 14,
+"win": 0.429,
+"win_shrunk": 0.471
+},
+{
+"cid": "28013",
+"name": "샤하트",
+"games": 14,
+"win": 0.429,
+"win_shrunk": 0.471
+},
+{
+"cid": "33714",
+"name": "태백",
+"games": 14,
+"win": 0.429,
+"win_shrunk": 0.471
+},
+{
+"cid": "21012",
+"name": "라쿠니",
+"games": 114,
+"win": 0.465,
+"win_shrunk": 0.47
+},
+{
+"cid": "33813",
+"name": "33813",
+"games": 12,
+"win": 0.417,
+"win_shrunk": 0.469
+},
+{
+"cid": "23114",
+"name": "루시퍼",
+"games": 12,
+"win": 0.417,
+"win_shrunk": 0.469
+},
+{
+"cid": "33711",
+"name": "태백",
+"games": 12,
+"win": 0.417,
+"win_shrunk": 0.469
+},
+{
+"cid": "17915",
+"name": "크라카",
+"games": 10,
+"win": 0.4,
+"win_shrunk": 0.467
+},
+{
+"cid": "22211",
+"name": "아벨리오",
+"games": 83,
+"win": 0.458,
+"win_shrunk": 0.466
+},
+{
+"cid": "31112",
+"name": "테츠야",
+"games": 47,
+"win": 0.447,
+"win_shrunk": 0.463
+},
+{
+"cid": "25614",
+"name": "25614",
+"games": 43,
+"win": 0.442,
+"win_shrunk": 0.46
+},
+{
+"cid": "28012",
+"name": "아슈르",
+"games": 30,
+"win": 0.433,
+"win_shrunk": 0.46
+},
+{
+"cid": "22215",
+"name": "파테르",
+"games": 41,
+"win": 0.439,
+"win_shrunk": 0.459
+},
+{
+"cid": "28112",
+"name": "페데리카",
+"games": 17,
+"win": 0.412,
+"win_shrunk": 0.459
+},
+{
+"cid": "27214",
+"name": "코바르시",
+"games": 39,
+"win": 0.436,
+"win_shrunk": 0.458
+},
+{
+"cid": "27211",
+"name": "지발라",
+"games": 26,
+"win": 0.423,
+"win_shrunk": 0.457
+},
+{
+"cid": "23712",
+"name": "23712",
+"games": 26,
+"win": 0.423,
+"win_shrunk": 0.457
+},
+{
+"cid": "34412",
+"name": "간달프",
+"games": 46,
+"win": 0.435,
+"win_shrunk": 0.455
+},
+{
+"cid": "26811",
+"name": "아드리아나",
+"games": 13,
+"win": 0.385,
+"win_shrunk": 0.455
+},
+{
+"cid": "19212",
+"name": "테사리온",
+"games": 33,
+"win": 0.424,
+"win_shrunk": 0.453
+},
+{
+"cid": "32911",
+"name": "기린 검객",
+"games": 11,
+"win": 0.364,
+"win_shrunk": 0.452
+},
+{
+"cid": "16114",
+"name": "16114",
+"games": 31,
+"win": 0.419,
+"win_shrunk": 0.451
+},
+{
+"cid": "16115",
+"name": "니키",
+"games": 20,
+"win": 0.4,
+"win_shrunk": 0.45
+},
+{
+"cid": "23115",
+"name": "벨제뷔트",
+"games": 20,
+"win": 0.4,
+"win_shrunk": 0.45
+},
+{
+"cid": "33312",
+"name": "폴 피닉스",
+"games": 49,
+"win": 0.429,
+"win_shrunk": 0.449
+},
+{
+"cid": "28911",
+"name": "정남",
+"games": 49,
+"win": 0.429,
+"win_shrunk": 0.449
+},
+{
+"cid": "26815",
+"name": "엘레나",
+"games": 69,
+"win": 0.435,
+"win_shrunk": 0.449
+},
+{
+"cid": "28615",
+"name": "릴리아나",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "22915",
+"name": "벨라",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "30515",
+"name": "후시구로 메구미",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "21112",
+"name": "다프니스",
+"games": 18,
+"win": 0.389,
+"win_shrunk": 0.447
+},
+{
+"cid": "28315",
+"name": "데바라자",
+"games": 27,
+"win": 0.407,
+"win_shrunk": 0.447
+},
+{
+"cid": "34712",
+"name": "레골라스",
+"games": 97,
+"win": 0.433,
+"win_shrunk": 0.444
+},
+{
+"cid": "30311",
+"name": "고죠 사토루",
+"games": 14,
+"win": 0.357,
+"win_shrunk": 0.441
+},
+{
+"cid": "18913",
+"name": "티아나",
+"games": 12,
+"win": 0.333,
+"win_shrunk": 0.438
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 40,
+"win": 0.4,
+"win_shrunk": 0.433
+},
+{
+"cid": "28115",
+"name": "키아라",
+"games": 10,
+"win": 0.3,
+"win_shrunk": 0.433
+},
+{
+"cid": "16612",
+"name": "라이카",
+"games": 15,
+"win": 0.333,
+"win_shrunk": 0.429
+},
+{
+"cid": "21111",
+"name": "프사마테",
+"games": 29,
+"win": 0.379,
+"win_shrunk": 0.429
+},
+{
+"cid": "35813",
+"name": "35813",
+"games": 15,
+"win": 0.333,
+"win_shrunk": 0.429
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 76,
+"win": 0.408,
+"win_shrunk": 0.427
+},
+{
+"cid": "25011",
+"name": "시즈카",
+"games": 48,
+"win": 0.396,
+"win_shrunk": 0.426
+},
+{
+"cid": "32112",
+"name": "이노스케",
+"games": 20,
+"win": 0.35,
+"win_shrunk": 0.425
+},
+{
+"cid": "30512",
+"name": "메구미",
+"games": 46,
+"win": 0.391,
+"win_shrunk": 0.424
+},
+{
+"cid": "33612",
+"name": "카이",
+"games": 11,
+"win": 0.273,
+"win_shrunk": 0.419
+},
+{
+"cid": "33313",
+"name": "폴 피닉스",
+"games": 40,
+"win": 0.375,
+"win_shrunk": 0.417
+},
+{
+"cid": "33213",
+"name": "화랑",
+"games": 9,
+"win": 0.222,
+"win_shrunk": 0.414
+},
+{
+"cid": "26915",
+"name": "지젤",
+"games": 9,
+"win": 0.222,
+"win_shrunk": 0.414
+},
+{
+"cid": "35814",
+"name": "35814",
+"games": 19,
+"win": 0.316,
+"win_shrunk": 0.41
+},
+{
+"cid": "16111",
+"name": "애너벨",
+"games": 60,
+"win": 0.367,
+"win_shrunk": 0.4
+},
+{
+"cid": "29711",
+"name": "리그나",
+"games": 10,
+"win": 0.2,
+"win_shrunk": 0.4
+},
+{
+"cid": "18615",
+"name": "운사",
+"games": 57,
+"win": 0.351,
+"win_shrunk": 0.39
+},
+{
+"cid": "28312",
+"name": "벤단",
+"games": 14,
+"win": 0.214,
+"win_shrunk": 0.382
+},
+{
+"cid": "31311",
+"name": "라미에라",
+"games": 16,
+"win": 0.188,
+"win_shrunk": 0.361
+},
+{
+"cid": "31315",
+"name": "벨라스카",
+"games": 36,
+"win": 0.278,
+"win_shrunk": 0.357
+},
+{
+"cid": "14514",
+"name": "엘루디아",
+"games": 14,
+"win": 0.143,
+"win_shrunk": 0.353
+},
+{
+"cid": "22913",
+"name": "크리스티나",
+"games": 14,
+"win": 0.143,
+"win_shrunk": 0.353
+},
+{
+"cid": "33211",
+"name": "화랑",
+"games": 37,
+"win": 0.27,
+"win_shrunk": 0.351
+}
+],
+"8-9": [
+{
+"cid": "34415",
+"name": "간달프",
+"games": 33,
+"win": 0.697,
+"win_shrunk": 0.623
+},
+{
+"cid": "25012",
+"name": "토모에",
+"games": 11,
+"win": 0.818,
+"win_shrunk": 0.613
+},
+{
+"cid": "22215",
+"name": "파테르",
+"games": 48,
+"win": 0.646,
+"win_shrunk": 0.603
+},
+{
+"cid": "33612",
+"name": "카이",
+"games": 15,
+"win": 0.733,
+"win_shrunk": 0.6
+},
+{
+"cid": "33313",
+"name": "폴 피닉스",
+"games": 42,
+"win": 0.643,
+"win_shrunk": 0.597
+},
+{
+"cid": "35814",
+"name": "35814",
+"games": 52,
+"win": 0.635,
+"win_shrunk": 0.597
+},
+{
+"cid": "28312",
+"name": "벤단",
+"games": 17,
+"win": 0.706,
+"win_shrunk": 0.595
+},
+{
+"cid": "23115",
+"name": "벨제뷔트",
+"games": 94,
+"win": 0.606,
+"win_shrunk": 0.588
+},
+{
+"cid": "26913",
+"name": "26913",
+"games": 9,
+"win": 0.778,
+"win_shrunk": 0.586
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 35,
+"win": 0.629,
+"win_shrunk": 0.582
+},
+{
+"cid": "33112",
+"name": "카자마 진",
+"games": 25,
+"win": 0.64,
+"win_shrunk": 0.578
+},
+{
+"cid": "26815",
+"name": "엘레나",
+"games": 41,
+"win": 0.61,
+"win_shrunk": 0.574
+},
+{
+"cid": "15715",
+"name": "기아나",
+"games": 125,
+"win": 0.584,
+"win_shrunk": 0.572
+},
+{
+"cid": "26312",
+"name": "퓨어바닐라 쿠키",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "21314",
+"name": "타블로",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "17411",
+"name": "산드라",
+"games": 10,
+"win": 0.7,
+"win_shrunk": 0.567
+},
+{
+"cid": "20513",
+"name": "하토르",
+"games": 33,
+"win": 0.606,
+"win_shrunk": 0.566
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 26,
+"win": 0.615,
+"win_shrunk": 0.565
+},
+{
+"cid": "26313",
+"name": "퓨어바닐라 쿠키",
+"games": 14,
+"win": 0.643,
+"win_shrunk": 0.559
+},
+{
+"cid": "28612",
+"name": "블러디아",
+"games": 14,
+"win": 0.643,
+"win_shrunk": 0.559
+},
+{
+"cid": "19212",
+"name": "테사리온",
+"games": 25,
+"win": 0.6,
+"win_shrunk": 0.556
+},
+{
+"cid": "32911",
+"name": "기린 검객",
+"games": 16,
+"win": 0.625,
+"win_shrunk": 0.556
+},
+{
+"cid": "15714",
+"name": "라이마",
+"games": 65,
+"win": 0.569,
+"win_shrunk": 0.553
+},
+{
+"cid": "21513",
+"name": "다이아나",
+"games": 56,
+"win": 0.571,
+"win_shrunk": 0.553
+},
+{
+"cid": "17014",
+"name": "아르타미엘",
+"games": 18,
+"win": 0.611,
+"win_shrunk": 0.553
+},
+{
+"cid": "23513",
+"name": "사바나",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+},
+{
+"cid": "24715",
+"name": "구르카",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+},
+{
+"cid": "33714",
+"name": "태백",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+},
+{
+"cid": "29113",
+"name": "사디엘과 제리아",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+},
+{
+"cid": "32112",
+"name": "이노스케",
+"games": 29,
+"win": 0.586,
+"win_shrunk": 0.551
+},
+{
+"cid": "21811",
+"name": "조세핀",
+"games": 189,
+"win": 0.556,
+"win_shrunk": 0.55
+},
+{
+"cid": "18315",
+"name": "월영",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "25712",
+"name": "칼로스",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "18614",
+"name": "뇌공",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "29812",
+"name": "타르니샤",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "34412",
+"name": "간달프",
+"games": 35,
+"win": 0.571,
+"win_shrunk": 0.545
+},
+{
+"cid": "24713",
+"name": "사가르",
+"games": 13,
+"win": 0.615,
+"win_shrunk": 0.545
+},
+{
+"cid": "14034",
+"name": "에쉬르",
+"games": 37,
+"win": 0.568,
+"win_shrunk": 0.544
+},
+{
+"cid": "30014",
+"name": "30014",
+"games": 15,
+"win": 0.6,
+"win_shrunk": 0.543
+},
+{
+"cid": "20514",
+"name": "이시스",
+"games": 17,
+"win": 0.588,
+"win_shrunk": 0.541
+},
+{
+"cid": "21213",
+"name": "풍연",
+"games": 17,
+"win": 0.588,
+"win_shrunk": 0.541
+},
+{
+"cid": "34712",
+"name": "레골라스",
+"games": 97,
+"win": 0.546,
+"win_shrunk": 0.538
+},
+{
+"cid": "23111",
+"name": "벨리알",
+"games": 19,
+"win": 0.579,
+"win_shrunk": 0.538
+},
+{
+"cid": "34611",
+"name": "34611",
+"games": 21,
+"win": 0.571,
+"win_shrunk": 0.537
+},
+{
+"cid": "33213",
+"name": "화랑",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "22614",
+"name": "갤드니르",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "28614",
+"name": "제시카",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "17915",
+"name": "크라카",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "30915",
+"name": "베르너",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "27612",
+"name": "카산드라",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "27513",
+"name": "바예크",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "27213",
+"name": "스미체르",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "22214",
+"name": "바란티스",
+"games": 25,
+"win": 0.56,
+"win_shrunk": 0.533
+},
+{
+"cid": "28012",
+"name": "아슈르",
+"games": 42,
+"win": 0.548,
+"win_shrunk": 0.532
+},
+{
+"cid": "22211",
+"name": "아벨리오",
+"games": 93,
+"win": 0.538,
+"win_shrunk": 0.531
+},
+{
+"cid": "25713",
+"name": "도미니크",
+"games": 12,
+"win": 0.583,
+"win_shrunk": 0.531
+},
+{
+"cid": "26111",
+"name": "엠버",
+"games": 12,
+"win": 0.583,
+"win_shrunk": 0.531
+},
+{
+"cid": "14712",
+"name": "베르데하일",
+"games": 80,
+"win": 0.537,
+"win_shrunk": 0.53
+},
+{
+"cid": "28611",
+"name": "일레느",
+"games": 65,
+"win": 0.538,
+"win_shrunk": 0.529
+},
+{
+"cid": "25311",
+"name": "마일즈",
+"games": 14,
+"win": 0.571,
+"win_shrunk": 0.529
+},
+{
+"cid": "28112",
+"name": "페데리카",
+"games": 31,
+"win": 0.548,
+"win_shrunk": 0.529
+},
+{
+"cid": "28315",
+"name": "데바라자",
+"games": 18,
+"win": 0.556,
+"win_shrunk": 0.526
+},
+{
+"cid": "13814",
+"name": "아크로마",
+"games": 18,
+"win": 0.556,
+"win_shrunk": 0.526
+},
+{
+"cid": "21512",
+"name": "헬레나",
+"games": 18,
+"win": 0.556,
+"win_shrunk": 0.526
+},
+{
+"cid": "16812",
+"name": "미후왕",
+"games": 178,
+"win": 0.528,
+"win_shrunk": 0.525
+},
+{
+"cid": "21514",
+"name": "엘레노어",
+"games": 41,
+"win": 0.537,
+"win_shrunk": 0.525
+},
+{
+"cid": "25614",
+"name": "25614",
+"games": 24,
+"win": 0.542,
+"win_shrunk": 0.523
+},
+{
+"cid": "28613",
+"name": "라일라",
+"games": 99,
+"win": 0.525,
+"win_shrunk": 0.521
+},
+{
+"cid": "25014",
+"name": "세이메이",
+"games": 76,
+"win": 0.526,
+"win_shrunk": 0.521
+},
+{
+"cid": "14714",
+"name": "율리안",
+"games": 32,
+"win": 0.531,
+"win_shrunk": 0.519
+},
+{
+"cid": "35813",
+"name": "35813",
+"games": 38,
+"win": 0.526,
+"win_shrunk": 0.517
+},
+{
+"cid": "29711",
+"name": "리그나",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "30715",
+"name": "드라카르",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "25415",
+"name": "25415",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "30315",
+"name": "고죠 사토루",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "16114",
+"name": "16114",
+"games": 11,
+"win": 0.545,
+"win_shrunk": 0.516
+},
+{
+"cid": "31112",
+"name": "테츠야",
+"games": 48,
+"win": 0.521,
+"win_shrunk": 0.515
+},
+{
+"cid": "24511",
+"name": "무어",
+"games": 50,
+"win": 0.52,
+"win_shrunk": 0.514
+},
+{
+"cid": "16113",
+"name": "샬롯",
+"games": 19,
+"win": 0.526,
+"win_shrunk": 0.513
+},
+{
+"cid": "28311",
+"name": "파르잔야",
+"games": 66,
+"win": 0.515,
+"win_shrunk": 0.512
+},
+{
+"cid": "25015",
+"name": "도우만",
+"games": 21,
+"win": 0.524,
+"win_shrunk": 0.512
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 113,
+"win": 0.513,
+"win_shrunk": 0.511
+},
+{
+"cid": "30512",
+"name": "메구미",
+"games": 45,
+"win": 0.511,
+"win_shrunk": 0.508
+},
+{
+"cid": "16111",
+"name": "애너벨",
+"games": 81,
+"win": 0.506,
+"win_shrunk": 0.505
+},
+{
+"cid": "28915",
+"name": "갑수",
+"games": 64,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "18612",
+"name": "18612",
+"games": 42,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "21214",
+"name": "21214",
+"games": 56,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "33312",
+"name": "폴 피닉스",
+"games": 22,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "18615",
+"name": "운사",
+"games": 38,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "27211",
+"name": "지발라",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "23713",
+"name": "청풍",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "14413",
+"name": "자미르",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "35915",
+"name": "슈타르크",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "32812",
+"name": "백호 무사",
+"games": 28,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "30015",
+"name": "30015",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "25413",
+"name": "25413",
+"games": 16,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "31214",
+"name": "31214",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "35714",
+"name": "프리렌",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "30911",
+"name": "베르너",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "28115",
+"name": "키아라",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "33214",
+"name": "화랑",
+"games": 14,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "35912",
+"name": "슈타르크",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "16611",
+"name": "차우",
+"games": 259,
+"win": 0.498,
+"win_shrunk": 0.498
+},
+{
+"cid": "15712",
+"name": "주노",
+"games": 261,
+"win": 0.498,
+"win_shrunk": 0.498
+},
+{
+"cid": "16613",
+"name": "16613",
+"games": 163,
+"win": 0.497,
+"win_shrunk": 0.497
+},
+{
+"cid": "18611",
+"name": "우사",
+"games": 95,
+"win": 0.495,
+"win_shrunk": 0.496
+},
+{
+"cid": "17913",
+"name": "에트나",
+"games": 109,
+"win": 0.495,
+"win_shrunk": 0.496
+},
+{
+"cid": "30012",
+"name": "30012",
+"games": 65,
+"win": 0.492,
+"win_shrunk": 0.494
+},
+{
+"cid": "26114",
+"name": "베로니카",
+"games": 49,
+"win": 0.49,
+"win_shrunk": 0.493
+},
+{
+"cid": "25715",
+"name": "막시밀리언",
+"games": 33,
+"win": 0.485,
+"win_shrunk": 0.491
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 82,
+"win": 0.488,
+"win_shrunk": 0.49
+},
+{
+"cid": "17012",
+"name": "벨라쥬엘",
+"games": 25,
+"win": 0.48,
+"win_shrunk": 0.489
+},
+{
+"cid": "22913",
+"name": "크리스티나",
+"games": 27,
+"win": 0.481,
+"win_shrunk": 0.489
+},
+{
+"cid": "28013",
+"name": "샤하트",
+"games": 23,
+"win": 0.478,
+"win_shrunk": 0.488
+},
+{
+"cid": "20714",
+"name": "미스티",
+"games": 62,
+"win": 0.484,
+"win_shrunk": 0.488
+},
+{
+"cid": "33211",
+"name": "화랑",
+"games": 21,
+"win": 0.476,
+"win_shrunk": 0.488
+},
+{
+"cid": "23712",
+"name": "23712",
+"games": 19,
+"win": 0.474,
+"win_shrunk": 0.487
+},
+{
+"cid": "25315",
+"name": "잭슨",
+"games": 19,
+"win": 0.474,
+"win_shrunk": 0.487
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 89,
+"win": 0.483,
+"win_shrunk": 0.486
+},
+{
+"cid": "30515",
+"name": "후시구로 메구미",
+"games": 17,
+"win": 0.471,
+"win_shrunk": 0.486
+},
+{
+"cid": "24512",
+"name": "더글라스",
+"games": 48,
+"win": 0.479,
+"win_shrunk": 0.485
+},
+{
+"cid": "34615",
+"name": "아라곤",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "24011",
+"name": "24011",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "11615",
+"name": "틸라사",
+"games": 11,
+"win": 0.455,
+"win_shrunk": 0.484
+},
+{
+"cid": "34012",
+"name": "신시아",
+"games": 11,
+"win": 0.455,
+"win_shrunk": 0.484
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 40,
+"win": 0.475,
+"win_shrunk": 0.483
+},
+{
+"cid": "31911",
+"name": "주작 무희",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "27212",
+"name": "지마",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "26315",
+"name": "퓨어바닐라 쿠키",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "21111",
+"name": "프사마테",
+"games": 32,
+"win": 0.469,
+"win_shrunk": 0.481
+},
+{
+"cid": "26113",
+"name": "소니아",
+"games": 205,
+"win": 0.478,
+"win_shrunk": 0.48
+},
+{
+"cid": "26812",
+"name": "루치아",
+"games": 28,
+"win": 0.464,
+"win_shrunk": 0.479
+},
+{
+"cid": "16614",
+"name": "16614",
+"games": 64,
+"win": 0.469,
+"win_shrunk": 0.476
+},
+{
+"cid": "27215",
+"name": "제니세크",
+"games": 20,
+"win": 0.45,
+"win_shrunk": 0.475
+},
+{
+"cid": "22611",
+"name": "볼베르크",
+"games": 56,
+"win": 0.464,
+"win_shrunk": 0.474
+},
+{
+"cid": "32311",
+"name": "기데온",
+"games": 18,
+"win": 0.444,
+"win_shrunk": 0.474
+},
+{
+"cid": "32214",
+"name": "아가츠마 젠이츠",
+"games": 14,
+"win": 0.429,
+"win_shrunk": 0.471
+},
+{
+"cid": "27214",
+"name": "코바르시",
+"games": 12,
+"win": 0.417,
+"win_shrunk": 0.469
+},
+{
+"cid": "34411",
+"name": "간달프",
+"games": 29,
+"win": 0.448,
+"win_shrunk": 0.469
+},
+{
+"cid": "33813",
+"name": "33813",
+"games": 12,
+"win": 0.417,
+"win_shrunk": 0.469
+},
+{
+"cid": "21012",
+"name": "라쿠니",
+"games": 119,
+"win": 0.462,
+"win_shrunk": 0.468
+},
+{
+"cid": "21215",
+"name": "비영",
+"games": 25,
+"win": 0.44,
+"win_shrunk": 0.467
+},
+{
+"cid": "32111",
+"name": "하시비라 이노스케",
+"games": 10,
+"win": 0.4,
+"win_shrunk": 0.467
+},
+{
+"cid": "18913",
+"name": "티아나",
+"games": 10,
+"win": 0.4,
+"win_shrunk": 0.467
+},
+{
+"cid": "14611",
+"name": "타오르",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "20614",
+"name": "우제트",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "20415",
+"name": "테베",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "24012",
+"name": "24012",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "31315",
+"name": "벨라스카",
+"games": 32,
+"win": 0.438,
+"win_shrunk": 0.462
+},
+{
+"cid": "19714",
+"name": "폰토스",
+"games": 19,
+"win": 0.421,
+"win_shrunk": 0.462
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 156,
+"win": 0.455,
+"win_shrunk": 0.46
+},
+{
+"cid": "35312",
+"name": "엘더혼",
+"games": 15,
+"win": 0.4,
+"win_shrunk": 0.457
+},
+{
+"cid": "14411",
+"name": "베라드",
+"games": 15,
+"win": 0.4,
+"win_shrunk": 0.457
+},
+{
+"cid": "35712",
+"name": "프리렌",
+"games": 15,
+"win": 0.4,
+"win_shrunk": 0.457
+},
+{
+"cid": "31311",
+"name": "라미에라",
+"games": 13,
+"win": 0.385,
+"win_shrunk": 0.455
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 35,
+"win": 0.429,
+"win_shrunk": 0.455
+},
+{
+"cid": "23515",
+"name": "시아나",
+"games": 13,
+"win": 0.385,
+"win_shrunk": 0.455
+},
+{
+"cid": "28911",
+"name": "정남",
+"games": 51,
+"win": 0.431,
+"win_shrunk": 0.451
+},
+{
+"cid": "25911",
+"name": "미나토",
+"games": 20,
+"win": 0.4,
+"win_shrunk": 0.45
+},
+{
+"cid": "21114",
+"name": "오베론",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "29112",
+"name": "카르엘과 라노아",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "16615",
+"name": "16615",
+"games": 45,
+"win": 0.422,
+"win_shrunk": 0.446
+},
+{
+"cid": "13515",
+"name": "13515",
+"games": 25,
+"win": 0.4,
+"win_shrunk": 0.444
+},
+{
+"cid": "18314",
+"name": "18314",
+"games": 25,
+"win": 0.4,
+"win_shrunk": 0.444
+},
+{
+"cid": "31115",
+"name": "테츠야",
+"games": 25,
+"win": 0.4,
+"win_shrunk": 0.444
+},
+{
+"cid": "16612",
+"name": "라이카",
+"games": 61,
+"win": 0.426,
+"win_shrunk": 0.444
+},
+{
+"cid": "25013",
+"name": "기오우",
+"games": 25,
+"win": 0.4,
+"win_shrunk": 0.444
+},
+{
+"cid": "24515",
+"name": "밴클리프",
+"games": 16,
+"win": 0.375,
+"win_shrunk": 0.444
+},
+{
+"cid": "20515",
+"name": "네프티스",
+"games": 32,
+"win": 0.406,
+"win_shrunk": 0.442
+},
+{
+"cid": "25211",
+"name": "나나",
+"games": 21,
+"win": 0.381,
+"win_shrunk": 0.439
+},
+{
+"cid": "23215",
+"name": "23215",
+"games": 21,
+"win": 0.381,
+"win_shrunk": 0.439
+},
+{
+"cid": "30311",
+"name": "고죠 사토루",
+"games": 12,
+"win": 0.333,
+"win_shrunk": 0.438
+},
+{
+"cid": "16115",
+"name": "니키",
+"games": 19,
+"win": 0.368,
+"win_shrunk": 0.436
+},
+{
+"cid": "28313",
+"name": "샤크라",
+"games": 10,
+"win": 0.3,
+"win_shrunk": 0.433
+},
+{
+"cid": "26813",
+"name": "안젤라",
+"games": 96,
+"win": 0.417,
+"win_shrunk": 0.431
+},
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 78,
+"win": 0.41,
+"win_shrunk": 0.429
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 39,
+"win": 0.385,
+"win_shrunk": 0.424
+},
+{
+"cid": "25414",
+"name": "25414",
+"games": 13,
+"win": 0.308,
+"win_shrunk": 0.424
+},
+{
+"cid": "13811",
+"name": "카일라",
+"games": 13,
+"win": 0.308,
+"win_shrunk": 0.424
+},
+{
+"cid": "31213",
+"name": "31213",
+"games": 11,
+"win": 0.273,
+"win_shrunk": 0.419
+},
+{
+"cid": "27512",
+"name": "바예크",
+"games": 19,
+"win": 0.316,
+"win_shrunk": 0.41
+},
+{
+"cid": "21211",
+"name": "묵룡",
+"games": 19,
+"win": 0.316,
+"win_shrunk": 0.41
+},
+{
+"cid": "29111",
+"name": "라마엘과 주디아",
+"games": 12,
+"win": 0.25,
+"win_shrunk": 0.406
+},
+{
+"cid": "33311",
+"name": "폴 피닉스",
+"games": 12,
+"win": 0.25,
+"win_shrunk": 0.406
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 67,
+"win": 0.373,
+"win_shrunk": 0.402
+},
+{
+"cid": "19215",
+"name": "베라모스",
+"games": 50,
+"win": 0.36,
+"win_shrunk": 0.4
+},
+{
+"cid": "16815",
+"name": "육이미후",
+"games": 40,
+"win": 0.35,
+"win_shrunk": 0.4
+},
+{
+"cid": "23512",
+"name": "마사",
+"games": 41,
+"win": 0.341,
+"win_shrunk": 0.393
+},
+{
+"cid": "32114",
+"name": "하시비라 이노스케",
+"games": 8,
+"win": 0.125,
+"win_shrunk": 0.393
+},
+{
+"cid": "19713",
+"name": "트리톤",
+"games": 65,
+"win": 0.354,
+"win_shrunk": 0.388
+},
+{
+"cid": "21112",
+"name": "다프니스",
+"games": 22,
+"win": 0.273,
+"win_shrunk": 0.381
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 18,
+"win": 0.222,
+"win_shrunk": 0.368
+},
+{
+"cid": "29114",
+"name": "미르엘과 그라시아",
+"games": 8,
+"win": 0.0,
+"win_shrunk": 0.357
+},
+{
+"cid": "16112",
+"name": "리카",
+"games": 14,
+"win": 0.143,
+"win_shrunk": 0.353
+},
+{
+"cid": "25011",
+"name": "시즈카",
+"games": 61,
+"win": 0.295,
+"win_shrunk": 0.346
+}
+],
+"10": [
+{
+"cid": "23111",
+"name": "벨리알",
+"games": 13,
+"win": 0.846,
+"win_shrunk": 0.636
+},
+{
+"cid": "24713",
+"name": "사가르",
+"games": 11,
+"win": 0.818,
+"win_shrunk": 0.613
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 8,
+"win": 0.875,
+"win_shrunk": 0.607
+},
+{
+"cid": "34712",
+"name": "레골라스",
+"games": 46,
+"win": 0.652,
+"win_shrunk": 0.606
+},
+{
+"cid": "32311",
+"name": "기데온",
+"games": 10,
+"win": 0.8,
+"win_shrunk": 0.6
+},
+{
+"cid": "16613",
+"name": "16613",
+"games": 72,
+"win": 0.611,
+"win_shrunk": 0.587
+},
+{
+"cid": "22214",
+"name": "바란티스",
+"games": 20,
+"win": 0.65,
+"win_shrunk": 0.575
+},
+{
+"cid": "30015",
+"name": "30015",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "34415",
+"name": "간달프",
+"games": 15,
+"win": 0.667,
+"win_shrunk": 0.571
+},
+{
+"cid": "25614",
+"name": "25614",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "14034",
+"name": "에쉬르",
+"games": 10,
+"win": 0.7,
+"win_shrunk": 0.567
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 46,
+"win": 0.587,
+"win_shrunk": 0.561
+},
+{
+"cid": "35814",
+"name": "35814",
+"games": 30,
+"win": 0.6,
+"win_shrunk": 0.56
+},
+{
+"cid": "25413",
+"name": "25413",
+"games": 16,
+"win": 0.625,
+"win_shrunk": 0.556
+},
+{
+"cid": "26813",
+"name": "안젤라",
+"games": 38,
+"win": 0.579,
+"win_shrunk": 0.552
+},
+{
+"cid": "20515",
+"name": "네프티스",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+},
+{
+"cid": "31213",
+"name": "31213",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+},
+{
+"cid": "23712",
+"name": "23712",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+},
+{
+"cid": "27215",
+"name": "제니세크",
+"games": 20,
+"win": 0.6,
+"win_shrunk": 0.55
+},
+{
+"cid": "31112",
+"name": "테츠야",
+"games": 22,
+"win": 0.591,
+"win_shrunk": 0.548
+},
+{
+"cid": "19714",
+"name": "폰토스",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "20513",
+"name": "하토르",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "23512",
+"name": "마사",
+"games": 24,
+"win": 0.583,
+"win_shrunk": 0.545
+},
+{
+"cid": "28112",
+"name": "페데리카",
+"games": 24,
+"win": 0.583,
+"win_shrunk": 0.545
+},
+{
+"cid": "21512",
+"name": "헬레나",
+"games": 15,
+"win": 0.6,
+"win_shrunk": 0.543
+},
+{
+"cid": "22211",
+"name": "아벨리오",
+"games": 52,
+"win": 0.558,
+"win_shrunk": 0.542
+},
+{
+"cid": "16611",
+"name": "차우",
+"games": 165,
+"win": 0.545,
+"win_shrunk": 0.541
+},
+{
+"cid": "17913",
+"name": "에트나",
+"games": 32,
+"win": 0.562,
+"win_shrunk": 0.538
+},
+{
+"cid": "16113",
+"name": "샬롯",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "33313",
+"name": "폴 피닉스",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "16111",
+"name": "애너벨",
+"games": 40,
+"win": 0.55,
+"win_shrunk": 0.533
+},
+{
+"cid": "26111",
+"name": "엠버",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 27,
+"win": 0.556,
+"win_shrunk": 0.532
+},
+{
+"cid": "30512",
+"name": "메구미",
+"games": 16,
+"win": 0.562,
+"win_shrunk": 0.528
+},
+{
+"cid": "15712",
+"name": "주노",
+"games": 100,
+"win": 0.53,
+"win_shrunk": 0.525
+},
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 43,
+"win": 0.535,
+"win_shrunk": 0.524
+},
+{
+"cid": "14611",
+"name": "타오르",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "13515",
+"name": "13515",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "32112",
+"name": "이노스케",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "32911",
+"name": "기린 검객",
+"games": 11,
+"win": 0.545,
+"win_shrunk": 0.516
+},
+{
+"cid": "28315",
+"name": "데바라자",
+"games": 13,
+"win": 0.538,
+"win_shrunk": 0.515
+},
+{
+"cid": "33312",
+"name": "폴 피닉스",
+"games": 15,
+"win": 0.533,
+"win_shrunk": 0.514
+},
+{
+"cid": "21111",
+"name": "프사마테",
+"games": 15,
+"win": 0.533,
+"win_shrunk": 0.514
+},
+{
+"cid": "28911",
+"name": "정남",
+"games": 17,
+"win": 0.529,
+"win_shrunk": 0.514
+},
+{
+"cid": "15715",
+"name": "기아나",
+"games": 64,
+"win": 0.516,
+"win_shrunk": 0.512
+},
+{
+"cid": "21513",
+"name": "다이아나",
+"games": 23,
+"win": 0.522,
+"win_shrunk": 0.512
+},
+{
+"cid": "28611",
+"name": "일레느",
+"games": 29,
+"win": 0.517,
+"win_shrunk": 0.51
+},
+{
+"cid": "18612",
+"name": "18612",
+"games": 31,
+"win": 0.516,
+"win_shrunk": 0.51
+},
+{
+"cid": "20714",
+"name": "미스티",
+"games": 33,
+"win": 0.515,
+"win_shrunk": 0.509
+},
+{
+"cid": "16614",
+"name": "16614",
+"games": 22,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "19212",
+"name": "테사리온",
+"games": 14,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "16812",
+"name": "미후왕",
+"games": 76,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "20415",
+"name": "테베",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "26313",
+"name": "퓨어바닐라 쿠키",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "34412",
+"name": "간달프",
+"games": 18,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "35813",
+"name": "35813",
+"games": 28,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "25311",
+"name": "마일즈",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "33211",
+"name": "화랑",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "31315",
+"name": "벨라스카",
+"games": 14,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "25911",
+"name": "미나토",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "25013",
+"name": "기오우",
+"games": 16,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "27512",
+"name": "바예크",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "14712",
+"name": "베르데하일",
+"games": 40,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "31313",
+"name": "오르피나",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "25015",
+"name": "도우만",
+"games": 12,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "24512",
+"name": "더글라스",
+"games": 45,
+"win": 0.489,
+"win_shrunk": 0.492
+},
+{
+"cid": "18615",
+"name": "운사",
+"games": 23,
+"win": 0.478,
+"win_shrunk": 0.488
+},
+{
+"cid": "21214",
+"name": "21214",
+"games": 21,
+"win": 0.476,
+"win_shrunk": 0.488
+},
+{
+"cid": "21514",
+"name": "엘레노어",
+"games": 17,
+"win": 0.471,
+"win_shrunk": 0.486
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "16815",
+"name": "육이미후",
+"games": 11,
+"win": 0.455,
+"win_shrunk": 0.484
+},
+{
+"cid": "33112",
+"name": "카자마 진",
+"games": 11,
+"win": 0.455,
+"win_shrunk": 0.484
+},
+{
+"cid": "14714",
+"name": "율리안",
+"games": 11,
+"win": 0.455,
+"win_shrunk": 0.484
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "14715",
+"name": "카디스",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "28613",
+"name": "라일라",
+"games": 65,
+"win": 0.477,
+"win_shrunk": 0.482
+},
+{
+"cid": "19713",
+"name": "트리톤",
+"games": 36,
+"win": 0.472,
+"win_shrunk": 0.482
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 57,
+"win": 0.474,
+"win_shrunk": 0.481
+},
+{
+"cid": "26113",
+"name": "소니아",
+"games": 176,
+"win": 0.477,
+"win_shrunk": 0.48
+},
+{
+"cid": "25011",
+"name": "시즈카",
+"games": 28,
+"win": 0.464,
+"win_shrunk": 0.479
+},
+{
+"cid": "28311",
+"name": "파르잔야",
+"games": 28,
+"win": 0.464,
+"win_shrunk": 0.479
+},
+{
+"cid": "16612",
+"name": "라이카",
+"games": 43,
+"win": 0.465,
+"win_shrunk": 0.476
+},
+{
+"cid": "28012",
+"name": "아슈르",
+"games": 18,
+"win": 0.444,
+"win_shrunk": 0.474
+},
+{
+"cid": "20514",
+"name": "이시스",
+"games": 14,
+"win": 0.429,
+"win_shrunk": 0.471
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 14,
+"win": 0.429,
+"win_shrunk": 0.471
+},
+{
+"cid": "21012",
+"name": "라쿠니",
+"games": 46,
+"win": 0.457,
+"win_shrunk": 0.47
+},
+{
+"cid": "19215",
+"name": "베라모스",
+"games": 29,
+"win": 0.448,
+"win_shrunk": 0.469
+},
+{
+"cid": "34411",
+"name": "간달프",
+"games": 27,
+"win": 0.444,
+"win_shrunk": 0.468
+},
+{
+"cid": "30012",
+"name": "30012",
+"games": 27,
+"win": 0.444,
+"win_shrunk": 0.468
+},
+{
+"cid": "22611",
+"name": "볼베르크",
+"games": 42,
+"win": 0.452,
+"win_shrunk": 0.468
+},
+{
+"cid": "22215",
+"name": "파테르",
+"games": 25,
+"win": 0.44,
+"win_shrunk": 0.467
+},
+{
+"cid": "16112",
+"name": "리카",
+"games": 10,
+"win": 0.4,
+"win_shrunk": 0.467
+},
+{
+"cid": "23115",
+"name": "벨제뷔트",
+"games": 94,
+"win": 0.457,
+"win_shrunk": 0.465
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "25715",
+"name": "막시밀리언",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "26812",
+"name": "루치아",
+"games": 21,
+"win": 0.429,
+"win_shrunk": 0.463
+},
+{
+"cid": "26815",
+"name": "엘레나",
+"games": 21,
+"win": 0.429,
+"win_shrunk": 0.463
+},
+{
+"cid": "21112",
+"name": "다프니스",
+"games": 19,
+"win": 0.421,
+"win_shrunk": 0.462
+},
+{
+"cid": "26114",
+"name": "베로니카",
+"games": 28,
+"win": 0.429,
+"win_shrunk": 0.458
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 68,
+"win": 0.441,
+"win_shrunk": 0.455
+},
+{
+"cid": "24511",
+"name": "무어",
+"games": 33,
+"win": 0.424,
+"win_shrunk": 0.453
+},
+{
+"cid": "15714",
+"name": "라이마",
+"games": 33,
+"win": 0.424,
+"win_shrunk": 0.453
+},
+{
+"cid": "25315",
+"name": "잭슨",
+"games": 11,
+"win": 0.364,
+"win_shrunk": 0.452
+},
+{
+"cid": "21811",
+"name": "조세핀",
+"games": 73,
+"win": 0.438,
+"win_shrunk": 0.452
+},
+{
+"cid": "16615",
+"name": "16615",
+"games": 11,
+"win": 0.364,
+"win_shrunk": 0.452
+},
+{
+"cid": "17012",
+"name": "벨라쥬엘",
+"games": 20,
+"win": 0.4,
+"win_shrunk": 0.45
+},
+{
+"cid": "28915",
+"name": "갑수",
+"games": 20,
+"win": 0.4,
+"win_shrunk": 0.45
+},
+{
+"cid": "13811",
+"name": "카일라",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "28612",
+"name": "블러디아",
+"games": 9,
+"win": 0.333,
+"win_shrunk": 0.448
+},
+{
+"cid": "31115",
+"name": "테츠야",
+"games": 14,
+"win": 0.357,
+"win_shrunk": 0.441
+},
+{
+"cid": "18611",
+"name": "우사",
+"games": 44,
+"win": 0.409,
+"win_shrunk": 0.438
+},
+{
+"cid": "31311",
+"name": "라미에라",
+"games": 13,
+"win": 0.308,
+"win_shrunk": 0.424
+},
+{
+"cid": "25211",
+"name": "나나",
+"games": 11,
+"win": 0.273,
+"win_shrunk": 0.419
+},
+{
+"cid": "25014",
+"name": "세이메이",
+"games": 39,
+"win": 0.359,
+"win_shrunk": 0.407
+},
+{
+"cid": "23215",
+"name": "23215",
+"games": 18,
+"win": 0.278,
+"win_shrunk": 0.395
+},
+{
+"cid": "25712",
+"name": "칼로스",
+"games": 13,
+"win": 0.231,
+"win_shrunk": 0.394
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 39,
+"win": 0.333,
+"win_shrunk": 0.39
+},
+{
+"cid": "22913",
+"name": "크리스티나",
+"games": 18,
+"win": 0.222,
+"win_shrunk": 0.368
+}
+]
+},
+"responses_to_pick1": {
+"16811": [
+{
+"cid": "21811",
+"name": "조세핀",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "18314",
+"name": "18314",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 9,
+"win": 0.444,
+"win_shrunk": 0.483
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 5,
+"win": 0.4,
+"win_shrunk": 0.48
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 7,
+"win": 0.286,
+"win_shrunk": 0.444
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 6,
+"win": 0.167,
+"win_shrunk": 0.423
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 5,
+"win": 0.0,
+"win_shrunk": 0.4
+}
+],
+"18611": [
+{
+"cid": "21115",
+"name": "닉스",
+"games": 6,
+"win": 0.833,
+"win_shrunk": 0.577
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 10,
+"win": 0.7,
+"win_shrunk": 0.567
+},
+{
+"cid": "28915",
+"name": "갑수",
+"games": 10,
+"win": 0.7,
+"win_shrunk": 0.567
+},
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 7,
+"win": 0.571,
+"win_shrunk": 0.519
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 7,
+"win": 0.429,
+"win_shrunk": 0.481
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 10,
+"win": 0.4,
+"win_shrunk": 0.467
+},
+{
+"cid": "25011",
+"name": "시즈카",
+"games": 6,
+"win": 0.333,
+"win_shrunk": 0.462
+}
+],
+"13812": [
+{
+"cid": "16114",
+"name": "16114",
+"games": 5,
+"win": 1.0,
+"win_shrunk": 0.6
+},
+{
+"cid": "31315",
+"name": "벨라스카",
+"games": 19,
+"win": 0.684,
+"win_shrunk": 0.59
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 18,
+"win": 0.667,
+"win_shrunk": 0.579
+},
+{
+"cid": "26813",
+"name": "안젤라",
+"games": 6,
+"win": 0.833,
+"win_shrunk": 0.577
+},
+{
+"cid": "28315",
+"name": "데바라자",
+"games": 6,
+"win": 0.833,
+"win_shrunk": 0.577
+},
+{
+"cid": "30914",
+"name": "베르너",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "34615",
+"name": "아라곤",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "25011",
+"name": "시즈카",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+}
+],
+"19712": [
+{
+"cid": "15713",
+"name": "세아라",
+"games": 5,
+"win": 1.0,
+"win_shrunk": 0.6
+}
+],
+"25011": [
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 6,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 6,
+"win": 0.333,
+"win_shrunk": 0.462
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 5,
+"win": 0.0,
+"win_shrunk": 0.4
+},
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 5,
+"win": 0.0,
+"win_shrunk": 0.4
+}
+],
+"15713": [
+{
+"cid": "17913",
+"name": "에트나",
+"games": 7,
+"win": 0.857,
+"win_shrunk": 0.593
+},
+{
+"cid": "29111",
+"name": "라마엘과 주디아",
+"games": 16,
+"win": 0.688,
+"win_shrunk": 0.583
+},
+{
+"cid": "17012",
+"name": "벨라쥬엘",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 29,
+"win": 0.621,
+"win_shrunk": 0.571
+},
+{
+"cid": "25011",
+"name": "시즈카",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 17,
+"win": 0.647,
+"win_shrunk": 0.568
+},
+{
+"cid": "18314",
+"name": "18314",
+"games": 12,
+"win": 0.667,
+"win_shrunk": 0.562
+},
+{
+"cid": "30314",
+"name": "고죠 사토루",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+}
+],
+"23711": [
+{
+"cid": "18314",
+"name": "18314",
+"games": 8,
+"win": 0.875,
+"win_shrunk": 0.607
+},
+{
+"cid": "29111",
+"name": "라마엘과 주디아",
+"games": 7,
+"win": 0.714,
+"win_shrunk": 0.556
+},
+{
+"cid": "26813",
+"name": "안젤라",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 12,
+"win": 0.583,
+"win_shrunk": 0.531
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 18,
+"win": 0.556,
+"win_shrunk": 0.526
+},
+{
+"cid": "27214",
+"name": "코바르시",
+"games": 7,
+"win": 0.571,
+"win_shrunk": 0.519
+},
+{
+"cid": "18611",
+"name": "우사",
+"games": 7,
+"win": 0.571,
+"win_shrunk": 0.519
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 25,
+"win": 0.52,
+"win_shrunk": 0.511
+}
+],
+"21115": [
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 14,
+"win": 0.714,
+"win_shrunk": 0.588
+},
+{
+"cid": "16815",
+"name": "육이미후",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 11,
+"win": 0.636,
+"win_shrunk": 0.548
+},
+{
+"cid": "15715",
+"name": "기아나",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "17411",
+"name": "산드라",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 12,
+"win": 0.583,
+"win_shrunk": 0.531
+},
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 7,
+"win": 0.571,
+"win_shrunk": 0.519
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+}
+],
+"30713": [
+{
+"cid": "31112",
+"name": "테츠야",
+"games": 9,
+"win": 0.889,
+"win_shrunk": 0.621
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 14,
+"win": 0.714,
+"win_shrunk": 0.588
+},
+{
+"cid": "35915",
+"name": "슈타르크",
+"games": 9,
+"win": 0.778,
+"win_shrunk": 0.586
+},
+{
+"cid": "14034",
+"name": "에쉬르",
+"games": 8,
+"win": 0.75,
+"win_shrunk": 0.571
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 10,
+"win": 0.7,
+"win_shrunk": 0.567
+},
+{
+"cid": "26813",
+"name": "안젤라",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "16114",
+"name": "16114",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "29111",
+"name": "라마엘과 주디아",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+}
+],
+"29111": [
+{
+"cid": "15715",
+"name": "기아나",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "24714",
+"name": "크레이그",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "21113",
+"name": "가니메데",
+"games": 7,
+"win": 0.571,
+"win_shrunk": 0.519
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 13,
+"win": 0.538,
+"win_shrunk": 0.515
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "34615",
+"name": "아라곤",
+"games": 6,
+"win": 0.5,
+"win_shrunk": 0.5
+}
+],
+"24714": [
+{
+"cid": "16813",
+"name": "손행자",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 10,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "18611",
+"name": "우사",
+"games": 6,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 7,
+"win": 0.429,
+"win_shrunk": 0.481
+},
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 5,
+"win": 0.4,
+"win_shrunk": 0.48
+},
+{
+"cid": "22211",
+"name": "아벨리오",
+"games": 6,
+"win": 0.333,
+"win_shrunk": 0.462
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 6,
+"win": 0.333,
+"win_shrunk": 0.462
+}
+],
+"16815": [
+{
+"cid": "15713",
+"name": "세아라",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 6,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 6,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 9,
+"win": 0.111,
+"win_shrunk": 0.379
+}
+],
+"16813": [
+{
+"cid": "23711",
+"name": "해강",
+"games": 11,
+"win": 0.727,
+"win_shrunk": 0.581
+},
+{
+"cid": "28915",
+"name": "갑수",
+"games": 12,
+"win": 0.583,
+"win_shrunk": 0.531
+},
+{
+"cid": "17411",
+"name": "산드라",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "20614",
+"name": "우제트",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 9,
+"win": 0.556,
+"win_shrunk": 0.517
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 15,
+"win": 0.533,
+"win_shrunk": 0.514
+},
+{
+"cid": "18611",
+"name": "우사",
+"games": 18,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 23,
+"win": 0.478,
+"win_shrunk": 0.488
+}
+],
+"31315": [
+{
+"cid": "20512",
+"name": "세크메트",
+"games": 5,
+"win": 1.0,
+"win_shrunk": 0.6
+},
+{
+"cid": "26813",
+"name": "안젤라",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 7,
+"win": 0.571,
+"win_shrunk": 0.519
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 5,
+"win": 0.4,
+"win_shrunk": 0.48
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 5,
+"win": 0.2,
+"win_shrunk": 0.44
+}
+],
+"21415": [
+{
+"cid": "25011",
+"name": "시즈카",
+"games": 11,
+"win": 0.818,
+"win_shrunk": 0.613
+},
+{
+"cid": "24714",
+"name": "크레이그",
+"games": 7,
+"win": 0.714,
+"win_shrunk": 0.556
+},
+{
+"cid": "17411",
+"name": "산드라",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "15714",
+"name": "라이마",
+"games": 8,
+"win": 0.625,
+"win_shrunk": 0.536
+},
+{
+"cid": "27214",
+"name": "코바르시",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 27,
+"win": 0.556,
+"win_shrunk": 0.532
+},
+{
+"cid": "24511",
+"name": "무어",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+}
+],
+"35913": [
+{
+"cid": "18611",
+"name": "우사",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "20614",
+"name": "우제트",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "17411",
+"name": "산드라",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 7,
+"win": 0.571,
+"win_shrunk": 0.519
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 10,
+"win": 0.4,
+"win_shrunk": 0.467
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 10,
+"win": 0.4,
+"win_shrunk": 0.467
+}
+],
+"25313": [
+{
+"cid": "15713",
+"name": "세아라",
+"games": 36,
+"win": 0.694,
+"win_shrunk": 0.625
+},
+{
+"cid": "15715",
+"name": "기아나",
+"games": 9,
+"win": 0.889,
+"win_shrunk": 0.621
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 24,
+"win": 0.708,
+"win_shrunk": 0.614
+},
+{
+"cid": "16812",
+"name": "미후왕",
+"games": 5,
+"win": 1.0,
+"win_shrunk": 0.6
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 12,
+"win": 0.75,
+"win_shrunk": 0.594
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 29,
+"win": 0.655,
+"win_shrunk": 0.592
+},
+{
+"cid": "30512",
+"name": "메구미",
+"games": 9,
+"win": 0.778,
+"win_shrunk": 0.586
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 17,
+"win": 0.647,
+"win_shrunk": 0.568
+}
+],
+"13515": [
+{
+"cid": "25313",
+"name": "올리버",
+"games": 7,
+"win": 0.429,
+"win_shrunk": 0.481
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 8,
+"win": 0.25,
+"win_shrunk": 0.429
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 7,
+"win": 0.143,
+"win_shrunk": 0.407
+}
+],
+"27214": [
+{
+"cid": "25313",
+"name": "올리버",
+"games": 10,
+"win": 0.6,
+"win_shrunk": 0.533
+},
+{
+"cid": "18611",
+"name": "우사",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 8,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "29111",
+"name": "라마엘과 주디아",
+"games": 6,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 11,
+"win": 0.455,
+"win_shrunk": 0.484
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 8,
+"win": 0.375,
+"win_shrunk": 0.464
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 5,
+"win": 0.2,
+"win_shrunk": 0.44
+}
+],
+"17411": [
+{
+"cid": "18611",
+"name": "우사",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "15715",
+"name": "기아나",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "16614",
+"name": "16614",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "16813",
+"name": "손행자",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 18,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "14034",
+"name": "에쉬르",
+"games": 6,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "31311",
+"name": "라미에라",
+"games": 5,
+"win": 0.4,
+"win_shrunk": 0.48
+}
+],
+"28915": [
+{
+"cid": "15713",
+"name": "세아라",
+"games": 6,
+"win": 0.833,
+"win_shrunk": 0.577
+}
+],
+"15714": [
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 6,
+"win": 1.0,
+"win_shrunk": 0.615
+},
+{
+"cid": "15715",
+"name": "기아나",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "27214",
+"name": "코바르시",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 13,
+"win": 0.462,
+"win_shrunk": 0.485
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 7,
+"win": 0.429,
+"win_shrunk": 0.481
+},
+{
+"cid": "21415",
+"name": "비바첼",
+"games": 5,
+"win": 0.2,
+"win_shrunk": 0.44
+}
+],
+"18314": [
+{
+"cid": "13812",
+"name": "바네사",
+"games": 6,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 5,
+"win": 0.4,
+"win_shrunk": 0.48
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 5,
+"win": 0.4,
+"win_shrunk": 0.48
+},
+{
+"cid": "17411",
+"name": "산드라",
+"games": 5,
+"win": 0.4,
+"win_shrunk": 0.48
+}
+],
+"18315": [
+{
+"cid": "13812",
+"name": "바네사",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 7,
+"win": 0.286,
+"win_shrunk": 0.444
+}
+],
+"26813": [
+{
+"cid": "23711",
+"name": "해강",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 9,
+"win": 0.667,
+"win_shrunk": 0.552
+}
+],
+"34615": [
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 14,
+"win": 0.5,
+"win_shrunk": 0.5
+},
+{
+"cid": "16811",
+"name": "손대성",
+"games": 5,
+"win": 0.4,
+"win_shrunk": 0.48
+},
+{
+"cid": "15713",
+"name": "세아라",
+"games": 10,
+"win": 0.4,
+"win_shrunk": 0.467
+},
+{
+"cid": "25313",
+"name": "올리버",
+"games": 6,
+"win": 0.333,
+"win_shrunk": 0.462
+}
+],
+"33312": [
+{
+"cid": "18611",
+"name": "우사",
+"games": 6,
+"win": 0.667,
+"win_shrunk": 0.538
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 5,
+"win": 0.0,
+"win_shrunk": 0.4
+}
+],
+"24511": [
+{
+"cid": "15713",
+"name": "세아라",
+"games": 7,
+"win": 0.571,
+"win_shrunk": 0.519
+}
+],
+"20614": [
+{
+"cid": "15713",
+"name": "세아라",
+"games": 7,
+"win": 0.857,
+"win_shrunk": 0.593
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 5,
+"win": 0.8,
+"win_shrunk": 0.56
+},
+{
+"cid": "21115",
+"name": "닉스",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "16815",
+"name": "육이미후",
+"games": 5,
+"win": 0.4,
+"win_shrunk": 0.48
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 7,
+"win": 0.286,
+"win_shrunk": 0.444
+},
+{
+"cid": "23711",
+"name": "해강",
+"games": 8,
+"win": 0.25,
+"win_shrunk": 0.429
+},
+{
+"cid": "35913",
+"name": "슈타르크",
+"games": 5,
+"win": 0.0,
+"win_shrunk": 0.4
+}
+],
+"30914": [
+{
+"cid": "25313",
+"name": "올리버",
+"games": 7,
+"win": 0.857,
+"win_shrunk": 0.593
+}
+],
+"28215": [
+{
+"cid": "25313",
+"name": "올리버",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "13812",
+"name": "바네사",
+"games": 7,
+"win": 0.286,
+"win_shrunk": 0.444
+}
+],
+"35915": [
+{
+"cid": "15713",
+"name": "세아라",
+"games": 6,
+"win": 0.333,
+"win_shrunk": 0.462
+}
+],
+"21113": [
+{
+"cid": "19712",
+"name": "오케아노스",
+"games": 5,
+"win": 0.6,
+"win_shrunk": 0.52
+},
+{
+"cid": "30713",
+"name": "에레시온",
+"games": 7,
+"win": 0.429,
+"win_shrunk": 0.481
+}
+]
+}
+}

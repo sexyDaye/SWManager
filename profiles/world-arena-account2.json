@@ -1,0 +1,62 @@
+{
+  "account": "account2",
+  "favorites": [
+    "25211",
+    "25011",
+    "23711",
+    "22611",
+    "22211",
+    "21811",
+    "18611",
+    "16811",
+    "16611",
+    "13811",
+    "21112",
+    "16812",
+    "16612",
+    "15712",
+    "13812",
+    "28613"
+  ],
+  "portraits": {
+    "25211": "profiles/templates/world_arena/rosters/account2/25211.png",
+    "25011": "profiles/templates/world_arena/rosters/account2/25011.png",
+    "23711": "profiles/templates/world_arena/rosters/account2/23711.png",
+    "22611": "profiles/templates/world_arena/rosters/account2/22611.png",
+    "22211": "profiles/templates/world_arena/rosters/account2/22211.png",
+    "21811": "profiles/templates/world_arena/rosters/account2/21811.png",
+    "18611": "profiles/templates/world_arena/rosters/account2/18611.png",
+    "16811": "profiles/templates/world_arena/rosters/account2/16811.png",
+    "16611": "profiles/templates/world_arena/rosters/account2/16611.png",
+    "13811": "profiles/templates/world_arena/rosters/account2/13811.png",
+    "21112": "profiles/templates/world_arena/rosters/account2/21112.png",
+    "16812": "profiles/templates/world_arena/rosters/account2/16812.png",
+    "16612": "profiles/templates/world_arena/rosters/account2/16612.png",
+    "15712": "profiles/templates/world_arena/rosters/account2/15712.png",
+    "13812": "profiles/templates/world_arena/rosters/account2/13812.png",
+    "28613": "profiles/templates/world_arena/rosters/account2/28613.png"
+  },
+  "catalog": "data-reference/swarfarm/catalog.json",
+  "skill_icons": "data-reference/swarfarm/icons/skills",
+  "arrow_reference": "qa-native/world-arena-20261030/turn-cooldown.png",
+  "arrow_boxes": [
+    [
+      283,
+      42,
+      320,
+      84
+    ],
+    [
+      458,
+      39,
+      489,
+      80
+    ]
+  ],
+  "source_sha256": "d27bde2e38f69a3f22d2f28bcdd00c0a2ef2be2ec15f8e51b4b5e807cf378e89",
+  "offline_verified": false,
+  "draft_reference": "qa-native/world-arena-20261030/draft-complete.png",
+  "offline_report": "qa-native/battle-selection-20261101/account2-offline-contracts.json",
+  "allow_incomplete_engraving": true,
+  "live_failure_report": "qa-native/world-start-20261101/live-failure.json"
+}

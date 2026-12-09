@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "prepare_while_paused": true,
+  "morning_routine": true,
+  "timezone": "Asia/Seoul",
+  "start_time": "08:00:00",
+  "catch_up_until": "12:00:00",
+  "accounts": ["account1", "account2", "account3"],
+  "mumu_cli": "C:/Program Files/Netease/MuMuPlayer/nx_main/mumu-cli.exe",
+  "vm_launch_spacing_seconds": 10,
+  "android_ready_timeout_seconds": 180,
+  "game_startup_timeout_seconds": 900,
+  "max_attempts_per_stage": 3,
+  "packages": {
+    "account1": "com.com2us.smon.normal.freefull.google.kr.android.common",
+    "account2": "com.com2us.smon.normal.freefull.google.kr.android.common",
+    "account3": "com.com2us.smon.normal.freefull.google.kr.android.common"
+  }
+}

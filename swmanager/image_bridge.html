@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>Summoners 이미지 보고 연결</title>
+<style>body{background:#0b1220;color:#edf3fc;font:20px system-ui;padding:40px}small{color:#98abc5}</style>
+<h1>카카오톡 이미지 보고 연결</h1><p id="state">SDK 연결 중</p>
+<small>관리자가 실행 중일 때 이 탭을 열어 두세요. 게임 화면은 조작하지 않습니다.</small>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.3/kakao.min.js"></script>
+<script>
+const state=document.querySelector('#state');let busy=false;
+try{Kakao.init('__JS_KEY__');state.textContent='보고 이미지 대기 중';}catch(e){state.textContent='SDK 연결 실패';}
+async function poll(){if(busy||!window.Kakao)return;busy=true;
+try{const jobs=await(await fetch('jobs')).json();for(const job of jobs){
+try{const blob=await(await fetch('image/'+job.id)).blob();
+const transfer=new DataTransfer();transfer.items.add(new File([blob],'report.png',{type:'image/png'}));
+const result=await Kakao.Share.uploadImage({file:transfer.files});
+await fetch('result/'+job.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:result.infos.original.url})});
+state.textContent='최근 이미지 업로드 성공: '+new Date().toLocaleTimeString();
+}catch(e){await fetch('result/'+job.id,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"url":""}'});state.textContent='업로드 실패: SDK 도메인·연결 확인';}
+}}catch(e){state.textContent='관리자 연결 대기 중';}finally{busy=false;}}
+setInterval(poll,1500);
+</script></html>

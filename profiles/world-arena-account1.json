@@ -1,0 +1,67 @@
+{
+  "account": "account1",
+  "favorites": [
+    "16615",
+    "28613",
+    "21214",
+    "21513",
+    "16115",
+    "16811",
+    "28311",
+    "15712",
+    "20512",
+    "20614",
+    "24512",
+    "22611",
+    "16813",
+    "16611",
+    "16613"
+  ],
+  "portraits": {
+    "16615": "profiles/templates/world_arena/rosters/account1/16615.png",
+    "28613": "profiles/templates/world_arena/rosters/account1/28613.png",
+    "21214": "profiles/templates/world_arena/rosters/account1/21214.png",
+    "21513": "profiles/templates/world_arena/rosters/account1/21513.png",
+    "16115": "profiles/templates/world_arena/rosters/account1/16115.png",
+    "16811": "profiles/templates/world_arena/rosters/account1/16811.png",
+    "28311": "profiles/templates/world_arena/rosters/account1/28311.png",
+    "15712": "profiles/templates/world_arena/rosters/account1/15712.png",
+    "20512": "profiles/templates/world_arena/rosters/account1/20512.png",
+    "20614": "profiles/templates/world_arena/rosters/account1/20614.png",
+    "24512": "profiles/templates/world_arena/rosters/account1/24512.png",
+    "22611": "profiles/templates/world_arena/rosters/account1/22611.png",
+    "16813": "profiles/templates/world_arena/rosters/account1/16813.png",
+    "16611": "profiles/templates/world_arena/rosters/account1/16611.png",
+    "16613": "profiles/templates/world_arena/rosters/account1/16613.png"
+  },
+  "catalog": "data-reference/swarfarm/catalog.json",
+  "skill_icons": "data-reference/swarfarm/icons/skills",
+  "arrow_reference": "qa-native/world-arena-20261030/turn-cooldown.png",
+  "arrow_boxes": [
+    [
+      283,
+      42,
+      320,
+      84
+    ],
+    [
+      458,
+      39,
+      489,
+      80
+    ]
+  ],
+  "offline_verified": false,
+  "draft_reference": "qa-native/world-arena-20261030/draft-complete.png",
+  "offline_report": "qa-native/world-arena-20261031/account1-offline-contracts.json",
+  "allow_incomplete_engraving": true,
+  "live_failure_report": "qa-native/world-start-20261101/live-failure.json",
+  "identity_corrections": [
+    {
+      "from": "16612",
+      "to": "16613",
+      "reason": "stored portrait is wind Leo, not fire Laika",
+      "evidence": "qa-native/world-start-20261101/account1-label-audit.png"
+    }
+  ]
+}

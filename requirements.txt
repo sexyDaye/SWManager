@@ -1,0 +1,6 @@
+numpy>=1.26,<3
+Pillow>=10,<13
+pytesseract>=0.3.10,<0.4
+keyring>=25,<27
+tzdata>=2024.1
+opencv-python-headless>=4.10,<5

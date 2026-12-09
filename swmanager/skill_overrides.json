@@ -1,0 +1,258 @@
+{
+  "2989": {
+    "name": "Heal!",
+    "target": "ally",
+    "roles": [
+      "heal",
+      "cleanse",
+      "immunity"
+    ],
+    "review": [],
+    "effects": [
+      {
+        "id": 34,
+        "role": "cleanse",
+        "single": true
+      },
+      {
+        "id": 35,
+        "role": "heal",
+        "single": true
+      },
+      {
+        "id": 45,
+        "role": "self_heal",
+        "self": true
+      },
+      {
+        "id": 9,
+        "role": "immunity",
+        "single": true
+      }
+    ],
+    "rules": [
+      "약화 해제 또는 단일 회복이 필요할 때 대상 아군 선택; 본인 동시 회복"
+    ],
+    "evidence": "SWARFARM cached description: target ally cleanse, immunity and both caster/target HP recovery.",
+    "description_sha256": "6b7101bcefad18ec060d90ea355c0f9ead27d564b50a5fded5b2fec6d420a33b"
+  },
+  "3004": {
+    "name": "Heal!",
+    "target": "ally",
+    "roles": [
+      "heal",
+      "cleanse",
+      "immunity"
+    ],
+    "review": [],
+    "effects": [
+      {
+        "id": 34,
+        "role": "cleanse",
+        "single": true
+      },
+      {
+        "id": 35,
+        "role": "heal",
+        "single": true
+      },
+      {
+        "id": 45,
+        "role": "self_heal",
+        "self": true
+      },
+      {
+        "id": 9,
+        "role": "immunity",
+        "single": true
+      }
+    ],
+    "rules": [
+      "약화 해제 또는 단일 회복이 필요할 때 대상 아군 선택; 본인 동시 회복"
+    ],
+    "evidence": "SWARFARM cached description: target ally cleanse, immunity and both caster/target HP recovery.",
+    "description_sha256": "6b7101bcefad18ec060d90ea355c0f9ead27d564b50a5fded5b2fec6d420a33b"
+  },
+  "2994": {
+    "name": "Remove! Heal!",
+    "target": "allies",
+    "roles": [
+      "heal",
+      "cleanse",
+      "immunity"
+    ],
+    "review": [
+      "conditional_immunity"
+    ],
+    "effects": [
+      {
+        "id": 34,
+        "role": "cleanse",
+        "aoe": true
+      },
+      {
+        "id": 35,
+        "role": "heal",
+        "aoe": true
+      },
+      {
+        "id": 9,
+        "role": "immunity",
+        "aoe": true,
+        "conditional": true
+      }
+    ],
+    "rules": [
+      "복수 아군 약화 해제·회복; 면역은 시전 전 약화 효과가 없던 아군에 한정"
+    ],
+    "evidence": "SWARFARM cached description includes conditional immunity absent from some structured effects.",
+    "description_sha256": "bc2e6b9c0dec3d53fd1d6ee8ff91599efd56166d4c984dc0735e163cd7e3d4da"
+  },
+  "3009": {
+    "name": "Remove! Heal!",
+    "target": "allies",
+    "roles": [
+      "heal",
+      "cleanse",
+      "immunity"
+    ],
+    "review": [
+      "conditional_immunity"
+    ],
+    "effects": [
+      {
+        "id": 34,
+        "role": "cleanse",
+        "aoe": true
+      },
+      {
+        "id": 35,
+        "role": "heal",
+        "aoe": true
+      },
+      {
+        "id": 9,
+        "role": "immunity",
+        "aoe": true,
+        "conditional": true
+      }
+    ],
+    "rules": [
+      "복수 아군 약화 해제·회복; 면역은 시전 전 약화 효과가 없던 아군에 한정"
+    ],
+    "evidence": "SWARFARM cached description includes conditional immunity absent from some structured effects.",
+    "description_sha256": "bc2e6b9c0dec3d53fd1d6ee8ff91599efd56166d4c984dc0735e163cd7e3d4da"
+  },
+  "928": {
+    "name": "Fallen Blossoms",
+    "target": "ally",
+    "roles": [
+      "hp_balance",
+      "attack_bar"
+    ],
+    "review": [
+      "attack_bar_balance"
+    ],
+    "effects": [
+      {
+        "id": 62,
+        "role": "hp_balance",
+        "single": true
+      }
+    ],
+    "rules": [
+      "본인과 대상 아군의 체력 차이가 클 때 균등화; 일반 회복과 구분"
+    ],
+    "evidence": "Description specifies target ally and caster HP/ATB balancing; self_effect metadata alone is not a target contract.",
+    "description_sha256": "08b9295427609de11e1a5d3c900b24aeaa185c273df22174e6767a173a4a1328"
+  },
+  "3075": {
+    "name": "Past Life Spell",
+    "target": "ally",
+    "roles": [
+      "soul_protection",
+      "cooldown_reduce"
+    ],
+    "review": [
+      "dead_ally_skill_copy"
+    ],
+    "effects": [
+      {
+        "id": 15,
+        "role": "soul_protection",
+        "single": true
+      },
+      {
+        "id": 43,
+        "role": "cooldown_reduce",
+        "single": true
+      }
+    ],
+    "rules": [
+      "살아 있는 선택 가능한 본인 이외 아군에게 영혼 수호·쿨타임 감소; 죽은 아군 스킬 복사는 별도 검증 전 제외"
+    ],
+    "evidence": "Description distinguishes living-ally protection from temporary dead-ally soul summoning; this is not normal revive.",
+    "description_sha256": "4de126e242fd296d59a93407864a626376be5403990df4879173b5a948442aa9"
+  },
+  "3080": {
+    "name": "All Things in Nature",
+    "target": "allies",
+    "roles": [
+      "history_transfer"
+    ],
+    "review": [
+      "battle_effect_history"
+    ],
+    "requires": [
+      "battle_effect_history"
+    ],
+    "rules": [
+      "현재 경기에서 등장한 강화·약화 효과 이력이 확인될 때만 사용"
+    ],
+    "evidence": "Description replays battle effect history on both teams; a generic enemy target is incorrect.",
+    "description_sha256": "5bca2b3d1fb36290abe760b4332a995c66e8c582cd4d2472a795c700b3f99719"
+  },
+  "1061": {
+    "name": "Squall",
+    "target": "enemy",
+    "damage": true,
+    "roles": [
+      "attack",
+      "buff"
+    ],
+    "review": [],
+    "rules": [
+      "공격 가능한 적 중 속성 유리한 대상 우선"
+    ],
+    "description_sha256": "1d61726b7433a742c581309819ad52d4b521e58a4def711ba1032ad403e08d4e",
+    "evidence": "SWARFARM 원문은 공격 피해/치명타 또는 적 방어 무시를 명시한다. 본인 강화 효과나 체력 비례 설명은 공격 대상을 본인으로 바꾸지 않는다."
+  },
+  "1091": {
+    "name": "Torrent",
+    "target": "enemy",
+    "damage": true,
+    "roles": [
+      "attack"
+    ],
+    "review": [],
+    "rules": [
+      "공격 가능한 적 중 속성 유리한 대상 우선"
+    ],
+    "description_sha256": "6bdc33d7eb08c85f4cf534804360fea2f7c7ebcc9f1804351964280852b5d2a2",
+    "evidence": "SWARFARM 원문은 공격 피해/치명타 또는 적 방어 무시를 명시한다. 본인 강화 효과나 체력 비례 설명은 공격 대상을 본인으로 바꾸지 않는다."
+  },
+  "1090": {
+    "name": "Torrent",
+    "target": "enemy",
+    "damage": true,
+    "roles": [
+      "attack"
+    ],
+    "review": [],
+    "rules": [
+      "공격 가능한 적 중 속성 유리한 대상 우선"
+    ],
+    "description_sha256": "6bdc33d7eb08c85f4cf534804360fea2f7c7ebcc9f1804351964280852b5d2a2",
+    "evidence": "SWARFARM 원문은 공격 피해/치명타 또는 적 방어 무시를 명시한다. 본인 강화 효과나 체력 비례 설명은 공격 대상을 본인으로 바꾸지 않는다."
+  }
+}

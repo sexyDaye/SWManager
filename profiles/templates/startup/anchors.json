@@ -1,0 +1,317 @@
+{
+  "data_message": {
+    "roi": [
+      403,
+      151,
+      706,
+      179
+    ],
+    "threshold": 0.97
+  },
+  "data_wifi": {
+    "roi": [
+      280,
+      186,
+      710,
+      215
+    ],
+    "threshold": 0.97
+  },
+  "data_yes": {
+    "roi": [
+      390,
+      355,
+      433,
+      388
+    ],
+    "threshold": 0.97
+  },
+  "data_no": {
+    "roi": [
+      551,
+      355,
+      616,
+      388
+    ],
+    "threshold": 0.97
+  },
+  "notice_today": {
+    "roi": [
+      264,
+      429,
+      375,
+      453
+    ],
+    "threshold": 0.97
+  },
+  "notice_close": {
+    "roi": [
+      744,
+      425,
+      769,
+      455
+    ],
+    "threshold": 0.97
+  },
+  "notice_footer": {
+    "roi": [
+      320,
+      533,
+      638,
+      552
+    ],
+    "threshold": 0.97
+  },
+  "notice_checked": {
+    "roi": [
+      238,
+      429,
+      258,
+      451
+    ],
+    "threshold": 0.97
+  },
+  "title_words": {
+    "roi": [
+      405,
+      463,
+      595,
+      498
+    ],
+    "threshold": 0.97
+  },
+  "title_subtitle": {
+    "roi": [
+      389,
+      330,
+      617,
+      365
+    ],
+    "threshold": 0.97
+  },
+  "title_footer": {
+    "roi": [
+      320,
+      533,
+      638,
+      552
+    ],
+    "threshold": 0.97
+  },
+  "mail_title": {
+    "roi": [
+      169,
+      45,
+      265,
+      77
+    ],
+    "threshold": 0.97
+  },
+  "mail_guild": {
+    "roi": [
+      349,
+      45,
+      460,
+      77
+    ],
+    "threshold": 0.97
+  },
+  "mail_social": {
+    "roi": [
+      552,
+      45,
+      640,
+      77
+    ],
+    "threshold": 0.97
+  },
+  "mail_close": {
+    "roi": [
+      890,
+      67,
+      919,
+      103
+    ],
+    "threshold": 0.97
+  },
+  "mail_material": {
+    "roi": [
+      173,
+      115,
+      366,
+      145
+    ],
+    "threshold": 0.97
+  },
+  "performance_message": {
+    "roi": [
+      260,
+      134,
+      740,
+      259
+    ],
+    "threshold": 0.98
+  },
+  "performance_today": {
+    "roi": [
+      420,
+      280,
+      614,
+      304
+    ],
+    "threshold": 0.98
+  },
+  "performance_confirm": {
+    "roi": [
+      437,
+      349,
+      562,
+      396
+    ],
+    "threshold": 0.98
+  },
+  "performance_checked": {
+    "roi": [
+      383,
+      276,
+      416,
+      306
+    ],
+    "threshold": 0.99
+  },
+  "performance_empty": {
+    "roi": [
+      383,
+      276,
+      416,
+      306
+    ],
+    "threshold": 0.995
+  },
+  "update_message": {
+    "roi": [
+      335,
+      186,
+      632,
+      215
+    ],
+    "threshold": 0.93
+  },
+  "update_retry": {
+    "roi": [
+      335,
+      220,
+      665,
+      249
+    ],
+    "threshold": 0.93
+  },
+  "update_confirm": {
+    "roi": [
+      450,
+      322,
+      550,
+      356
+    ],
+    "threshold": 0.93
+  },
+  "store_header": {
+    "roi": [
+      160,
+      34,
+      262,
+      62
+    ],
+    "threshold": 0.93
+  },
+  "store_title": {
+    "roi": [
+      122,
+      118,
+      490,
+      158
+    ],
+    "threshold": 0.93
+  },
+  "store_update": {
+    "roi": [
+      175,
+      243,
+      270,
+      268
+    ],
+    "threshold": 0.93
+  },
+  "store_play": {
+    "roi": [
+      185,
+      243,
+      260,
+      268
+    ],
+    "threshold": 0.93
+  },
+  "store_remove": {
+    "roi": [
+      400,
+      243,
+      470,
+      268
+    ],
+    "threshold": 0.93
+  },
+  "data2_wifi": {
+    "roi": [
+      284,
+      189,
+      637,
+      216
+    ],
+    "threshold": 0.95
+  },
+  "data2_home": {
+    "roi": [
+      279,
+      222,
+      723,
+      248
+    ],
+    "threshold": 0.95
+  },
+  "data2_yes": {
+    "roi": [
+      385,
+      356,
+      440,
+      387
+    ],
+    "threshold": 0.95
+  },
+  "data2_no": {
+    "roi": [
+      548,
+      356,
+      628,
+      387
+    ],
+    "threshold": 0.95
+  },
+  "player_ad_remove": {
+    "roi": [
+      783,
+      63,
+      845,
+      84
+    ],
+    "threshold": 0.95
+  },
+  "player_ad_close": {
+    "roi": [
+      852,
+      63,
+      873,
+      84
+    ],
+    "threshold": 0.95
+  }
+}

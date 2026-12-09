@@ -1,0 +1,40 @@
+# --- secrets / private settings (never commit) ---
+ngrok.env
+*.env
+manager-config.json
+config.json
+rta-config.json
+.claude/
+**/settings.local.json
+**/*swex*.json
+**/*SWEX*.json
+
+# --- runtime data, captures, evidence (game screens, chat, other players) ---
+data-runtime/
+data-local/
+captures/
+evidence/
+qa-native/
+_handoff-*/
+wa_audit/logs/
+swmanager/stray_screens/
+tools/okjeol_ui/shots/
+data-reference/lucksack-*/
+
+# --- environments, caches, binaries ---
+.venv/
+.venv-ml/
+__pycache__/
+*.pyc
+tools/ngrok.exe
+*.exe
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# --- old manual backups (history is in git from 1.0.0) ---
+*.bak
+*.bak-*
+*.bak.*
+data-reference/swarfarm/snapshots/
+data-reference/monster-icons-swarfarm/

@@ -1,0 +1,218 @@
+{
+  "tab_active": {
+    "roi": [
+      375,
+      14,
+      532,
+      60
+    ],
+    "threshold": 0.93
+  },
+  "lobby_fight": {
+    "roi": [
+      765,
+      370,
+      965,
+      428
+    ],
+    "threshold": 0.93
+  },
+  "lobby_wing": {
+    "roi": [
+      8,
+      518,
+      40,
+      552
+    ],
+    "threshold": 0.93
+  },
+  "list_title": {
+    "roi": [
+      425,
+      77,
+      575,
+      110
+    ],
+    "threshold": 0.93
+  },
+  "prep_header": {
+    "roi": [
+      438,
+      4,
+      562,
+      36
+    ],
+    "threshold": 0.93
+  },
+  "prep_start": {
+    "roi": [
+      784,
+      360,
+      958,
+      436
+    ],
+    "threshold": 0.93
+  },
+  "battle_auto_off": {
+    "roi": [
+      86,
+      494,
+      136,
+      550
+    ],
+    "threshold": 0.93
+  },
+  "battle_auto_on": {
+    "roi": [
+      86,
+      494,
+      136,
+      550
+    ],
+    "threshold": 0.93
+  },
+  "result_replay": {
+    "roi": [
+      830,
+      16,
+      988,
+      52
+    ],
+    "threshold": 0.93
+  },
+  "result_victory": {
+    "roi": [
+      345,
+      64,
+      655,
+      118
+    ],
+    "threshold": 0.93
+  },
+  "choice_card": {
+    "roi": [
+      663,
+      130,
+      918,
+      160
+    ],
+    "threshold": 0.93
+  },
+  "prep_dimension_wing": {
+    "roi": [
+      844,
+      362,
+      892,
+      395
+    ],
+    "threshold": 0.97
+  },
+  "prep_start_label": {
+    "roi": [
+      817,
+      398,
+      925,
+      429
+    ],
+    "threshold": 0.97
+  },
+  "prep_cancel_label": {
+    "roi": [
+      818,
+      480,
+      922,
+      514
+    ],
+    "threshold": 0.97
+  },
+  "choice_maintenance": {
+    "roi": [
+      760,
+      256,
+      824,
+      280
+    ],
+    "threshold": 0.9,
+    "note": "2026-11-27 17:11 '점검 중' badge over the Dimension Arena card (game maintenance)"
+  },
+  "lobby_fight_disabled": {
+    "roi": [
+      765,
+      370,
+      965,
+      428
+    ],
+    "threshold": 0.97,
+    "note": "2026-12-05 새 시즌 빈 덱 (dar-16384) · 비활성 1.00, 활성 .79, 상대 목록 .94"
+  },
+  "prep_slot_empty_leader": {
+    "roi": [
+      220,
+      116,
+      287,
+      183
+    ],
+    "threshold": 0.85,
+    "note": "2026-12-05 새 시즌 빈 덱 (h4) · 준비 화면에서만 봄(빈 칸 .87~1.00, 채운 칸 ≤.79)"
+  },
+  "prep_slot_empty_left": {
+    "roi": [
+      118,
+      170,
+      185,
+      238
+    ],
+    "threshold": 0.85,
+    "note": "2026-12-05 새 시즌 빈 덱 (h4) · 준비 화면에서만 봄(빈 칸 .87~1.00, 채운 칸 ≤.79)"
+  },
+  "prep_slot_empty_right": {
+    "roi": [
+      323,
+      170,
+      389,
+      238
+    ],
+    "threshold": 0.85,
+    "note": "2026-12-05 새 시즌 빈 덱 (h4) · 준비 화면에서만 봄(빈 칸 .87~1.00, 채운 칸 ≤.79)"
+  },
+  "prep_slot_empty_bottom": {
+    "roi": [
+      220,
+      226,
+      287,
+      293
+    ],
+    "threshold": 0.85,
+    "note": "2026-12-05 새 시즌 빈 덱 (h4) · 준비 화면에서만 봄(빈 칸 .87~1.00, 채운 칸 ≤.79)"
+  },
+  "prep_incomplete_popup": {
+    "roi": [
+      281,
+      187,
+      719,
+      245
+    ],
+    "threshold": 0.93,
+    "note": "2026-12-05 새 시즌 빈 덱 (o4)"
+  },
+  "battle_draw_popup": {
+    "roi": [
+      255,
+      172,
+      755,
+      208
+    ],
+    "threshold": 0.95,
+    "note": "2026-12-05 18:30 다에 8분 교착 전투 '전투를 무승부로 종료하시겠습니까?' 창 (자기 1.00, 다른 화면 최대 .889)"
+  },
+  "result_draw": {
+    "roi": [
+      401,
+      62,
+      599,
+      120
+    ],
+    "threshold": 0.93,
+    "note": "2026-12-05 18:30 결과 화면 DRAW 글자 (자기 1.00, 다른 화면 최대 .78)"
+  }
+}
