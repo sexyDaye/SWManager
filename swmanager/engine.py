@@ -2737,6 +2737,13 @@ class Worker:
             return idle
         if self.world_cycle and self.world_cycle.active:return .05
         if self.state=='dimension_running' and self.dimension_cycle.active:return idle
+        # 2026-12-09 v1.1.1 (design 39): the idle village was scanned every 0.1 s because an 8-hour exploration
+        # counts as an active cycle; cpu-latest 16:07 showed account1 91 % and account2 94 % of a core each while
+        # just waiting in the village. No transition expected, no input for 8 s -> the normal 1 s poll.
+        if (self.state=='dungeon_home' and not self.expected and not getattr(self,'operation',None)
+                and not self.remote_ticket and not getattr(self,'boot_preparing',False)
+                and time.time()-(self.history[-1][0] if self.history else 0)>8):
+            return idle
         if (self.expected or self.activity.active or self.exploration_cycle.active
                 or (self.world_cycle and self.world_cycle.task.get('start_requested'))):
             return active

@@ -38,6 +38,12 @@
 | Claude 보조 도구 | `tools/claude/` (아래 3장) |
 
 ## 3. 운영 절차
+### 먼저 볼 곳 (v1.1.0~)
+- `data-runtime/daily/daily-날짜.md`: 일일 요약(정지·자동 복구·월드아레나·오류 상위). 지난 날 원본은 `data-runtime/logs/runtime-날짜.log`. `runtime.log`에는 오늘 것만 있다(설계 38).
+- `data-runtime/daily/cpu-latest.txt`: 스레드별 CPU(설계 39). 멈춤 자동 복구 이력은 `data-runtime/stall-recovery.json`(설계 37).
+- 재기동은 `tools/relaunch_manager.py --pid <관리자 pid>`를 띄운 뒤 창을 닫으면 된다(설계 36). 옛 프로세스 종료를 기다렸다가 explorer로 다시 실행한다.
+- 수정은 git 커밋 단위로 하고 `.bak`는 만들지 않는다. 버전·변경 내용은 `CHANGELOG.md`.
+
 ### 관리자 재기동 (Claude 앱 업데이트가 자식 프로세스를 죽이므로 반드시 explorer 경유)
 1. 진행 중 판매·구매 없는지 `runtime.log` 마지막 줄 확인(`sell|sale|purchase|confirm`). 월드아레나 경기 중이면 `data-runtime/RESTART_HOLD` 생성(현재 경기 끝나고 매칭 보류, GUI 시작 시 삭제됨).
 2. GUI 닫기: `Get-Process python | ? MainWindowTitle -like 'Summoners*' | % { $_.CloseMainWindow() }`
@@ -70,6 +76,11 @@ $env:PYTHONUTF8='1'; $env:PYTHONPATH=(Get-Location).Path; cd tests; ..\.venv\Scr
 - **10:23·10:30 재기동(게임 자동화 로직 정리 세션) — MuMu 플레이어 광고 닫기**(사용자 "플레이어 광고인데 최초 실행할때만 뜨거든 ? 그때 닫기누르는 로직추가해"): 접속 화면 판독에 '광고 제거'+× 추가, ×만 누름. 10:23 세 계정 실제로 닫고 접속(설계 19 12-07 절, `qa-native/player-ad-20261207/`). 월요일 '아레나 보상' 창('확인')도 추가 — 실제 동작은 다음 월요일 확인. 옥절은 10:26·10:31 `world_arena_dungeon_service_unverified` 정지(월드아레나 세션에 인계 요청). 다른 세션의 드래프트 변경(own_vs 등)도 이 재기동에 실림.
 
 
+- **(12-09) 15:57 재기동(이 세션) — v1.1.0, git 시작**:
+  - 버전 관리: git(로컬 커밋 v1.0.0·v1.1.0). 원격 `sexyDaye/SWManager` 푸시는 **403 거부**: 이 PC의 GitHub 로그인이 다른 계정이라 권한 없음. 사용자 조치 필요.
+  - 새 기능: 멈춤 자동 복구(설계 37), 날짜별 로그·일일 요약 `data-runtime/daily/`(설계 38), CPU 기록(설계 39).
+  - `.bak` 1,202개는 `_archive/bak-20261209/`로 옮김.
+  - 훈익 월드아레나 30판 15승 15패 완료.
 - **(12-09) 14:19 재기동(이 세션)** — 훈익 월드아레나 프로필(40레벨 6마리, 직접 몬스터 상자 확인)·닉네임 자동 전환(설계 36). 14:22 훈익 월드아레나 30판 시작(로컬 큐). 훈익은 붉은번개 100 이상이면 거던을 멈추고 카르잔 30회 먼저(다른 계정 인페라스 규칙과 같음) — 사용자 확인 대기.
 - **(12-09) 13:44 재기동(이 세션) — 3번 창 = 훈익**: 사용자 "3번 희옥을 지금 훈익이란 계정을 바꿔서 월드아레나 돌리려고하는데 기존 희옥 기록때문에 안돌아가네 … 희옥은 다시 쓸거라 영향받으면 안돼 / 훈익은 붉은번개 제일윗던전 룬파밍 30회에 거인의던전위주로". 게임 계정별 기록 분리(설계 36): 상태 플래그 `account3#hunik`, 월드아레나 기록 `data-runtime/identity-hunik/`, 던전=거던, 붉은번개 자동=카르잔 5단계 30회. 희옥 기록 그대로(이관 백업 `data-runtime/identity-split-account3-20261209-133919.json`). **훈익 월드아레나는 즐겨찾기 프로필이 아직 없어 엔진 미연결** → 훈익 몬스터 상자 ★즐겨찾기 화면 캡처 필요. 희옥으로 돌아갈 때: `game-identity.json` 삭제 → 재기동.
 - **(12-09) 08:42 재기동(이 세션)** — 옥절 반복 정지 수정(사용자 "옥절은 왜저렇게 자꾸 멈춰요 ? 조치좀해요 제대로", 세 계정 공통): ① 12-08 17:49·23:06 탐색 판매 창을 사람이 열어 `exploration_sale_unverified` 정지 뒤 수동 재개까지 2시간 17분·41분 → 마을 2번 확인 시 자동 재개(설계 06). ② 00:04 월드보스가 adb 끊김으로 남아 08:31 접속 뒤 접속 순서와 서로 기다려 11분 무동작 → 월드보스 먼저(설계 19). 08:43 옥절 월드보스 진행 확인. 00:00~00:04 세 계정 adb 끊김(밤사이)은 08:17 아침 재기동으로 해소.
@@ -353,6 +364,10 @@ $env:PYTHONUTF8='1'; $env:PYTHONPATH=(Get-Location).Path; cd tests; ..\.venv\Scr
 - 옥절 판별 리뷰: `docs/okjeol/review-YYYY-MM-DD.md`, 보정값 `data-reference/power-corrections.json`(`threat_adj`, 기존 값 먼저 확인).
 
 ## 6. 남은 과제 (우선순위, 상세는 각 문서)
+- **(12-09 15:57) v1.1.0 정리 작업**:
+  - ① GitHub 푸시: 사용자가 `sjha97`을 저장소 협업자로 추가하거나 이 PC에서 sexyDaye로 로그인한 뒤 `git push -u origin main --tags`. 저장소가 Public이니 Private 전환 권장.
+  - ② 멈춤 자동 복구 실제 첫 동작 확인(로그 `stall recovery`, 설계 37).
+  - ③ CPU 기록 `daily/cpu-latest.txt` 1시간 치를 보고 상위 스레드 줄이기(설계 39).
 - **(12-09 14:19) 3번 창 훈익** — ① 훈익 월드아레나 첫 결과가 `data-runtime/identity-hunik/world-arena.sqlite3`에 기록되는지(희옥 30판 그대로) ② 사용자가 희옥으로 다시 로그인하면 로그 `village nickname reads default` 2번 → `game account changed` → 자동 재기동, `relaunch.log` ③ 거던/카르잔 우선순위 사용자 답(설계 36).
 - **(12-09 08:42) 옥절 정지 2건 수정 확인** — ① 남이 연 탐색 판매로 정지 뒤 마을 2번 확인되면 `recovered: village verified twice`(설계 06 12-09 절) ② 접속 순서가 진행 중 월드보스에 양보 → 월드보스 3회 뒤 우편함·탐색·죽던 이어짐(설계 19 12-09 절).
 - **(12-07 16:10) 번개 대기 중 자동 복귀 표 취소 확인** — `idle dungeon return cancelled` 뒤 `remote_command_timeout` 없음, 번개 50에서 던전 재개(설계 04 12-07 절, 세 계정).
