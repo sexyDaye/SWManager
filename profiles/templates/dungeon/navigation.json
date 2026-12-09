@@ -1484,6 +1484,24 @@
     ],
     "threshold": 0.94
   },
+  "facility_body_hunik_20261209a": {
+    "roi": [
+      348,
+      345,
+      431,
+      399
+    ],
+    "threshold": 0.94
+  },
+  "facility_body_hunik_20261209b": {
+    "roi": [
+      348,
+      345,
+      431,
+      399
+    ],
+    "threshold": 0.94
+  },
   "prep_single_start_20261130": {
     "roi": [
       826,
