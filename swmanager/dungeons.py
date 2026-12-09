@@ -8,6 +8,17 @@ NAMES = {'giant': '거인의 던전', 'dragon': '용의 던전', 'death': '죽�
          'steel':'강철의 던전','punisher':'심판의 던전','raid':'이계 레이드'}
 ABYSS_DUNGEONS=frozenset(NAMES)-{'raid'}
 SUPPORTED_DUNGEONS=frozenset(NAMES)
+
+def home_dungeon(w):
+    """The account's own dungeon for automatic returns (Trial end, Arena/energy return, background).
+
+    2026-12-09 21:47 훈익: the Trial's return after Normal 100 asked for a fixed 'dungeon:dragon'
+    and paused on the locked Dragon Hard. Defaults (user 12-09): 훈익 Giant, others Death; the
+    saved account/identity choice ('dungeon') wins."""
+    saved=w.store.flag(w.id,'dungeon')
+    if saved in SUPPORTED_DUNGEONS:return saved
+    fallback=(getattr(w,'account',None) or {}).get('morning_routine_dungeon') or 'death'
+    return fallback if fallback in SUPPORTED_DUNGEONS else 'death'
 ALIASES = {'거던': 'giant', '거인': 'giant', '거인의던전': 'giant',
            '용던': 'dragon', '용': 'dragon', '용의던전': 'dragon',
            '죽던': 'death', '죽음': 'death', '죽음의던전': 'death', '레이드':'raid','이계레이드':'raid',

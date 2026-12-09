@@ -103,7 +103,7 @@ class TowerTests(unittest.TestCase):
         with patch.object(self.w,'start_remote') as handoff:
             self.step('dungeon_home',{'menu':'basic'},8)
             self.assertFalse(self.t.active)
-            self.assertEqual(handoff.call_args.args[1],'dungeon:dragon')
+            self.assertEqual(handoff.call_args.args[1],'dungeon:death')   # 2026-12-09: own dungeon, not Dragon
         self.step('running',{},10);self.assertFalse(self.t.active)
 
     def test_cancel_preserves_launch_and_pauses_only_this_account(self):

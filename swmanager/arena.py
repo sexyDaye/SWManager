@@ -918,9 +918,11 @@ class ArenaCycle:
             if w.operation or w.store.unresolved(w.id):return True
             if w.streak<2:return True
             w.rec.validate_live(w.account.get('sale_conditions_confirmed'),False)
-            w.remote_ticket={'id':'other-energy-return-'+w.id,'action':'dungeon:dragon',
+            from .dungeons import home_dungeon
+            target=home_dungeon(w)
+            w.remote_ticket={'id':'other-energy-return-'+w.id,'action':'dungeon:'+target,
                              'callback':lambda *args:None,'phase':'requested','expires':now+300}
-            w.store.flag(w.id,'dungeon_change_pending','dragon')
+            w.store.flag(w.id,'dungeon_change_pending',target)
             self.other_energy_return=False;w.store.flag(w.id,'other_energy_return',False);w.expected=None
             return False
         if s=='dungeon_energy_result' and not w.crystal_blocked:
@@ -1836,7 +1838,8 @@ class ArenaCycle:
         # Reuse the audited sale and verified Hard-30 navigation when the
         # background dungeon was another target (or its target is unknown).
         w.rec.validate_live(w.account.get('sale_conditions_confirmed'),False)
-        w.remote_ticket={'id':'arena-return-'+w.id,'action':'dungeon:dragon',
+        from .dungeons import home_dungeon
+        w.remote_ticket={'id':'arena-return-'+w.id,'action':'dungeon:'+home_dungeon(w),
                          'callback':lambda *args:None,'phase':'requested','expires':now+300}
         w.expected=None
 

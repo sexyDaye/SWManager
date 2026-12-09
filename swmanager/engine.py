@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 from .vision import Observation, action_coordinates
 from .adb import ADBConnectionError
 from .reports import REASONS
-from .dungeons import preparation_verified, ABYSS_DUNGEONS, SUPPORTED_DUNGEONS
+from .dungeons import preparation_verified, ABYSS_DUNGEONS, SUPPORTED_DUNGEONS, home_dungeon
 from .windows_input import WindowsInputError
 from contextlib import nullcontext
 
@@ -1944,7 +1944,7 @@ class Worker:
                 action_coordinates(self.rec.profile,name,self.rec.profile['size'])
             saved_target=self.store.flag(self.id,'dungeon')
             target=(blessing_mode.task(self).get('target') if blessing_mode.consuming(self) else
-                    saved_target if saved_target in SUPPORTED_DUNGEONS else 'dragon')
+                    saved_target if saved_target in SUPPORTED_DUNGEONS else home_dungeon(self))
             self.remote_ticket={'id':'initial-'+self.id,'action':'dungeon:'+target,'initial':True,
                                 'callback':lambda *args:None,'phase':'requested',
                                 'expires':(time.monotonic() if realtime else now)+300}

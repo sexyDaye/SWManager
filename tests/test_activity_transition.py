@@ -30,7 +30,8 @@ class ActivityTests(unittest.TestCase):
     def test_bootstrap_waits_for_observed_new_dragon(self):
         self.t.start('trial','normal',lambda *a:None)
         self.assertFalse(self.t.tick(self.step('dungeon_home'),2))
-        self.assertEqual(self.w.remote_ticket['action'],'dungeon:dragon')
+        # 2026-12-09: the account's own dungeon (none saved here -> Death), never a fixed Dragon.
+        self.assertEqual(self.w.remote_ticket['action'],'dungeon:death')
         self.assertEqual(self.w.remote_ticket['phase'],'requested')
         self.assertEqual(self.t.task['phase'],'bootstrap')
         self.w.finish_remote('succeeded','actual running screen')

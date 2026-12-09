@@ -714,9 +714,11 @@ class TowerCycle:
         if t.get('phase')=='bootstrap' and not t.get('stop_requested'):
             if not w.remote_ticket:
                 w.rec.validate_live(w.account.get('sale_conditions_confirmed'),False)
-                w.remote_ticket={'id':'tower-background-'+w.id,'action':'dungeon:dragon',
+                from .dungeons import home_dungeon
+                target=home_dungeon(w)
+                w.remote_ticket={'id':'tower-background-'+w.id,'action':'dungeon:'+target,
                     'phase':'requested','expires':now+3600,'callback':self.bootstrap_done}
-                w.store.flag(w.id,'dungeon_change_pending','dragon');w.expected=None
+                w.store.flag(w.id,'dungeon_change_pending',target);w.expected=None
             return False
         # A background dungeon uses the existing audited sale/recharge engine.
         # Its overlay is a detour: never replace the Trial mode, floor or intent.
@@ -993,7 +995,8 @@ class TowerCycle:
                 self.completed()
                 if t.get('return_home_after_normal_offer'):return True
                 if not w.activity.active and not w.remote_ticket:
-                    w.start_remote('tower-return-'+w.id,'dungeon:dragon',lambda *args:None)
+                    from .dungeons import home_dungeon
+                    w.start_remote('tower-return-'+w.id,'dungeon:'+home_dungeon(w),lambda *args:None)
                 return True
             if f.get('menu')!='basic':
                 if f.get('deselect_xy'):self.tap(o,'arena_deselect',f['deselect_xy'],now)

@@ -285,7 +285,8 @@ class ActivityTransition:
             return True
         if s in {'running','finished','sold','dungeon_stop_confirm','sell_select','sell_confirm','sale_warning'}:
             if not w.remote_ticket:
-                w.remote_ticket={'id':'home-'+w.id,'action':'dungeon:dragon','home_only':True,
+                from .dungeons import home_dungeon
+                w.remote_ticket={'id':'home-'+w.id,'action':'dungeon:'+home_dungeon(w),'home_only':True,
                     'phase':'requested','expires':now+3600,'callback':lambda *a:None}
             return False
         if (t['goal']=='challenge_entry' and getattr(w,'last_image',None) is not None
