@@ -47,5 +47,5 @@
 
 ## 진행
 - [x] 모듈·시험·관리자 시작 연결(app.start, hang_watch 다음)
-- [ ] 재기동 후 `stall recovery watch started (enabled=True)` 확인
+- [x] 재기동 후 `stall recovery watch started (enabled=True)` 확인(15:57, 16:09)
 - [ ] 실제 멈춤 1건에서 동작 확인: 결과 재탭 또는 게임 재시작 → 관리 재개
