@@ -36,7 +36,9 @@ PAUSE_LIMIT = 600
 RESULT_RETRY_SECONDS = 90
 RESULT_RETRIES = 3
 STUCK_LIMIT = 600
-GAME_GONE_SECONDS = 60     # 2026-12-10: the game itself is not in front (crashed to the Android home) -> restart sooner
+GAME_GONE_SECONDS = 25     # 2026-12-10: the game is not in front (crashed to the Android home) on two checks -> restart
+GONE_GAP_SECONDS = 120     # game-crash restarts have their own budget: a crash right after a restart is restarted again
+GONE_DAILY_LIMIT = 12
 GAP_SECONDS = 1800
 DAILY_LIMIT = 3
 STATIC_SAMPLES = 3
@@ -84,6 +86,7 @@ class Watch:
         self.path = Path(path or Path(manager.cfg['data_dir']) / 'stall-recovery.json')
         self.samples = {}      # account -> [(last_seen, thumbnail)]
         self.retries = {}      # account -> {match: count}
+        self.gone_since = {}   # account -> first check that found the game not in front
         self.busy = set()
         self.lock = threading.Lock()
 
@@ -100,21 +103,24 @@ class Watch:
         except OSError:
             LOG.warning('stall recovery state could not be saved')
 
-    def budget(self, account, now):
-        """None if a restart is allowed now, else the reason."""
+    def budget(self, account, now, gone=False):
+        """None if a restart is allowed now, else the reason. Game-crash restarts (gone) and stall restarts
+        count separately."""
         today = datetime.fromtimestamp(now, KST).strftime('%Y-%m-%d')
-        rows = [r for r in self.load().get(account, []) if r.get('day') == today]
-        if len(rows) >= DAILY_LIMIT:
-            return 'daily limit %d reached' % DAILY_LIMIT
-        last = max((r.get('at', 0) for r in self.load().get(account, [])), default=0)
-        if now - last < GAP_SECONDS:
-            return 'last restart %.0f min ago' % ((now - last) / 60)
+        mine = [r for r in self.load().get(account, []) if bool(r.get('gone')) == gone]
+        limit, gap = (GONE_DAILY_LIMIT, GONE_GAP_SECONDS) if gone else (DAILY_LIMIT, GAP_SECONDS)
+        if len([r for r in mine if r.get('day') == today]) >= limit:
+            return 'daily limit %d reached' % limit
+        last = max((r.get('at', 0) for r in mine), default=0)
+        if now - last < gap:
+            return 'last restart %.0f s ago' % (now - last)
         return None
 
-    def record(self, account, now, why):
+    def record(self, account, now, why, gone=False):
         data = self.load()
         rows = [r for r in data.get(account, []) if now - r.get('at', 0) < 7 * 86400]
-        rows.append({'day': datetime.fromtimestamp(now, KST).strftime('%Y-%m-%d'), 'at': now, 'why': why})
+        rows.append({'day': datetime.fromtimestamp(now, KST).strftime('%Y-%m-%d'), 'at': now, 'why': why,
+                     **({'gone': True} if gone else {})})
         data[account] = rows
         self.save(data)
 
@@ -159,6 +165,17 @@ class Watch:
     # ---- cases -----------------------------------------------------------------------------------------
     def check(self, w, now):
         self.sample(w)
+        # 2026-12-10 user "튕기면 인식해서 다시 켜야해요": the game crashed to the Android home (AppGuard error,
+        # 08:35~08:37 all three accounts). Checked for every account, paused or not; two checks in a row
+        # (GAME_GONE_SECONDS apart) restart the game. Paused accounts only for whitelisted reasons.
+        reason = getattr(w, 'reason', '') or ''
+        if (not w.paused.is_set() or reason in RECOVERABLE) and self.game_gone(w):
+            first = self.gone_since.setdefault(w.id, now)
+            if now - first >= GAME_GONE_SECONDS:
+                return self.restart(w, now, 'game not in front %.0f s (%s)' % (
+                    now - first, ('paused ' + reason) if w.paused.is_set() else 'running'), gone=True)
+            return None
+        self.gone_since.pop(w.id, None)
         cycle = getattr(w, 'world_cycle', None)
         stage = (getattr(cycle, 'last_facts', None) or {}).get('stage') if cycle is not None else None
         if cycle is not None and cycle.active and not w.paused.is_set() and stage == 'result':
@@ -175,14 +192,7 @@ class Watch:
         if reason not in RECOVERABLE:
             return None
         since = paused_since(w)
-        if since is None:
-            return None
-        if now - since < PAUSE_LIMIT:
-            # 2026-12-10 08:35~08:37: the game crashed on all three accounts (AppGuard NoSuchFieldError) and left the
-            # Android home in front; each waited 10 minutes. Nobody can be playing a game that is not in front, so
-            # restart after GAME_GONE_SECONDS (same guards and daily budget, no 'screen changing' check).
-            if now - since >= GAME_GONE_SECONDS and self.game_gone(w):
-                return self.restart(w, now, 'game not in front, paused %s %.0f s' % (reason, now - since), gone=True)
+        if since is None or now - since < PAUSE_LIMIT:
             return None
         return self.restart(w, now, 'paused %s %.0f min' % (reason, (now - since) / 60))
 
@@ -232,7 +242,7 @@ class Watch:
         if reason is None and not gone and not self.static(w):
             reason = 'screen changing (someone may be playing)'
         if reason is None:
-            reason = self.budget(w.id, now)
+            reason = self.budget(w.id, now, gone)
         if reason is None:
             with self.lock:
                 if self.busy:
@@ -245,7 +255,8 @@ class Watch:
                 self._last_skip = key
                 LOG.info('%s stall recovery: %s, no restart (%s)', w.id, why, reason)
             return None
-        self.record(w.id, now, why)
+        self.record(w.id, now, why, gone)
+        self.gone_since.pop(w.id, None)
         LOG.warning('%s stall recovery: %s -> restart game', w.id, why)
         threading.Thread(target=self._restart_job, args=(w, why), daemon=True, name='stall-restart-' + w.id).start()
         return 'restart'

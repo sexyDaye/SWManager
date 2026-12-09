@@ -1,6 +1,8 @@
 """2026-12-10 08:35~08:37: the game crashed on all three accounts (AppGuard NoSuchFieldError, logcat) and the
-Android home stayed in front; stall recovery waited 10 minutes per account. Now a paused account whose game is
-positively not in front restarts after 60 s (same guards and daily budget)."""
+Android home stayed in front; stall recovery waited 10 minutes per account. User: "튕기면 인식해서 다시 켜야해요".
+Now every account (paused for a whitelisted reason, or running) whose game is positively not in front on two
+checks in a row is restarted, with its own budget (2 min gap, 12 a day)."""
+import tempfile
 import time
 import unittest
 from types import SimpleNamespace
@@ -27,43 +29,52 @@ class GameGone(Base):
             resolve_game=lambda account: (PKG, PKG + '/.Main'), adb_command=adb), busy=set())
         return watch, calls
 
-    def paused(self, w, seconds, now):
-        w.history.append((now - seconds, '정지: ' + w.reason))
+    def twice(self, watch, w, now):
+        first = watch.check(w, now - 30)
+        return first, watch.check(w, now)
 
-    def test_every_account_restarts_after_a_minute_when_home_is_in_front(self):
+    def test_every_account_paused_or_running_restarts_on_the_second_check(self):
         for account in ('account1', 'account2', 'account3'):
-            for reason in ('unknown_screen_persisted', 'exploration_screen_unverified'):
-                with self.subTest(account=account, reason=reason):
-                    self.started = []; self.tmp = __import__('tempfile').mkdtemp()   # own restart budget
-                    w = worker(reason); w.id = account; now = time.time()
+            for paused, reason in ((True, 'unknown_screen_persisted'), (True, 'exploration_screen_unverified'),
+                                   (False, '')):
+                with self.subTest(account=account, paused=paused, reason=reason):
+                    self.started = []; self.tmp = tempfile.mkdtemp()
+                    w = worker(reason, paused=paused); w.id = account; now = time.time()
+                    if paused: w.history.append((now - 40, '정지: ' + reason))
                     watch, _ = self.watch_with(w, HOME)
-                    self.paused(w, 90, now)
-                    self.assertEqual(watch.check(w, now), 'restart')
+                    self.assertEqual(self.twice(watch, w, now), (None, 'restart'))
                     self.assertEqual(self.started[0][0], account)
 
-    def test_game_in_front_or_unknown_waits_ten_minutes(self):
+    def test_game_in_front_or_no_answer_never_restarts(self):
         for screen in (GAME, None, ''):
             with self.subTest(screen=screen):
-                w = worker(); now = time.time()
+                w = worker(paused=False); now = time.time()
                 watch, _ = self.watch_with(w, screen)
-                self.paused(w, 120, now)
-                self.assertIsNone(watch.check(w, now))
+                self.assertEqual(self.twice(watch, w, now), (None, None))
         self.assertEqual(self.started, [])
 
-    def test_not_before_a_minute_and_guards_still_apply(self):
-        w = worker(); now = time.time()
-        watch, calls = self.watch_with(w, HOME)
-        self.paused(w, 30, now)
-        self.assertIsNone(watch.check(w, now))
-        self.assertEqual(calls, [])
-        for setup in ('manual', 'operation', 'reason'):
-            w = worker('sale_result_uncertain:x' if setup == 'reason' else 'unknown_screen_persisted'); now = time.time()
-            watch, _ = self.watch_with(w, HOME)
-            if setup == 'manual': w.store.flags['manual_pause'] = 'user_pause'
-            if setup == 'operation': w.operation = 'op1'
-            self.paused(w, 120, now)
-            self.assertIsNone(watch.check(w, now), setup)
+    def test_guards_still_apply(self):
+        for setup in ('manual', 'operation', 'reason', 'login', 'emergency'):
+            with self.subTest(setup=setup):
+                self.tmp = tempfile.mkdtemp()
+                w = worker('sale_result_uncertain:x' if setup == 'reason' else 'unknown_screen_persisted'); now = time.time()
+                watch, _ = self.watch_with(w, HOME)
+                if setup == 'manual': w.store.flags['manual_pause'] = 'user_pause'
+                if setup == 'operation': w.operation = 'op1'
+                if setup == 'login': w.boot_preparing = True
+                if setup == 'emergency': watch.manager.emergency.set()
+                self.assertEqual(self.twice(watch, w, now), (None, None))
         self.assertEqual(self.started, [])
+
+    def test_crash_again_after_a_restart_is_restarted_after_two_minutes(self):
+        w = worker(paused=False); now = time.time()
+        watch, _ = self.watch_with(w, HOME)
+        self.assertEqual(self.twice(watch, w, now), (None, 'restart'))
+        watch.busy.clear()
+        self.assertEqual(self.twice(watch, w, now + 60), (None, None))        # 1 min later: wait
+        self.assertIn('restart', self.twice(watch, w, now + 150))           # 2 min after the first: again
+        # a stall restart is still possible on its own budget
+        self.assertIsNone(watch.budget(w.id, now + 150))
 
 
 if __name__ == '__main__':
