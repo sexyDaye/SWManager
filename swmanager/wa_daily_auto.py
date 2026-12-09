@@ -66,6 +66,13 @@ def eligible(manager, worker):
     return None
 
 
+def marker_key(worker):
+    """Design 40 (2026-12-09): one day marker per game account of a slot (희옥 'account3', 훈익 'account3#hunik')."""
+    account = getattr(worker, 'account', None) or {}
+    key = account.get('identity')
+    return worker.id + '#' + key if key else worker.id
+
+
 def tick(manager, now=None, path=None):
     """Try today's start for each opted-in account; returns {account: outcome} for this pass."""
     from .world_arena_controls import start_worker
@@ -78,7 +85,7 @@ def tick(manager, now=None, path=None):
         account = getattr(worker, 'account', None) or {}
         if not due(account, now):
             continue
-        mark = marks.get(worker.id) or {}
+        mark = marks.get(marker_key(worker)) or {}
         if mark.get('day') == today and (mark.get('done') or time.time() - mark.get('tried', 0) < RETRY_SECONDS):
             continue
         reason = eligible(manager, worker)
@@ -87,17 +94,17 @@ def tick(manager, now=None, path=None):
             continue
         try:
             state, message = start_worker(manager, worker)
-            marks[worker.id] = {'day': today, 'done': True, 'at': time.time(), 'message': message}
+            marks[marker_key(worker)] = {'day': today, 'done': True, 'at': time.time(), 'message': message}
             out[worker.id] = 'started: ' + str(message)
             LOG.info('%s world arena daily auto start: %s', worker.id, message)
         except ValueError as exc:
             # Used-up wings end today's attempts; anything else (trade to confirm, entry not ready) retries later.
             done = '날개를 모두 사용' in str(exc) or '목표 승점' in str(exc)
-            marks[worker.id] = {'day': today, 'done': done, 'tried': time.time(), 'message': str(exc)}
+            marks[marker_key(worker)] = {'day': today, 'done': done, 'tried': time.time(), 'message': str(exc)}
             out[worker.id] = 'refused: ' + str(exc)
             LOG.info('%s world arena daily auto start refused: %s', worker.id, exc)
         except Exception:
-            marks[worker.id] = {'day': today, 'done': False, 'tried': time.time(), 'message': 'error'}
+            marks[marker_key(worker)] = {'day': today, 'done': False, 'tried': time.time(), 'message': 'error'}
             out[worker.id] = 'error'
             LOG.exception('%s world arena daily auto start failed', worker.id)
         try:

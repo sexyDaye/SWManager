@@ -45,6 +45,7 @@ def apply(cfg):
             raise ValueError(f"game_identity_unknown: {a.get('id')} {key}")
         override = table[key]
         a['default_summoner_name'] = a.get('summoner_name')
+        a['default_hive_id'] = a.get('hive_id')   # design 40: the rotation switches back by Hive ID
         a.update({k: v for k, v in override.items() if k not in META})
         if 'world_arena_profile' not in override:
             # Never draft with the other game account's roster: no profile = World Arena engine not attached.
@@ -100,6 +101,9 @@ MIN_MARGIN = 0.10
 SEARCH = (240, 80, 540, 190)     # 1920x1080 frame
 SWITCH_COOLDOWN = 600            # a second automatic switch this soon means a misread: pause instead
 RESTART_WAIT = 1200
+RECONFIRM_GAP = 120         # no tick this long (pause, login helper, switch job) -> confirm the name again
+UNREAD_LIMIT = 5
+UNCONFIRMED_SECONDS = 3
 
 
 def template_dir(cfg):
@@ -157,12 +161,27 @@ def _switch_log(data_dir):
 def watch(w, o, now):
     """True when this tick stopped the worker for a game-account switch."""
     acc = getattr(w, 'account', None) or {}
-    if not acc.get('identities') or o.state != 'dungeon_home' or getattr(w, 'streak', 0) < 2:
+    if not acc.get('identities'):
         return False
-    st = w.__dict__.setdefault('_identity_watch', {'next': 0.0, 'key': None, 'count': 0, 'warned': 0.0})
+    st = w.__dict__.setdefault('_identity_watch', {'next': 0.0, 'key': None, 'count': 0, 'warned': 0.0,
+                                                   'confirmed': False, 'unread': 0, 'last_tick': 0.0})
+    # 2026-12-09 18:0x (design 40): after a manual in-game switch to 희옥 the worker still held 훈익's records and,
+    # in the ~40 s before two nickname reads, started 훈익's red-energy region (karzhan) on 희옥's game. Village
+    # actions now wait until the name plate confirms the current records: after a start, a pause (tick gap) or a
+    # login screen (a game reload may bring another account).
+    gap = now - st.get('last_tick', 0.0)
+    st['last_tick'] = now
+    if gap > RECONFIRM_GAP or str(o.state).startswith(('startup', 'relogin')):
+        if st.get('confirmed'):
+            LOG.info('%s nickname to be confirmed again before village actions (%s)', w.id,
+                     'login screen' if gap <= RECONFIRM_GAP else 'resumed after %ds' % gap)
+        st.update(confirmed=False, unread=0)
+    if o.state != 'dungeon_home' or getattr(w, 'streak', 0) < 2:
+        return False
     if now < st['next']:
-        return False
-    st['next'] = now + CHECK_SECONDS
+        return bool(st.get('key')) or not st.get('confirmed')
+    # Unconfirmed: read again in a few seconds; another name keeps the 20 s spacing between its two reads.
+    st['next'] = now + (CHECK_SECONDS if st.get('confirmed') or st.get('key') else UNCONFIRMED_SECONDS)
     image = getattr(w, 'last_image', None)
     if image is None:
         return False
@@ -176,16 +195,26 @@ def watch(w, o, now):
             st['warned'] = now
             LOG.warning('%s village nickname not one of %s (best %.2f); records stay %s', w.id,
                         sorted(st['templates']), score, current)
-        return False
+        if not st.get('confirmed'):
+            st['unread'] = st.get('unread', 0) + 1
+            if st['unread'] >= UNREAD_LIMIT:
+                st['confirmed'] = True
+                LOG.warning('%s nickname unreadable %d times; village actions continue with %s records',
+                            w.id, st['unread'], current)
+        return not st.get('confirmed')
     if key == current:
-        st.update(key=None, count=0)
+        if not st.get('confirmed'):
+            LOG.info('%s village nickname confirms %s records (%.2f)', w.id, current, score)
+        st.update(key=None, count=0, confirmed=True, unread=0)
         return False
     st['count'] = st['count'] + 1 if st['key'] == key else 1
+    st['next'] = now + CHECK_SECONDS          # two reads of another name stay 20 s apart
     st['key'] = key
     LOG.info('%s village nickname reads %s (%.2f, margin %.2f) while records are %s [%d/%d]',
              w.id, key, score, margin, current, st['count'], CONFIRM)
+    st['confirmed'] = False
     if st['count'] < CONFIRM or w.operation or w.store.unresolved(w.id):
-        return False
+        return True          # another account's name: no village action with these records
     data_dir = w.cfg['data_dir']
     log_path, history = _switch_log(data_dir)
     wall = _time.time()

@@ -26,6 +26,10 @@ RETRY_SECONDS=300
 MAX_TRIES=3
 DUNGEON='death'
 
+def routine_dungeon(w):
+    """Design 40 (2026-12-09): 훈익's game-start dungeon is the Giant's (account/identity 'morning_routine_dungeon')."""
+    return (getattr(w,'account',None) or {}).get('morning_routine_dungeon') or DUNGEON
+
 def task(w):return w.store.flag(w.id,FLAG) or {}
 def save(w,t):w.store.flag(w.id,FLAG,t)
 
@@ -162,12 +166,13 @@ def tick(w,o,now,*,repeat_progress=None):
         return bool(consumed or ex.active or o.state=='dungeon_home' or o.state.startswith('exploration_'))
 
     if phase=='dungeon':
+        dungeon=routine_dungeon(w)
         p=repeat_progress or {}
-        running=(o.state=='running' and o.facts.get('dungeon')==DUNGEON and o.facts.get('difficulty')=='hard'
+        running=(o.state=='running' and o.facts.get('dungeon')==dungeon and o.facts.get('difficulty')=='hard'
                  and o.facts.get('battle_supported') is not False and (p.get('total')==30 or str(o.facts.get('repeat'))=='30'))
         folded=(o.state=='dungeon_home' and o.facts.get('battle_button') and t.get('dungeon_success')
-                and w.store.flag(w.id,'dungeon')==DUNGEON)
-        key=(o.state,DUNGEON,bool(running),bool(folded)) if running or folded else None
+                and w.store.flag(w.id,'dungeon')==dungeon)
+        key=(o.state,dungeon,bool(running),bool(folded)) if running or folded else None
         prior,count=getattr(w,'_morning_death_proof',(None,0))
         count=count+1 if key and key==prior else 1 if key else 0
         w._morning_death_proof=(key,count)
@@ -189,7 +194,7 @@ def tick(w,o,now,*,repeat_progress=None):
             current.update(dungeon_status=status,dungeon_detail=detail,dungeon_success=status=='succeeded');save(w,current)
         # Existing audited switch/reward/recharge/start path owns every input.
         t.update(dungeon_requested_at=time.time(),dungeon_attempts=t.get('dungeon_attempts',0)+1);save(w,t)
-        try:w.start_remote(cid+'-death','dungeon:'+DUNGEON,finished)
+        try:w.start_remote(cid+'-death','dungeon:'+dungeon,finished)
         except ValueError as exc:
             t['detail']='죽던 준비 화면 전환 대기 · '+str(exc);save(w,t)
             return False

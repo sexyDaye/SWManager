@@ -1,0 +1,487 @@
+"""Two game accounts on one emulator slot, rotated by the manager (design 40, 2026-12-09).
+
+User 2026-12-09 18:0x: "희옥이랑 훈익은 3번계정으로 관리할건데 둘다 제어를 하기위해 너가 알아서 관리하도록 해줄래 ?
+아이디는 저 무무세션에 다 기록되어있어서 로그인변경은 왼쪽상단의 프로필눌러서 하면되거든 ? 별도로 비번입력할필요는없고
+중요한건 날개, 번개, 붉은번개, 월드아레나, 월드보스 등을 … 한시간주기로 왔다갔다하면서 관리해야할거아니야
+월드아레나는 돌리면 30판동안에는 안넘어가도록".
+
+An account entry with ``"identity_rotation": {"enabled": true, "minutes": 60}`` and ``identities`` (design 36) is
+rotated between its own game account ('default') and each identity, in that order:
+
+- Rotation tick (every 60 s): after ``minutes`` on one game account, switch to the next one, but never while that slot
+  is busy: World Arena batch (the whole 30), a World Arena daily start not yet tried, game-start routine, red-energy
+  (dimension) batch, World Boss, arena drain, a remote request, sale/purchase result, login helper, manual stop.
+  A game account whose World Arena daily start is due and not done is visited early (after MIN_DWELL).
+- Switch (in-game, verified screens only, startup_login rules: two equal reads + a fresh matching frame before a tap):
+  village (nickname = current account, read from the name plate) -> profile picture -> game settings
+  '다른 계정 로그인' -> account list: the target row by its Hive ID (OCR reads 희옥 as 회옥) -> the row is
+  highlighted (yellow border) -> '선택 완료' -> game reload (download, notice, Touch to Start, mailbox, ads: the
+  existing login route) -> village. '기록 삭제', '로그아웃' and purchase buttons are never pressed. No password.
+- Then the village name plate must read the target account; game-identity.json is rewritten and the manager restarts
+  (game_identity.request_restart: waits until no account is inside a World Arena match). The worker stays stopped
+  until then, so nothing runs with the wrong account's records.
+- After the restart the game-start routine (mailbox -> exploration -> dungeon 30 -> World Boss 3 -> arena wings) is
+  armed once per game account per day, like any game login of the startup helper (design 19).
+
+State: data-runtime/identity-rotation.json. Switch off: ``identity_rotation.enabled: false`` (config only).
+"""
+import json
+import logging
+import re
+import threading
+import time
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+LOG = logging.getLogger('swmanager')
+KST = ZoneInfo('Asia/Seoul')
+FILE = 'identity-rotation.json'
+CHECK_SECONDS = 60
+DEFAULT_MINUTES = 60
+MIN_DWELL = 15 * 60          # an early visit (other account's World Arena due) still waits this long
+FAIL_BACKOFF = 30 * 60
+DAILY_FAIL_LIMIT = 4
+SWITCH_TIMEOUT = 600
+MISSING_LIMIT = 3
+PROFILE_XY = (60, 52)        # 1000x562: the profile picture left of 'LV100 MAX' (village, 1920x1080 115,100)
+ACTIONS = frozenset({'identity_profile', 'identity_other_login', 'identity_pick', 'identity_confirm',
+                     'relogin_select'})
+RUNNING = set()
+LOCK = threading.Lock()
+
+
+# ------------------------------------------------------------------------------------------------ configuration
+def settings(account):
+    raw = (account or {}).get('identity_rotation') or {}
+    return raw if isinstance(raw, dict) and raw.get('enabled') else None
+
+
+def order(account):
+    return ['default', *sorted((account or {}).get('identities') or {})]
+
+
+def current_key(account):
+    return (account or {}).get('identity') or 'default'
+
+
+def target_of(account, key):
+    """(summoner name, hive id) of one game account of this slot."""
+    if key == 'default':
+        return (account.get('default_summoner_name') or account.get('summoner_name'),
+                account.get('default_hive_id') or account.get('hive_id'))
+    entry = (account.get('identities') or {}).get(key) or {}
+    return entry.get('summoner_name'), entry.get('hive_id')
+
+
+def today():
+    return datetime.now(KST).strftime('%Y-%m-%d')
+
+
+# ------------------------------------------------------------------------------------------------ state file
+def state_path(data_dir):
+    return Path(data_dir) / FILE
+
+
+def load(data_dir):
+    try:
+        value = json.loads(state_path(data_dir).read_text(encoding='utf-8'))
+        return value if isinstance(value, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save(data_dir, value):
+    state_path(data_dir).write_text(json.dumps(value, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+# ------------------------------------------------------------------------------------------------ screen reading
+def _norm(text):
+    """Spaces and OCR punctuation noise out ('선택 완료|', 'Hive ID •. kkang0049')."""
+    return re.sub(r"[\s|'`•.,:;]+", '', str(text or ''))
+
+
+def _box(line):
+    words = line.get('words') or []
+    try:
+        return (min(w['x'] for w in words), min(w['y'] for w in words),
+                max(w['x'] + w['width'] for w in words), max(w['y'] + w['height'] for w in words))
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _point(box, size):
+    x1, y1, x2, y2 = box
+    width, height = size
+    snap = lambda v: int(round(v / 5.0)) * 5
+    return [snap((x1 + x2) / 2 * 1000 / width), snap((y1 + y2) / 2 * 562 / height)]
+
+
+def highlighted(image, hive_box):
+    """The selected row of the in-game account list has a yellow border (12-09 capture: 0.057 vs 0.0)."""
+    import numpy as np
+    x1, y1, _, _ = hive_box
+    sx = image.size[0] / 1920.0
+    sy = image.size[1] / 1080.0
+    left, right = int(x1 - 58 * sx), int(x1 - 23 * sx)
+    top, bottom = int(y1 - 90 * sy), int(y1 + 70 * sy)
+    if left < 0 or top < 0:
+        return False
+    strip = np.asarray(image.convert('RGB').crop((left, top, right, bottom))).astype(int)
+    if not strip.size:
+        return False
+    yellow = ((strip[..., 0] > 200) & (strip[..., 1] > 170) & (strip[..., 2] < 120)).mean()
+    return float(yellow) >= .03
+
+
+def read_switch(image, lines, hive_id):
+    """OCR lines -> facts for the two in-game switch screens, {} for any other screen."""
+    rows = [(_norm(line.get('text')), _box(line)) for line in lines or []]
+    rows = [(t, b) for t, b in rows if t and b]
+    texts = {t for t, _ in rows}
+    # Game settings ('계정' tab): the '다른 계정 로그인' button.
+    if any('게임설정' in t for t in texts):
+        other = [b for t, b in rows if '다른계정로그인' in t]
+        if len(other) == 1 and not any('계정선택' in t for t in texts):
+            return {'state': 'identity_settings', 'startup_action': 'identity_other_login',
+                    'startup_xy': _point(other[0], image.size)}
+        return {'state': 'identity_settings'}
+    # In-game account list: '계정 선택' title + '선택 완료' button; rows carry 'Hive ID : <id>'.
+    done = [b for t, b in rows if '선택완료' in t]
+    if any('계정선택' in t for t in texts) and len(done) == 1:
+        done = done[0]
+        key = 'hiveid' + _norm(hive_id).lower()
+        mine = [b for t, b in rows if hive_id and t.lower() == key]
+        ids = sorted(t[6:] for t in texts if t.lower().startswith('hiveid'))
+        facts = {'state': 'identity_account_list', 'accounts': ids}
+        if len(mine) == 1:
+            if highlighted(image, mine[0]):
+                facts.update(selected=True, startup_action='identity_confirm', startup_xy=_point(done, image.size))
+            else:
+                facts.update(selected=False, startup_action='identity_pick', startup_xy=_point(mine[0], image.size))
+        return facts
+    return {}
+
+
+def reader(w, target, current, templates, ocr=None):
+    """startup_login.run(extra=...) reader for one switch: village(current) -> profile, the two switch screens,
+    the Hive title-screen list (relogin.read by Hive ID). The target's village returns {} so the login route
+    finishes there."""
+    from .game_identity import read_name
+    from .mumu_launcher import LaunchError
+    from .relogin import read as hive_read
+    from .startup_login import screen
+    if ocr is None:
+        from .daily_missions import ocr_lines as ocr
+    name, hive_id = target
+    missing = [0]
+
+    def extra(image):
+        facts = screen(w, image)
+        if facts.get('state') == 'dungeon_home':
+            key, score, _ = read_name(image, templates)
+            if key == current:
+                return {'state': 'identity_village', 'nickname': key, 'startup_action': 'identity_profile',
+                        'startup_xy': list(PROFILE_XY)}
+            return {}          # target (or unreadable): the login route ends here; the caller checks the name
+        if facts.get('startup_action'):
+            return {}          # a screen the login route already knows (download, notice, start, mail, ads)
+        try:
+            lines = ocr(image)
+        except Exception as exc:
+            LOG.warning('%s identity switch OCR failed: %s', w.id, type(exc).__name__)
+            return {}
+        found = read_switch(image, lines, hive_id) or hive_read(image, name, lines, hive_id)
+        if found.get('state') in ('identity_account_list', 'relogin_account_select') and not found.get('startup_action'):
+            missing[0] += 1
+            if missing[0] >= MISSING_LIMIT:
+                raise LaunchError('계정 목록에 %s(%s) 없음 · 목록 %s' % (name, hive_id, found.get('accounts')))
+        elif found:
+            missing[0] = 0
+        return found
+    return extra
+
+
+# ------------------------------------------------------------------------------------------------ busy checks
+def wa_marker(manager, worker):
+    from .wa_daily_auto import load, marker_path
+    return load(marker_path(manager)).get(marker_key(worker.account)) or {}
+
+
+def marker_key(account, key=None):
+    key = current_key(account) if key is None else key
+    return account['id'] if key == 'default' else account['id'] + '#' + key
+
+
+def wa_played(data_dir, account, key, day):
+    import sqlite3
+    base = Path(data_dir)
+    path = base / 'world-arena.sqlite3' if key == 'default' else base / ('identity-' + key) / 'world-arena.sqlite3'
+    if not path.is_file():
+        return 0
+    try:
+        with sqlite3.connect(str(path)) as c:
+            return int(c.execute('select count(*) from rta_matches where account=? and day=?',
+                                 (account['id'], day)).fetchone()[0])
+    except sqlite3.Error:
+        return 0
+
+
+def wa_pending(manager, account, key, now=None):
+    """The World Arena daily start of game account `key` is due today and not yet done/used."""
+    from .wa_daily_auto import due, load, marker_path
+    now = now or datetime.now(KST)
+    if not due(account, now):
+        return False
+    day = now.astimezone(KST).strftime('%Y-%m-%d')
+    mark = load(marker_path(manager)).get(marker_key(account, key)) or {}
+    if mark.get('day') == day and mark.get('done'):
+        return False
+    return wa_played(manager.cfg['data_dir'], account, key, day) < 30
+
+
+def busy(manager, w):
+    """None when the slot may switch now, else why not."""
+    from . import morning_routine
+    if manager.emergency.is_set():
+        return 'emergency stop'
+    if w.paused.is_set() or w.stop.is_set():
+        return 'paused: ' + str(getattr(w, 'reason', '') or '')
+    if w.store.flag(w.id, 'manual_pause'):
+        return 'manual pause'
+    if getattr(w, 'operation', None) or w.store.unresolved(w.id):
+        return 'sale/purchase result'
+    if getattr(w, 'boot_preparing', False):
+        return 'login helper'
+    daily = getattr(manager, 'daily_startup', None)
+    if daily is not None and w.id in daily.busy:
+        return 'login helper'
+    if getattr(manager, '_identity_restart', False):
+        return 'restart pending'
+    world = getattr(w, 'world_cycle', None)
+    if world is not None and (world.active or (world.task or {}).get('start_requested')):
+        return 'world arena batch'
+    if world is not None and wa_pending(manager, w.account, current_key(w.account)):
+        return 'world arena daily start not tried yet'
+    if morning_routine.active(w):
+        return 'game start routine: ' + str(morning_routine.task(w).get('phase'))
+    if getattr(w.dimension_cycle, 'active', False):
+        return 'red energy (dimension) batch'
+    if getattr(getattr(w, 'dimension_arena', None), 'task', {}).get('enabled'):
+        return 'dimension arena'
+    if getattr(w.world_boss, 'active', False):
+        return 'world boss'
+    activity = getattr(w, 'activity', None)
+    if activity is not None and getattr(activity, 'active', False):
+        return 'activity: ' + str(activity.task.get('goal'))
+    if getattr(w.arena_cycle, 'phase', '') or getattr(w.arena_cycle, 'request', None):
+        return 'arena'
+    if getattr(w, 'remote_ticket', None):
+        return 'remote request'
+    if w.state != 'dungeon_home' or getattr(w, 'streak', 0) < 2 or getattr(w, 'expected', None):
+        return 'not in the village (' + str(w.state) + ')'
+    return None
+
+
+def next_key(account, now_key, manager=None):
+    keys = order(account)
+    rest = keys[keys.index(now_key) + 1:] + keys[:keys.index(now_key)] if now_key in keys else keys
+    if manager is not None:
+        for key in rest:
+            if wa_pending(manager, account, key):
+                return key, 'world arena due'
+    return (rest[0] if rest else None), 'rotation'
+
+
+# ------------------------------------------------------------------------------------------------ rotation
+class Rotation:
+    def __init__(self, manager):
+        self.manager = manager
+        self.data_dir = manager.cfg['data_dir']
+        self.lock = threading.Lock()
+
+    def workers(self):
+        return [w for w in self.manager.workers if settings(getattr(w, 'account', None)) and
+                (w.account.get('identities') or {})]
+
+    def on_start(self):
+        """Record which game account each rotated slot runs now; arm the game-start routine after a switch."""
+        st = load(self.data_dir)
+        now = time.time()
+        for w in self.workers():
+            key = current_key(w.account)
+            row = st.setdefault(w.id, {})
+            if row.get('current') != key:
+                row.update(current=key, since=now)
+            row.setdefault('since', now)
+            if row.pop('arm_routine', None) == key:
+                row['arm_on_village'] = key
+            LOG.info('%s identity rotation on: now %s since %s, order %s, every %s min', w.id, key,
+                     time.strftime('%H:%M', time.localtime(row['since'])), order(w.account),
+                     settings(w.account).get('minutes', DEFAULT_MINUTES))
+        save(self.data_dir, st)
+
+    def tick(self):
+        st = load(self.data_dir)
+        for w in self.workers():
+            row = st.setdefault(w.id, {})
+            if row.get('arm_on_village') and self.arm_routine(w):
+                row.pop('arm_on_village', None)
+            why = self.decide(w, row)
+            if why:
+                key, reason = why
+                row.update(last_try=time.time(), trying=key, reason=reason)
+                save(self.data_dir, st)
+                self.start(w, key, reason)
+        save(self.data_dir, st)      # also keeps hold_logged (the 'held' line every 15 min, not every minute)
+
+    def arm_routine(self, w):
+        """Once per game account per day, the first time its village is seen after a switch."""
+        from . import morning_routine
+        from .daily_startup import load_settings
+        if w.state != 'dungeon_home' or getattr(w, 'streak', 0) < 2 or w.paused.is_set():
+            return False
+        if not load_settings(self.manager.cfg).get('morning_routine'):
+            return True
+        day = today()
+        if morning_routine.task(w).get('day') == day:
+            LOG.info('%s identity rotation: game start routine already ran today for %s', w.id, current_key(w.account))
+            return True
+        morning_routine.arm(w, day, 'rotation-%d' % time.time())
+        return True
+
+    def decide(self, w, row, now=None):
+        """(target key, reason) when a switch should start now."""
+        cfg = settings(w.account)
+        if not cfg or w.id in RUNNING:
+            return None
+        now = time.time() if now is None else now
+        day = today()
+        if row.get('fail_day') == day and row.get('fails', 0) >= DAILY_FAIL_LIMIT:
+            return None
+        if now - row.get('last_fail', 0) < FAIL_BACKOFF:
+            return None
+        key = current_key(w.account)
+        target, reason = next_key(w.account, key, self.manager)
+        if not target or target == key:
+            return None
+        dwell = now - row.get('since', now)
+        limit = float(cfg.get('minutes', DEFAULT_MINUTES)) * 60
+        if reason == 'world arena due':
+            if dwell < MIN_DWELL:
+                return None
+        elif dwell < limit:
+            return None
+        blocked = busy(self.manager, w)
+        if blocked:
+            if now - row.get('hold_logged', 0) > 900:
+                row['hold_logged'] = now
+                LOG.info('%s identity rotation due (%s -> %s, %d min) but held: %s', w.id, key, target,
+                         dwell // 60, blocked)
+            return None
+        return target, reason
+
+    def start(self, w, key, reason):
+        with LOCK:
+            if w.id in RUNNING:
+                return
+            RUNNING.add(w.id)
+        daily = getattr(self.manager, 'daily_startup', None)
+        if daily is not None:
+            with daily.lock:
+                daily.busy.add(w.id)
+        w.boot_preparing = True
+        w.boot_login_only = False
+        threading.Thread(target=self._job, args=(w, key, reason), daemon=True, name='identity-switch-' + w.id).start()
+
+    def _job(self, w, key, reason):
+        from .game_identity import name_templates, read_name, request_restart, select
+        from .mumu_launcher import LaunchError
+        from .startup_login import run as login
+        manager = self.manager
+        daily = getattr(manager, 'daily_startup', None)
+        stop = getattr(daily, 'stop', None) or w.stop
+        current = current_key(w.account)
+        target = target_of(w.account, key)
+        ok = False
+        detail = ''
+        try:
+            LOG.info('%s identity switch %s -> %s (%s, %s) start: %s', w.id, current, key, target[0], target[1], reason)
+            templates = name_templates(w.cfg, w.account)
+
+            def allowed():
+                return not (manager.emergency.is_set() or w.stop.is_set() or stop.is_set()
+                            or w.store.flag(w.id, 'manual_pause'))
+
+            def progress(phase, detail):
+                LOG.info('%s identity switch step: %s', w.id, w.history[-1][1] if w.history else detail)
+            login(w, manager.cfg, allowed, progress, stop, timeout=SWITCH_TIMEOUT,
+                  extra=reader(w, target, current, templates), extra_actions=ACTIONS,
+                  run_id='identity-' + time.strftime('%Y%m%d-%H%M%S'))
+            image = w.last_image
+            seen, score, _ = read_name(image, templates) if image is not None else (None, 0.0, 0.0)
+            if seen != key:
+                raise LaunchError('전환 뒤 마을 닉네임이 %s (%.2f) · 목표 %s' % (seen, score, key))
+            ok = True
+        except LaunchError as exc:
+            detail = str(exc)
+        except Exception as exc:
+            LOG.exception('%s identity switch failed', w.id)
+            detail = 'error ' + type(exc).__name__
+        finally:
+            w.boot_preparing = False
+            if daily is not None:
+                with daily.lock:
+                    daily.busy.discard(w.id)
+        st = load(self.data_dir)
+        row = st.setdefault(w.id, {})
+        row.pop('trying', None)
+        if not ok:
+            day = today()
+            if row.get('fail_day') != day:
+                row.update(fail_day=day, fails=0)
+            row.update(fails=row.get('fails', 0) + 1, last_fail=time.time(), last_error=detail)
+            save(self.data_dir, st)
+            with LOCK:
+                RUNNING.discard(w.id)
+            LOG.warning('%s identity switch %s -> %s failed: %s (retry in %d min, %d/%d today)', w.id, current, key,
+                        detail, FAIL_BACKOFF // 60, row['fails'], DAILY_FAIL_LIMIT)
+            return
+        # The game now runs the target account: stop acting with the old records, rewrite, restart.
+        w.pause('identity_rotation')
+        select(self.data_dir, w.id, key)
+        row.update(arm_routine=key, switched_at=time.time(), last_switch=f'{current}->{key}')
+        hist = (row.get('history') or [])[-30:]
+        hist.append({'at': time.time(), 'from': current, 'to': key, 'reason': reason})
+        row['history'] = hist
+        save(self.data_dir, st)
+        log_path = Path(self.data_dir) / 'game-identity-switches.json'
+        try:
+            history = json.loads(log_path.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            history = []
+        history = (history + [{'account': w.id, 'from': current, 'to': key, 'at': time.time(), 'by': 'rotation'}])[-50:]
+        log_path.write_text(json.dumps(history, ensure_ascii=False), encoding='utf-8')
+        LOG.warning('%s identity switch %s -> %s done in the game; restarting the manager with %s records',
+                    w.id, current, key, target[0])
+        request_restart(manager, f'{w.id} rotation {current}->{key}')
+
+
+def loop(rotation):
+    time.sleep(120)   # workers reach a recognised screen after a (re)start
+    rotation.on_start()
+    while True:
+        try:
+            rotation.tick()
+        except Exception:
+            LOG.exception('identity rotation pass failed')
+        time.sleep(CHECK_SECONDS)
+
+
+def start(manager):
+    rotation = Rotation(manager)
+    if not rotation.workers():
+        return None
+    manager.identity_rotation = rotation
+    threading.Thread(target=loop, args=(rotation,), daemon=True, name='identity-rotation').start()
+    return rotation

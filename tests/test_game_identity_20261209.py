@@ -163,8 +163,10 @@ class NicknameWatch(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / 'game-identity.json').write_text('{"account3": "hunik"}', encoding='utf-8')
             w = self.worker(d, 'hunik', HEEOK)
-            self.assertFalse(game_identity.watch(w, self.home(), 0))       # 1st read
-            self.assertFalse(game_identity.watch(w, self.home(), 5))       # too soon: not read
+            # design 40 (12-09 18:2x): another account's name holds village actions from the 1st read
+            self.assertTrue(game_identity.watch(w, self.home(), 0))        # 1st read
+            self.assertTrue(game_identity.watch(w, self.home(), 5))        # too soon: not read, still held
+            self.assertEqual(self.paused, [])
             self.assertTrue(game_identity.watch(w, self.home(), 21))       # 2nd read -> switch
             self.assertEqual(self.paused, ['game_identity_switch'])
             self.assertEqual(game_identity.selected(d), {})                 # back to 희옥 (default)
@@ -181,14 +183,15 @@ class NicknameWatch(unittest.TestCase):
             w = self.worker(d, None, HUNIK)
             w.operation = {'kind': 'sale'}
             game_identity.watch(w, self.home(), 0)
-            self.assertFalse(game_identity.watch(w, self.home(), 21))
+            self.assertTrue(game_identity.watch(w, self.home(), 21))       # held, but no switch
             self.assertEqual(self.paused, [])
 
     def test_other_screens_and_unknown_names_never_switch(self):
         with tempfile.TemporaryDirectory() as d:
             w = self.worker(d, None, BOX)                     # monster box: no name plate
-            for t in (0, 21, 42):
-                self.assertFalse(game_identity.watch(w, self.home(), t))
+            # design 40: unconfirmed records hold village actions for UNREAD_LIMIT unreadable reads, then go on
+            held = [game_identity.watch(w, self.home(), t) for t in (0, 4, 8, 12, 16, 20, 24)]
+            self.assertEqual(held, [True, True, True, True, False, False, False])
             w = self.worker(d, None, HUNIK)
             for t in (0, 21, 42):
                 self.assertFalse(game_identity.watch(w, SimpleNamespace(state='running'), t))
@@ -203,6 +206,21 @@ class NicknameWatch(unittest.TestCase):
             self.assertTrue(game_identity.watch(w, self.home(), 21))
             self.assertEqual(self.paused, ['game_identity_loop'])
             self.assertEqual(game_identity.selected(d), {'account3': 'hunik'})   # unchanged
+
+    def test_village_waits_for_confirmation_after_a_pause_or_login_screen(self):
+        """12-09 17:59: records 훈익, game 희옥 -> karzhan started before the 2nd read. Now: hold until confirmed."""
+        with tempfile.TemporaryDirectory() as d:
+            w = self.worker(d, 'hunik', HUNIK)
+            self.assertFalse(game_identity.watch(w, self.home(), 1000))     # first read confirms 훈익
+            self.assertFalse(game_identity.watch(w, self.home(), 1001))
+            game_identity.watch(w, SimpleNamespace(state='startup_title'), 1002)   # a game reload
+            w.last_image = __import__('PIL.Image', fromlist=['Image']).open(HEEOK)
+            self.assertTrue(game_identity.watch(w, self.home(), 1003))      # 희옥 now: no village action
+            w = self.worker(d, 'hunik', HUNIK)
+            game_identity.watch(w, self.home(), 2000)
+            self.assertFalse(game_identity.watch(w, self.home(), 2001))
+            w.last_image = __import__('PIL.Image', fromlist=['Image']).open(HEEOK)
+            self.assertTrue(game_identity.watch(w, self.home(), 2400))      # resumed after a pause: read now
 
     def test_accounts_without_identities_are_not_watched(self):
         with tempfile.TemporaryDirectory() as d:

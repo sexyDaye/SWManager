@@ -64,6 +64,7 @@ ACTION_NAMES.update({'select_battle_facility':'전투지원센터 선택','open_
 REASONS = {
     'game_identity_switch':'게임 계정 변경 감지(마을 닉네임) · 그 계정 기록으로 관리자 재기동',
     'game_identity_loop':'게임 계정 전환이 10분 안에 반복됨 · 닉네임 확인 필요',
+    'identity_rotation':'3번 게임 계정 교대(설계 40) · 그 계정 기록으로 관리자 재기동',
     'daily_missions_unverified':'데일리 미션 보상 화면 확인 필요 · 보상 보존',
     'startup_timeout':'게임 시작이 지연되어 화면 확인이 필요합니다',
     'startup_route_unverified':'시작 화면이 바뀌지 않아 재시도를 멈췄습니다',

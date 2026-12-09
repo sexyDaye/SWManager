@@ -137,6 +137,9 @@ class Manager:
         # 2026-12-06 옥절 심판자3: opted-in accounts start World Arena once a day (swmanager/wa_daily_auto.py).
         from . import wa_daily_auto
         wa_daily_auto.start(self)
+        # 2026-12-09 v1.3.0: slot 3 rotates 희옥 / 훈익 in the game (design 40).
+        from . import identity_rotation
+        identity_rotation.start(self)
 
     @property
     def honor(self):
