@@ -15,15 +15,12 @@ class StateReset(unittest.TestCase):
 
     def test_in_progress_state_is_cleared_and_management_resumes(self):
         w = self.w
-        w.challenge.task = {'enabled': True, 'mode': 'swc', 'phase': 'in_match'}
-        w.store.flag(w.id, 'manual_pause', 'challenge_owned')
         w.pause('unknown_screen_persisted')           # (pause itself fails older requests)
         w.arena_cycle.set_phase('drain'); cb = Mock(); w.arena_cycle.request = {'id': 'a', 'callback': cb}
         t = Mock(); w.remote_ticket = {'id': 'r', 'action': 'dungeon:dragon', 'callback': t}
         w.dimension_arena.task = {'enabled': True, 'phase': 'fight'}
         text = reset_worker(w)
         self.assertIn('상태 리셋 완료', text)
-        self.assertFalse(w.challenge.task['enabled'])
         self.assertFalse(w.store.flag(w.id, 'manual_pause'))
         self.assertEqual(w.arena_cycle.phase, ''); self.assertIsNone(w.arena_cycle.request)
         self.assertEqual(cb.call_args[0][1], 'cancelled'); self.assertEqual(t.call_args[0][1], 'cancelled')
@@ -83,15 +80,7 @@ class ResetReturnsHome(unittest.TestCase):
         self.assertTrue(home_tick(w, im, 100.0))
         self.assertEqual(taps, [[round(950 * im.width / 1000), round(514 * im.height / 562)]])
 
-    def test_swc_lobby_and_result_are_closed(self):
-        from swmanager.state_reset import home_tick
-        for rel, label in (('evidence/swc-20261120/swc-lobby-20of20-account2.png', 'reset_leave_swc'),
-                           ('evidence/swc-20261120/result-defeat-account2.png', 'reset_close_swc_result')):
-            im = self.img(rel)
-            w, taps = self.worker(im)
-            self.assertTrue(home_tick(w, im, 100.0), rel)
-            self.assertEqual(len(taps), 1, rel)
-            self.assertEqual(w.history[-1][1], label)
+    # 2026-12-09 v1.2.0: SWC lobby/result closing removed with the feature (archive/).
 
     def test_village_ends_the_return_without_input(self):
         from swmanager.state_reset import home_tick

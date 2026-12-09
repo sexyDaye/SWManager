@@ -15,28 +15,11 @@ def menu():
 
 def handle(commands, owner, text):
     text=text.strip(); manager=commands.manager
-    challenge_menu=re.fullmatch(r'([123])\s*번(?:\s*계정)?\s*(?:월드\s*아레나\s*)?챌린지\s*(?:메뉴|현황)',text)
-    if challenge_menu:
-        from .challenge import menu as challenge_controls
-        return challenge_controls(commands.worker('account'+challenge_menu[1]))
-    swc_menu=re.fullmatch(r'([123])\s*번(?:\s*계정)?\s*(?:SWC|swc)(?:\s*스페셜\s*배틀)?\s*(?:메뉴|현황|기록)',text)
-    if swc_menu:
-        from .challenge import swc_menu as swc_controls
-        return swc_controls(commands.worker('account'+swc_menu[1]))
-    swc_all=re.fullmatch(r'(?:전체|모두|모든\s*계정)\s*(?:SWC|swc)(?:\s*스페셜\s*배틀)?(?:\s*(시작|중지|기록|현황))?',text)
-    if swc_all:
+    # 2026-12-09 v1.2.0: SWC 챌린지·SWC 스페셜배틀 제거(archive/swc-challenge-20261209.zip). 옛 명령에는 안내만.
+    if re.search(r'챌린지|(?i:swc)',text):
         from .channel_menu import branch
-        from .challenge import swc_line,swc_stats_text
-        if swc_all[1] in ('기록','현황'):
-            return branch('SWC 스페셜배틀 기록','\n'.join(swc_line(w) for w in manager.workers)+'\n\n'+swc_stats_text(manager.workers,4),[('전체 SWC 시작','전체 SWC 시작'),('메뉴','메뉴')])
-        action='swc:stop' if swc_all[1]=='중지' else 'swc:start';rows=[]
-        for worker in manager.workers:
-            name=worker.account.get('summoner_name') or worker.name
-            try:
-                _,created=commands.queue_command(owner,worker.id,action)
-                rows.append(name+' · '+('접수' if created else '기존 요청 유지'))
-            except ValueError as exc:rows.append(name+' · '+str(exc))
-        return branch('전체 SWC 스페셜배틀','\n'.join(rows)+'\n\n오늘 20판까지 진행 후 일반 관리로 복귀합니다.',[('SWC 기록','전체 SWC 기록'),('메뉴','메뉴')])
+        from .challenge import REMOVED
+        return branch('SWC 챌린지',REMOVED,[('메뉴','메뉴')])
     # 2026-11-29 22:50 (user: 카톡이랑 관리자에서 리플레이 수집하는 기능): World Arena replay study (design 09).
     replay=re.fullmatch(r'(?:([123])\s*번(?:\s*계정)?|(전체|모두|모든\s*계정))\s*(?:월드\s*아레나\s*)?리플(?:레이)?(?:\s*(?:수집|녹화|공부))?(?:\s*(시작|중지|현황))?',text)
     if replay:
@@ -54,17 +37,6 @@ def handle(commands, owner, text):
         return branch(prefix+' 리플레이 수집 · '+verb,'\n'.join(rows)+
             ('\n\n100경기마다 자동 분석 · 관전만 하고 전투·구매 없음' if verb=='시작' else ''),
             [('수집 현황',prefix+' 리플레이 현황'),('수집 중지',prefix+' 리플레이 중지'),('메뉴','메뉴')])
-    challenge_all=re.fullmatch(r'(?:전체|모두|모든\s*계정)\s*챌린지(?:\s*(시작|중지))?',text)
-    if challenge_all:
-        from .channel_menu import branch
-        action='challenge:stop' if challenge_all[1]=='중지' else 'challenge:start';rows=[]
-        for worker in manager.workers:
-            name=worker.account.get('summoner_name') or worker.name
-            try:
-                _,created=commands.queue_command(owner,worker.id,action)
-                rows.append(name+' · '+('접수' if created else '기존 요청 유지'))
-            except ValueError as exc:rows.append(name+' · '+str(exc))
-        return branch('전체 챌린지','\n'.join(rows)+'\n\n중지 또는 다른 작업 요청까지 연속 진행합니다.',[('전체 현황','현황'),('메뉴','메뉴')])
     boss_auto=re.fullmatch(r'([123])\s*번\s*월드\s*보스\s*자동\s*(켜기|끄기)',text)
     if boss_auto:
         from .world_boss_controls import menu

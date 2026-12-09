@@ -46,7 +46,7 @@ class Dashboard:
         self.manager=manager;self.rows=[];self.busy=set();self.errors=[]
         self.arena_batch_message='';self.local_arena_pending=set()
         self.root=r=tk.Tk()
-        r.title('Summoners · 로컬 관리자 1.1.1 — '+manager.cfg['mode'])
+        r.title('Summoners · 로컬 관리자 1.2.0 — '+manager.cfg['mode'])
         r.geometry('1140x880');r.minsize(980,720);r.configure(bg=BG)
         style=ttk.Style(r);style.theme_use('clam')
         style.configure('Battle.Horizontal.TProgressbar',background=BLUE,troughcolor=LINE,borderwidth=0,lightcolor=BLUE,darkcolor=BLUE,thickness=6)
@@ -73,7 +73,7 @@ class Dashboard:
         self.button(bottom,'전체 긴급정지',lambda:self.async_call(manager.emergency_stop),DANGER_BG,'#ffd5dc').pack(fill='x')
         # 2026-11-24 user item 5: emergency state reset (all accounts).
         self.button(bottom,'전체 상태 리셋',self.reset_all_ui,WARN_BG,AMBER).pack(fill='x',pady=(6,0))
-        self.label(bottom,'1.1.1  ·  '+manager.cfg['mode'].upper(),8,'#5f6f86').pack(anchor='w',pady=(14,0))
+        self.label(bottom,'1.2.0  ·  '+manager.cfg['mode'].upper(),8,'#5f6f86').pack(anchor='w',pady=(14,0))
         overview=self.pages['overview']
         header=tk.Frame(overview,bg=BG);header.pack(fill='x',padx=26,pady=(22,2))
         self.label(header,'계정 현황',20,bold=True).pack(side='left')
@@ -110,11 +110,6 @@ class Dashboard:
         batch_row(3,'리플레이',[('수집 시작',lambda:self.replay_study('전체 리플레이 수집'),True),
                                 ('수집 중지',lambda:self.replay_study('전체 리플레이 중지'),False),
                                 ('수집 현황',lambda:self.replay_study('전체 리플레이 현황'),False)],'관전 녹화 · 100경기마다 자동 분석')
-        batch_row(4,'챌린지',[('연속 시작',lambda:self.all_challenge('challenge:start'),True),
-                              ('중지',lambda:self.all_challenge('challenge:stop'),False),'|','SWC 스페셜배틀',
-                              ('시작 (20판)',lambda:self.all_challenge('swc:start'),True),
-                              ('중지',lambda:self.all_challenge('swc:stop'),False),
-                              ('승패 기록',self.swc_records_dialog,False)])
         result=tk.Frame(panel,bg='#0f1620',padx=12,pady=7);result.grid(row=5,column=0,columnspan=3,sticky='ew',pady=(8,0))
         self.label(result,'요청 결과',8,MUTED,True).pack(anchor='w')
         self.arena_batch_result=self.label(result,'버튼을 누르면 계정별 접수 결과가 여기에 표시됩니다. 현재 전투·보상 정리 후 진행합니다.',9,MUTED)
@@ -387,7 +382,7 @@ class Dashboard:
         if not self.notice.winfo_ismapped():
             self.notice.pack(side='bottom',before=self.main,fill='x',padx=26,pady=(4,12))
 
-    RESET_TEXT=('진행 중 상태(월드아레나·챌린지/SWC·아레나·전환 요청·일시정지)를 초기화하고 '
+    RESET_TEXT=('진행 중 상태(월드아레나·아레나·전환 요청·일시정지)를 초기화하고 '
                 '현재 화면부터 일반 관리로 다시 시작합니다.'+chr(10)+'구매/판매 기록과 전적은 유지됩니다.')
 
     def reset_worker_ui(self,worker):
@@ -429,53 +424,12 @@ class Dashboard:
             ('월드보스','몬스터 자동배치 · 오늘 최대 3회',lambda:self.world_boss_dialog(worker)),
             ('탐색 8시간 시작','진행 중이면 시간 확인 · 번개 부족 시 크리스탈 150 1회',lambda:self.select_activity(worker,'exploration:start')),
             ('월드아레나','랭킹전 · 로컬 엔진 / 요청당 총 30판',lambda:self.world_arena_dialog(worker)),
-            ('챌린지','중지/다른 요청까지 연속 진행',lambda:self.challenge_dialog(worker)),
             ('리플레이 수집','관리 정지 → 관전 리플레이 녹화 / 중지하면 관리 재개',lambda:self.replay_study(worker.id.removeprefix('account')+'번 리플레이 수집')),
-            ('리플레이 수집 중지','현재 경기 정리 후 마을 복귀 · 관리 재개',lambda:self.replay_study(worker.id.removeprefix('account')+'번 리플레이 중지')),
-            ('SWC 스페셜배틀','오늘 20판 · 소진 후 일반 관리',lambda:self.swc_dialog(worker))]:
+            ('리플레이 수집 중지','현재 경기 정리 후 마을 복귀 · 관리 재개',lambda:self.replay_study(worker.id.removeprefix('account')+'번 리플레이 중지'))]:
             def choose(cb=callback):self.close_panel();cb()
             b=self.button(win,name+'   →   '+detail,choose);b.configure(anchor='w',padx=18,pady=9,font=(FONT,10,'bold'))
             b.pack(fill='x',padx=24,pady=3)
         self.button(win,'닫기',self.close_panel).pack(anchor='e',padx=24,pady=18)
-
-    def challenge_dialog(self,worker):
-        win=self.open_panel(self.account_name(worker)+' · 챌린지')
-        s=worker.challenge.summary()
-        self.label(win,'월드아레나 챌린지',20,bold=True).pack(anchor='w',padx=24,pady=(22,10))
-        self.label(win,f"누적 {s.get('played',0)}판 · {s.get('wins',0)}승 {s.get('losses',0)}패\n중지/다른 요청까지 계속 · 3패 후 다음 도전\n오늘 횟수 소진 시 다음 초기화까지 대기",11,MUTED).pack(anchor='w',padx=24,pady=10)
-        for text,action in [('연속 시작 / 계속','challenge:start'),('현재 경기 후 중지','challenge:stop')]:
-            self.button(win,text,lambda a=action:self.select_activity(worker,a)).pack(fill='x',padx=24,pady=6)
-        self.button(win,'닫기',self.close_panel).pack(anchor='e',padx=24,pady=18)
-
-    def swc_dialog(self,worker):
-        from .challenge import swc_records,SWC_DAILY
-        win=self.open_panel(self.account_name(worker)+' · SWC 스페셜배틀')
-        r=swc_records(worker)
-        self.label(win,'SWC 스페셜배틀',20,bold=True).pack(anchor='w',padx=24,pady=(22,10))
-        self.label(win,f"오늘 {r['played']}/{SWC_DAILY}판 · {r['wins']}승 {r['losses']}패\n누적 {r['total']}판 · {r['total_wins']}승 {r['total_losses']}패\n20판 소진 시 일반 관리로 복귀",11,MUTED).pack(anchor='w',padx=24,pady=10)
-        for text,action in [('시작 / 계속','swc:start'),('현재 경기 후 중지','swc:stop')]:
-            self.button(win,text,lambda a=action:self.select_activity(worker,a)).pack(fill='x',padx=24,pady=6)
-        self.button(win,'닫기',self.close_panel).pack(anchor='e',padx=24,pady=18)
-
-    def swc_records_dialog(self):
-        from .challenge import swc_line,swc_stats_text
-        win=self.open_panel('SWC 스페셜배틀 · 승패 기록')
-        self.label(win,'SWC 스페셜배틀 승패 기록',20,bold=True).pack(anchor='w',padx=24,pady=(22,10))
-        self.label(win,'\n'.join(swc_line(w) for w in self.manager.workers),11,MUTED).pack(anchor='w',padx=24,pady=10)
-        stats=self.label(win,swc_stats_text(self.manager.workers),10,MUTED);stats.configure(justify='left',wraplength=700)
-        stats.pack(anchor='w',padx=24,pady=(0,10))
-        self.button(win,'닫기',self.close_panel).pack(anchor='e',padx=24,pady=18)
-
-    def all_challenge(self,action):
-        def start():
-            rows=[]
-            for w in self.manager.workers:
-                try:
-                    w.start_remote(uuid.uuid4().hex,action,lambda cid,status,detail:None)
-                    rows.append(self.account_name(w)+' · 요청 접수')
-                except ValueError as exc:rows.append(self.account_name(w)+' · '+str(exc))
-            self.arena_batch_message=('SWC 스페셜배틀' if action.startswith('swc:') else '챌린지')+'\n'+'\n'.join(rows)
-        self.async_call(start)
 
     def world_boss_dialog(self,worker):
         win=self.open_panel(self.account_name(worker)+' · 월드보스')

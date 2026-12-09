@@ -38,18 +38,6 @@ def reset_worker(worker):
     cleared = []
     with w.control:
         unresolved = bool(w.operation or w.store.unresolved(w.id))
-        # Challenge / SWC: stop the runner thread and release its ownership.
-        ch = getattr(w, 'challenge', None)
-        if ch is not None:
-            if ch.next_request and ch.next_request[2]:
-                ch.next_request[2](ch.next_request[0], 'cancelled', w.name + ': 상태 리셋')
-            ch.next_request = None
-            if ch.thread and ch.thread.is_alive():
-                ch.abort.set()
-            _disable(ch)
-            if w.store.flag(w.id, 'manual_pause') == 'challenge_owned':
-                w.store.flag(w.id, 'manual_pause', False)
-            cleared.append('챌린지/SWC')
         # World Arena: drop the batch and any pending/unsettled match (history stays).
         world = getattr(w, 'world_cycle', None)
         if world is not None:
@@ -170,20 +158,7 @@ def _mode_screen(w, image):
     f = vision.facts(image)
     if f.get('stage') == 'lobby':
         return 'reset_leave_world_arena', [round(950 * image.width / 1000), round(514 * image.height / 562)]
-    from pathlib import Path
-    from rta_challenge.runtime import MODES
-    root = Path(w.rec.path).resolve().parents[1]
-    cache = getattr(w, '_reset_mode_vision', None)
-    if cache is None:
-        cache = w._reset_mode_vision = {m: MODES[m]['vision'](root) for m in ('challenge', 'swc')}
-    for mode, v in cache.items():
-        lobby = v.lobby(image) or {}
-        if lobby.get('close_point'):
-            return 'reset_leave_' + mode, list(lobby['close_point'])
-        result = v.result(image) or {}
-        point = (result.get('controls') or {}).get('close_result')
-        if result.get('verified') and point:
-            return 'reset_close_' + mode + '_result', list(point)
+    # 2026-12-09 v1.2.0: Challenge/SWC mode screens removed with the feature (archive/swc-challenge-20261209.zip).
     return None
 
 

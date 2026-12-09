@@ -42,7 +42,7 @@ class MobilePresentationTests(unittest.TestCase):
     def test_home_only_shows_connected_accounts_and_no_direct_purchase(self):
         workers=[SimpleNamespace(id='account1'),SimpleNamespace(id='account2')]
         replies=actions(home(workers))
-        self.assertEqual([r['label'] for r in replies],['전체현황','1번 관리','2번 관리','전체 월드보스 시작','전체 탐색 8시간 시작','전체 챌린지 시작','전체 챌린지 중지','전체 일반아레나','전체 차원아레나','전체 월드아레나','전체 탐색 8시간','재로그인','통계','기록·설정'])
+        self.assertEqual([r['label'] for r in replies],['전체현황','1번 관리','2번 관리','전체 월드보스 시작','전체 탐색 8시간 시작','전체 일반아레나','전체 차원아레나','전체 월드아레나','전체 탐색 8시간','재로그인','통계','기록·설정'])
         self.assertFalse(any('충전' in r['messageText'] for r in replies))
         self.assertFalse(any('3번' in r['label'] for r in replies))
 

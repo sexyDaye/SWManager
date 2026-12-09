@@ -42,7 +42,7 @@ class AllWorldArena(unittest.TestCase):
         self.assertEqual(by_label['전체 월드아레나'],'전체 월드아레나 시작')
         self.assertIn('전체 일반아레나',by_label);self.assertIn('전체 차원아레나',by_label)
         self.assertEqual(len(reply['template']['outputs'][0]['textCard']['buttons']),3)
-        self.assertIn('전체 챌린지 시작',by_label);self.assertIn('전체 챌린지 중지',by_label)
+        self.assertNotIn('전체 챌린지 시작',by_label)   # 2026-12-09 v1.2.0: challenge removed
         self.assertLessEqual(len(reply['template']['outputs']),3)
         for output in reply['template']['outputs']:
             self.assertLessEqual(len(output['textCard']['buttons']),3)

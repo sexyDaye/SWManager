@@ -24,10 +24,6 @@ def parse_command(text):
     # 2026-11-28: owner request '탐색 8시간 시작' (one IV purchase granted, design 06).
     explore=re.fullmatch(r'([123])\s*번(?:\s*계정)?\s*(?:8\s*시간\s*)?탐색(?:\s*전투)?(?:\s*8\s*시간)?(?:\s*(?:시작|진행|재시작|돌리기|돌려\s*줘|해\s*줘))?',text.strip())
     if explore:return 'account'+explore[1],'exploration:start'
-    swc=re.fullmatch(r'([123])\s*번(?:\s*계정)?\s*(?:SWC|swc)(?:\s*스페셜\s*배틀)?(?:\s*(시작|계속|중지))?',text.strip())
-    if swc:return 'account'+swc[1],'swc:stop' if swc[2]=='중지' else 'swc:start'
-    challenge=re.fullmatch(r'([123])\s*번(?:\s*계정)?\s*(?:월드\s*아레나\s*)?챌린지(?:\s*(시작|계속|중지))?',text.strip())
-    if challenge:return 'account'+challenge[1],'challenge:stop' if challenge[2]=='중지' else 'challenge:start'
     boss=re.fullmatch(r'([123])\s*번(?:\s*계정)?\s*월드\s*보스(?:\s*(?:3(?:회|판)|일일))?(?:\s*(시작|진행|중지))?',text.strip())
     if boss:return 'account'+boss[1],'world_boss:stop' if boss[2]=='중지' else 'world_boss'
     blessing=re.fullmatch(r'([123])\s*번(?:\s*계정)?\s*아메리아(?:\s*축복)?\s*(죽던|용던|거던|종료|모드\s*해제)(?:\s*시작)?',text.strip())

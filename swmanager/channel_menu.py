@@ -58,8 +58,6 @@ def home(workers=None):
     # Kakao shows at most 3 cards per reply: World Boss and the 8-hour exploration share one card (2026-11-28).
     reply['template']['outputs'].extend(branch('월드보스 · 탐색 8시간 · 전체 계정','월드보스 · 자동배치, 오늘 남은 횟수만 (최대 3회)\n탐색 · 진행 중이면 시간만 확인, 번개 부족 시 크리스탈 150 1회만',
         [('전체 월드보스 시작','전체 월드보스 시작'),('전체 탐색 8시간 시작','전체 탐색 8시간 시작')])['template']['outputs'])
-    reply['template']['outputs'].extend(branch('챌린지 · 연속 진행','중지나 다른 작업 요청까지 계속 진행\n랭킹전 전적과 따로 집계',
-        [('전체 챌린지 시작','전체 챌린지 시작'),('전체 챌린지 중지','전체 챌린지 중지')])['template']['outputs'])
     return reply
 
 
@@ -93,8 +91,6 @@ def account_branch(number, kind, cfg=None):
              ('월드아레나',f'{number}번 월드아레나 현황')]+back)
         reply['template']['outputs'].extend(branch('월드보스 · 하루 3회','자동배치 · 부족 시 번개100 / 크리스탈30 충전',
             [('월드보스 메뉴',f'{number}번 월드보스 메뉴')])['template']['outputs'])
-        reply['template']['outputs'].extend(branch('월드아레나 챌린지','중지 또는 다른 요청까지 연속 진행',
-            [('챌린지 메뉴',f'{number}번 챌린지 현황')])['template']['outputs'])
         return reply
     if kind=='관리':
         reply=branch(f'{number}번 · 관리 제어','정지하면 현재 작업을 마무리하고 마을로 돌아갑니다.',
@@ -117,7 +113,6 @@ def account_menu(worker):
     main=[('전투 선택',f'{n}번 전투 메뉴'),('관리 · 재개/정지',f'{n}번 관리 메뉴'),('게임 화면',f'{n}번 화면')]
     more=[('새로고침',f'{n}번 현황'),('메뉴','메뉴')]
     more.insert(0,('월드아레나',f'{n}번 월드아레나 현황'))
-    more.insert(0,('챌린지',f'{n}번 챌린지 현황'))
     if getattr(worker,'account',{}).get('activity_mode')=='world_arena_only':
         main=[('월드아레나',f'{n}번 월드아레나 현황'),('관리 재개',f'{n}번 재개'),('게임 화면',f'{n}번 화면')]
         more=[('일시정지',f'{n}번 일시정지'),('새로고침',f'{n}번 현황'),('전체 현황','현황')]
