@@ -12,8 +12,8 @@
   - 월드아레나 결과 화면이 안 닫히면 90초 뒤 다시 닫기(최대 3번).
   - 봇 쪽 사유로 10분 넘게 정지하면 게임 재시작 → 재로그인 → 관리 재개.
   - 수동 정지·구매·판매·화면 변화(사람이 하는 중) 때는 하지 않는다. 30분 간격, 하루 3번까지. 끄기: `"stall_recovery_enabled": false`.
-- **날짜별 로그·일일 요약**(설계 38, `swmanager/log_archive.py`): 시작 시 지난 날 로그를 `data-runtime/logs/`로 옮기고, `data-runtime/reports/daily-날짜.md`에 정지·복구·월드아레나·오류를 요약한다.
-- **스레드별 CPU 기록**(설계 39, `swmanager/cpu_report.py`): 10분마다 `reports/cpu-latest.txt`.
+- **날짜별 로그·일일 요약**(설계 38, `swmanager/log_archive.py`): 시작 시 지난 날 로그를 `data-runtime/logs/`로 옮기고, `data-runtime/daily/daily-날짜.md`에 정지·복구·월드아레나·오류를 요약한다.
+- **스레드별 CPU 기록**(설계 39, `swmanager/cpu_report.py`): 10분마다 `daily/cpu-latest.txt`.
 - `.bak` 1,202개(71.5MB)를 `_archive/bak-20261209/`로 옮겼다. 이후 백업은 git으로 한다(AGENTS.md).
 
 ## 1.0.0 (2026-12-09)

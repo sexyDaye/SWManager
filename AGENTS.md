@@ -13,5 +13,5 @@
 - 기능 수정 전 해당 `docs/design/` 문서를 읽고, 관련 시험 후 실행 중 관리자에 반영하고 실제 진행을 확인한다.
 - **버전 관리는 git**(2026-12-09 v1.0.0부터, 원격 `https://github.com/sexyDaye/SWManager`). `.bak` 백업 파일을 만들지 않는다. 수정 단위마다 커밋하고, 버전 규칙(주.부.수)·변경 내용은 `CHANGELOG.md`·`VERSION`에 적고 태그 `vX.Y.Z`. 옛 `.bak`는 `_archive/bak-20261209/`.
 - 비밀값·실행 데이터는 커밋하지 않는다(`.gitignore`: manager-config.json, config.json, rta-config.json, ngrok.env, data-runtime/, evidence/, captures/ 등). 저장소가 Public이면 특히 주의.
-- 조사는 `data-runtime/reports/daily-날짜.md`(일일 요약)부터 보고, 필요한 날짜의 `data-runtime/logs/runtime-날짜.log`만 연다(설계 38). 멈춤은 자동 복구가 먼저 처리한다(설계 37).
+- 조사는 `data-runtime/daily/daily-날짜.md`(일일 요약)부터 보고, 필요한 날짜의 `data-runtime/logs/runtime-날짜.log`만 연다(설계 38). 멈춤은 자동 복구가 먼저 처리한다(설계 37).
 - 사용자 명시 지시(2026-11-13): **모든 수정·개발 내용을 MD 파일에 기록한다.** 해당 기능 문서에 원인·변경 내용·사용자 규칙·검증 결과를 갱신하고, 진행 중인 작업에는 남은 확인 사항과 완료 여부를 명시한다. 코드 수정만 하고 기록을 생략하지 않는다.

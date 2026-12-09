@@ -3,7 +3,7 @@
 User 2026-12-09 "프로그램이 무거워지기도했고" (plan 4): the manager process used ~21 % of a 16-core PC (about 3.4 cores)
 and 2.3 GB - more than the three emulators together. Before cutting anything, measure which threads spend it.
 Every INTERVAL seconds the CPU time of every Python thread (Windows GetThreadTimes on threading.native_id) is
-compared with the previous pass; data-runtime/reports/cpu-latest.txt gets the top threads (percent of one core)
+compared with the previous pass; data-runtime/daily/cpu-latest.txt gets the top threads (percent of one core)
 and one log line 'cpu top:' is written. Diagnostics only: nothing is throttled here.
 """
 import ctypes
@@ -57,7 +57,7 @@ def report(before, after, span):
 
 
 def start(manager):
-    path = Path(manager.cfg['data_dir']) / 'reports'
+    path = Path(manager.cfg['data_dir']) / 'daily'
 
     def loop():
         before, t0 = snapshot(), time.monotonic()

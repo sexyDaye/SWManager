@@ -10,7 +10,7 @@
   - Traceback 같은 날짜 없는 줄은 앞 줄의 날짜를 따른다.
   - 다른 프로세스가 파일을 잡고 있어 교체가 안 되면 이번에는 건너뛴다(원본 유지).
   - 45일보다 오래된 날짜 파일은 지운다.
-- **일일 요약** `data-runtime/reports/daily-YYYY-MM-DD.md`:
+- **일일 요약** `data-runtime/daily/daily-YYYY-MM-DD.md`:
   - 담는 내용:
     - 관리자 시작 수, 정지·자동 복구·오류 수
     - 월드아레나 계정별 판수·승패(정체성별 DB 포함, 예: `account3 #hunik`)
@@ -21,7 +21,7 @@
     - 옮긴 날짜마다 시작 시 한 번
     - 오늘 것은 1시간마다(스레드 'daily-summary')
   - 직접 만들기: `.venv\Scripts\python.exe -X utf8 -m swmanager.log_archive [YYYY-MM-DD]`
-- **조사 순서(다음 세션)**: 먼저 `reports/daily-*.md`를 보고, 필요한 날짜의 `logs/runtime-날짜.log`만 연다.
+- **조사 순서(다음 세션)**: 먼저 `daily/daily-*.md`를 보고, 필요한 날짜의 `logs/runtime-날짜.log`만 연다.
 
 ## 확인
 - 시험 `tests/test_log_archive_20261209.py` 2개 통과.

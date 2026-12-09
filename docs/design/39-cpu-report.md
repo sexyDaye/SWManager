@@ -8,7 +8,7 @@
 ## 동작 (`swmanager/cpu_report.py`)
 - 10분마다 모든 파이썬 스레드의 CPU 시간을 Windows `GetThreadTimes`(threading.native_id)로 읽어 직전 값과 비교한다.
 - 결과:
-  - `data-runtime/reports/cpu-latest.txt`: 상위 20개 스레드, 코어 1개 기준 %
+  - `data-runtime/daily/cpu-latest.txt`: 상위 20개 스레드, 코어 1개 기준 %
   - 로그 `cpu top: total N% · 스레드 n% …` 한 줄
 - 진단 전용이다. 아무것도 늦추지 않는다.
 

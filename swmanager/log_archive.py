@@ -6,7 +6,7 @@ file (tokens, timeouts). Now:
 * At manager start (after the process lock, before logging opens the file) lines of earlier days move from
   data-runtime/runtime.log to data-runtime/logs/runtime-YYYY-MM-DD.log; today's lines stay in runtime.log, so tools
   that read its tail keep working. Archives older than KEEP_DAYS are deleted.
-* data-runtime/reports/daily-YYYY-MM-DD.md: pauses per account and reason with times, stall recoveries, manager
+* data-runtime/daily/daily-YYYY-MM-DD.md: pauses per account and reason with times, stall recoveries, manager
   starts, World Arena results per account, top errors and warnings. Written for each archived day and refreshed
   for today every hour by the manager ('daily-summary' thread). `python -m swmanager.log_archive [YYYY-MM-DD]`.
 Start here before reading raw logs.
@@ -156,7 +156,7 @@ def summarize(data_dir, day, source=None):
     out += ['', '## 자동 복구', ''] + ([f'- {r}' for r in recover[-20:]] or ['- 없음'])
     out += ['', '## 오류 상위', ''] + ([f'- ×{n} {t}' for t, n in errors.most_common(10)] or ['- 없음'])
     out += ['', '## 경고 상위', ''] + [f'- ×{n} {t}' for t, n in warnings.most_common(12)]
-    reports = data / 'reports'
+    reports = data / 'daily'
     reports.mkdir(exist_ok=True)
     path = reports / f'daily-{day}.md'
     path.write_text('\n'.join(out) + '\n', encoding='utf-8')
