@@ -43,6 +43,8 @@ MIN_DWELL = 15 * 60          # an early visit (other account's World Arena due) 
 FAIL_BACKOFF = 30 * 60
 DAILY_FAIL_LIMIT = 4
 SWITCH_TIMEOUT = 600
+CHANGED_GAP = 0.8         # design 41: next input 0.8 s after the screen changed (unchanged screen: 5 s)
+POLL_SECONDS = 0.25       # design 41: read again after 0.25 s (login route default 1 s)
 MISSING_LIMIT = 3
 PROFILE_XY = (60, 52)        # 1000x562: the profile picture left of 'LV100 MAX' (village, 1920x1080 115,100)
 FOLD_XY = (934, 79)          # 1000x562: the repeat window's fold button (profile action close_repeat_world 1793,152)
@@ -179,6 +181,17 @@ def reader(w, target, current, templates, ocr=None):
         from .daily_missions import ocr_lines as ocr
     name, hive_id = target
     missing = [0]
+    seen_text = {}          # 2026-12-09 speed (design 41): OCR once per unchanged screen (0.9 s per read)
+
+    def read_text(image):
+        import hashlib
+        small = image.convert('L').resize((160, 90))
+        key = hashlib.sha1(bytes(v // 16 for v in small.tobytes())).hexdigest()
+        if key not in seen_text:
+            if len(seen_text) > 8:
+                seen_text.clear()
+            seen_text[key] = ocr(image)
+        return seen_text[key]
     left = [False]          # True once the account list was seen: never fold anything of the target account
 
     def extra(image):
@@ -194,7 +207,7 @@ def reader(w, target, current, templates, ocr=None):
         if facts.get('startup_action'):
             return {}          # a screen the login route already knows (download, notice, start, mail, ads)
         try:
-            lines = ocr(image)
+            lines = read_text(image)
         except Exception as exc:
             LOG.warning('%s identity switch OCR failed: %s', w.id, type(exc).__name__)
             return {}
@@ -433,7 +446,8 @@ class Rotation:
                 LOG.info('%s identity switch step: %s', w.id, w.history[-1][1] if w.history else detail)
             login(w, manager.cfg, allowed, progress, stop, timeout=SWITCH_TIMEOUT,
                   extra=reader(w, target, current, templates), extra_actions=ACTIONS,
-                  run_id='identity-' + time.strftime('%Y%m%d-%H%M%S'))
+                  run_id='identity-' + time.strftime('%Y%m%d-%H%M%S'),
+                  changed_gap=CHANGED_GAP, poll=POLL_SECONDS)
             image = w.last_image
             seen, score, _ = read_name(image, templates) if image is not None else (None, 0.0, 0.0)
             if seen != key:

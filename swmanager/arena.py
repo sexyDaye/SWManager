@@ -406,13 +406,17 @@ class ArenaVision:
             readings.append(int(accepted[0].split('/')[0]))
         return readings[0] if len(readings)==2 and readings[0]==readings[1] else None
 
-    def scout_complete(self, normalized, near=None):
+    def scout_complete(self, normalized, near=None, full=False):
         templates=[self.templates[name] for name in ('home_complete_scout_new','home_complete_scout_account1')
                    if name in self.templates]
         if not templates:return None
         left,top,right,bottom=(100,60,900,480) if near is None else (
             max(0,near[0]-80),max(0,near[1]-65),min(1000,near[0]+80),min(562,near[1]+60))
         scene=np.asarray(normalized.crop((left,top,right,bottom)),dtype=np.float32)
+        # 2026-12-09 speed (design 41): the masked search over 800x420 at 5 scales cost ~0.23 s per village
+        # frame. Find each candidate on a half-size scene, then run the same masked search at full size
+        # within 8 px of it. full=True keeps the old full-scene search (replay comparison).
+        half=None if full else cv2.resize(scene,(scene.shape[1]//2,scene.shape[0]//2),interpolation=cv2.INTER_AREA)
         for template,scale in ((t,scale) for scale in (1,.9,1.1,.8,1.2) for t in templates):
             needle=template if scale==1 else cv2.resize(template,None,fx=scale,fy=scale)
             h,w=needle.shape[:2]
@@ -420,7 +424,18 @@ class ArenaVision:
             # Compare the badge and COMPLETE lettering separately. A timer
             # shares the badge but cannot supply matching completion text.
             mask=((needle[...,0]>155)&(needle[...,1]>95)&(needle[...,2]<145)).astype(np.uint8)
-            score,_,(x,y),_=cv2.minMaxLoc(cv2.matchTemplate(scene,needle,cv2.TM_SQDIFF,mask=mask))
+            if half is None:
+                score,_,(x,y),_=cv2.minMaxLoc(cv2.matchTemplate(scene,needle,cv2.TM_SQDIFF,mask=mask))
+            else:
+                small=cv2.resize(needle,(w//2,h//2),interpolation=cv2.INTER_AREA)
+                small_mask=((small[...,0]>155)&(small[...,1]>95)&(small[...,2]<145)).astype(np.uint8)
+                if half.shape[0]<small.shape[0] or half.shape[1]<small.shape[1] or not small_mask.any():continue
+                _,_,(hx,hy),_=cv2.minMaxLoc(cv2.matchTemplate(half,small,cv2.TM_SQDIFF,mask=small_mask))
+                x0,y0=max(0,2*hx-8),max(0,2*hy-8)
+                window=scene[y0:min(scene.shape[0],2*hy+h+8),x0:min(scene.shape[1],2*hx+w+8)]
+                if window.shape[0]<h or window.shape[1]<w:continue
+                score,_,(x,y),_=cv2.minMaxLoc(cv2.matchTemplate(window,needle,cv2.TM_SQDIFF,mask=mask))
+                x,y=x0+x,y0+y
             actual=scene[y:y+h,x:x+w]
             if any(not sub.any() or 1-float(abs(a[sub]-t[sub]).mean())/255<.91
                    for a,t,sub in ((actual[:h//2],needle[:h//2],mask[:h//2]>0),
@@ -474,7 +489,7 @@ class ArenaVision:
         points=self.completion_points(normalized,near,kind)
         return next(iter(points.values()),None)
 
-    def completion_points(self,normalized,near=None,kind=None,multiple=False):
+    def completion_points(self,normalized,near=None,kind=None,multiple=False,full=False):
         if self.complete_word is None or not self.complete_swords:return {}
         left,top,right,bottom=100,60,900,480
         if near:
@@ -484,12 +499,30 @@ class ArenaVision:
         gold=lambda a:((a[:,:,0]>180)&(a[:,:,1]>140)&(a[:,:,2]<175)&(a[:,:,0]>a[:,:,1]*1.01)).astype(np.float32)
         foreground=gold(scene);candidates=[]
         kernel=np.ones((3,3),np.uint8)
+        # 2026-12-09 speed (design 41): the whole-scene search (35 scales) cost ~0.24 s per village frame.
+        # Without `near`, each scale's best positions are found on a half-size foreground (top 5), and the
+        # same full-size SQDIFF decides the exact position within 6 px of each. full=True = old search.
+        coarse=not full and near is None
+        half=cv2.resize(foreground,(foreground.shape[1]//2,foreground.shape[0]//2),interpolation=cv2.INTER_AREA) if coarse else None
         sources=[(1,source) for source in self.complete_words]+[(0,source) for source in self.complete_fallback_words]
         for priority,source,scale in ((priority,source,scale) for priority,source in sources for scale in np.arange(.65,1.51,.025)):
             word=gold(cv2.resize(source,None,fx=float(scale),fy=float(scale)))
             h,w=word.shape
             if word.sum()<25 or h>scene.shape[0] or w>scene.shape[1]:continue
-            scores=cv2.matchTemplate(foreground,word,cv2.TM_SQDIFF)
+            if coarse:
+                small=cv2.resize(word,(max(1,w//2),max(1,h//2)),interpolation=cv2.INTER_AREA)
+                if small.shape[0]>half.shape[0] or small.shape[1]>half.shape[1]:continue
+                coarse_scores=cv2.matchTemplate(half,small,cv2.TM_SQDIFF)
+                scores=np.full((foreground.shape[0]-h+1,foreground.shape[1]-w+1),np.inf,dtype=np.float32)
+                for _ in range(5):
+                    _,_,(cx,cy),_=cv2.minMaxLoc(coarse_scores)
+                    coarse_scores[max(0,cy-small.shape[0]):cy+small.shape[0]+1,max(0,cx-small.shape[1]):cx+small.shape[1]+1]=np.inf
+                    x0,y0=max(0,2*cx-6),max(0,2*cy-6)
+                    x1_,y1_=min(scores.shape[1],2*cx+7),min(scores.shape[0],2*cy+7)
+                    if x0>=x1_ or y0>=y1_:continue
+                    scores[y0:y1_,x0:x1_]=cv2.matchTemplate(foreground[y0:y1_+h-1,x0:x1_+w-1],word,cv2.TM_SQDIFF)
+            else:
+                scores=cv2.matchTemplate(foreground,word,cv2.TM_SQDIFF)
             if near is not None and kind is not None:
                 # A fresh check proves this particular point, even if a more
                 # prominent COMPLETE word is visible elsewhere.
@@ -601,6 +634,25 @@ class ArenaVision:
         return best[1] if best[0]>=.75 else self.locate_repeat_facility(normalized,near=near)
 
     def locate_exact_body(self,normalized):
+        # 2026-12-09 speed (design 41): 11 bodies on the full frame cost ~0.22 s per village frame.
+        # Find each candidate on a half-size frame, then score it at full size nearby (same .94 rule).
+        a=np.asarray(normalized,dtype=np.float32)
+        half=cv2.resize(a,(a.shape[1]//2,a.shape[0]//2),interpolation=cv2.INTER_AREA)
+        cache=self.__dict__.setdefault('_half_bodies',{})
+        for i,t in enumerate(self.exact_bodies):
+            h,w=t.shape[:2]
+            small=cache.get(i)
+            if small is None:small=cache[i]=cv2.resize(t,(w//2,h//2),interpolation=cv2.INTER_AREA)
+            _,_,(hx,hy),_=cv2.minMaxLoc(cv2.matchTemplate(half,small,cv2.TM_SQDIFF))
+            x0,y0=max(0,2*hx-6),max(0,2*hy-6)
+            scene=a[y0:min(a.shape[0],2*hy+h+6),x0:min(a.shape[1],2*hx+w+6)]
+            if scene.shape[0]<h or scene.shape[1]<w:continue
+            _,_,(x,y),_=cv2.minMaxLoc(cv2.matchTemplate(scene,t,cv2.TM_SQDIFF))
+            if 1-float(np.mean(np.abs(scene[y:y+h,x:x+w]-t)))/255>=.94:return [x0+x+w//2,y0+y+h//2]
+        return None
+
+    def locate_exact_body_full(self,normalized):
+        """The pre-12-09 full-frame search (replay comparison only)."""
         a=np.asarray(normalized,dtype=np.float32)
         for t in self.exact_bodies:
             h,w=t.shape[:2]
@@ -1972,7 +2024,8 @@ class ArenaCycle:
             # 2026-12-09 19:43 훈익: the portal came from the navigation body templates
             # (no arena marker there); prove it with the same templates.
             body=w.rec.navigation.locate_facility_body(normalized,before)
-            if body and max(abs(a-b) for a,b in zip(body,before))<=8:
+            if (isinstance(body,(list,tuple)) and len(body)==2
+                    and max(abs(a-b) for a,b in zip(body,before))<=8):
                 point,moved=body,max(abs(a-b) for a,b in zip(body,before))
                 idle=False
         if moved is None or moved>(3 if idle else 8):

@@ -22,7 +22,20 @@ LOGIN_ACTIONS=frozenset({'startup_notice_today','startup_notice_close','startup_
 LOG=logging.getLogger(__name__)
 CLOSE_ACTIONS=LOGIN_ACTIONS-{'startup_start','startup_download_accept','startup_update_confirm','startup_store_update','startup_store_play'} | {'login_close_promotion'}
 
+_memo=threading.local()
+
 def screen(w,image):
+    # 2026-12-09 speed (design 41): inside one run() read (look) the identity reader and the login route
+    # both read the same frame; the second read of that image returns the first result. Outside a look
+    # (tests, other callers) nothing is reused.
+    active=getattr(_memo,'active',False)
+    last=getattr(_memo,'last',None) if active else None
+    if last is not None and last[0] is image and last[1] is w:return dict(last[2])
+    facts=_screen(w,image)
+    if active:_memo.last=(image,w,dict(facts))
+    return facts
+
+def _screen(w,image):
     facts=dict(w.rec.startup.facts(image))
     if facts:return facts
     navigation=getattr(w.rec,'navigation',None)
@@ -65,15 +78,21 @@ def screen(w,image):
             return {'state':'world_arena_'+facts['stage'],'existing_game':True}
     return {}
 
-def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extra_actions=frozenset(),run_id=None):
+def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extra_actions=frozenset(),run_id=None,
+        input_gap=5.0,changed_gap=None,poll=1.0):
+    # 2026-12-09 speed (design 41): input_gap is the wait after a tap while the tapped screen is unchanged
+    # (no double tap on a lingering screen); changed_gap (when given) applies once the screen differs from
+    # the one that was tapped. poll is the pause between reads. Defaults = unchanged login behaviour.
     # 2026-12-05 카톡 '재로그인'(swmanager/relogin.py): extra(image) reads screens this route does not know
     # (로그인 만료 창, Hive 계정 선택) first; extra_actions are the only extra taps it may return. Default = unchanged.
     def look(image):
-        return (extra(image) if extra else None) or screen(w,image)
+        _memo.active=True;_memo.last=None
+        try:return (extra(image) if extra else None) or screen(w,image)
+        finally:_memo.active=False;_memo.last=None
     device=transport or MuMuDevice(cfg['adb_executable'],w.account['vm_config'],w.account['serial'],threading.Event(),timeout=5)
     device.max_frame_age=cfg.get('mumu',{}).get('frame_max_age_seconds',2)
     device.connect();deadline=time.monotonic()+timeout
-    signature=None;stable=0;last_input=float('-inf');attempts={};update_at=None;store_opened=False
+    signature=None;stable=0;last_input=float('-inf');attempts={};update_at=None;store_opened=False;input_key=None
     evidence=Path(cfg['data_dir'])/'startup-login-evidence'/w.id/(run_id or getattr(w,'daily_startup',{}).get('run_id') or str(time.time_ns()))
     evidence.mkdir(parents=True,exist_ok=True)
     unknown_since=None;unknown_saved=0;unknown_saved_at=float('-inf')
@@ -115,7 +134,8 @@ def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extr
             if (state=='dungeon_home' or facts.get('existing_game')) and stable>=2:
                 LOG.info('%s login-only game screen verified (%s); management state preserved',w.id,state)
                 image.save(evidence/'ready.png');return
-            if facts and stable>=2 and action and time.monotonic()-last_input>=5:
+            gap=input_gap if changed_gap is None or key==input_key else changed_gap
+            if facts and stable>=2 and action and time.monotonic()-last_input>=gap:
                 if action not in LOGIN_ACTIONS and action!='login_close_promotion' and action not in extra_actions:raise LaunchError('허용되지 않은 접속 동작')
                 count=attempts.get(action,0)
                 # Ads/mail can appear any number of times in one login. Every
@@ -133,7 +153,7 @@ def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extr
                     if not isinstance(point,(list,tuple)) or len(point)!=2:raise LaunchError('접속 버튼 확인 필요')
                     fresh.save(evidence/(action+f'-{count+1}.png'))
                     device.tap(tuple(round(value*fresh.size[i]/(1000,562)[i]) for i,value in enumerate(point)))
-                    attempts[action]=count+1;last_input=time.monotonic();stable=0
+                    attempts[action]=count+1;last_input=time.monotonic();stable=0;input_key=key
                     if action=='startup_update_confirm':update_at=time.monotonic();store_opened=False
                     w.history.append((time.time(),action))
                     LOG.info('%s login-only action=%s',w.id,action)
@@ -141,6 +161,6 @@ def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extr
                               'startup_notice_close':'시작 광고 닫는 중','startup_notice_today':'오늘 광고 숨김 설정 중',
                               'login_close_promotion':'게임 광고 닫는 중','startup_player_ad_close':'플레이어 광고 닫는 중','startup_update_confirm':'게임 업데이트 안내 확인',
                               'startup_store_update':'구글 플레이 업데이트 중','startup_store_play':'업데이트 후 게임 실행'}.get(action,'게임 접속 준비 중'))
-        if stop.wait(1):raise LaunchError('관리자 종료')
+        if stop.wait(poll):raise LaunchError('관리자 종료')
     if 'image' in locals():image.save(evidence/'timeout.png')
     raise LaunchError('게임 접속 준비 제한시간 초과')

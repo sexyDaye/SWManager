@@ -85,10 +85,21 @@ class Screens(unittest.TestCase):
             seen['facts'] = {}
             lines['n'] = [{'text': '계정 선택', 'words': [{'x': 870, 'y': 99, 'width': 180, 'height': 40}]},
                           {'text': '선택 완료', 'words': [{'x': 877, 'y': 931, 'width': 170, 'height': 40}]}]
-            ex(Image.new('RGB', (1920, 1080)))                       # the account list was seen
+            ex(Image.new('RGB', (1920, 1080), (90, 60, 30)))         # the account list was seen (another screen)
             seen['facts'] = {'state': 'running', 'existing_game': True}
             lines['n'] = []
-            self.assertEqual(ex(Image.new('RGB', (1920, 1080))), {})  # the target's screen: never folded
+            self.assertEqual(ex(Image.new('RGB', (1920, 1080), (200, 200, 200))), {})  # the target's screen: never folded
+
+    def test_unchanged_screen_is_read_by_ocr_once(self):
+        # design 41: OCR costs ~0.9 s; the login route reads each screen three times.
+        calls = []
+        with patch('swmanager.startup_login.screen', side_effect=lambda w, im: {}):
+            ex = rot.reader(SimpleNamespace(id='account3'), ('희옥', 'Wenycurebe'), 'hunik', {},
+                            ocr=lambda im: calls.append(1) or [])
+            for _ in range(3):
+                ex(Image.new('RGB', (1920, 1080), (10, 20, 30)))
+            ex(Image.new('RGB', (1920, 1080), (200, 100, 50)))
+        self.assertEqual(len(calls), 2)
 
 
 def worker(**kw):
