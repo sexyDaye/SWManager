@@ -38,3 +38,4 @@ tools/ngrok.exe
 *.bak.*
 data-reference/swarfarm/snapshots/
 data-reference/monster-icons-swarfarm/
+_archive/

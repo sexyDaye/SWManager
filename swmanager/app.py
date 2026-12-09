@@ -41,6 +41,12 @@ class Manager:
         path = Path(cfg['data_dir'])
         path.mkdir(parents=True, exist_ok=True)
         self.process_lock = ProcessLock(path / 'manager.lock')
+        # 2026-12-09 v1.1.0: earlier days' lines move to data-runtime/logs/ (design 38).
+        try:
+            from .log_archive import archive
+            self.archived_days = archive(path)
+        except Exception:
+            self.archived_days = []
         logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s',
                             handlers=[logging.FileHandler(path / 'runtime.log', encoding='utf-8'), logging.StreamHandler()])
         active = validate_config(cfg)
@@ -121,6 +127,13 @@ class Manager:
         threading.Thread(target=self.honor_loop, daemon=True, name='honor-medals').start()
         from . import hang_watch
         hang_watch.start(self)
+        # 2026-12-09 v1.1.0: one watchdog gets any account out of a stall (design 37).
+        from . import stall_recovery
+        stall_recovery.start(self)
+        from . import log_archive
+        log_archive.start(self, getattr(self, 'archived_days', []))
+        from . import cpu_report
+        cpu_report.start(self)
         # 2026-12-06 옥절 심판자3: opted-in accounts start World Arena once a day (swmanager/wa_daily_auto.py).
         from . import wa_daily_auto
         wa_daily_auto.start(self)
