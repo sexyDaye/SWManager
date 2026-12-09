@@ -27,4 +27,4 @@
 - 시험 `tests/test_log_archive_20261209.py` 2개 통과.
 - 실제 로그 사본(127MB): 36일치로 나누는 데 0.9초, 남은 `runtime.log` 3MB.
 - 12-08 요약이 정지 9건과 월드아레나 30판씩을 바르게 냈다(실제 기록과 일치).
-- [ ] 재기동 후 실제 `data-runtime/logs/`·`reports/` 생성 확인
+- [x] 15:56 재기동에서 실제로 나뉨: 36일치가 `data-runtime/logs/`로 옮겨졌고 `runtime.log` 127MB → 3.6MB, 일일 요약 37개. 요약은 처음에 `reports/`(정지 스크린샷 수천 장과 섞임)에 썼다가 `daily/`로 옮겼다.
