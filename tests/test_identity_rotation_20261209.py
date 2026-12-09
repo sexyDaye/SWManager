@@ -140,6 +140,7 @@ class Decide(unittest.TestCase):
                        (worker(world_cycle=SimpleNamespace(active=False, task={'start_requested': True})), 'request'),
                        (worker(dimension_cycle=SimpleNamespace(active=True)), 'red energy'),
                        (worker(world_boss=SimpleNamespace(active=True)), 'boss'),
+                       (worker(tower_cycle=SimpleNamespace(active=True, task={'mode': 'normal', 'current_floor': 9})), 'trial tower'),
                        (worker(state='dimension_running'), 'not village'),
                        (worker(state='arena_battle'), 'arena screen'),
                        (worker(operation={'kind': 'sale'}), 'sale')):

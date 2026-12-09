@@ -280,6 +280,11 @@ def busy(manager, w):
         return 'dimension arena'
     if getattr(w.world_boss, 'active', False):
         return 'world boss'
+    tower = getattr(w, 'tower_cycle', None)
+    if tower is not None and getattr(tower, 'active', False):
+        # 2026-12-09 20:0x 훈익: a Trial the user opened is adopted and run in 10-floor batches.
+        # Never switch identity until it ends (energy shortage, floor 100, stop).
+        return 'trial tower: %s %s' % (tower.task.get('mode'), tower.task.get('current_floor'))
     activity = getattr(w, 'activity', None)
     if activity is not None and getattr(activity, 'active', False):
         return 'activity: ' + str(activity.task.get('goal'))
