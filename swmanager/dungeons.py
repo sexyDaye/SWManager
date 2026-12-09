@@ -57,6 +57,7 @@ class Navigation:
                           for k in self.specs}
         titles=path.parent/'battle_titles.json'
         self.battle_titles=json.loads(titles.read_text(encoding='utf8')) if titles.exists() else []
+        self._half_templates={}
         from .kairos_extra import KairosList
         self.kairos=KairosList(directory)
         for title in self.battle_titles:
@@ -241,9 +242,24 @@ class Navigation:
         def facility():
             # 2026-11-21 11:09 account1: the idle portal showed a swirl and floating
             # rune stones (.896-.912 vs the plain body); each variant is a full body.
+            # 2026-12-09: nine variants cost ~33 ms each on the full frame (input window 1.2 s).
+            # Find each candidate on a half-size frame, then score it at full size nearby
+            # with the same .94 rule.
+            import cv2
+            full=np.asarray(im.convert('RGB'),dtype=np.float32)
+            half=cv2.resize(full,(full.shape[1]//2,full.shape[0]//2),interpolation=cv2.INTER_AREA)
             for key in ['facility_body']+sorted(k for k in self.templates if k.startswith('facility_body_')):
-                point=locate(key,.94)
-                if point:return point
+                t=self.templates[key];h,w=t.shape[:2]
+                cache=self.__dict__.setdefault('_half_templates',{});small=cache.get(key)
+                if small is None:
+                    small=cache[key]=cv2.resize(t,(w//2,h//2),interpolation=cv2.INTER_AREA)
+                _,_,(hx,hy),_=cv2.minMaxLoc(cv2.matchTemplate(half,small,cv2.TM_SQDIFF))
+                x0,y0=max(0,2*hx-6),max(0,2*hy-6)
+                scene=full[y0:min(full.shape[0],2*hy+h+6),x0:min(full.shape[1],2*hx+w+6)]
+                if scene.shape[0]<h or scene.shape[1]<w:continue
+                _,_,(x,y),_=cv2.minMaxLoc(cv2.matchTemplate(scene,t,cv2.TM_SQDIFF))
+                if 1-float(np.mean(np.abs(scene[y:y+h,x:x+w]-t)))/255>=.94:
+                    return [x0+x+w//2,y0+y+h//2]
             return None
         def active_battle():
             point=locate('active_repeat_icon')

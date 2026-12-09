@@ -30,5 +30,20 @@ class HunikFacility(unittest.TestCase):
         self.assertIsNone(nav.locate_facility_body(im, [800, 200]))
 
 
+    def test_dae_portal_after_village_camera_moved(self):
+        # 20:00 다에: the village camera had moved; the portal sat under the bottom menu
+        # (repeat_facility_not_found). After a drag it shows with other ground (0.86-0.92).
+        nav = Navigation(ROOT / 'profiles')
+        f = nav.facts(Image.open(ROOT / 'tests/data/account-switch-20261209/dae-village-portal-1000.png').convert('RGB'))
+        x, y = f['facility_button']
+        self.assertTrue(615 <= x <= 650 and 285 <= y <= 325, f)
+
+    def test_dae_hidden_portal_is_not_guessed(self):
+        nav = Navigation(ROOT / 'profiles')
+        f = nav.facts(Image.open(ROOT / 'tests/data/account-switch-20261209/dae-village-portal-hidden-1000.png').convert('RGB'))
+        self.assertEqual(f.get('state'), 'dungeon_home')
+        self.assertIsNone(f.get('facility_button'))
+
+
 if __name__ == '__main__':
     unittest.main()

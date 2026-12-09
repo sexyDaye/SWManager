@@ -1502,6 +1502,24 @@
     ],
     "threshold": 0.94
   },
+  "facility_body_dae_20261209a": {
+    "roi": [
+      592,
+      277,
+      675,
+      331
+    ],
+    "threshold": 0.94
+  },
+  "facility_body_dae_20261209b": {
+    "roi": [
+      592,
+      277,
+      675,
+      331
+    ],
+    "threshold": 0.94
+  },
   "prep_single_start_20261130": {
     "roi": [
       826,
