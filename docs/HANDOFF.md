@@ -77,7 +77,7 @@ $env:PYTHONUTF8='1'; $env:PYTHONPATH=(Get-Location).Path; cd tests; ..\.venv\Scr
 
 
 - **(12-09) 15:57 재기동(이 세션) — v1.1.0, git 시작**:
-  - 버전 관리: git(로컬 커밋 v1.0.0·v1.1.0). 원격 `sexyDaye/SWManager` 푸시는 **403 거부**: 이 PC의 GitHub 로그인이 다른 계정이라 권한 없음. 사용자 조치 필요.
+  - 버전 관리: git, 원격 `sexyDaye/SWManager`. 이 PC는 협업자 sjha97로 푸시한다(12-09 초대 수락 뒤 main과 v1.0.0~v1.1.1 푸시 완료).
   - 새 기능: 멈춤 자동 복구(설계 37), 날짜별 로그·일일 요약 `data-runtime/daily/`(설계 38), CPU 기록(설계 39).
   - `.bak` 1,202개는 `_archive/bak-20261209/`로 옮김.
   - 훈익 월드아레나 30판 15승 15패 완료.
@@ -365,7 +365,7 @@ $env:PYTHONUTF8='1'; $env:PYTHONPATH=(Get-Location).Path; cd tests; ..\.venv\Scr
 
 ## 6. 남은 과제 (우선순위, 상세는 각 문서)
 - **(12-09 15:57) v1.1.0 정리 작업**:
-  - ① GitHub 푸시: 사용자가 `sjha97`을 저장소 협업자로 추가하거나 이 PC에서 sexyDaye로 로그인한 뒤 `git push -u origin main --tags`. 저장소가 Public이니 Private 전환 권장.
+  - ① [완료 12-09] GitHub 푸시: 사용자가 sjha97을 협업자로 초대(쓰기). 대기 중이던 초대는 사용자 승인("수락하고 올려") 후 이 PC의 sjha97 로그인으로 수락했고, main과 태그 v1.0.0~v1.1.1을 올렸다. 이후 커밋은 `git push`. 저장소가 Public이니 Private 전환 권장.
   - ② 멈춤 자동 복구 실제 첫 동작 확인(로그 `stall recovery`, 설계 37).
   - ③ CPU 기록 `daily/cpu-latest.txt` 1시간 치를 보고 상위 스레드 줄이기(설계 39).
 - **(12-09 14:19) 3번 창 훈익** — ① 훈익 월드아레나 첫 결과가 `data-runtime/identity-hunik/world-arena.sqlite3`에 기록되는지(희옥 30판 그대로) ② 사용자가 희옥으로 다시 로그인하면 로그 `village nickname reads default` 2번 → `game account changed` → 자동 재기동, `relaunch.log` ③ 거던/카르잔 우선순위 사용자 답(설계 36).
