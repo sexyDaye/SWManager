@@ -76,6 +76,7 @@ $env:PYTHONUTF8='1'; $env:PYTHONPATH=(Get-Location).Path; cd tests; ..\.venv\Scr
 - **10:23·10:30 재기동(게임 자동화 로직 정리 세션) — MuMu 플레이어 광고 닫기**(사용자 "플레이어 광고인데 최초 실행할때만 뜨거든 ? 그때 닫기누르는 로직추가해"): 접속 화면 판독에 '광고 제거'+× 추가, ×만 누름. 10:23 세 계정 실제로 닫고 접속(설계 19 12-07 절, `qa-native/player-ad-20261207/`). 월요일 '아레나 보상' 창('확인')도 추가 — 실제 동작은 다음 월요일 확인. 옥절은 10:26·10:31 `world_arena_dungeon_service_unverified` 정지(월드아레나 세션에 인계 요청). 다른 세션의 드래프트 변경(own_vs 등)도 이 재기동에 실림.
 
 
+- **(12-09 17:26) 옥절 재계획 승인·1번 반영**: `docs/okjeol/season-end-plan-20261209.md`. 보호막 적은 처치 순서에서 한 등급 뒤로 미룬다(`kill.shield_demote`, 설계 26 12-09 절). 드래프트 3건은 재검증 결과 추가 변경 없음. 실전 확인은 12-10 09:30 자동 30판부터. **60판 뒤 승률이 45% 미만이면 끈다.**
 - **(12-09) v1.2.0 — SWC 챌린지·SWC 스페셜배틀 제거**: 보관본 `archive/swc-challenge-20261209.zip`·태그 `archive/swc-challenge`(복구 `archive/README.md`). 관리자·카톡에서 삭제, `swmanager/challenge.py`는 꺼진 대체물.
 - **(12-09) 15:57 재기동(이 세션) — v1.1.0, git 시작**:
   - 버전 관리: git, 원격 `sexyDaye/SWManager`. 이 PC는 협업자 sjha97로 푸시한다(12-09 초대 수락 뒤 main과 v1.0.0~v1.1.1 푸시 완료).
