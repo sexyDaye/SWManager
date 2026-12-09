@@ -74,6 +74,22 @@ class Screens(unittest.TestCase):
             self.assertEqual(to_heeok(shot('village-heeok')), {})       # target reached: the login route ends
         self.assertEqual(read_name(shot('village-heeok'), templates)[0], 'default')
 
+    def test_repeat_window_is_folded_first_only_before_the_list(self):
+        w = SimpleNamespace(id='account3')
+        lines = {'n': []}
+        seen = {'facts': {'state': 'running', 'existing_game': True}}
+        with patch('swmanager.startup_login.screen', side_effect=lambda w, im: dict(seen['facts'])):
+            ex = rot.reader(w, ('희옥', 'Wenycurebe'), 'hunik', {}, ocr=lambda im: lines['n'])
+            f = ex(Image.new('RGB', (1920, 1080)))
+            self.assertEqual((f['startup_action'], f['startup_xy']), ('identity_fold', [934, 79]))
+            seen['facts'] = {}
+            lines['n'] = [{'text': '계정 선택', 'words': [{'x': 870, 'y': 99, 'width': 180, 'height': 40}]},
+                          {'text': '선택 완료', 'words': [{'x': 877, 'y': 931, 'width': 170, 'height': 40}]}]
+            ex(Image.new('RGB', (1920, 1080)))                       # the account list was seen
+            seen['facts'] = {'state': 'running', 'existing_game': True}
+            lines['n'] = []
+            self.assertEqual(ex(Image.new('RGB', (1920, 1080))), {})  # the target's screen: never folded
+
 
 def worker(**kw):
     store = {}
@@ -113,13 +129,19 @@ class Decide(unittest.TestCase):
         self.assertEqual(self.rotation.decide(worker(identity='hunik'), {'since': now - 61 * 60}, now),
                          ('default', 'rotation'))
 
+    def test_a_running_normal_dungeon_does_not_hold(self):
+        now = time.time()
+        self.assertEqual(self.rotation.decide(worker(state='running', expected={'running'}), {'since': now - 61 * 60}, now),
+                         ('hunik', 'rotation'))
+
     def test_world_arena_batch_holds_the_account(self):
         now = time.time()
         for w, why in ((worker(world_cycle=SimpleNamespace(active=True, task={})), 'batch'),
                        (worker(world_cycle=SimpleNamespace(active=False, task={'start_requested': True})), 'request'),
                        (worker(dimension_cycle=SimpleNamespace(active=True)), 'red energy'),
                        (worker(world_boss=SimpleNamespace(active=True)), 'boss'),
-                       (worker(state='running'), 'not village'),
+                       (worker(state='dimension_running'), 'not village'),
+                       (worker(state='arena_battle'), 'arena screen'),
                        (worker(operation={'kind': 'sale'}), 'sale')):
             with self.subTest(why):
                 self.assertIsNone(self.rotation.decide(w, {'since': now - 3 * 3600}, now))

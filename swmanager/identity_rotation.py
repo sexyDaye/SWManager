@@ -45,8 +45,12 @@ DAILY_FAIL_LIMIT = 4
 SWITCH_TIMEOUT = 600
 MISSING_LIMIT = 3
 PROFILE_XY = (60, 52)        # 1000x562: the profile picture left of 'LV100 MAX' (village, 1920x1080 115,100)
+FOLD_XY = (934, 79)          # 1000x562: the repeat window's fold button (profile action close_repeat_world 1793,152)
+# 2026-12-09 19:1x: a normal dungeon repeat keeps its window open (state 'running') almost all the time, so
+# 'village only' held the rotation for 50 min. A running normal dungeon may be left: the job folds the window first.
+SWITCH_STATES = frozenset({'dungeon_home', 'running'})
 ACTIONS = frozenset({'identity_profile', 'identity_other_login', 'identity_pick', 'identity_confirm',
-                     'relogin_select'})
+                     'identity_fold', 'relogin_select'})
 RUNNING = set()
 LOCK = threading.Lock()
 
@@ -175,9 +179,12 @@ def reader(w, target, current, templates, ocr=None):
         from .daily_missions import ocr_lines as ocr
     name, hive_id = target
     missing = [0]
+    left = [False]          # True once the account list was seen: never fold anything of the target account
 
     def extra(image):
         facts = screen(w, image)
+        if facts.get('state') == 'running' and facts.get('existing_game') and not left[0]:
+            return {'state': 'identity_repeat_window', 'startup_action': 'identity_fold', 'startup_xy': list(FOLD_XY)}
         if facts.get('state') == 'dungeon_home':
             key, score, _ = read_name(image, templates)
             if key == current:
@@ -192,6 +199,8 @@ def reader(w, target, current, templates, ocr=None):
             LOG.warning('%s identity switch OCR failed: %s', w.id, type(exc).__name__)
             return {}
         found = read_switch(image, lines, hive_id) or hive_read(image, name, lines, hive_id)
+        if found.get('state') == 'identity_account_list':
+            left[0] = True
         if found.get('state') in ('identity_account_list', 'relogin_account_select') and not found.get('startup_action'):
             missing[0] += 1
             if missing[0] >= MISSING_LIMIT:
@@ -278,8 +287,10 @@ def busy(manager, w):
         return 'arena'
     if getattr(w, 'remote_ticket', None):
         return 'remote request'
-    if w.state != 'dungeon_home' or getattr(w, 'streak', 0) < 2 or getattr(w, 'expected', None):
-        return 'not in the village (' + str(w.state) + ')'
+    if w.state not in SWITCH_STATES or getattr(w, 'streak', 0) < 2:
+        return 'not in the village or a dungeon repeat (' + str(w.state) + ')'
+    if getattr(w, 'expected', None) not in (None, {'running'}, {'finished_no_sale'}):
+        return 'waiting for ' + str(sorted(w.expected))
     return None
 
 
