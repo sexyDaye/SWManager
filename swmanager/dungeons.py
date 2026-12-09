@@ -159,6 +159,23 @@ class Navigation:
         parchment=float(((r>180)&(g>150)&(b>100)&(b<200)&(r>b+40)&(r>=g)).mean())
         return parchment<.15 and float(z.mean())>100
 
+    def locate_facility_body(self, normalized, near, radius=40, threshold=.94):
+        """Portal-body templates around ``near`` on a 1000x562 frame, or None.
+
+        2026-12-09 19:43 훈익: the village portal was read from these templates, but the fresh tap proof
+        (arena markers) found no marker near it and refused every tap. Same templates, small window."""
+        import cv2
+        a=np.asarray(normalized.convert('RGB'),dtype=np.float32)
+        for key in ['facility_body']+sorted(k for k in self.templates if k.startswith('facility_body_')):
+            t=self.templates[key];h,w=t.shape[:2]
+            x0,y0=max(0,near[0]-w//2-radius),max(0,near[1]-h//2-radius)
+            scene=a[y0:min(a.shape[0],near[1]+h//2+radius+1),x0:min(a.shape[1],near[0]+w//2+radius+1)]
+            if scene.shape[0]<h or scene.shape[1]<w:continue
+            _,_,(x,y),_=cv2.minMaxLoc(cv2.matchTemplate(scene,t,cv2.TM_SQDIFF))
+            if 1-float(np.mean(np.abs(scene[y:y+h,x:x+w]-t)))/255>=threshold:
+                return [x0+x+w//2,y0+y+h//2]
+        return None
+
     def facts(self, image, promotion_only=False, normalized=None):
         if not self.specs:
             return {}

@@ -1965,6 +1965,13 @@ class ArenaCycle:
         elif kind:point=w.rec.arena.locate_complete(normalized,near=before,kind=kind)
         else:point=w.rec.arena.locate_facility(normalized,near=before)
         moved=max(abs(a-b) for a,b in zip(point,before)) if point else None
+        if (moved is None or moved>(3 if idle else 8)) and not kind:
+            # 2026-12-09 19:43 훈익: the portal came from the navigation body templates
+            # (no arena marker there); prove it with the same templates.
+            body=w.rec.navigation.locate_facility_body(normalized,before)
+            if body and max(abs(a-b) for a,b in zip(body,before))<=8:
+                point,moved=body,max(abs(a-b) for a,b in zip(body,before))
+                idle=False
         if moved is None or moved>(3 if idle else 8):
             logging.getLogger('swmanager').info('%s facility fresh rejected (tap) before=%s point=%s',w.id,before,point)
             return None
