@@ -36,6 +36,7 @@ PAUSE_LIMIT = 600
 RESULT_RETRY_SECONDS = 90
 RESULT_RETRIES = 3
 STUCK_LIMIT = 600
+GAME_GONE_SECONDS = 60     # 2026-12-10: the game itself is not in front (crashed to the Android home) -> restart sooner
 GAP_SECONDS = 1800
 DAILY_LIMIT = 3
 STATIC_SAMPLES = 3
@@ -174,9 +175,29 @@ class Watch:
         if reason not in RECOVERABLE:
             return None
         since = paused_since(w)
-        if since is None or now - since < PAUSE_LIMIT:
+        if since is None:
+            return None
+        if now - since < PAUSE_LIMIT:
+            # 2026-12-10 08:35~08:37: the game crashed on all three accounts (AppGuard NoSuchFieldError) and left the
+            # Android home in front; each waited 10 minutes. Nobody can be playing a game that is not in front, so
+            # restart after GAME_GONE_SECONDS (same guards and daily budget, no 'screen changing' check).
+            if now - since >= GAME_GONE_SECONDS and self.game_gone(w):
+                return self.restart(w, now, 'game not in front, paused %s %.0f s' % (reason, now - since), gone=True)
             return None
         return self.restart(w, now, 'paused %s %.0f min' % (reason, (now - since) / 60))
+
+    def game_gone(self, w):
+        """True only when ADB positively shows another app (the Android home) resumed instead of the game."""
+        launcher = getattr(getattr(self.manager, 'daily_startup', None), 'launcher', None)
+        if launcher is None or self.blocked(w):
+            return False
+        try:
+            package, _ = launcher.resolve_game(w.account)
+            lines = launcher.adb_command(w.account, ['shell', 'dumpsys', 'activity', 'activities'], 10).splitlines()
+        except Exception:
+            return False
+        resumed = [line for line in lines if 'mResumedActivity' in line or 'topResumedActivity' in line]
+        return bool(resumed) and not any(package in line for line in resumed)
 
     def retry_close(self, w, cycle, idle):
         runtime = getattr(cycle, 'runtime', None)
@@ -206,9 +227,9 @@ class Watch:
                  w.id, idle, done[token], RESULT_RETRIES)
         return True
 
-    def restart(self, w, now, why):
+    def restart(self, w, now, why, gone=False):
         reason = self.blocked(w)
-        if reason is None and not self.static(w):
+        if reason is None and not gone and not self.static(w):
             reason = 'screen changing (someone may be playing)'
         if reason is None:
             reason = self.budget(w.id, now)

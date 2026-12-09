@@ -45,8 +45,20 @@ class ADB:
         if not re.fullmatch(r'127\.0\.0\.1:\d{1,5}', self.serial or ''):
             raise ADBConnectionError('adb_disconnected')
         self.command('connect', self.serial, device=False)
-        if self.command('get-state').strip() != b'device':
-            raise ADBConnectionError('adb_disconnected')
+        try:
+            ok = self.command('get-state').strip() == b'device'
+        except (RuntimeError, subprocess.TimeoutExpired, OSError):
+            ok = False
+        if not ok:
+            # 2026-12-10: a stale 'offline' transport is not refreshed by 'adb connect'; drop this serial
+            # only (never kill-server) and connect once more.
+            try:
+                self.command('disconnect', self.serial, device=False)
+            except (RuntimeError, subprocess.TimeoutExpired, OSError):
+                pass
+            self.command('connect', self.serial, device=False)
+            if self.command('get-state').strip() != b'device':
+                raise ADBConnectionError('adb_disconnected')
 
     def _capture(self):
         data = self.command('exec-out', 'screencap', '-p')

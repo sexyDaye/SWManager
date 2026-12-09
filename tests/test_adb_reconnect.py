@@ -35,8 +35,20 @@ class ADBReconnectTests(unittest.TestCase):
 
     def test_failed_reconnect_has_specific_connection_error(self):
         adb = ADB('adb.exe', '127.0.0.1:16416')
-        adb.command = Mock(side_effect=[RuntimeError('offline'), b'failed to connect', RuntimeError('offline')])
+        adb.command = Mock(side_effect=[RuntimeError('offline'), b'failed to connect', RuntimeError('offline'),
+                                        b'disconnected', b'failed to connect', RuntimeError('offline')])
         with self.assertRaises(ADBConnectionError): adb.capture()
+
+    def test_stale_offline_transport_is_dropped_for_this_serial_only(self):
+        # 2026-12-10 08:31 account1: 'adb connect' kept the 'offline' transport; disconnect + connect fixed it.
+        data = io.BytesIO(); Image.new('RGB', (32, 32)).save(data, format='PNG')
+        adb = ADB('adb.exe', '127.0.0.1:16384')
+        adb.command = Mock(side_effect=[RuntimeError('offline'), b'already connected', RuntimeError('offline'),
+                                        b'disconnected', b'connected', b'device', data.getvalue()])
+        self.assertEqual(adb.capture().size, (32, 32))
+        calls = [c.args for c in adb.command.call_args_list]
+        self.assertEqual(calls[3], ('disconnect', '127.0.0.1:16384'))
+        self.assertNotIn(('kill-server',), calls)
 
     def test_tap_is_never_retried_even_when_connection_fails(self):
         adb = ADB('adb.exe', '127.0.0.1:16416')

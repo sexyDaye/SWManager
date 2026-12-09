@@ -222,3 +222,7 @@ ASUS 설정 경로: Advanced → APM Configuration → ErP Ready Disabled → Po
 - 수정(`morning_routine.tick`, 세 계정): 이미 진행 중인 월드보스가 있으면(월드보스 단계 제외) 접속 순서가 양보하고 끝난 뒤 이어감. 백업 `swmanager/morning_routine.py.bak-20261209-0850`.
 - 시험: 새 `tests/test_morning_yields_world_boss_20261209.py` 2개(수정 전 1개 실패) + 접속 순서·월드보스 49개 통과.
 - 반영: 08:42 재기동 → 08:43:26 옥절 월드보스 입장·진행(08:44 1회 보상). 남은 확인: 월드보스 3회 뒤 접속 순서(우편함·탐색·죽던 30) 이어짐.
+
+## 12-10 ADB 'offline' 굳음 → 그 단말만 끊고 다시 연결 (v1.3.12)
+- 08:31 다에(127.0.0.1:16384): MuMu는 `start_finished`인데 `adb devices`가 offline. 부팅 대기 반복은 `adb connect`(답: already connected)만 해서 그대로 남았다. 손으로 `adb disconnect 127.0.0.1:16384` → `connect` 하자 바로 device·boot_completed=1, 08:33:57 게임 실행.
+- 변경: 연결 뒤 `get-state`가 device가 아니면 그 serial만 `adb disconnect` 후 다음 반복에서 다시 connect(`mumu_launcher.prepare_android`). 캡처 재연결(`swmanager/adb.py reconnect`)·단말 연결(`rta_local/device.py connect`)도 한 번 끊고 다시 연결. `kill-server`는 쓰지 않는다(세 계정 공유).

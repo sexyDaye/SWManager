@@ -50,12 +50,19 @@ class MuMuLauncher:
         self.command([self.adb,'start-server'],20)
         while time.monotonic()<deadline:
             if not allowed():raise LaunchError('정지 또는 거래 확인으로 시작 차단')
+            state=None
             try:
                 self.command([self.adb,'connect',account['serial']],5)
-                if (self.adb_command(account,['get-state'],5)=='device'
-                        and self.adb_command(account,['shell','getprop','sys.boot_completed'],5)=='1'):
+                state=self.adb_command(account,['get-state'],5)
+                if state=='device' and self.adb_command(account,['shell','getprop','sys.boot_completed'],5)=='1':
                     return
             except (LaunchError,subprocess.TimeoutExpired,OSError):pass
+            if state!='device':
+                # 2026-12-10 08:31 account1: the serial stayed 'offline' after MuMu had booted; 'adb connect'
+                # answers 'already connected' and never refreshes it (3 min timeout). Drop only this serial's
+                # transport (never kill-server: other accounts share it); the next connect is fresh.
+                try:self.command([self.adb,'disconnect',account['serial']],5,allowed_codes=(0,1))
+                except (LaunchError,subprocess.TimeoutExpired,OSError):pass
             if stop.wait(2):raise LaunchError('관리자 종료')
         raise LaunchError('Android 부팅 제한시간 초과')
 

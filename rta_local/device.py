@@ -49,7 +49,14 @@ class MuMuDevice:
         # every reconnect repeats the failure, so start it with a long bound.
         self.command(['start-server'],device=False,timeout=max(self.timeout,15))
         self.command(['connect',self.serial],device=False)
-        if self.command(['get-state']).strip()!=b'device':raise DeviceError('MuMu unavailable or requires manual ADB authorization')
+        try:ok=self.command(['get-state']).strip()==b'device'
+        except DeviceError:ok=False
+        if not ok:
+            # 2026-12-10: a stale 'offline' transport survives 'adb connect'; drop only this serial and retry once.
+            try:self.command(['disconnect',self.serial],device=False)
+            except DeviceError:pass
+            self.command(['connect',self.serial],device=False)
+            if self.command(['get-state']).strip()!=b'device':raise DeviceError('MuMu unavailable or requires manual ADB authorization')
 
     @staticmethod
     def decode_raw(data):

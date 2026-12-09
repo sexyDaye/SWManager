@@ -49,3 +49,9 @@
 - [x] 모듈·시험·관리자 시작 연결(app.start, hang_watch 다음)
 - [x] 재기동 후 `stall recovery watch started (enabled=True)` 확인(15:57, 16:09)
 - [ ] 실제 멈춤 1건에서 동작 확인: 결과 재탭 또는 게임 재시작 → 관리 재개
+
+## 12-10 게임 꺼짐(Android 홈) → 1분 뒤 재시작 (v1.3.12)
+- 08:35~08:37 세 계정 게임이 접속 1~3분 뒤 모두 꺼짐. logcat: `AndroidRuntime FATAL ... NoSuchFieldError: no "I" field "last_error_stage" in class Lcom/inca/security/Service/AppGuardServiceCaller;`, 직전 `Killing ... AppGuardService ... start timeout`. 게임 보안 모듈 쪽 문제로 봇 입력과 무관.
+- 홈 화면(app.lawnchair)이 앞에 남아 희옥 `unknown_screen_persisted`, 옥절·다에 `exploration_screen_unverified`로 정지. 복구는 10분 뒤 한 계정씩(희옥 08:45:53 재시작 → 08:47:15 재로그인 성공). **실제 멈춤 1건 동작 확인 완료.**
+- 변경: 멈춘 사유가 복구 대상이고, `dumpsys activity activities`의 resumed 줄에 게임 패키지가 없으며 다른 앱이 확인되면(`Watch.game_gone`), 정지 60초 뒤 재시작. 이때는 '화면이 바뀌는 중(사람이 하는 중)' 검사를 건너뛴다. 게임이 앞에 없으면 사람이 게임을 할 수 없기 때문이다. 수동 정지·거래·사유 제한·하루 3회·30분 간격은 그대로. ADB 응답이 없거나 게임이 앞에 있으면 기존 10분 규칙.
+- [ ] 다음 게임 꺼짐에서 1분 재시작 실제 확인.
