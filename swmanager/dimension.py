@@ -107,6 +107,12 @@ class DimensionCycle:
         """Arena has priority over an automatic dimension batch."""
         w=self.w;a=w.arena_cycle
         if not w.cfg.get('arena_rivals_enabled',False):return False
+        tower=getattr(w,'tower_cycle',None)
+        if tower is not None and tower.active and tower.task.get('suspended_by')!='arena':
+            # 2026-12-09 20:58 훈익: a finished batch during the Trial exited for 'arena_priority', but
+            # Arena does not run while the Trial owns the screen (engine), and the automatic
+            # batch restarts only from the village, so red energy (452) sat idle. Repeat instead.
+            return False
         if a.phase in {'probe','drain'}:return True
         now=time.monotonic() if now is None else now
         if now<getattr(a,'rivals_retry_after',0):return False

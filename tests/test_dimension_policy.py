@@ -65,6 +65,19 @@ class DimensionPolicyTests(unittest.TestCase):
             # Wings spent: resume below 100 because the batch was only paused for Arena.
             self.assertTrue(self.c.consider_auto(self.obs('dungeon_home',red_energy=60,wings=0),100))
             self.assertEqual(call.call_args.args[1],'dimension:inferath')
+    def test_trial_in_front_repeats_the_batch_instead_of_waiting_for_arena(self):
+        # 2026-12-09 20:58 훈익: Arena cannot run while the Trial owns the screen, so a batch that
+        # ended for 'arena_priority' left 452 red energy idle until the Trial ended.
+        w=self.w;w.cfg['arena_rivals_enabled']=True;w.streak=2
+        w.arena_cycle.wings_snapshot={'count':6,'updated':0}
+        w.tower_cycle.task={'enabled':True,'mode':'normal','phase':'battle','background_dimension':True}
+        self.automatic()
+        self.assertEqual(self.c.decide(self.finished(red_energy=452)),('dimension_again',[534,485]))
+        self.assertFalse(self.c.exiting)
+        w.tower_cycle.task['suspended_by']='arena'      # Arena really took the screen: it goes first
+        self.c.task['inflight']=True
+        self.assertIsNone(self.c.decide(self.finished(red_energy=452)))
+        self.assertEqual(self.c.task['exit_reason'],'arena_priority')
     def test_arena_check_from_running_dungeon_hands_home_to_dimension(self):
         # Priority Arena > dimension > dungeon: the 10-minute Arena check found
         # 2 wings while a dungeon ran; with 150 red energy it must not go back.
