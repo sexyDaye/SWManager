@@ -652,6 +652,11 @@ class TowerCycle:
             return True
         if s in {'tower_defeat_result','tower_defeat_wait'}:
             if not f.get('defeat_verified') or w.operation or w.store.unresolved(w.id):return True
+            if t.get('phase')!='retry':
+                # 2026-12-09 20:38 훈익 64층: the 3-tap limit for the DEFEATED screen was counted per
+                # 10-floor batch, so the 4th defeat of one batch paused (tower_reward_unverified).
+                # Each new defeat (coming from battle) gets its own 3 taps.
+                t.setdefault('reward_attempts',{}).pop('tower_defeat_result:'+str(t.get('batch_end')),None)
             t.update(phase='retry',needs_reconcile=True,retry_pending=True,inflight=False)
             self.save()
             if s=='tower_defeat_result':

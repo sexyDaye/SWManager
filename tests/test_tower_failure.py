@@ -57,6 +57,20 @@ class FailureTests(unittest.TestCase):
         self.assertEqual((self.t.task['batch_start'],self.t.task['batch_end']),(67,70))
         self.assertEqual(len(self.f.adb.taps),4)
 
+    def test_every_defeat_in_one_batch_gets_its_own_result_taps(self):
+        # 2026-12-09 20:38 훈익 노말 64층: the 4th defeat in batch 64-70 paused (tower_reward_unverified)
+        # because the DEFEATED-screen tap limit (3) was counted per batch, not per defeat.
+        self.t.task.update(mode='normal',verified_mode='normal',current_floor=64,batch_start=64,batch_end=70,
+                           cleared={'normal':63})
+        now=10
+        for defeat in range(5):
+            self.t.task['phase']='battle'
+            o=self.observed('tower_defeat_result',{'defeat_verified':True,'failed_floor':64,'mode':'normal','continue_xy':[496,491]})
+            self.t.tick(o,now)
+            self.assertFalse(self.w.paused.is_set(),defeat)
+            self.assertEqual(self.w.last_action,'tower_advance_defeat')
+            now+=60
+
     def test_final_floor_retry_uses_single_start_without_changing_team(self):
         self.t.task.update(phase='retry',retry_pending=True,needs_reconcile=True,inflight=False,batch_end=100,cleared={'hard':99})
         prep=self.observed('tower_preparation',{'floor':100,'team_count':5,'auto_progress':False,'single_start_verified':True})
