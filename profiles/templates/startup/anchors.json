@@ -80,6 +80,15 @@
     ],
     "threshold": 0.97
   },
+  "title_words_bright": {
+    "roi": [
+      405,
+      463,
+      595,
+      498
+    ],
+    "threshold": 0.97
+  },
   "title_subtitle": {
     "roi": [
       389,

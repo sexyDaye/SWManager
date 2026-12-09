@@ -80,7 +80,10 @@ class StartupVision:
             action='startup_notice_close' if checked else 'startup_notice_today' if empty else ''
             return {'state':'startup_notice','remember_state':'checked' if checked else 'unchecked' if empty else 'unknown',
                     'startup_action':action,'startup_xy':[756,440] if checked else [246,440]}
-        if all(hit(n) for n in ('title_words','title_subtitle','title_footer')):
+        # 2026-12-09 18:18 account3: 'Touch to Start' fades in and out; the template is the dim phase (0.97-0.99) and
+        # the bright phase scored 0.94-0.96, so a relogin waited 3 min on the title. Either phase + both fixed anchors.
+        words=hit('title_words') or ('title_words_bright' in self.specs and hit('title_words_bright'))
+        if words and hit('title_subtitle') and hit('title_footer'):
             return {'state':'startup_title','startup_action':'startup_start','startup_xy':[500,480]}
         if hit('title_subtitle') and hit('title_footer'):
             return {'state':'startup_loading'}
