@@ -199,6 +199,12 @@ def priority_rank(u):
         rank=min(TOP_CLASS,rank+1)
     if hurts_us:
         rank=max(0,rank-1)          # design 25 §14: hitting it hurts us (reflect / counter) -> later
+    elif _w('kill.shield_demote',True) and 'shield' in _names(u.buffs):
+        # 2026-12-09 옥절 재계획 1 (docs/okjeol/season-end-plan-20261209.md): 옥절 hit a shielded enemy in 642 turns
+        # (median target HP change 0, those 107 games 38% won). With a shielded and an unshielded enemy alive, top
+        # players' replays pick the shielded one 20-22% (random 45%, tools/claude/replay_winner_diff.py 'shielded'),
+        # our engine 34%. One class later, like reflect; a finishable shielded enemy is still finished (kill_tier 0).
+        rank=max(0,rank-1)
     burst=mechanics_of(u).get('low_hp_burst')
     if burst and burst.get('threshold',.3)<effective_hp(u)<=.55:
         # Dragon Knight type: hitting it from here only drops it under its burst threshold

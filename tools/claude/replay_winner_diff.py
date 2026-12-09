@@ -163,6 +163,11 @@ def side_features(rec, actions):
             mark(side, 'hurts_us', hurt and len(hurt) < len(alive), t in hurt)
             prot = [c for c in alive if s[c][0] & {'invincible', 'defend'}]
             mark(side, 'protected', prot and len(prot) < len(alive), t in prot)
+            # 2026-12-09 옥절 재계획 1: do top players avoid a shielded enemy when an unshielded one is alive?
+            shd = [c for c in alive if s[c][0] & {'shield'} and not s[c][0] & {'invincible', 'defend'}]
+            mark(side, 'shielded', shd and len(shd) < len(alive), t in shd)
+            if shd and len(shd) < len(alive):
+                mark(side, 'shielded_if_random', True, random.random() < len(shd) / len(alive))
         if a['damage']:
             hist[side].append(a['damage'])
     return feats
