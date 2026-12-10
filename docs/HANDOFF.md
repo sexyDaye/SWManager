@@ -39,6 +39,8 @@
 
 ## 3. 운영 절차
 ### 먼저 볼 곳 (v1.1.0~)
+- **계정이 안 움직이면 먼저** `.venv\Scripts\python.exe -X utf8 tools\claude\why_stuck.py [accountN]` (v1.4.0, 설계 42): 화면·정지·작업·교대 보류 시간·남은 표시·최근 경고를 한 번에 본다. 로그 검색은 그다음.
+- **재기동은 바로 한다**(사용자 12-10 "재기동은 바로바로해"): 월드아레나 판 끝을 기다리지 않는다.
 - `data-runtime/daily/daily-날짜.md`: 일일 요약(정지·자동 복구·월드아레나·오류 상위). 지난 날 원본은 `data-runtime/logs/runtime-날짜.log`. `runtime.log`에는 오늘 것만 있다(설계 38).
 - `data-runtime/daily/cpu-latest.txt`: 스레드별 CPU(설계 39). 멈춤 자동 복구 이력은 `data-runtime/stall-recovery.json`(설계 37).
 - 재기동은 `tools/relaunch_manager.py --pid <관리자 pid>`를 띄운 뒤 창을 닫으면 된다(설계 36). 옛 프로세스 종료를 기다렸다가 explorer로 다시 실행한다.
@@ -71,6 +73,8 @@ $env:PYTHONUTF8='1'; $env:PYTHONPATH=(Get-Location).Path; cd tests; ..\.venv\Scr
 (UTF-8 모드 없이 돌리면 `rules.json` cp949 오류가 남 — 코드 문제 아님.) 기존 실패: `test_focus_fire` 4건, `test_rta_user_failures` 3건, `test_initial_entry` 1건, `test_mode_transitions_20261118` 불러오기 실패.
 
 ## 4. 지금 상태 (2026-12-07 10:35)
+
+- **(12-10 16:2x) v1.4.0 — 막힘 진단·감시·사용자 전환 명령**(설계 42). 3번 희옥 전환을 1시간 넘게 못 한 일(v1.3.15·v1.3.16: 자동 던전 진입 반복, 접속 도우미 TypeError, 전환 탭 프레임 만료, 끊긴 전환을 실패로 셈) 뒤 재발 방지. 3번 창은 지금 희옥(15:04 전환, 15:15 월드아레나 30판 시작). 옥절 차원 준비 화면 제목 Android 15 표지 추가(다른 지역 준비 제목은 미확인).
 
 - **(12-10 12:1x) v1.3.14 — Android 15 단말로 전환, 튕김 사라짐(관찰 중)**: Windows 26H2 뒤 Android 12에서 보안 모듈이 죽던 문제를 Android 15 사본으로 우회(다에 15.0-4/16512, 옥절 15.0-5/16544, 희옥·훈익 15.0-3/16480, 옛 단말은 'A12'로 보관). Android 15 글자 판독 차이는 Android 12 글꼴+설정을 단말에 넣어 해결(설계 37 12-10 v1.3.14 절, 새 단말을 만들면 같은 작업 필요). 튕긴 뒤 재로그인·꺼진 게임 켜기는 옛 작업을 지우고 접속 순서 A부터. 자동 복구가 실패하던 원인 4가지(재로그인 탭 순서, 정지 사유 목록 불일치, 오래된 모르는 화면 시계, 남은 일시정지 요청) 수정. 12:02 다에·옥절 순서 A로 탐색 확인 → 죽던 30회 진행.
 

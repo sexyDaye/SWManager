@@ -51,6 +51,10 @@ FOLD_XY = (934, 79)          # 1000x562: the repeat window's fold button (profil
 # 2026-12-09 19:1x: a normal dungeon repeat keeps its window open (state 'running') almost all the time, so
 # 'village only' held the rotation for 50 min. A running normal dungeon may be left: the job folds the window first.
 SWITCH_STATES = frozenset({'dungeon_home', 'running'})
+USER_TTL = 3 * 3600         # design 42: a user switch request lives 3 hours
+USER_RETRY = 120             # design 42: a failed user switch is tried once more after 2 min
+USER_FAIL_LIMIT = 2
+STATE_LOCK = threading.Lock()   # the tick and user requests both rewrite identity-rotation.json
 ACTIONS = frozenset({'identity_profile', 'identity_other_login', 'identity_pick', 'identity_confirm',
                      'identity_fold', 'relogin_select'})
 RUNNING = set()
@@ -262,8 +266,9 @@ def wa_pending(manager, account, key, now=None):
     return wa_played(manager.cfg['data_dir'], account, key, day) < 30
 
 
-def busy(manager, w):
-    """None when the slot may switch now, else why not."""
+def busy(manager, w, user=False):
+    """None when the slot may switch now, else why not. `user`: a user switch request (design 42) does not wait for
+    the current account's World Arena daily start or its game-start routine."""
     from . import morning_routine
     if manager.emergency.is_set():
         return 'emergency stop'
@@ -283,9 +288,9 @@ def busy(manager, w):
     world = getattr(w, 'world_cycle', None)
     if world is not None and (world.active or (world.task or {}).get('start_requested')):
         return 'world arena batch'
-    if world is not None and wa_pending(manager, w.account, current_key(w.account)):
+    if not user and world is not None and wa_pending(manager, w.account, current_key(w.account)):
         return 'world arena daily start not tried yet'
-    if morning_routine.active(w):
+    if not user and morning_routine.active(w):
         return 'game start routine: ' + str(morning_routine.task(w).get('phase'))
     if getattr(w.dimension_cycle, 'active', False):
         return 'red energy (dimension) batch'
@@ -350,16 +355,24 @@ class Rotation:
             row.setdefault('since', now)
             if row.pop('arm_routine', None) == key:
                 row['arm_on_village'] = key
+            if row.pop('wa_after_switch', None) == key:
+                row['wa_on_village'] = key
             LOG.info('%s identity rotation on: now %s since %s, order %s, every %s min', w.id, key,
                      time.strftime('%H:%M', time.localtime(row['since'])), order(w.account),
                      settings(w.account).get('minutes', DEFAULT_MINUTES))
         save(self.data_dir, st)
 
     def tick(self):
+        with STATE_LOCK:
+            self._tick()
+
+    def _tick(self):
         st = load(self.data_dir)
         for w in self.workers():
             row = st.setdefault(w.id, {})
-            if row.get('arm_on_village') and self.arm_routine(w):
+            if row.get('wa_on_village') and self.start_world_arena(w, row):
+                row.pop('wa_on_village', None)
+            elif row.get('arm_on_village') and not row.get('wa_on_village') and self.arm_routine(w):
                 row.pop('arm_on_village', None)
             why = self.decide(w, row)
             if why:
@@ -368,6 +381,21 @@ class Rotation:
                 save(self.data_dir, st)
                 self.start(w, key, reason)
         save(self.data_dir, st)      # also keeps hold_logged (the 'held' line every 15 min, not every minute)
+
+    def start_world_arena(self, w, row):
+        """Design 42: World Arena 30 asked with the switch, once the new account's village is seen."""
+        if row.get('wa_on_village') != current_key(w.account):
+            return True
+        if w.state != 'dungeon_home' or getattr(w, 'streak', 0) < 2 or w.paused.is_set():
+            return False
+        from .world_arena_controls import start_worker
+        name = target_of(w.account, current_key(w.account))[0]
+        try:
+            _, message = start_worker(self.manager, w)
+            LOG.info('%s identity switch: World Arena for %s started: %s', w.id, name, message)
+        except ValueError as exc:
+            LOG.warning('%s identity switch: World Arena for %s not started: %s', w.id, name, exc)
+        return True
 
     def arm_routine(self, w):
         """Once per game account per day, the first time its village is seen after a switch."""
@@ -390,6 +418,23 @@ class Rotation:
         if not cfg or w.id in RUNNING:
             return None
         now = time.time() if now is None else now
+        req = row.get('user_request')
+        if req and now - req.get('at', 0) > USER_TTL:
+            LOG.warning('%s identity switch request to %s expired (%d h)', w.id, req.get('to'), USER_TTL // 3600)
+            row.pop('user_request', None)
+            req = None
+        if req:
+            key = current_key(w.account)
+            if req.get('to') == key:
+                row.pop('user_request', None)
+                return None
+            if now - row.get('last_fail', 0) < USER_RETRY:
+                return None
+            blocked = busy(self.manager, w, user=True)
+            self.note_hold(w, row, blocked, now, 'user request')
+            if blocked:
+                return None
+            return req['to'], 'user request'
         day = today()
         if row.get('fail_day') == day and row.get('fails', 0) >= DAILY_FAIL_LIMIT:
             return None
@@ -407,6 +452,7 @@ class Rotation:
         elif dwell < limit:
             return None
         blocked = busy(self.manager, w)
+        self.note_hold(w, row, blocked, now, reason)
         if blocked:
             if now - row.get('hold_logged', 0) > 900:
                 row['hold_logged'] = now
@@ -414,6 +460,19 @@ class Rotation:
                          dwell // 60, blocked)
             return None
         return target, reason
+
+    @staticmethod
+    def note_hold(w, row, blocked, now, reason):
+        """Design 42: how long a due switch has waited for the same reason (read by stuck_watch)."""
+        if not blocked:
+            row.pop('held', None)
+            return
+        held = row.get('held') or {}
+        if held.get('why') != blocked or held.get('for') != reason:
+            row['held'] = {'why': blocked, 'for': reason, 'since': now}
+        if reason == 'user request' and now - row.get('user_hold_logged', 0) > 300:
+            row['user_hold_logged'] = now
+            LOG.info('%s identity switch requested by the user, waiting: %s', w.id, blocked)
 
     def start(self, w, key, reason):
         with LOCK:
@@ -474,9 +533,29 @@ class Rotation:
             if daily is not None:
                 with daily.lock:
                     daily.busy.discard(w.id)
+        with STATE_LOCK:
+            self._finish(w, key, reason, current, target, ok, detail)
+
+    def _finish(self, w, key, reason, current, target, ok, detail):
+        from .game_identity import request_restart, select
+        manager = self.manager
         st = load(self.data_dir)
         row = st.setdefault(w.id, {})
         row.pop('trying', None)
+        req = row.get('user_request') or {}
+        if not ok and req.get('to') == key and detail != '관리자 종료':
+            req['fails'] = req.get('fails', 0) + 1
+            row['last_fail'] = time.time()
+            if req['fails'] >= USER_FAIL_LIMIT:
+                row.pop('user_request', None)
+                notify(manager, '%s: %s 전환 요청 실패 %d번 · 요청을 지웠습니다 (%s)' % (
+                    getattr(w, 'name', w.id), target[0], req['fails'], detail))
+            save(self.data_dir, st)
+            with LOCK:
+                RUNNING.discard(w.id)
+            LOG.warning('%s identity switch %s -> %s (user request) failed: %s (%d/%d)', w.id, current, key, detail,
+                        req['fails'], USER_FAIL_LIMIT)
+            return
         if not ok and detail == '관리자 종료':
             # 2026-12-10 14:49: a manager restart cut the switch; that is not a failed switch (no 30 min back-off).
             save(self.data_dir, st)
@@ -499,6 +578,10 @@ class Rotation:
         w.pause('identity_rotation')
         select(self.data_dir, w.id, key)
         row.update(arm_routine=key, switched_at=time.time(), last_switch=f'{current}->{key}')
+        if req.get('to') == key:
+            row.pop('user_request', None)
+            if req.get('wa'):
+                row['wa_after_switch'] = key
         hist = (row.get('history') or [])[-30:]
         hist.append({'at': time.time(), 'from': current, 'to': key, 'reason': reason})
         row['history'] = hist
@@ -533,3 +616,74 @@ def start(manager):
     manager.identity_rotation = rotation
     threading.Thread(target=loop, args=(rotation,), daemon=True, name='identity-rotation').start()
     return rotation
+
+
+# ------------------------------------------------------------------------------------------------ user requests
+def key_by_name(account, name):
+    """'훈익' / 'hunik' / '희옥' / 'default' -> identity key of this slot, else None."""
+    want = _norm(name)
+    for key in order(account):
+        if want in (_norm(key), _norm(target_of(account, key)[0])):
+            return key
+    return None
+
+
+def request_user(manager, worker, key, world_arena=False):
+    """Design 42: the user asks for one game account of a rotated slot now (Kakao '3번 훈익 전환' /
+    '3번 희옥 월드아레나', dashboard, local queue 'identity:KEY[:wa]'). Returns the reply text."""
+    from . import morning_routine
+    account = getattr(worker, 'account', None) or {}
+    if not settings(account) or not account.get('identities'):
+        raise ValueError(getattr(worker, 'name', worker.id) + ': 계정 교대 대상이 아닙니다.')
+    if key not in order(account):
+        raise ValueError('전환할 계정을 찾지 못했습니다: ' + str(key))
+    name = target_of(account, key)[0] or key
+    label = getattr(worker, 'name', worker.id)
+    current = current_key(account)
+    if key == current:
+        if not world_arena:
+            return '%s: 이미 %s 계정입니다.' % (label, name)
+        from .world_arena_controls import start_worker
+        _, message = start_worker(manager, worker)
+        return '%s: 이미 %s 계정 · %s' % (label, name, message)
+    data_dir = manager.cfg['data_dir']
+    with STATE_LOCK:
+        st = load(data_dir)
+        row = st.setdefault(worker.id, {})
+        row['user_request'] = {'to': key, 'wa': bool(world_arena), 'at': time.time()}
+        row.pop('last_fail', None)
+        row.pop('held', None)
+        save(data_dir, st)
+    notes = []
+    world = getattr(worker, 'world_cycle', None)
+    if world is not None and (world.active or (world.task or {}).get('start_requested')):
+        with worker.control:
+            world.stop_validation()
+        notes.append('지금 월드아레나는 진행 중인 판까지만')
+    if morning_routine.active(worker):
+        t = morning_routine.task(worker)
+        morning_routine.advance(worker, t, 'done', '사용자 전환 요청(%s)으로 접속 순서 종료' % name)
+        notes.append('진행 중이던 접속 순서 종료')
+    with worker.control:
+        ticket = getattr(worker, 'remote_ticket', None)
+        if ticket and ticket.get('initial'):
+            worker.remote_ticket = None
+            worker.expected = None
+    blocked = busy(manager, worker, user=True)
+    LOG.warning('%s identity switch requested by the user: %s -> %s%s (now: %s)', worker.id, current, key,
+                ' then World Arena' if world_arena else '', blocked or 'free')
+    text = '%s: %s 전환%s 요청 접수' % (label, name, ' 후 월드아레나 30판' if world_arena else '')
+    if notes:
+        text += ' · ' + ' · '.join(notes)
+    text += (' · 기다리는 중: ' + blocked) if blocked else ' · 1분 안에 전환 시작'
+    return text
+
+
+def notify(manager, text):
+    """Kakao progress report (same channel as the stall recovery)."""
+    try:
+        data = {'kind': 'progress_report', 'text': '[서머너즈워 계정 교대]\n' + text}
+        eid = manager.store.event('identity_rotation', data)
+        manager.notifier.submit(eid, 'identity_rotation', data)
+    except Exception:
+        LOG.exception('identity rotation notification failed')

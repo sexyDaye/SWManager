@@ -117,6 +117,18 @@ def handle(commands, owner, text):
                           [('다시 조회', f'{number}번 아메리아 조회'), ('뒤로', f'{number}번 현황')])
         lines = [f'{worker.name} · {ameria_balance_text(worker.status())}' for worker in manager.workers]
         return branch('아메리아 조회', '\n'.join(lines), [('다시 조회', '아메리아 조회'), ('메뉴', '메뉴')])
+    # 2026-12-10 design 42: '3번 훈익 전환' / '3번 희옥으로 전환' / '3번 희옥 월드아레나' (switch, then World Arena 30).
+    ident=re.fullmatch(r'([123])\s*번(?:\s*계정)?\s*(\S+?)(?:으로|로)?\s*(전환|교대|월드\s*아레나|월레나)(?:\s*(?:시작|해\s*줘|돌려\s*줘))?',text)
+    if ident:
+        from .identity_rotation import key_by_name,request_user
+        from .channel_menu import branch
+        try:w=commands.worker('account'+ident[1])
+        except Exception:w=None
+        key=key_by_name(getattr(w,'account',None) or {},ident[2]) if w is not None else None
+        if key is not None:
+            try:message=request_user(manager,w,key,world_arena=ident[3] not in ('전환','교대'))
+            except ValueError as exc:message=str(exc)
+            return branch('계정 전환',message,[(ident[1]+'번 현황',ident[1]+'번 현황'),('메뉴','메뉴')])
     world=re.fullmatch(r'([123])\s*번(?:\s*계정)?\s*(?:월드\s*아레나|월레나|실레나)(?:\s*(현황|메뉴|검증|시작|30판 시작|중지))?',text)
     if world:
         from .channel_menu import branch

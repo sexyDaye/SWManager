@@ -130,6 +130,9 @@ class Manager:
         # 2026-12-09 v1.1.0: one watchdog gets any account out of a stall (design 37).
         from . import stall_recovery
         stall_recovery.start(self)
+        # 2026-12-10 v1.4.0: diagnosis snapshot + alerts for holds that do not end (design 42).
+        from . import stuck_watch
+        stuck_watch.start(self)
         from . import log_archive
         log_archive.start(self, getattr(self, 'archived_days', []))
         from . import cpu_report

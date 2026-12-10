@@ -343,6 +343,11 @@ class RemoteCommands:
                         self.finish(cid,'succeeded',worker.name+': '+message)
                     elif action.startswith('dungeon:'):
                         worker.start_remote(cid, action, self.finish, channel_repeat=True)
+                    elif action.startswith('identity:'):
+                        # 2026-12-10 design 42: 'identity:hunik' / 'identity:default:wa' -- user switch of a rotated slot.
+                        from .identity_rotation import request_user
+                        parts=action.split(':')
+                        self.finish(cid,'succeeded',request_user(self.manager,worker,parts[1],world_arena='wa' in parts[2:]))
                     elif action=='relogin':
                         from .relogin import start as relogin
                         relogin(self.manager,worker,cid,self.finish)

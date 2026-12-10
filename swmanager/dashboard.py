@@ -46,7 +46,7 @@ class Dashboard:
         self.manager=manager;self.rows=[];self.busy=set();self.errors=[]
         self.arena_batch_message='';self.local_arena_pending=set()
         self.root=r=tk.Tk()
-        r.title('Summoners · 로컬 관리자 1.3.16 — '+manager.cfg['mode'])
+        r.title('Summoners · 로컬 관리자 1.4.0 — '+manager.cfg['mode'])
         r.geometry('1140x880');r.minsize(980,720);r.configure(bg=BG)
         style=ttk.Style(r);style.theme_use('clam')
         style.configure('Battle.Horizontal.TProgressbar',background=BLUE,troughcolor=LINE,borderwidth=0,lightcolor=BLUE,darkcolor=BLUE,thickness=6)
@@ -73,7 +73,7 @@ class Dashboard:
         self.button(bottom,'전체 긴급정지',lambda:self.async_call(manager.emergency_stop),DANGER_BG,'#ffd5dc').pack(fill='x')
         # 2026-11-24 user item 5: emergency state reset (all accounts).
         self.button(bottom,'전체 상태 리셋',self.reset_all_ui,WARN_BG,AMBER).pack(fill='x',pady=(6,0))
-        self.label(bottom,'1.3.16  ·  '+manager.cfg['mode'].upper(),8,'#5f6f86').pack(anchor='w',pady=(14,0))
+        self.label(bottom,'1.4.0  ·  '+manager.cfg['mode'].upper(),8,'#5f6f86').pack(anchor='w',pady=(14,0))
         overview=self.pages['overview']
         header=tk.Frame(overview,bg=BG);header.pack(fill='x',padx=26,pady=(22,2))
         self.label(header,'계정 현황',20,bold=True).pack(side='left')
@@ -478,6 +478,22 @@ class Dashboard:
             if cycle:
                 with worker.control:cycle.stop_validation()
         self.button(win,'새 매칭 중지',lambda:self.async_call(stop)).pack(fill='x',padx=24,pady=5)
+        # 2026-12-10 design 42: a rotated slot (3번 희옥/훈익) switches on request, optionally then World Arena 30.
+        from . import identity_rotation as rotation
+        if rotation.settings(worker.account) and worker.account.get('identities'):
+            current=rotation.current_key(worker.account)
+            for key in rotation.order(worker.account):
+                if key==current:continue
+                name=rotation.target_of(worker.account,key)[0] or key
+                def switch(key=key,wa=False):
+                    self.close_panel()
+                    def run():
+                        try:text=rotation.request_user(self.manager,worker,key,world_arena=wa)
+                        except ValueError as exc:text=str(exc)
+                        self.root.after(0,lambda:self.display_notice(text))
+                    threading.Thread(target=run,daemon=True).start()
+                self.button(win,name+' 전환 후 월드아레나 30판',lambda k=key:switch(k,True)).pack(fill='x',padx=24,pady=5)
+                self.button(win,name+'으로 전환만',lambda k=key:switch(k,False)).pack(fill='x',padx=24,pady=5)
         self.button(win,'닫기',self.close_panel).pack(anchor='e',padx=24,pady=16)
 
     def start_world_arena(self,worker,daily=False):
