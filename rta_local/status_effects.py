@@ -66,6 +66,19 @@ class StatusIcons:
             t=np.asarray(bg.convert('RGB').resize((48,48),Image.LANCZOS),np.float32)
             self.cores[name]=(t[6:40,6:40],SWARFARM_LIMIT,info['kind']+'s')
         self.small={n:cv2.resize(c,(17,17),interpolation=cv2.INTER_AREA) for n,(c,_,_) in self.cores.items()}
+        # 2026-12-10 design 41: the coarse pre-selection ran one matchTemplate per icon per cell (~1,600 calls a frame,
+        # 0.28-0.53 s at a turn start with three accounts). Same squared differences as one matrix product.
+        self._names=list(self.small)
+        self._stack=np.stack([self.small[n].reshape(-1) for n in self._names]).astype(np.float32) if self._names else None
+        self._stack_sq=(self._stack**2).sum(1) if self._names else None
+
+    def coarse(self,small,count=6):
+        """The `count` icons whose 17x17 small template has the lowest TM_SQDIFF minimum on the 32x32 cell."""
+        if self.__dict__.get('loop_coarse') or self._stack is None:
+            return sorted(self.cores,key=lambda n:float(cv2.minMaxLoc(cv2.matchTemplate(small,self.small[n],cv2.TM_SQDIFF))[0]))[:count]
+        win=np.lib.stride_tricks.sliding_window_view(small,(17,17,3)).reshape(-1,17*17*3)
+        best=((win**2).sum(1)[:,None]+self._stack_sq[None,:]-2.0*(win@self._stack.T)).min(0)
+        return [self._names[i] for i in np.argsort(best,kind='stable')[:count]]
 
     def cells(self,image,bar):
         """Named icons in the status strip above one bar: [(name, kind, x, y)] at 1000x562."""
@@ -92,7 +105,7 @@ class StatusIcons:
                     if hit:hits.append((hit[0],hit[1],x,y))
                     continue
                 small=cv2.resize(cell,(32,32),interpolation=cv2.INTER_AREA)
-                near=sorted(self.cores,key=lambda n:float(cv2.minMaxLoc(cv2.matchTemplate(small,self.small[n],cv2.TM_SQDIFF))[0]))[:6]
+                near=self.coarse(small)
                 scores=[]
                 for name in near:
                     core,limit,kind=self.cores[name]
