@@ -1362,6 +1362,10 @@ class LocalController(Controller):
                 sk=self.planner.skills.get(str(sid),{})
                 if ok is True and not sk.get('passive') and sk.get('slot') in (1,2,3,4):
                     by_slot[str(sk['slot'])]=sid
+            # 2026-12-10 (user: 물음양 3번 먼저, 풍토템 4번): a user-forced slot (skill_catalog.FORCED_SLOT) that is ready
+            # wins over the learned replay choice.
+            from swmanager.skill_catalog import FORCED_SLOT
+            if str(FORCED_SLOT.get(str(actor))) in by_slot:return frame
             want=skill_slot(actor,list(by_slot)) if actor is not None else None
             note='%s|%s'%(frame.get('match_id'),frame.get('stage_id'))
             first=self.data.get('replay_skill_note')!=note

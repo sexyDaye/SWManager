@@ -118,6 +118,13 @@ def is_totem_skill(s):
 
 
 FORCED_SLOT={'19714':3}   # 빛해왕 (Light Pontos): skill 3 before skill 2 (2026-11-11)
+# 2026-12-10 19:5x 훈익 (user: "물음양은 3번스킬먼저써야하는데 2번스킬먼저씀"): water Onmyoji Shizuka 25011 skill 3
+# (All Things in Nature, allies) goes first whenever ready. Its catalog 'requires: battle_effect_history' was never
+# supplied by any adapter, so it could never be chosen; the forced slot below does not depend on it.
+FORCED_SLOT['25011']=3
+# Same report, wind Totemist Riley: the tribe totem (slot 4, all allies) is used as soon as the 3 totems are full.
+# Every Totemist (25601-25605 unawakened ids, 25611-25615 awakened) shares the mechanic.
+FORCED_SLOT.update({m:4 for m in ('25601','25602','25603','25604','25605','25611','25612','25613','25614','25615')})
 
 # 2026-12-04 23:3x (user: "물드루이드 스킬다있는데 평타친거 오류아냐"): the Druid family's skills 2/3 say "transform"
 # (druid <-> beast stance), which set 'special_resource_or_form' and blocked them, so 옥절's Abellio used skill 1 on

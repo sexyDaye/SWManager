@@ -211,3 +211,20 @@ threat = 기본 위험도(설계 09 danger)
 - **남은 확인**: 레오·랙돌 빛나는 S2 사용(로그 `replay skill policy`/`live-turns.jsonl` ready에 2 포함), 아벨리오 S3 아군 탭, 다이아나 `form rule` 로그 —
   옥절 월드아레나 재개 뒤.
 
+
+## 2026-12-10 19:5x 훈익 스킬 3건 (사용자 "1. 불드나 공격을안함 2. 물음양은 3번스킬먼저써야하는데 2번스킬먼저씀 3. 풍토템은 스킬이 총 4개인데 평타왼쪽 4번스킬 활성화되어도 인식을못하고 안씀 버그수정해요")
+- 근거 경기 `cfa7c528`(19:47~19:51, 픽 갑수·시즈카·랙돌·리리·라이카). 프레임 사본 `evidence/hunik-skills-20261210/`.
+- **불드나 = 라이카 16612**: 게임의 1번 스킬(2643 Dragon's Might) 아이콘이 다시 그려져(불길 속 도끼) catalog 아이콘(+ 표시 그림)과 .71, 아이콘 1,300여 개 중 맞는 것이 없음.
+  - 1번 칸이 빠져 `ready_skills`에 2·3번만 남았고, 턴이 `turn_pending`에 머물러 게임 시간초과로 넘어감(프레임 0050·0081).
+  - 수정: `SkillPanel`이 `profiles/templates/world_arena/skill-icon-<sid>-*.png`(실제 게임 캡처)를 그 스킬의 추가 참조로 씀. 빛남 완화 경로(skill-glow)와는 별개. 라이카 2장 추가.
+- **물음양 = 시즈카 25011**: 3번 스킬 3080 '삼라만상'에 catalog `requires: battle_effect_history`가 붙어 있는데, 이 조건을 채우는 코드가 없어 한 번도 후보가 되지 못함(로그 `ready skill skipped … 3/3080:requires:battle_effect_history`).
+  - 수정: `skill_catalog.FORCED_SLOT['25011']=3`(빛해왕과 같은 '사용자 지정 우선 스킬'). 준비되면 3번 먼저, 쿨이면 평소대로.
+- **풍토템 = 리리 25613**: 토템 3개가 차면 4번 칸(평타 왼쪽)이 빛나는데 일치도 .73(<.88)이라 못 읽음. `glow_missing_slots`도 1~3번 칸만 봤음.
+  - 수정: 빛나는 4번 아이콘 3장 `skill-glow-3221-riley-*.png` 추가, `glow_missing_slots`가 4번 칸(EXTRA_SKILL_BOXES)도 확인.
+  - 토템 스킬(아군 전체 회복·공격력·면역)은 찼을 때 바로 쓰도록 `FORCED_SLOT`에 토템술사 10종(25601~25605, 25611~25615) slot 4.
+- 리플레이 학습 정책(`steer_skill_from_replays`)이 이 지정 스킬을 덮어쓰지 않게, 지정 칸이 준비되면 학습 선택을 건너뜀.
+- 확인:
+  - 오늘 훈익 5경기 턴 프레임 268장 재판독: 바뀐 27장이 모두 정답(리리 빛나는 4번 25장, 라이카 1번 2장). 어두운 4번(0040)은 그대로 준비 안 됨, 행동 몬스터 오판 0.
+  - 시험 `tests/test_hunik_skills_20261210.py` 5개 통과. 관련 시험(damage_protection, skill_glow_form, battle_selection) 통과.
+  - `test_user_issues_20261110` 4건 실패는 수정 전 코드에서도 같음.
+- 남은 확인: 다음 훈익 경기에서 라이카 평타, 시즈카 3번 선사용, 리리 토템 사용 로그.

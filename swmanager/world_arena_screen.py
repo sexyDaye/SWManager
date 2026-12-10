@@ -109,6 +109,16 @@ class SkillPanel:
             if sid in self.references:
                 image=np.asarray(Image.open(path).convert('RGB').resize((100,100)),dtype=np.float32)
                 self.locked_variants.append((sid,cv2.GaussianBlur(image,(3,3),0)))
+        # 2026-12-10 19:5x 훈익 (user: "불드나 공격을안함"): the game redrew Laika's skill 1 (2643 Dragon's Might, axe in
+        # flames) and no catalog icon matches it (best .71), so her panel lost skill 1 and the turn stayed turn_pending until
+        # the game timer acted. Live in-game captures 'skill-icon-<sid>-*.png' are extra plain references for that skill
+        # (unlike skill-glow-* they do not enable the relaxed glow path).
+        self.game_icons=[]
+        for path in sorted((Path(__file__).resolve().parents[1]/'profiles/templates/world_arena').glob('skill-icon-*.png')):
+            sid=int(path.stem.split('-')[2])
+            if sid in self.references:
+                image=np.asarray(Image.open(path).convert('RGB').resize((100,100)),dtype=np.float32)
+                self.game_icons.append((sid,cv2.GaussianBlur(image,(3,3),0)))
 
     SCOPE_LIMIT=6   # fielded monsters (draft done): compare only their skills
 
@@ -161,7 +171,8 @@ class SkillPanel:
         best_by_sid={}
         scope=self.reference_scope()
         references=[(sid,reference,False) for sid,reference in
-                    list(self.references.items())+list(getattr(self,'variants',[])) if scope is None or sid in scope]
+                    list(self.references.items())+list(getattr(self,'variants',[]))+list(getattr(self,'game_icons',[]))
+                    if scope is None or sid in scope]
         references.extend((sid,reference,True) for sid,reference in getattr(self,'locked_variants',[]) if scope is None or sid in scope)
         for sid,reference,locked in references:
             scores=[];gains=[]
@@ -210,7 +221,8 @@ class SkillPanel:
         for sid in self.catalog['monsters'][identity]['skill_ids']:
             skill=self.catalog['skills'][str(sid)]
             if skill['passive'] or skill['slot']!=top+1:continue
-            refs=[r for s,r in [(sid,self.references.get(sid))]+list(getattr(self,'variants',[])) if s==sid and r is not None]
+            refs=[r for s,r in [(sid,self.references.get(sid))]+list(getattr(self,'variants',[]))+list(getattr(self,'game_icons',[]))
+                  if s==sid and r is not None]
             for reference in refs:
                 scores=[];gains=[]
                 for bx1,by1,bx2,by2 in boxes:
@@ -234,11 +246,14 @@ class SkillPanel:
         seen={self.catalog['skills'][str(m['skill_id'])]['slot'] for _,m in matched}
         glow_ids={sid for sid,_ in getattr(self,'variants',[])}
         out=[]
+        # 2026-12-10 19:5x 훈익 (user: "풍토템은 … 평타왼쪽 4번스킬 활성화되어도 인식을못하고 안씀"): a full totem (slot 4,
+        # the box left of skill 1) glows and matched only .73 (< .88). Slot 4 is checked here too, in its own box.
+        all_boxes=SKILL_BOXES+EXTRA_SKILL_BOXES
         boxes=((14,15,45,42),(15,60,48,85),(62,58,85,85))
         for sid in self.catalog['monsters'][identity]['skill_ids']:
             skill=self.catalog['skills'][str(sid)]
-            if skill['passive'] or sid not in glow_ids or skill['slot'] in seen or not 1<=skill['slot']<=len(SKILL_BOXES):continue
-            x1,y1,x2,y2=SKILL_BOXES[skill['slot']-1]
+            if skill['passive'] or sid not in glow_ids or skill['slot'] in seen or not 1<=skill['slot']<=len(all_boxes):continue
+            x1,y1,x2,y2=all_boxes[skill['slot']-1]
             sample=cv2.GaussianBlur(cv2.resize(im[y1:y2,x1:x2],(100,100)).astype(np.float32),(3,3),0)
             best=None
             for reference in [r for s,r in getattr(self,'variants',[]) if s==sid]:
@@ -253,7 +268,7 @@ class SkillPanel:
                      'gain':float(np.median(gains)),'glow_missing':True}
                 if (row['score']>=.80 and row['minimum_score']>=.70 and .9<=row['gain']<=1.4
                         and (best is None or row['score']>best['score'])):best=row
-            if best:out.append(({'position':skill['slot']-1,'box':SKILL_BOXES[skill['slot']-1],'matches':[best],
+            if best:out.append(({'position':skill['slot']-1,'box':all_boxes[skill['slot']-1],'matches':[best],
                                  'best_score':best['score']},best))
         return out
 
