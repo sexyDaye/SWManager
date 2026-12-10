@@ -151,8 +151,19 @@ def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extr
                 if current is not None and current==facts and allowed():
                     point=current.get('startup_xy')
                     if not isinstance(point,(list,tuple)) or len(point)!=2:raise LaunchError('접속 버튼 확인 필요')
+                    # 2026-12-10 08:58-09:42: every crash relogin of all three accounts died on 'Device frame
+                    # expired; no input sent' -- the evidence PNG was written between the confirming capture and the
+                    # tap and took the frame past its 2 s age. Tap first, save after; a refused tap (nothing sent) is
+                    # looked at again next round instead of ending the whole login.
+                    try:
+                        device.tap(tuple(round(value*fresh.size[i]/(1000,562)[i]) for i,value in enumerate(point)))
+                    except DeviceError as exc:
+                        if 'no input sent' not in str(exc):raise
+                        LOG.warning('%s login-only %s not sent (%s); looking again',w.id,action,exc)
+                        signature=None;stable=0
+                        if stop.wait(1):raise LaunchError('관리자 종료')
+                        continue
                     fresh.save(evidence/(action+f'-{count+1}.png'))
-                    device.tap(tuple(round(value*fresh.size[i]/(1000,562)[i]) for i,value in enumerate(point)))
                     attempts[action]=count+1;last_input=time.monotonic();stable=0;input_key=key
                     if action=='startup_update_confirm':update_at=time.monotonic();store_opened=False
                     w.history.append((time.time(),action))

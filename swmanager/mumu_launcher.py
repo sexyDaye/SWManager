@@ -18,11 +18,18 @@ class MuMuLauncher:
         return result.stdout.decode('utf-8-sig',errors='replace').strip()
 
     def binding(self,account):
-        path=Path(account['vm_config']);m=re.fullmatch(r'MuMuPlayerGlobal-12\.0-(\d+)',path.parent.parent.name)
+        # 2026-12-10: Android 15 players live in MuMuPlayerGlobal-15.0-N (the game's AppGuard crashes on the 12.0 engine
+        # since the Windows 26H2 update); both engines are supported.
+        path=Path(account['vm_config']);m=re.fullmatch(r'MuMuPlayerGlobal-(12|15)\.0-(\d+)',path.parent.parent.name)
         if not m:raise LaunchError('지원하지 않는 MuMu 인스턴스 경로')
         port=int(json.loads(path.read_text(encoding='utf8'))['vm']['nat']['port_forward']['adb']['host_port'])
         if account['serial']!=f'127.0.0.1:{port}':raise LaunchError('계정과 MuMu ADB 주소 불일치')
-        return m[1]
+        return m[2]
+
+    def engine(self,account):
+        """Android engine major version of the bound player ('12' or '15')."""
+        self.binding(account)
+        return re.fullmatch(r'MuMuPlayerGlobal-(12|15)\.0-(\d+)',Path(account['vm_config']).parent.parent.name)[1]
 
     def adb_command(self,account,args,timeout=15,allowed_codes=(0,)):
         self.binding(account)
@@ -42,7 +49,7 @@ class MuMuLauncher:
                 progress('vm_starting','단말 전원 켜는 중')
                 if not self.main_started:
                     self.command([self.cli,'main','launch'],30);self.main_started=True
-                self.command([self.cli,'control','--vmindex',index,'--version','12','launch'],60)
+                self.command([self.cli,'control','--vmindex',index,'--version',self.engine(account),'launch'],60)
                 self.last_launch=time.monotonic()
         progress('android_wait','Android 부팅 확인 중')
         deadline=time.monotonic()+self.settings.get('android_ready_timeout_seconds',180)

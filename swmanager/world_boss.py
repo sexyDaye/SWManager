@@ -510,6 +510,12 @@ class WorldBossCycle:
             if f.get('boss_xy'):return self.execute(o,'world_boss_enter',f['boss_xy'],now)
         if s.startswith('wb_'):t.pop('unknown_since',None)
         else:
-            t.setdefault('unknown_since',time.time());self.save()
-            if time.time()-t['unknown_since']>180:return self.fail('world_boss_screen_unverified')
+            # 2026-12-10 11:25 all three: the timer had started at 09:44 before a pause, crashes and restarts, so the
+            # first unknown frame after resuming (the mailbox closing) paused at once. Time away from the screen is
+            # not 'observing an unknown screen' (same rule as dimension, 12-02).
+            now_wall=time.time()
+            if now_wall-t.get('unknown_seen',0)>60:t.pop('unknown_since',None)
+            t['unknown_seen']=now_wall
+            t.setdefault('unknown_since',now_wall);self.save()
+            if now_wall-t['unknown_since']>180:return self.fail('world_boss_screen_unverified')
         return True

@@ -88,14 +88,10 @@ class DailyStartup:
         if w.account.get('observation_only'):return '관찰 전용 계정'
         # 2026-11-30 10:36: the non-login launch path (game already running) asked blocked() without for_login and
         # looped 'blocked (dungeon_change_interrupted)' after the reboot; the recovery set now applies to both paths.
-        startup_recovery=bool(self.settings.get('prepare_while_paused') and not pause and
-            w.reason in {'unknown_screen_persisted','exploration_screen_unverified','loading_timeout','transition_timeout',
-                         # 2026-11-29 12:00 reboot: 다에·희옥 stayed 'blocked' on screen/timeout pauses left from the night
-                         # (remote_command_timeout after World Arena stop). Not user decisions, no purchase/sale involved.
-                         'remote_command_timeout','activity_unknown_screen','arena_navigation_unverified',
-                         'arena_auto_enable_failed','arena_cycle_timeout','world_arena_entry_unacknowledged',
-                         'world_arena_entry_screen_required','dimension_arena_unverified',
-                         'dungeon_change_interrupted'})   # 11-29: dungeon:death cut off by PC shutdown
+        # 2026-11-29 12:00 reboot: 다에·희옥 stayed 'blocked' on screen/timeout pauses left from the night. Not user
+        # decisions, no purchase/sale involved. 2026-12-10: the list is shared with the stall recovery (SCREEN_PAUSES).
+        from .stall_recovery import SCREEN_PAUSES
+        startup_recovery=bool(self.settings.get('prepare_while_paused') and not pause and w.reason in SCREEN_PAUSES)
         if w.paused.is_set() and not login_only and not startup_recovery and w.reason not in {'adb_disconnected','windows_window_missing'}:return '기존 중단 사유 확인 필요(%s)'%w.reason
         return ''
 
@@ -146,13 +142,14 @@ class DailyStartup:
             self.launcher.prepare_android(w.account,allowed,progress,self.stop)
             if not allowed():raise LaunchError(self.blocked(w))
             self.launcher.open_game(w.account,allowed,progress)
+            launched=getattr(self.launcher,'last_open_launched',None)   # read at once: the launcher is shared
             if world_owned:
                 # 2026-11-23 12:40 account3: a saved World Arena match blocked the whole
                 # startup ('기존 실시간 아레나 확인 필요'); MuMu and the game never started.
                 # Device + game only; the World Arena cycle reads its own screens.
                 self.update(w,'game_wait','게임 실행 · 월드아레나 화면 확인 중',game_wait_at=time.time())
                 return
-            if login_only and getattr(self.launcher,'last_open_launched',None) is False:
+            if login_only and launched is False:
                 # 2026-11-19: the game was already in front (manager restart). The
                 # login helper waited up to 15 min for a village frame while it
                 # held the account (boot_preparing); account1 on an Inferas
@@ -177,6 +174,12 @@ class DailyStartup:
                 return
             if login_only:
                 from .startup_login import run as login
+                # 2026-12-10 user "튕겨서 재로그인하면 … A로 다시 돌아가서 처음부터": the helper launched a closed game, so
+                # the jobs of the old game are dropped; the order below starts over from the mailbox.
+                if launched:
+                    from .state_reset import fresh_game
+                    try:fresh_game(w,'startup helper launched the game')
+                    except Exception:LOG.exception('%s fresh game reset failed; login continues',w.id)
                 login(w,self.cfg,allowed,progress,self.stop,timeout=self.settings['game_startup_timeout_seconds'])
                 # User 2026-12-04 "게임키잖아? 그럼 우편함 … 탐색 … 던전30회 … 월드보스 … 아레나": every game
                 # login of this helper starts the game-start order once (no longer only before 12:00).
@@ -189,12 +192,8 @@ class DailyStartup:
             with w.control:
                 if not allowed():raise LaunchError(self.blocked(w))
                 w.device.connected=False
-                if w.paused.is_set() and w.reason in {'adb_disconnected','windows_window_missing','unknown_screen_persisted',
-                                                     'exploration_screen_unverified','loading_timeout','transition_timeout',
-                                                     'remote_command_timeout','activity_unknown_screen','arena_navigation_unverified',
-                                                     'arena_auto_enable_failed','arena_cycle_timeout','world_arena_entry_unacknowledged',
-                                                     'world_arena_entry_screen_required','dimension_arena_unverified',
-                                                     'dungeon_change_interrupted'}:
+                from .stall_recovery import SCREEN_PAUSES
+                if w.paused.is_set() and (w.reason in SCREEN_PAUSES or w.reason in {'adb_disconnected','windows_window_missing'}):
                     w.resume()
                 self.update(w,'game_wait','게임 화면을 읽고 접속하는 중',game_wait_at=time.time())
         except Exception as exc:

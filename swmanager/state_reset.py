@@ -75,40 +75,7 @@ def reset_worker(worker):
             world.stall_release = False
             _disable(world, no_more_matches=True)
             cleared.append('월드아레나')
-        # Normal / dimension arena.
-        arena = getattr(w, 'arena_cycle', None)
-        if arena is not None:
-            ticket = arena.request
-            if ticket and ticket.get('callback'):
-                ticket['callback'](ticket['id'], 'cancelled', w.name + ': 상태 리셋')
-            arena.request = None
-            if getattr(arena, 'deferred', None):
-                arena.cancel_deferred('상태 리셋')
-            arena.pending_start = arena.auto_clicked = arena.reward_clicked = False
-            arena.set_phase('')
-            arena.save_context()
-            cleared.append('아레나')
-        for name, label in (('dimension_arena', '차원아레나'), ('activity', '전환 요청'), ('tower_cycle', '시험의탑'),
-                            ('dimension_cycle', '차원(인페라스)'), ('exploration_cycle', '탐색'),
-                            ('world_boss', '월드보스'), ('mailbox_cycle', '우편함'), ('daily_cycle', '일일미션')):
-            cycle = getattr(w, name, None)
-            if cycle is None:
-                continue
-            if name == 'exploration_cycle' and unresolved:
-                continue            # its trade evidence stays with the unresolved operation
-            _disable(cycle)
-            cleared.append(label)
-        # Remote request ticket and navigation expectations.
-        ticket = w.remote_ticket
-        if ticket and ticket.get('callback'):
-            try:
-                ticket['callback'](ticket['id'], 'cancelled', w.name + ': 상태 리셋')
-            except Exception:
-                LOG.exception('%s reset: ticket callback failed', w.id)
-        w.remote_ticket = None
-        w.expected = None
-        w.startup_route = None
-        w.store.flag(w.id, 'dungeon_change_pending', False)
+        _clear_jobs(w, unresolved, cleared, '상태 리셋')
         if unresolved:
             # Never erase an unconfirmed purchase/sale: leave it paused for review.
             w.pause('reset_kept_unresolved_operation')
@@ -125,6 +92,73 @@ def reset_worker(worker):
             start_home(w)
     LOG.warning('%s state reset: %s (%s)', w.id, detail, ', '.join(cleared))
     return w.name + ': ' + detail
+
+
+def _clear_jobs(w, unresolved, cleared, why):
+    """Normal/dimension Arena, the screen jobs, the remote ticket and navigation expectations."""
+    arena = getattr(w, 'arena_cycle', None)
+    if arena is not None:
+        ticket = arena.request
+        if ticket and ticket.get('callback'):
+            ticket['callback'](ticket['id'], 'cancelled', w.name + ': ' + why)
+        arena.request = None
+        if getattr(arena, 'deferred', None):
+            arena.cancel_deferred(why)
+        arena.pending_start = arena.auto_clicked = arena.reward_clicked = False
+        arena.set_phase('')
+        arena.save_context()
+        cleared.append('아레나')
+    for name, label in (('dimension_arena', '차원아레나'), ('activity', '전환 요청'), ('tower_cycle', '시험의탑'),
+                        ('dimension_cycle', '차원(인페라스)'), ('exploration_cycle', '탐색'),
+                        ('world_boss', '월드보스'), ('mailbox_cycle', '우편함'), ('daily_cycle', '일일미션')):
+        cycle = getattr(w, name, None)
+        if cycle is None:
+            continue
+        if name == 'exploration_cycle' and unresolved:
+            continue            # its trade evidence stays with the unresolved operation
+        _disable(cycle)
+        cleared.append(label)
+    ticket = getattr(w, 'remote_ticket', None)
+    if ticket and ticket.get('callback'):
+        try:
+            ticket['callback'](ticket['id'], 'cancelled', w.name + ': ' + why)
+        except Exception:
+            LOG.exception('%s reset: ticket callback failed', w.id)
+    w.remote_ticket = None
+    w.expected = None
+    w.startup_route = None
+    w.store.flag(w.id, 'dungeon_change_pending', False)
+
+
+def fresh_game(worker, why):
+    """User 2026-12-10 "튕겨서 재로그인하면 기존에 돌고있던 던전이나 수행했던게 아니라 A로 다시 돌아가서
+    처음부터 처리해야지": after the game was (re)started -- crash restart, stall restart, startup helper launching a
+    closed game -- the jobs that were running in the old game are dropped and the game-start order (mailbox ->
+    exploration -> Death 30 -> World Boss 3 -> Arena wings, design 19) starts over.
+
+    Kept: the World Arena batch (the order already waits for it), Challenge ownership, purchase/sale records (an
+    unresolved trade keeps its exploration evidence), the pause itself (the caller resumes), history and settings.
+    The order itself is armed by the caller once the login reached the village (arm_order). No game input.
+    Returns the cleared job labels."""
+    import contextlib
+    w = worker
+    cleared = []
+    with getattr(w, 'control', None) or contextlib.nullcontext():
+        unresolved = bool(getattr(w, 'operation', None) or w.store.unresolved(w.id))
+        _clear_jobs(w, unresolved, cleared, '게임 재시작')
+    LOG.warning('%s fresh game (%s): old jobs cleared (%s)', w.id, why, ', '.join(cleared) or '-')
+    return cleared
+
+
+def arm_order(worker, settings, run_id):
+    """Start the game-start order (design 19) after a fresh login, when it is on."""
+    if not (settings or {}).get('morning_routine'):
+        return False
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from .morning_routine import arm
+    arm(worker, datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat(), run_id)
+    return True
 
 
 def reset_all(manager):

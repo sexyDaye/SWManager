@@ -50,7 +50,14 @@ RECOVERABLE = frozenset({
     'arena_navigation_unverified', 'promotion_close_failed', 'remote_command_timeout', 'activity_unknown_screen',
     'world_arena_entry_screen_required', 'dungeon_target_unverified', 'battle_continue_unverified',
     'battle_continue_checkbox_unverified', 'tower_unknown_screen', 'tower_background_return_unverified',
-    'tower_background_open_unverified', 'worker_error:InputUncertain'})
+    'tower_background_open_unverified', 'worker_error:InputUncertain',
+    # 2026-12-10: one list for the stall recovery and both startup-helper checks (they had drifted apart). The morning
+    # 'world_boss_screen_unverified' was in none of them and held all three accounts from 09:46 on.
+    'arena_auto_enable_failed', 'arena_cycle_timeout', 'world_arena_entry_unacknowledged', 'dimension_arena_unverified',
+    'dungeon_change_interrupted', 'world_boss_screen_unverified', 'world_boss_count_unverified',
+    'world_boss_start_unverified', 'world_boss_transition_unverified'})
+# Screen/timeout pauses: no purchase or sale involved ('world_boss_purchase_unverified' stays out on purpose).
+SCREEN_PAUSES = RECOVERABLE
 
 
 def enabled(cfg):
@@ -283,7 +290,7 @@ class Watch:
                 with self.lock:
                     self.busy.discard(w.id)
 
-            relogin.start(m, w, 'stall-%d' % time.time(), done)
+            relogin.start(m, w, 'stall-%d' % time.time(), done, fresh=True)
             return
         except Exception as exc:
             LOG.exception('%s stall recovery restart failed', w.id)

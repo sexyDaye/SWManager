@@ -107,7 +107,7 @@ def hook(w, ocr=None):
     return extra
 
 
-def start(manager, w, cid, callback, *, transport=None, ocr=None, timeout=TIMEOUT):
+def start(manager, w, cid, callback, *, transport=None, ocr=None, timeout=TIMEOUT, fresh=False):
     """요청 1건 시작(검증은 호출 스레드에서, 화면 작업은 별도 스레드). 거절은 ValueError."""
     daily = getattr(manager, 'daily_startup', None)
     with LOCK:
@@ -125,13 +125,13 @@ def start(manager, w, cid, callback, *, transport=None, ocr=None, timeout=TIMEOU
                 daily.busy.add(w.id)          # 아침 접속 도우미가 같은 계정을 동시에 잡지 않게
         w.boot_preparing = True               # 일반 관리 입력 정지(engine._tick은 바로 돌아감)
         w.boot_login_only = False
-    thread = threading.Thread(target=_job, args=(manager, w, cid, callback, transport, ocr, timeout),
+    thread = threading.Thread(target=_job, args=(manager, w, cid, callback, transport, ocr, timeout, fresh),
                               daemon=True, name='relogin-' + w.id)
     thread.start()
     return thread
 
 
-def _job(manager, w, cid, callback, transport, ocr, timeout):
+def _job(manager, w, cid, callback, transport, ocr, timeout, fresh=False):
     from .startup_login import run as login
     daily = getattr(manager, 'daily_startup', None)
     name = str(w.account.get('summoner_name') or getattr(w, 'name', '') or w.id)
@@ -147,8 +147,17 @@ def _job(manager, w, cid, callback, transport, ocr, timeout):
         LOG.info('%s relogin step: %s', w.id, LABELS.get(action, detail))
 
     ok = False
+    run_id = 'relogin-' + time.strftime('%Y%m%d-%H%M%S')
     try:
         LOG.info('%s relogin requested (command %s)', w.id, cid)
+        if fresh:
+            # 2026-12-10 user: a crash/stall restart starts the game over -> the old game's jobs are dropped and the
+            # game-start order runs from the mailbox once the login is done (state_reset.fresh_game, design 37).
+            from .state_reset import fresh_game
+            try:
+                fresh_game(w, 'relogin ' + cid)
+            except Exception:
+                LOG.exception('%s fresh game reset failed; relogin continues', w.id)
         launcher = getattr(daily, 'launcher', None)
         if launcher is not None and transport is None:
             # 게임이 꺼져 있으면 켠다(실행 중인 게임은 건드리지 않음 — mumu_launcher.open_game 규칙).
@@ -157,8 +166,12 @@ def _job(manager, w, cid, callback, transport, ocr, timeout):
             except Exception as exc:
                 LOG.warning('%s relogin: game launch check failed: %s', w.id, exc)
         login(w, manager.cfg, allowed, progress, stop, transport=transport, timeout=timeout,
-              extra=hook(w, ocr), extra_actions=ACTIONS, run_id='relogin-' + time.strftime('%Y%m%d-%H%M%S'))
+              extra=hook(w, ocr), extra_actions=ACTIONS, run_id=run_id)
         ok = True
+        if fresh:
+            from .state_reset import arm_order
+            if arm_order(w, getattr(daily, 'settings', None), run_id):
+                taps.append('order_armed')
     except LaunchError as exc:
         detail = str(exc)
     except Exception as exc:
@@ -175,7 +188,9 @@ def _job(manager, w, cid, callback, transport, ocr, timeout):
         LOG.warning('%s relogin failed: %s', w.id, detail)
         callback(cid, 'failed', '%s: 재로그인 실패 · %s' % (name, detail))
         return
-    steps = [LABELS.get(a, a) for a in taps if a]
+    steps = [LABELS.get(a, a) for a in taps if a and a != 'order_armed']
+    if 'order_armed' in taps:
+        steps.append('접속 순서 처음부터(우편함→탐색→던전→월드보스→아레나)')
     done = ' → '.join(steps) if steps else '이미 게임 화면 · 로그인 입력 없음'
     resumed = '관리 재개'
     try:

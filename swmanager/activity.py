@@ -294,8 +294,12 @@ class ActivityTransition:
             # SWC lobby / entry screen: the mode runner takes over (no 180 s wait).
             self.task['enabled']=False;self.save();w.expected=None
             w.challenge.activate(t['id'],self.callback or (lambda *args:None));return True
-        if not t.get('unknown_since'):t['unknown_since']=time.time();self.save()
-        elif time.time()-t['unknown_since']>180:w.pause('activity_unknown_screen')
+        # 2026-12-10: a timer left over from before a pause/restart must not expire on the first frame back.
+        now_wall=time.time()
+        if now_wall-t.get('unknown_seen',0)>60:t.pop('unknown_since',None)
+        t['unknown_seen']=now_wall
+        if not t.get('unknown_since'):t['unknown_since']=now_wall;self.save()
+        elif now_wall-t['unknown_since']>180:w.pause('activity_unknown_screen')
         return True
 
     def point(self,name):

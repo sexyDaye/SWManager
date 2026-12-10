@@ -56,8 +56,9 @@ class ArenaResultHandoff(unittest.TestCase):
             self.assertNotIn('unknown_since',w.activity.task);self.assertFalse(w.paused.is_set())
         w,adb,rec=self.worker('unknown');w.activity.task.pop('unknown_since')
         o=Observation('unknown',{}, {})
-        with patch('swmanager.activity.time.time',return_value=1000):w.activity.tick(o,10)
-        with patch('swmanager.activity.time.time',return_value=1181):w.activity.tick(o,20)
+        # 2026-12-10: frames arrive every few seconds; a gap over 60 s (pause/restart) starts a new count.
+        for t in range(1000,1186,5):
+            with patch('swmanager.activity.time.time',return_value=t):w.activity.tick(o,t-990)
         self.assertEqual(w.reason,'activity_unknown_screen');self.assertEqual(adb.taps,[])
 
     def test_stop_transactions_and_changed_fresh_frame_prevent_result_tap(self):
