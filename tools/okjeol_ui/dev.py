@@ -2,7 +2,7 @@
 import subprocess, sys, io
 from PIL import Image
 ADB = r'C:/Program Files/Netease/MuMuPlayer/nx_device/12.0/shell/adb.exe'
-SER = '127.0.0.1:16416'
+SER = '127.0.0.1:16544'
 OUT = str(__import__('pathlib').Path(__file__).resolve().parent / 'shots') + '/'
 def adb(*a, **k): return subprocess.run([ADB, '-s', SER, *a], capture_output=True, timeout=20, **k)
 cmd = sys.argv[1]

@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 ADB = 'C:/Program Files/Netease/MuMuPlayer/nx_device/12.0/shell/adb.exe'
-ACCOUNTS = {'account1': (0, '127.0.0.1:16384'), 'account2': (1, '127.0.0.1:16416'), 'account3': (2, '127.0.0.1:16448')}
+ACCOUNTS = {'account1': (4, '127.0.0.1:16512'), 'account2': (5, '127.0.0.1:16544'), 'account3': (3, '127.0.0.1:16480')}
 OUT = ROOT / 'qa-native/enemy-capture'
 LOG = ROOT / 'data-runtime/enemy-capture.jsonl'
 FONT = ImageFont.truetype('C:/Windows/Fonts/malgunbd.ttf', 34)
@@ -40,7 +40,7 @@ def grab(acc):
         r = _renderers.get(acc)
         if r is None:
             from rta_local.renderer import MuMuRenderer
-            r = MuMuRenderer.for_device(ADB, Path('C:/Program Files/Netease/MuMuPlayer/vms/MuMuPlayerGlobal-12.0-%d/configs/vm_config.json' % idx).resolve())
+            r = MuMuRenderer.for_device(ADB, Path('C:/Program Files/Netease/MuMuPlayer/vms/MuMuPlayerGlobal-15.0-%d/configs/vm_config.json' % idx).resolve())
             r._open(); _renderers[acc] = r
         return np.asarray(r._capture())
     except Exception:

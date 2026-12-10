@@ -1,7 +1,7 @@
 """Collect Korean skill names/descriptions from the in-game monster collection (design 24, ③).
 
 2026-11-25 user: "몬스터 컬렉션에서 하나하나 찾아보면서 스킬과 정보 정리 … 전속성 전체스킬들 모두",
-"작업은 옥절계정으로 진행해요". Runs on account2 (adb 127.0.0.1:16416) with the collection detail
+"작업은 옥절계정으로 진행해요". Runs on account2 (adb 127.0.0.1:16544) with the collection detail
 popup already open on the awakened form (the awakened toggle persists across the '>' arrow).
 
 Per monster: OCR the Korean name and the base stats (HP/ATK/DEF/SPD match swarfarm base_stats
@@ -32,7 +32,7 @@ from merge_skill_ko import catalog  # noqa: E402
 CATALOG = catalog()
 
 ADB = r'C:/Program Files/Netease/MuMuPlayer/nx_device/12.0/shell/adb.exe'
-SER = '127.0.0.1:16416'
+SER = '127.0.0.1:16544'
 K = 1.92                                   # 1000-wide layout -> raw 1920 pixels
 OUT_DIR = ROOT / 'data-runtime/skill-collect'
 NEXT = (850, 265)

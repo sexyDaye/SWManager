@@ -37,7 +37,7 @@ from rta_local.portraits import popup_pick, scores  # noqa: E402
 ADB = 'C:/Program Files/Netease/MuMuPlayer/nx_device/12.0/shell/adb.exe'
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 10
 ACCOUNT = sys.argv[2] if len(sys.argv) > 2 else 'account2'
-SERIAL = {'account1': '127.0.0.1:16384', 'account2': '127.0.0.1:16416', 'account3': '127.0.0.1:16448'}[ACCOUNT]
+SERIAL = {'account1': '127.0.0.1:16512', 'account2': '127.0.0.1:16544', 'account3': '127.0.0.1:16480'}[ACCOUNT]
 OUT = ROOT / 'data-runtime/replay-focus.jsonl'
 SHOTS = ROOT / 'qa-native/replay-focus'
 SHOTS.mkdir(parents=True, exist_ok=True)
@@ -169,8 +169,8 @@ def renderer():
     global _renderer
     if _renderer is None:
         from rta_local.renderer import MuMuRenderer
-        idx = {'account1': 0, 'account2': 1, 'account3': 2}[ACCOUNT]
-        r = MuMuRenderer.for_device(ADB, Path('C:/Program Files/Netease/MuMuPlayer/vms/MuMuPlayerGlobal-12.0-%d/configs/vm_config.json' % idx).resolve())
+        idx = {'account1': 4, 'account2': 5, 'account3': 3}[ACCOUNT]
+        r = MuMuRenderer.for_device(ADB, Path('C:/Program Files/Netease/MuMuPlayer/vms/MuMuPlayerGlobal-15.0-%d/configs/vm_config.json' % idx).resolve())
         r._open()
         _renderer = r
     return _renderer

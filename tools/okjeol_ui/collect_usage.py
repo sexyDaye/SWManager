@@ -1,7 +1,7 @@
 """Collect in-game '몬스터 정보 → 사용 정보 / 통계' for World Arena focus monsters (design 25 §11.1 ①, D2).
 
 2026-11-25 user: "게임안 사용정보탭은 지금처럼 읽고 저장하는걸 자동화하는 py를 만들어서 작업하는거야? … 미리 만들어둬요".
-Account2 (옥절, adb 127.0.0.1:16416). Start with the collection detail popup open on the first monster
+Account2 (옥절, adb 127.0.0.1:16544). Start with the collection detail popup open on the first monster
 of an element list (or let `all` open it). The list is walked with '>' exactly like collect_skills.py;
 only monsters in the target set (World Arena pick rate >= 1% in Punisher 2+3 + 옥절 favorites,
 identified by element + base stats; second awakenings by tapping the awakening portrait to the
@@ -19,7 +19,7 @@ after the first screen is inspected — layout unknown until then.
 Only taps: '>' / awakening portrait / '몬스터 정보' / its tabs / its X / swipes inside its list.
 Never touches write box '작성', likes, buy/upgrade buttons.
 
-Usage: collect_usage.py [--serial 127.0.0.1:16448] first          # inspect: open info on the current popup monster, save tabs, stop
+Usage: collect_usage.py [--serial 127.0.0.1:16480] first          # inspect: open info on the current popup monster, save tabs, stop
        collect_usage.py all [Fire ...]   # walk element lists, collect targets
 """
 import json
@@ -250,7 +250,7 @@ def all_elements(els):
 
 
 if __name__ == '__main__':
-    # 2026-11-25 user: run on 희옥 (account3, 127.0.0.1:16448) in parallel with 옥절's skill collection.
+    # 2026-11-25 user: run on 희옥 (account3, 127.0.0.1:16480) in parallel with 옥절's skill collection.
     if '--serial' in sys.argv:
         i = sys.argv.index('--serial')
         cs.SER = sys.argv[i + 1]

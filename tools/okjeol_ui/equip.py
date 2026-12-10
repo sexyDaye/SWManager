@@ -9,7 +9,7 @@ import cv2
 from PIL import Image
 from swmanager.daily_missions import ocr_lines
 
-ADB = r'C:/Program Files/Netease/MuMuPlayer/nx_device/12.0/shell/adb.exe'; SER = '127.0.0.1:16416'
+ADB = r'C:/Program Files/Netease/MuMuPlayer/nx_device/12.0/shell/adb.exe'; SER = '127.0.0.1:16544'
 S = Path(__file__).resolve().parent
 def adb(*a): return subprocess.run([ADB, '-s', SER, *a], capture_output=True, timeout=20)
 def tap(x, y, wait=.8): adb('shell', 'input', 'tap', str(round(x * 1.92)), str(round(y * 1.92))); time.sleep(wait)

@@ -1,7 +1,7 @@
 """2026-11-29 user: "월드아레나 관전 -> 리플레이 (심판자 3등급 이상) … 정보를 누르면 픽 … 옥절이 없는 빛·암 몬스터가 든 경기는
 안 봐도 됨, 50경기 밴픽을 지켜봐서 공부".
 
-Runs on 옥절 (account2, 127.0.0.1:16416) with its management paused and the World Arena replay list open
+Runs on 옥절 (account2, 127.0.0.1:16544) with its management paused and the World Arena replay list open
 (filter 등급별 + 심판자 3 teal stars, 결과 미리보기 ON). For each visible row: tap 정보, capture the popup, read
 picks in draft order (single + pairs per side), ban (grey portrait), leader ('L' badge), WIN/LOSE, close; refresh,
 repeat until N new matches are accepted. Matches containing a light/dark monster 옥절 does not own are skipped.
@@ -27,7 +27,7 @@ from rta_local.portraits import popup_pick, scores  # noqa: E402
 
 ADB = 'C:/Program Files/Netease/MuMuPlayer/nx_device/12.0/shell/adb.exe'
 ACCOUNT = sys.argv[2] if len(sys.argv) > 2 else 'account2'
-SERIAL = {'account1': '127.0.0.1:16384', 'account2': '127.0.0.1:16416', 'account3': '127.0.0.1:16448'}[ACCOUNT]
+SERIAL = {'account1': '127.0.0.1:16512', 'account2': '127.0.0.1:16544', 'account3': '127.0.0.1:16480'}[ACCOUNT]
 OUT = ROOT / 'data-runtime/replay-drafts.jsonl'
 SHOTS = ROOT / 'qa-native/replay-drafts'
 SHOTS.mkdir(parents=True, exist_ok=True)
