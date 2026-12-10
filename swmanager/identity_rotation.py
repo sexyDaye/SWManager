@@ -477,6 +477,13 @@ class Rotation:
         st = load(self.data_dir)
         row = st.setdefault(w.id, {})
         row.pop('trying', None)
+        if not ok and detail == '관리자 종료':
+            # 2026-12-10 14:49: a manager restart cut the switch; that is not a failed switch (no 30 min back-off).
+            save(self.data_dir, st)
+            with LOCK:
+                RUNNING.discard(w.id)
+            LOG.info('%s identity switch %s -> %s interrupted by the manager stopping; not counted', w.id, current, key)
+            return
         if not ok:
             day = today()
             if row.get('fail_day') != day:

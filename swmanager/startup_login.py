@@ -78,6 +78,14 @@ def _screen(w,image):
             return {'state':'world_arena_'+facts['stage'],'existing_game':True}
     return {}
 
+def same_screen(a,b,limit=4.0):
+    """Two captures show the same still screen (mean absolute grey difference of 160x90 thumbnails)."""
+    from PIL import ImageChops,ImageStat
+    if a is None or b is None or a.size!=b.size:return False
+    x=a.convert('L').resize((160,90));y=b.convert('L').resize((160,90))
+    return ImageStat.Stat(ImageChops.difference(x,y)).mean[0]<=limit
+
+
 def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extra_actions=frozenset(),run_id=None,
         input_gap=5.0,changed_gap=None,poll=1.0):
     # 2026-12-09 speed (design 41): input_gap is the wait after a tap while the tapped screen is unchanged
@@ -155,11 +163,27 @@ def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extr
                     # expired; no input sent' -- the evidence PNG was written between the confirming capture and the
                     # tap and took the frame past its 2 s age. Tap first, save after; a refused tap (nothing sent) is
                     # looked at again next round instead of ending the whole login.
+                    xy=tuple(round(value*fresh.size[i]/(1000,562)[i]) for i,value in enumerate(point))
+                    refused=None
                     try:
-                        device.tap(tuple(round(value*fresh.size[i]/(1000,562)[i]) for i,value in enumerate(point)))
+                        device.tap(xy)
                     except DeviceError as exc:
                         if 'no input sent' not in str(exc):raise
-                        LOG.warning('%s login-only %s not sent (%s); looking again',w.id,action,exc)
+                        refused=exc
+                    if refused is not None:
+                        # 2026-12-10 14:4x 3번 훈익->희옥: the account-switch reader (OCR) takes longer than the 2 s
+                        # frame age on the Android 15 device, so every '다른 계정 로그인' tap was refused. Capture once
+                        # more and tap only when that frame shows the same screen as the confirmed one.
+                        try:
+                            again=device.capture()
+                            if same_screen(fresh,again) and allowed():
+                                device.tap(xy);refused=None
+                        except DeviceError as exc:
+                            if 'no input sent' not in str(exc) and not transient(exc):raise
+                        except Exception as exc:
+                            if not transient(exc):raise
+                    if refused is not None:
+                        LOG.warning('%s login-only %s not sent (%s); looking again',w.id,action,refused)
                         signature=None;stable=0
                         if stop.wait(1):raise LaunchError('관리자 종료')
                         continue
