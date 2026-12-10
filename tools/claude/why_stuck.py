@@ -1,6 +1,6 @@
 """Why is an account not moving? (design 42, 2026-12-10) -- run this BEFORE searching the logs.
 
-Usage:  .venv/Scripts/python.exe -X utf8 tools/claude/why_stuck.py [account3]
+Usage:  .venv/Scripts/python.exe -X utf8 tools/claude/why_stuck.py [account3] [--all]  (--all: every ledger flag)
 Prints, per account: the manager's diagnosis snapshot (data-runtime/diagnose.json, written every 30 s by the
 stuck-watch thread), today's non-empty ledger flags, the identity-rotation row and the last warnings of the
 runtime log. Reads only; changes nothing.
@@ -14,7 +14,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data-runtime'
-only = sys.argv[1] if len(sys.argv) > 1 else None
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+only = args[0] if args else None
+all_flags = '--all' in sys.argv
+# Flags that hold or steer an account; the rest (snapshots, probes) only with --all.
+KEY_FLAGS = {'manual_pause', 'dungeon_change_pending', 'energy_hold', 'morning_routine', 'user_dungeon_priority',
+             'exploration_return_world', 'world_boss_return_world', 'blessing_mode', 'dungeon'}
 
 
 def load(name):
@@ -72,8 +77,9 @@ for account, view in sorted((snap.get('accounts') or {}).items()):
             rot.get('current'), rot.get('since_min'), rot.get('held') or '없음',
             ' (%s분)' % rot.get('held_min') if rot.get('held') else '', rot.get('user_request') or '없음'))
     for scope, name, value in flags.get(account, []):
-        if name in ('dungeon', 'last_dungeon') or len(value) > 160:
+        if not all_flags and name not in KEY_FLAGS:
             continue
+        value = value if len(value) <= 160 else value[:157] + '...'
         print('  flag %s.%s = %s' % (scope, name, value))
     warns = [line.rstrip() for line in log if account in line and (' WARNING ' in line or ' ERROR ' in line)][-4:]
     for line in warns:
