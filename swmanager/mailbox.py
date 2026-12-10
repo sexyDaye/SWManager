@@ -211,6 +211,7 @@ class MailboxCycle:
             self.log('tap %s deferred: %s', label, exc)
             return False
         self.last_input = now
+        self.last_input_mono = time.monotonic()
         w.expected = None
         self.task['last_action'] = label
         self.own(label)
@@ -250,21 +251,30 @@ class MailboxCycle:
             self.log('drag %s deferred: %s', label, exc)
             return False
         self.last_input = now
+        self.last_input_mono = time.monotonic()
         self.log('action=%s', label)
         return True
 
     def read(self, image, key, kind):
-        """Windows OCR of enlarged number areas on a separate thread; None until ready."""
-        job = self.ocr_jobs.get(key)
-        if job is None:
-            if any(not j.done() for j in self.ocr_jobs.values()):
+        """Windows OCR of enlarged number areas on a separate thread; None until ready.
+
+        2026-12-10 22:52 account3 (user: "희옥계정 왜 멈췄니"): jobs were keyed by the second ('qty-%d' % now) and a
+        result was only taken within that same second. One OCR now takes ~2 s (PowerShell start), so every
+        finished job belonged to an older key and was never read: a new OCR every 2 s, no '구매' for the whole
+        5-minute timeout. One job per kind now; its result is used when it was read after the last tap
+        (an older reading may show the price before a +/- tap). `key` is kept for callers and logs only."""
+        entry = self.ocr_jobs.get(kind)
+        if entry is None:
+            if any(not j.done() for j, _ in self.ocr_jobs.values()):
                 return None
-            if len(self.ocr_jobs) > 8:
-                self.ocr_jobs.clear()
-            job = self.ocr_jobs[key] = OCR_POOL.submit(ocr, ocr_sheet(image, kind))
+            self.ocr_jobs[kind] = (OCR_POOL.submit(ocr, ocr_sheet(image, kind)), time.monotonic())
+            return None
+        job, submitted = entry
         if not job.done():
             return None
-        self.ocr_jobs.pop(key, None)
+        self.ocr_jobs.pop(kind, None)
+        if submitted < getattr(self, 'last_input_mono', 0.0):
+            return None              # read before the last tap: read the screen again
         return [] if job.exception() else job.result()
 
     # -- reading -----------------------------------------------------------
