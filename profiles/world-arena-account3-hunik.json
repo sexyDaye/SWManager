@@ -3,20 +3,32 @@
   "identity": "hunik",
   "summoner_name": "훈익",
   "favorites": [
-    "25711",
-    "14411",
-    "24811",
-    "10911",
+    "16615",
     "25115",
-    "16615"
+    "16111",
+    "28915",
+    "16613",
+    "23512",
+    "25011",
+    "16813",
+    "19215",
+    "25613",
+    "16612",
+    "22214"
   ],
   "portraits": {
-    "25711": "profiles/templates/world_arena/rosters/account3-hunik/25711.png",
-    "14411": "profiles/templates/world_arena/rosters/account3-hunik/14411.png",
-    "24811": "profiles/templates/world_arena/rosters/account3-hunik/24811.png",
-    "10911": "profiles/templates/world_arena/rosters/account3-hunik/10911.png",
+    "16615": "profiles/templates/world_arena/rosters/account3-hunik/16615.png",
     "25115": "profiles/templates/world_arena/rosters/account3-hunik/25115.png",
-    "16615": "profiles/templates/world_arena/rosters/account3-hunik/16615.png"
+    "16111": "profiles/templates/world_arena/rosters/account3-hunik/16111.png",
+    "28915": "profiles/templates/world_arena/rosters/account3-hunik/28915.png",
+    "16613": "profiles/templates/world_arena/rosters/account3-hunik/16613.png",
+    "23512": "profiles/templates/world_arena/rosters/account3-hunik/23512.png",
+    "25011": "profiles/templates/world_arena/rosters/account3-hunik/25011.png",
+    "16813": "profiles/templates/world_arena/rosters/account3-hunik/16813.png",
+    "19215": "profiles/templates/world_arena/rosters/account3-hunik/19215.png",
+    "25613": "profiles/templates/world_arena/rosters/account3-hunik/25613.png",
+    "16612": "profiles/templates/world_arena/rosters/account3-hunik/16612.png",
+    "22214": "profiles/templates/world_arena/rosters/account3-hunik/22214.png"
   },
   "catalog": "data-reference/swarfarm/catalog.json",
   "skill_icons": "data-reference/swarfarm/icons/skills",
@@ -38,5 +50,5 @@
   "draft_reference": "qa-native/world-arena-20261030/draft-complete.png",
   "allow_incomplete_engraving": true,
   "offline_verified": false,
-  "roster_source": "evidence/account3-hunik-roster-20261209/h6.png (2026-12-09 14:1x, 훈익 몬스터 상자 8/120, 이름은 info0-7.png로 확인; 1레벨 엘라드리엘 17013·바란티스 22214 제외)"
+  "roster_source": "evidence/account3-hunik-roster-20261210/user-box.webp (2026-12-10 19:3x 사용자 사진, 훈익 즐겨찾기 12마리: 랙돌 16615, 온교우키 25115, 아나벨 16111, 갑수 28915, 레오 16613, 마샤 23512, 시즈카 25011, 싱저 16813, 베로모스 19215, 리리 25613, 라이카 16612, 바란티스 22214; 판별 rta_local.portraits.scores 1위 0.87~0.99, 랙돌은 화면 정보창 이름으로 확인)"
 }

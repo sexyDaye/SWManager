@@ -231,12 +231,14 @@ class NicknameWatch(unittest.TestCase):
 
 
 class HunikProfile(unittest.TestCase):
-    def test_profile_loads_with_six_monsters(self):
+    def test_profile_loads_with_twelve_monsters(self):  # 2026-12-10 19:3x user favorites
         from swmanager.skill_catalog import SkillPlanner
         from swmanager.world_arena import Controller
         spec = json.loads((ROOT / 'profiles/world-arena-account3-hunik.json').read_text(encoding='utf-8'))
         self.assertEqual(spec['account'], 'account3')
-        self.assertEqual(len(spec['favorites']), 6)
+        self.assertEqual(len(spec['favorites']), 12)
+        for cid in spec['favorites']:
+            self.assertTrue((ROOT / spec['portraits'][cid]).exists(), cid)
         c = Controller('account3', spec['favorites'], data={}, planner=SkillPlanner.load(ROOT / spec['catalog']))
         self.assertEqual(c.favorites, spec['favorites'])
         with self.assertRaises(ValueError):
