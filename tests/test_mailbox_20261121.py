@@ -47,7 +47,8 @@ class Device:
 def worker(image, home_menu='repeat'):
     events = [threading.Event() for _ in range(3)]
     idle = SimpleNamespace(active=False, phase='')
-    w = SimpleNamespace(id='account3', cfg={'mode': 'live', 'stable_frames': 2,
+    # 12-10 23:1x: heart purchases are off by default (user rule); these tests check the purchase path itself.
+    w = SimpleNamespace(id='account3', cfg={'mode': 'live', 'stable_frames': 2, 'heart_purchase_enabled': True,
                                             'mailbox': {'enabled': True, 'heart_threshold': 1000}},
                         store=Store(), paused=events[0], emergency=events[1], stop=events[2],
                         device=Device(image), streak=5, remote_ticket=None, activity=idle, dimension_cycle=idle,

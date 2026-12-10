@@ -232,6 +232,11 @@ class MailboxCycle:
             opened.discard(self.CLOSES[label])
         self.task['opened'] = sorted(opened)
 
+    def heart_purchase_ok(self):
+        """2026-12-10 23:1x user rule: no purchase outside exploration (crystal_policy.heart_purchase_ok)."""
+        from .crystal_policy import heart_purchase_ok
+        return heart_purchase_ok(self.w.cfg) and self.options.get('heart_purchase', True) is not False
+
     def owns(self, state):
         need = {'mail_box': 'mailbox', 'mail_energy_dialog': 'mailbox', 'mail_shop': 'shop', 'mail_qty': 'qty'}[state]
         return need in self.task.get('opened', [])
@@ -430,7 +435,7 @@ class MailboxCycle:
         if now - self.last_input < 1.5:
             return True
         if self.tap('close_mailbox', MAIL_CLOSE, same, now):
-            t['phase'] = 'shop' if self.options.get('heart_purchase', True) else 'return'
+            t['phase'] = 'shop' if self.heart_purchase_ok() else 'return'
             self.save()
         return True
 
@@ -451,8 +456,11 @@ class MailboxCycle:
     def shop(self, image, f, now):
         t = self.task
         check = lambda im: self.vision.screen(im).get('state') == 'mail_shop'
-        if t['phase'] not in {'shop', 'bought'}:
-            self.tap('close_shop', SHOP_CLOSE, check, now)
+        if t['phase'] not in {'shop', 'bought'} or (t['phase'] == 'shop' and not self.heart_purchase_ok()):
+            if self.tap('close_shop', SHOP_CLOSE, check, now) and t['phase'] == 'shop':
+                t['phase'] = 'return'
+                t['note'] = 'heart purchase off (user rule 12-10)'
+                self.save()
             return True
         lines = self.read(image, 'shop-%d' % int(now // 2), 'shop')
         if lines is None:
@@ -505,7 +513,7 @@ class MailboxCycle:
     def quantity(self, image, f, now):
         t = self.task
         check = lambda im: self.vision.screen(im).get('state') == 'mail_qty'
-        if t['phase'] != 'shop' or not t.get('want'):
+        if t['phase'] != 'shop' or not t.get('want') or not self.heart_purchase_ok():
             self.tap('close_quantity', f['close'], check, now)
             return True
         if not f['heart_icon']:

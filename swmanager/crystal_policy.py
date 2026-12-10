@@ -45,6 +45,14 @@ def allowed(cfg):
     return (cfg or {}).get('crystal_spending_enabled') is True
 
 
+def heart_purchase_ok(cfg):
+    """User 2026-12-10 23:1x ("희옥계정봐봐 자꾸 저렇게 한번씩 쓸데없이 충전한다니까? 탐색전투아니면 구매하지말라고"):
+    no energy purchase outside exploration, the hourly mailbox heart purchase (♥500 -> +20) included. Only an
+    explicit top-level ``"heart_purchase_enabled": true`` in manager-config.json turns it back on; the old
+    ``mailbox.heart_purchase`` option alone no longer does."""
+    return (cfg or {}).get('heart_purchase_enabled') is True
+
+
 def kst_day(wall=None):
     return datetime.fromtimestamp(time.time() if wall is None else wall, KST).date().isoformat()
 

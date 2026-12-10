@@ -46,7 +46,7 @@ class Dashboard:
         self.manager=manager;self.rows=[];self.busy=set();self.errors=[]
         self.arena_batch_message='';self.local_arena_pending=set()
         self.root=r=tk.Tk()
-        r.title('Summoners · 로컬 관리자 1.4.8 — '+manager.cfg['mode'])
+        r.title('Summoners · 로컬 관리자 1.4.9 — '+manager.cfg['mode'])
         r.geometry('1140x880');r.minsize(980,720);r.configure(bg=BG)
         style=ttk.Style(r);style.theme_use('clam')
         style.configure('Battle.Horizontal.TProgressbar',background=BLUE,troughcolor=LINE,borderwidth=0,lightcolor=BLUE,darkcolor=BLUE,thickness=6)
@@ -73,7 +73,7 @@ class Dashboard:
         self.button(bottom,'전체 긴급정지',lambda:self.async_call(manager.emergency_stop),DANGER_BG,'#ffd5dc').pack(fill='x')
         # 2026-11-24 user item 5: emergency state reset (all accounts).
         self.button(bottom,'전체 상태 리셋',self.reset_all_ui,WARN_BG,AMBER).pack(fill='x',pady=(6,0))
-        self.label(bottom,'1.4.8  ·  '+manager.cfg['mode'].upper(),8,'#5f6f86').pack(anchor='w',pady=(14,0))
+        self.label(bottom,'1.4.9  ·  '+manager.cfg['mode'].upper(),8,'#5f6f86').pack(anchor='w',pady=(14,0))
         overview=self.pages['overview']
         header=tk.Frame(overview,bg=BG);header.pack(fill='x',padx=26,pady=(22,2))
         self.label(header,'계정 현황',20,bold=True).pack(side='left')
