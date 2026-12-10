@@ -249,7 +249,7 @@ class DailyStartup:
                         'exploration_running','exploration_menu','world_arena_lobby'}
               or state.startswith('wb_')
               or state.startswith('world_arena_') and state not in {'world_arena_preparing','world_arena_waiting'})
-        return bool(safe and w.last_image is not None and time.time()-getattr(w,'last_image_seen',0)<10
+        return bool(safe and w.last_image is not None and time.time()-(getattr(w,'last_image_seen',0) or 0)<10
                 and frame.get('state')==state and state not in {'unknown','waiting','loading','startup_loading'}
                 and not state.startswith('startup_') and state!='dungeon_promotion'
                 and not w.paused.is_set() and w.streak>=self.cfg.get('stable_frames',2))

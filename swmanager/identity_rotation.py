@@ -303,11 +303,16 @@ def busy(manager, w):
         return 'activity: ' + str(activity.task.get('goal'))
     if getattr(w.arena_cycle, 'phase', '') or getattr(w.arena_cycle, 'request', None):
         return 'arena'
-    if getattr(w, 'remote_ticket', None):
+    # 2026-12-10 14:1x 훈익 (user "훈익이 중지하고 희옥으로들어가서 월드아레나 돌려줘"): the automatic first-dungeon
+    # entry ('initial' ticket, idle recovery -- not a user request) could not find 훈익's portal and was re-armed every
+    # 30 s, so the switch waited forever on 'remote request'. It no longer holds the switch; start() drops it.
+    ticket = getattr(w, 'remote_ticket', None)
+    initial = bool(ticket and ticket.get('initial'))
+    if ticket and not initial:
         return 'remote request'
     if w.state not in SWITCH_STATES or getattr(w, 'streak', 0) < 2:
         return 'not in the village or a dungeon repeat (' + str(w.state) + ')'
-    if getattr(w, 'expected', None) not in (None, {'running'}, {'finished_no_sale'}):
+    if not initial and getattr(w, 'expected', None) not in (None, {'running'}, {'finished_no_sale'}):
         return 'waiting for ' + str(sorted(w.expected))
     return None
 
@@ -421,6 +426,12 @@ class Rotation:
                 daily.busy.add(w.id)
         w.boot_preparing = True
         w.boot_login_only = False
+        with w.control:
+            ticket = getattr(w, 'remote_ticket', None)
+            if ticket and ticket.get('initial'):
+                LOG.info('%s identity switch drops the automatic dungeon entry (%s)', w.id, ticket.get('action'))
+                w.remote_ticket = None
+                w.expected = None
         threading.Thread(target=self._job, args=(w, key, reason), daemon=True, name='identity-switch-' + w.id).start()
 
     def _job(self, w, key, reason):

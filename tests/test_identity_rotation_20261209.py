@@ -145,6 +145,24 @@ class Decide(unittest.TestCase):
         self.assertEqual(self.rotation.decide(worker(state='running', expected={'running'}), {'since': now - 61 * 60}, now),
                          ('hunik', 'rotation'))
 
+    def test_automatic_dungeon_entry_does_not_hold_but_a_user_request_does(self):
+        # 2026-12-10 14:1x 훈익: the 'initial' entry could not find the portal and was re-armed every 30 s.
+        now = time.time()
+        auto = worker(remote_ticket={'id': 'initial-account3', 'action': 'dungeon:giant', 'initial': True},
+                      expected={'dungeon_world'})
+        self.assertEqual(self.rotation.decide(auto, {'since': now - 61 * 60}, now), ('hunik', 'rotation'))
+        user = worker(remote_ticket={'id': 'r1', 'action': 'dungeon:giant'})
+        self.assertIsNone(self.rotation.decide(user, {'since': now - 61 * 60}, now))
+
+    def test_switch_start_drops_the_automatic_entry(self):
+        auto = worker(remote_ticket={'id': 'initial-account3', 'action': 'dungeon:giant', 'initial': True},
+                      expected={'dungeon_world'}, control=threading.RLock())
+        with patch.object(rot.threading, 'Thread') as thread:
+            self.rotation.start(auto, 'hunik', 'rotation')
+        rot.RUNNING.discard(auto.id)
+        self.assertIsNone(auto.remote_ticket); self.assertIsNone(auto.expected)
+        thread.return_value.start.assert_called_once()
+
     def test_world_arena_batch_holds_the_account(self):
         now = time.time()
         for w, why in ((worker(world_cycle=SimpleNamespace(active=True, task={})), 'batch'),
