@@ -214,6 +214,21 @@ class NicknameWatch(unittest.TestCase):
             self.assertEqual(self.paused, ['game_identity_loop'])
             self.assertEqual(game_identity.selected(d), {'account3': 'hunik'})   # unchanged
 
+    def test_first_village_frame_after_a_pause_is_held(self):
+        """12-10 22:28: resumed after 22 min (user switched to 희옥); the first village frame (streak 1) was not
+        held and the arena drain started with 훈익's records. Now held until the name is read."""
+        with tempfile.TemporaryDirectory() as d:
+            w = self.worker(d, 'hunik', HUNIK)
+            self.assertFalse(game_identity.watch(w, self.home(), 1000))     # confirmed
+            w.streak = 1
+            self.assertFalse(game_identity.watch(w, self.home(), 1001))     # confirmed: streak 1 acts as before
+            w.last_image = __import__('PIL.Image', fromlist=['Image']).open(HEEOK)
+            self.assertTrue(game_identity.watch(w, self.home(), 2400))      # resumed, streak 1: held
+            w.streak = 2
+            self.assertTrue(game_identity.watch(w, self.home(), 2401))      # read: 희옥 -> still held
+            self.assertTrue(game_identity.watch(w, self.home(), 2422))      # 2nd read -> switch
+            self.assertEqual(self.paused, ['game_identity_switch'])
+
     def test_village_waits_for_confirmation_after_a_pause_or_login_screen(self):
         """12-09 17:59: records 훈익, game 희옥 -> karzhan started before the 2nd read. Now: hold until confirmed."""
         with tempfile.TemporaryDirectory() as d:

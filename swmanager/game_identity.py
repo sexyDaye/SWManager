@@ -238,8 +238,13 @@ def watch(w, o, now):
             LOG.info('%s nickname to be confirmed again before village actions (%s)', w.id,
                      'login screen' if gap <= RECONFIRM_GAP else 'resumed after %ds' % gap)
         st.update(confirmed=False, unread=0)
-    if o.state != 'dungeon_home' or getattr(w, 'streak', 0) < 2:
+    if o.state != 'dungeon_home':
         return False
+    if getattr(w, 'streak', 0) < 2:
+        # 2026-12-10 22:28 (user: "훈익에서 희옥으로 내가 바꿨는데도 못알아차리넹"): the first village frame after a
+        # 22-min pause (user switched to 희옥 meanwhile) was not read yet (streak 1) but not held either, so the
+        # battle facility -> arena drain started with 훈익's records and the name was never read. Hold until read.
+        return not st.get('confirmed')
     if now < st['next']:
         return bool(st.get('key')) or not st.get('confirmed')
     # Unconfirmed: read again in a few seconds; another name keeps the 20 s spacing between its two reads.
