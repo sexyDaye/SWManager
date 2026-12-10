@@ -2,6 +2,7 @@
 import json
 import tempfile
 import threading
+import numpy as np
 import time
 import unittest
 from pathlib import Path
@@ -61,11 +62,10 @@ class Screens(unittest.TestCase):
 
     def test_village_profile_only_while_the_current_name_is_shown(self):
         from swmanager.game_identity import read_name
-        cfg = {'_config_path': str(ROOT / 'manager-config.json')}
-        from swmanager.game_identity import name_templates
-        templates = name_templates(cfg, ACCOUNT)
-        if len(templates) < 2:
-            self.skipTest('identity name templates missing')
+        # 12-10: 훈익 was renamed 칸다소바; the old '훈익' picture lives on as a test fixture.
+        templates = {k: np.asarray(Image.open(p).convert('L')) for k, p in (
+            ('default', ROOT / 'profiles/templates/identity/account3-default.png'),
+            ('hunik', ROOT / 'tests/fixtures/identity-account3-hunik-old.png'))}
         w = SimpleNamespace(id='account3')
         with patch('swmanager.startup_login.screen', return_value={'state': 'dungeon_home'}):
             to_heeok = rot.reader(w, ('희옥', 'Wenycurebe'), 'hunik', templates, ocr=lambda im: [])

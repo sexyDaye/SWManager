@@ -177,7 +177,7 @@ def reader(w, target, current, templates, ocr=None):
     """startup_login.run(extra=...) reader for one switch: village(current) -> profile, the two switch screens,
     the Hive title-screen list (relogin.read by Hive ID). The target's village returns {} so the login route
     finishes there."""
-    from .game_identity import read_name
+    from .game_identity import learnable, read_name
     from .mumu_launcher import LaunchError
     from .relogin import read as hive_read
     from .startup_login import screen
@@ -204,6 +204,8 @@ def reader(w, target, current, templates, ocr=None):
             return {'state': 'identity_repeat_window', 'startup_action': 'identity_fold', 'startup_xy': list(FOLD_XY)}
         if facts.get('state') == 'dungeon_home':
             key, score, _ = read_name(image, templates)
+            if key is None and learnable(getattr(w, 'account', None) or {}, templates, image, score)[0] == current:
+                key = current     # 12-10 renamed account without a name picture: the plate shows no other name
             if key == current:
                 return {'state': 'identity_village', 'nickname': key, 'startup_action': 'identity_profile',
                         'startup_xy': list(PROFILE_XY)}
@@ -494,7 +496,7 @@ class Rotation:
         threading.Thread(target=self._job, args=(w, key, reason), daemon=True, name='identity-switch-' + w.id).start()
 
     def _job(self, w, key, reason):
-        from .game_identity import name_templates, read_name, request_restart, select
+        from .game_identity import learn_name, learnable, name_templates, read_name, request_restart, select
         from .mumu_launcher import LaunchError
         from .startup_login import run as login
         manager = self.manager
@@ -520,6 +522,12 @@ class Rotation:
                   changed_gap=CHANGED_GAP, poll=POLL_SECONDS)
             image = w.last_image
             seen, score, _ = read_name(image, templates) if image is not None else (None, 0.0, 0.0)
+            if seen is None:
+                # 12-10: the target was chosen by its Hive ID; a renamed target without a name picture is learned.
+                learn_key, crop = learnable(w.account, templates, image, score)
+                if learn_key == key:
+                    learn_name(w.cfg, w.account, key, crop)
+                    seen = key
             if seen != key:
                 raise LaunchError('전환 뒤 마을 닉네임이 %s (%.2f) · 목표 %s' % (seen, score, key))
             ok = True
@@ -623,7 +631,10 @@ def key_by_name(account, name):
     """'훈익' / 'hunik' / '희옥' / 'default' -> identity key of this slot, else None."""
     want = _norm(name)
     for key in order(account):
-        if want in (_norm(key), _norm(target_of(account, key)[0])):
+        # 12-10: 'aliases' keep the old nickname usable after a rename (훈익 -> 칸다소바).
+        aliases = (account.get('default_aliases') if key == 'default' else
+                   ((account.get('identities') or {}).get(key) or {}).get('aliases')) or []
+        if want in (_norm(key), _norm(target_of(account, key)[0]), *map(_norm, aliases)):
             return key
     return None
 

@@ -14,7 +14,7 @@ from pathlib import Path
 
 FILE = 'game-identity.json'
 # Overrides that are not account-entry keys.
-META = {'initial_flags'}
+META = {'initial_flags', 'aliases'}
 # Slot-wide flags: a user stop and the crystal safety stop hold whoever is logged in.
 SLOT_FLAGS = frozenset({'manual_pause', 'crystal_blocked'})
 
@@ -141,6 +141,68 @@ def read_name(image, templates):
     return key, best, margin
 
 
+# 2026-12-10 22:1x (user: "훈익 << 계정 닉네임을 칸다소바로 바꿨어"): a renamed game account read as 'unknown name'
+# (21:55 best 0.41) and village actions went on after 5 unreadable reads. A slot holds exactly the game accounts of
+# its entry (Hive accounts saved in the emulator), so when ONE of them has no name picture and a verified village
+# shows the name plate with none of the known names, that plate is the missing account: its picture is learned
+# (watch: two equal reads; identity switch: the Hive-ID-verified target, one read). Delete a stale picture to relearn.
+LEARN_BOX = (250, 104, 500, 162)          # name line of the plate (wide enough for 4+ characters), 1920x1080
+LEARN_MAX_SCORE = 0.6                     # every known name clearly absent
+LEARN_SAME = 0.95                         # two watch reads of the new plate agree
+LEARN_MIN_STD = 20.0                      # the crop holds text, not an empty plate
+LEARN_TRIES = 10                          # reads that never agree fall back to the unreadable-name path
+
+
+def _frame(image):
+    import numpy as np
+    im = image.convert('RGB')
+    if im.size != (1920, 1080):
+        im = im.resize((1920, 1080))
+    return np.asarray(im, dtype=np.int16)
+
+
+def plate_visible(image):
+    """The village name plate is in view and not dimmed: tan line above the name, brown edge below it."""
+    import numpy as np
+    a = _frame(image)
+    top = (np.abs(a[100, 250:500] - (212, 184, 121)).max(1) < 30).mean()
+    edge = (np.abs(a[165, 250:500] - (153, 113, 53)).max(1) < 25).mean()
+    return bool(top >= 0.9 and edge >= 0.9)
+
+
+def name_crop(image):
+    import cv2
+    import numpy as np
+    x0, y0, x1, y1 = LEARN_BOX
+    return cv2.cvtColor(_frame(image)[y0:y1, x0:x1].astype(np.uint8), cv2.COLOR_RGB2GRAY)
+
+
+def missing_key(account_cfg, templates):
+    """The single game account of this slot without a name picture, else None."""
+    missing = [k for k in ['default', *sorted(account_cfg.get('identities') or {})] if k not in templates]
+    return missing[0] if len(missing) == 1 else None
+
+
+def learn_name(cfg, account_cfg, key, crop):
+    from PIL import Image
+    p = template_dir(cfg) / f"{account_cfg['id']}-{key}.png"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(crop).save(p)
+    LOG.warning('%s learned the village name picture of %s from the game (%s)', account_cfg['id'], key, p.name)
+    return p
+
+
+def learnable(account_cfg, templates, image, score):
+    """(missing key, crop) when this village frame shows the name plate of the slot's account without a picture."""
+    key = missing_key(account_cfg, templates)
+    if key is None or score >= LEARN_MAX_SCORE or image is None or not plate_visible(image):
+        return None, None
+    crop = name_crop(image)
+    if float(crop.std()) < LEARN_MIN_STD:
+        return None, None
+    return key, crop
+
+
 def select(data_dir, account, key):
     chosen = selected(data_dir)
     if key in (None, '', 'default'):
@@ -191,6 +253,22 @@ def watch(w, o, now):
     current = acc.get('identity') or 'default'
     if key is None:
         st.update(key=None, count=0)
+        learn_key, crop = learnable(acc, st['templates'], image, score)
+        st['learn_tries'] = st.get('learn_tries', 0) + (learn_key is not None)
+        if learn_key is not None and st['learn_tries'] <= LEARN_TRIES:
+            import cv2
+            prev = st.get('learn')
+            if prev is not None and prev.shape == crop.shape and float(
+                    cv2.matchTemplate(prev, crop, cv2.TM_CCOEFF_NORMED)[0][0]) >= LEARN_SAME:
+                learn_name(w.cfg, acc, learn_key, crop)
+                st['templates'] = name_templates(w.cfg, acc)
+                st.pop('learn', None)
+                st['next'] = now          # read again at once with the new picture
+            else:
+                st['learn'] = crop
+                st['next'] = now + UNCONFIRMED_SECONDS
+            return True                   # no village action until the name is known
+        st.pop('learn', None)
         if score < 0.6 and now - st['warned'] > 1800:
             st['warned'] = now
             LOG.warning('%s village nickname not one of %s (best %.2f); records stay %s', w.id,

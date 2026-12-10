@@ -137,14 +137,21 @@ BOX = ROOT / 'evidence/account3-hunik-roster-20261209/h6.png'
 class NicknameWatch(unittest.TestCase):
     """User 14:1x: "훈익이하다가 언제든 희옥으로 넘어갈수도있음 / 3번은 그럼 닉네임 인식해서 돌리게"."""
 
-    def worker(self, d, identity=None, image=HUNIK):
+    def worker(self, d, identity=None, image=HUNIK, renamed=False):
+        import shutil
         from PIL import Image
+        # 12-10: 훈익 was renamed 칸다소바; these tests keep the old '훈익' picture (fixture) in a temporary folder.
+        names = Path(d) / 'profiles/templates/identity'
+        names.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / 'profiles/templates/identity/account3-default.png', names / 'account3-default.png')
+        if not renamed and not (names / 'account3-hunik.png').exists():
+            shutil.copy(ROOT / 'tests/fixtures/identity-account3-hunik-old.png', names / 'account3-hunik.png')
         acc = {'id': 'account3', 'summoner_name': '희옥', 'identities': {'hunik': {'summoner_name': '훈익'}}}
         if identity:
             acc.update(identity=identity, summoner_name='훈익', default_summoner_name='희옥')
         self.paused = []
         return SimpleNamespace(id='account3', account=acc, streak=2, operation=None,
-                               cfg={'data_dir': str(d), '_config_path': str(ROOT / 'manager-config.json')},
+                               cfg={'data_dir': str(d), '_config_path': str(Path(d) / 'manager-config.json')},
                                last_image=Image.open(image), store=SimpleNamespace(unresolved=lambda a: []),
                                pause=self.paused.append, challenge=SimpleNamespace(manager=None))
 
