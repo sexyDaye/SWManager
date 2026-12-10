@@ -296,6 +296,13 @@ class MailboxCycle:
         w = self.w
         if o.state != 'dungeon_home' or w.streak < w.cfg.get('stable_frames', 2):
             return False
+        return self.free()
+
+    def free(self):
+        """The non-image part of can_start (design 41 12-10: checked before the 0.23 s full-screen read)."""
+        w = self.w
+        if str(getattr(w, 'state', '') or '').startswith('world_arena_'):
+            return False
         if (w.remote_ticket or w.activity.active or w.dimension_cycle.active or w.tower_cycle.active
                 or w.exploration_cycle.active or w.arena_cycle.phase or w.world_boss.active
                 or w.operation or w.store.unresolved(w.id)):
@@ -317,6 +324,10 @@ class MailboxCycle:
         slot = hour_slot(self.options.get('timezone', 'Asia/Seoul'))
         if not t.get('enabled'):
             if t.get('last_slot') == slot:
+                return False
+            # 2026-12-10 design 41: during a World Arena batch this read (0.23 s) ran on every frame until the hour's
+            # mailbox could start, so World Arena frames were 0.3 s old at its decision. Cheap conditions first.
+            if not self.free():
                 return False
             o = w.rec.recognize(image)
             if not self.can_start(o) or not self.vision.home(image).get('mail'):

@@ -1584,8 +1584,12 @@ class Worker:
             self.last_image = (self.device.observe() if hasattr(self.device, 'observe') else self.device.capture())
         self.last_seen = time.time()
         self.last_image_seen=self.last_seen
+        # 2026-12-10 design 41: where a World Arena frame's time goes before its decision (one line per 150 ticks).
+        marks=[('capture',time.monotonic())]
+        self._tick_marks=marks
         from .startup import preflight as startup_preflight
         if startup_preflight(self,self.last_image,time.monotonic() if realtime else now):return
+        marks.append(('startup',time.monotonic()))
         from .state_reset import home_tick   # 2026-11-24: return to the main screen after a reset
         if getattr(self,'reset_home',None) and home_tick(self,self.last_image,time.monotonic()):return
         prime=getattr(self.device,'prime_capture',None)
@@ -1602,6 +1606,7 @@ class Worker:
             prime()
         from .siege_overlay import handle as handle_siege_overlay
         if handle_siege_overlay(self,self.last_image,time.monotonic() if realtime else now):return
+        marks.append(('siege',time.monotonic()))
         if (self.world_cycle and self.activity.active and self.world_cycle.task.get('enabled')
                 and self.world_cycle.task.get('no_more_matches')
                 and callable(getattr(self.world_cycle,'retire_interrupted_match',None))
@@ -1633,13 +1638,16 @@ class Worker:
                 and not (self.activity.active and self.activity.task.get('goal')=='world_boss')
                 and self.mailbox_cycle.tick_image(self.last_image,time.monotonic() if realtime else now)):
             self.unrecognized_since=None;return
+        marks.append(('mailbox',time.monotonic()))
         if (not service and not self.world_boss.active
                 and not (self.activity.active and self.activity.task.get('goal')=='world_boss')
                 and self.daily_cycle.tick_image(self.last_image,time.monotonic() if realtime else now)):
             self.unrecognized_since=None;return
+        marks.append(('daily',time.monotonic()))
         if not service and self.world_cycle and self.activity.active:
             if self.world_cycle.leave_for_activity(self.last_image,time.monotonic() if realtime else now):return
         if not service and self.world_cycle and self.world_cycle.active:
+            self.note_stage_times(marks)
             if self.world_cycle.tick(self.last_image,time.monotonic() if realtime else now):return
         if not service and self.world_cycle:
             world=self.world_cycle.observe_preflight(self.last_image)
@@ -2729,6 +2737,19 @@ class Worker:
         self.progress_candidate = None
         self.progress = {'count': count, 'total': total, 'updated': time.time()}
         if result.get('source')=='building':self.progress['source']='building'
+
+    def note_stage_times(self,marks):
+        """Design 41 (12-10): per-stage ms from the capture to the World Arena decision, p50/p90 per 150 ticks."""
+        try:
+            acc=self.__dict__.setdefault('_stage_ms',{})
+            for (_,a),(name,b) in zip(marks,marks[1:]):acc.setdefault(name,[]).append((b-a)*1000)
+            acc.setdefault('total',[]).append((time.monotonic()-marks[0][1])*1000)
+            if len(acc['total'])>=150:
+                q=lambda v:'%d/%d'%(sorted(v)[len(v)//2],sorted(v)[int(len(v)*.9)])
+                LOG.info('%s tick stage ms p50/p90 before world arena: %s',self.id,' '.join('%s=%s'%(k,q(v)) for k,v in acc.items()))
+                self._stage_ms={}
+        except Exception:
+            pass
 
     def poll_delay(self):
         idle = self.cfg['poll_seconds']

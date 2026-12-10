@@ -13,7 +13,7 @@ from .dungeons import SUPPORTED_DUNGEONS
 from .framecache import normalized as framecache_normalized, normalized_rgb
 SIZE=(1000,562)
 EXIT_TAPS=frozenset({'arena_back','arena_close_rivals','arena_return_home','return_home_map','tower_close_map'})
-INPUT_SPACING_NEW_SCREEN=1.0   # 2026-11-11 speed: the screen already changed since the last tap
+INPUT_SPACING_NEW_SCREEN=0.5   # 2026-12-10 design 41 (was 1.0, 2026-11-11): the screen already changed since the last tap
 INPUT_SPACING_SAME_SCREEN=1.5  # the tapped screen may linger ~0.8 s; never re-tap it sooner
 ARENA_PROGRESS_TAPS=frozenset({'arena_start','arena_reward','arena_result_close','arena_match_refresh','arena_refresh_streak_free'})
 EXIT_TAP_REPEAT_SECONDS=1.2
@@ -2035,7 +2035,7 @@ class ArenaCycle:
         return Observation(o.state,dict(f,facility_button=list(point)),{'facility_fresh':True})
 
     def input_ready(self,o,now):
-        """1.0 s after a tap once the screen has changed, 1.5 s while it has not."""
+        """0.5 s after a tap once the screen has changed (design 41 12-10), 1.5 s while it has not."""
         same=(o.state,o.facts.get('arena_layout'))==getattr(self,'last_input_screen',None)
         return now-self.last_input>=(INPUT_SPACING_SAME_SCREEN if same else INPUT_SPACING_NEW_SCREEN)
 

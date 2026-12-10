@@ -1,5 +1,5 @@
 """MuMu independent account automation, explicit calibration required."""
-__version__ = '1.4.0'
+__version__ = '1.4.1'
 
 # 2026-11-11 memory: numpy's OpenBLAS reserved ~480 MB of thread buffers for 16
 # threads at import. No code here uses BLAS (no dot/matmul/linalg); OpenCV keeps
