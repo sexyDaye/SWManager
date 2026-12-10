@@ -28,6 +28,11 @@ class HunikSkillChoice(unittest.TestCase):
         me, allies, foes = self.units()
         d = self.planner.choose('25011', me, allies, foes, {3229: True, 3075: True, 3080: True})
         self.assertEqual(d.slot, 3)
+        # 20:0x "삼라만상 적 클릭도 안하고": the game waits for an enemy tap.
+        self.assertEqual(d.target_id, 'enemy:0')
+        d = self.planner.choose('25011', me, allies, foes, {3229: True, 3075: True, 3080: True},
+                                valid_targets={3080: set(), 3229: {'enemy:0'}, 3075: {'ally:1'}})
+        self.assertNotEqual(d.slot, 3)
         d = self.planner.choose('25011', me, allies, foes, {3229: True, 3075: True, 3080: False})
         self.assertNotEqual(d.slot, 3)
 

@@ -197,6 +197,11 @@ def correct_misread_skills(catalog):
         b=skills.get(str(bad));g=skills.get(str(good))
         if b and g and b.get('target')=='enemy' and g.get('target') in ('ally','allies'):
             patch(bad,target=g['target'],effects=g['effects'],roles=g['roles'])
+    # 2026-12-10 20:0x 훈익 (user: "삼라만상 적 클릭도 안하고 문제가있네"): Shizuka 25011 S3 3080 'All Things in Nature'
+    # hits every enemy and buffs every ally, but the game still waits for an ENEMY tap (arrows over the enemies). It was
+    # 'allies' (no tap), so the skill stayed selected and the turn idled.
+    s=skills.get('3080')
+    if s and s.get('target')!='enemy':patch(3080,target='enemy')
     return {**catalog,'skills':skills} if changed else catalog
 
 
@@ -391,6 +396,15 @@ class SkillPlanner:
                         and s['target'] in ('self','allies')):
                     # User 2026-11-11: this monster's skill 3 always goes before 2.
                     return Decision(sid,s['slot'],None,999,'사용자 지정 우선 스킬')
+                if s['slot']==forced and ready.get(sid) is True and not s['passive'] and s['target']=='enemy':
+                    # 2026-12-10 (Shizuka S3, AoE that still needs an enemy tap): the enemy the engine would hit now
+                    # (its best enemy-target choice), else the first living, currently tappable enemy.
+                    allowed=None if valid_targets is None else valid_targets.get(sid,set())
+                    def tappable(uid):return allowed is None or uid in allowed
+                    ids={u.id for u in enemies if u.alive}
+                    best=[c for c in sorted(choices,key=lambda c:-c.score) if c.target_id in ids and tappable(c.target_id)]
+                    target=best[0].target_id if best else next((u.id for u in enemies if u.alive and u.selectable and tappable(u.id)),None)
+                    if target is not None:return Decision(sid,s['slot'],target,999,'사용자 지정 우선 스킬')
         # 2026-11-29 (user: 암오컬트 2번 스킬은 아군 HP가 없거나 아군이 악화효과 걸렸을 때 우선): monster -> care slot that
         # goes first when any living ally is below 50% HP or carries a removable debuff.
         care_slot=CARE_FIRST.get(str(monster_id))
