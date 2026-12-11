@@ -36,11 +36,22 @@ def classify(image,lines):
         if .65<=ww/max(1,hh)<=1.4 and h*.65<=hh<=h*2.1:
             box=(xx+max(0,int(x-4*h)),yy+max(0,int(y-h)),ww,hh)
             if not any(abs(box[0]-b[0])<4 and abs(box[1]-b[1])<4 for b in boxes):boxes.append(box)
-    if len(boxes)!=1:return {}
+    checked=None
+    if len(boxes)!=1:
+        # 2026-12-11 09:20 account3 (칸다소바): after our 'today' tap the yellow check mark reaches over the square's
+        # border, the square merges with it (one 6-point contour) and the notice read 'unknown' again. A solid
+        # yellow check left of the label (checked 176 px, unchecked 0) is the checked square.
+        ry0,rx0=max(0,int(y-h)),max(0,int(x-4*h))
+        r=a[ry0:int(y+2*h),rx0:int(x)].astype(int)
+        yellow=(r[...,0]>200)&(r[...,1]>170)&(r[...,2]<110)
+        if np.count_nonzero(yellow)<max(40,h*h*.2):return {}
+        ys,xs=np.nonzero(yellow)
+        boxes=[(int(xs.mean())+rx0-int(h*.35),int(ys.mean())+ry0-int(h*.35),int(h*.7),int(h*.7))];checked=True
     xx,yy,ww,hh=boxes[0]
-    interior=a[yy+hh//4:yy+3*hh//4,xx+ww//4:xx+3*ww//4]
-    bright=(interior.min(2)>130)|((interior[...,0]>160)&(interior[...,1]>120)&(interior[...,2]<130))
-    checked=np.count_nonzero(bright)>max(4,bright.size*.12)
+    if checked is None:
+        interior=a[yy+hh//4:yy+3*hh//4,xx+ww//4:xx+3*ww//4]
+        bright=(interior.min(2)>130)|((interior[...,0]>160)&(interior[...,1]>120)&(interior[...,2]<130))
+        checked=np.count_nonzero(bright)>max(4,bright.size*.12)
     candidates=[]
     for line in lines:
         label=line['text'].replace(' ','')

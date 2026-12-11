@@ -50,14 +50,18 @@ class ArenaNoticeTests(unittest.TestCase):
         ImageDraw.Draw(plain).rectangle((521,417,656,474),fill=(225,175,70))      # no button on the left: no tap
         self.assertEqual(classify(plain,lines),{})
     def test_real_engraving_notice_without_yes_ocr(self):
-        shot=Path(__file__).resolve().parents[1]/'data-runtime/screens/88cd7fe245a542589c20c05019277669/b5cd52605197402c98365eb269f1f603.png'
-        if not shot.is_file():self.skipTest('local pause screenshot')
+        root=Path(__file__).resolve().parents[1]/'evidence/arena-notice-20261211'
+        if not (root/'unchecked.png').is_file():self.skipTest('local pause screenshots')
+        for name,checked in (('unchecked.png',False),('checked.png',True)):
+            self.real_notice(root/name,checked)
+    def real_notice(self,shot,checked):
         from swmanager.daily_missions import ocr_lines
         im=Image.open(shot).convert('RGB').resize((1000,562),Image.Resampling.LANCZOS)
         lines=ocr_lines(im)                                   # the real Windows OCR (no '예' line)
         self.assertNotIn('예',[l['text'].replace(' ','') for l in lines])
         f=classify(im,lines)
-        self.assertEqual((f.get('state'),f.get('today_checked')),('arena_notice',False))
+        # 09:20: the checked state (check mark over the square's border) was unknown again
+        self.assertEqual((f.get('state'),f.get('today_checked')),('arena_notice',checked),shot.name)
         self.assertTrue(395<f['close_xy'][0]<430)
     def test_absent_incomplete_and_purchase_never_dismissed(self):
         im,lines=self.fixture()
