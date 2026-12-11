@@ -8,6 +8,12 @@ import time
 from .dungeons import SUPPORTED_DUNGEONS, ABYSS_DUNGEONS
 PEEK_SECONDS=600
 
+# 2026-12-11 09:03 account3 (칸다소바, user: "근데 칸다소바 게임화면 확인이 필요하다는데"): an exit that never had a
+# batch result to sell (a stale start closed on the preparation screen, red energy short before the start) went
+# regions -> close_result -> village -> repeat menu -> world map and waited there for a sale that never comes
+# (180 s -> dimension_screen_unverified). These exits leave through the world tab like a verified sale. All accounts.
+NO_SALE_EXITS = frozenset({'stale_inflight_on_preparation', 'red_energy_short_before_start'})
+
 REGIONS = {
     'karzhan': ('카르잔', '포효하는 야수의 숲'),
     'ellunia': ('엘루니아', '꿈꾸는 요정의 안식처'),
@@ -224,11 +230,28 @@ class DimensionCycle:
         self.task.pop('drops_done_for_entry',None);self.task.pop('drop_probe',None)
         self.task.pop('inflight',None);self.task.pop('count',None);self.save()
 
+    UNTITLED_PREP_SECONDS=300
+
+    def untitled_preparation(self,f,key):
+        """Facts of a preparation screen whose title is covered, when this cycle itself opened it: a 5-stage tap on
+        the verified list of `key` within UNTITLED_PREP_SECONDS. Else None (2026-12-10 16:03 account2 chat ticker)."""
+        chose=self.task.get('chose_five') or {}
+        if (not f.get('preparation_untitled') or chose.get('region')!=key
+                or time.time()-chose.get('at',0)>self.UNTITLED_PREP_SECONDS):return None
+        out={k:v for k,v in f.items() if k not in {'preparation_untitled','repeat_thirty'}}
+        out.update(region=key,stage=5,red_cost=5,start_xy=[869,424],repeat_xy=[791,357],cancel_xy=[870,515])
+        if f.get('repeat_thirty'):out['repeat']=30
+        return out
+
     def decide(self,o):
         """Return one verified nonfinancial action, or wait. No inferred clears."""
         s,f=o.state,o.facts;t=self.task
         if not self.active:return None
         key=self.current()
+        if s=='dimension_observing' and f.get('preparation_untitled'):
+            if self.exiting:return 'dimension_cancel_preparation',f.get('cancel_xy')
+            known=self.untitled_preparation(f,key)
+            if known is not None and known.get('repeat')==30:s,f='dimension_preparation',known
         if s not in {'dimension_preparation','dimension_observing'} and t.get('prep_inflight_since'):
             t.pop('prep_inflight_since',None);self.save()   # 12-02: preparation-with-stale-start timer
         if (type(f.get('red_energy')) is int and
@@ -241,8 +264,9 @@ class DimensionCycle:
             if s=='dimension_rewards_pending':return 'dimension_cancel_rewards',f.get('cancel_xy')
             if s=='dimension_preparation':return 'dimension_cancel_preparation',f.get('cancel_xy')
             if s=='dimension_list':return 'dimension_close_list',f.get('close_xy')
+            no_sale=t.get('exit_reason') in NO_SALE_EXITS
             if s=='dimension_regions':
-                if t.get('sale_verified'):return 'dimension_world_tab',[713,131]
+                if t.get('sale_verified') or no_sale:return 'dimension_world_tab',[713,131]
                 return 'dimension_close_result',[934,79]
             if (s in {'running','finished','sold'} and not f.get('dimension_sale_context')
                     and f.get('battle_supported') is True and f.get('dungeon') in SUPPORTED_DUNGEONS):
@@ -257,7 +281,7 @@ class DimensionCycle:
                 if f.get('facility_button'):return 'dimension_select_facility',f['facility_button']
                 if f.get('battle_button'):return 'dimension_open_active',f['battle_button']
                 return None
-            if s=='dungeon_world' and t.get('sale_verified'):
+            if s=='dungeon_world' and (t.get('sale_verified') or no_sale):
                 t.update(enabled=False,phase='exited',finished=time.time());self.save()
                 if t.get('inspect_only'):self.finish_scan()
                 self.w.expected=None
@@ -303,6 +327,7 @@ class DimensionCycle:
                 if not t.get('inspect_only') and self.red_short(f):
                     self.short_exit('red_energy_short_before_start')
                     return 'dimension_close_list',f.get('close_xy')
+                t['chose_five']={'region':key,'at':time.time()};self.save()
                 return 'dimension_choose_five',f.get('start_xy')
             return None
         if s=='dimension_preparation':
@@ -694,8 +719,13 @@ class DimensionVision:
             headers=[key for key in REGIONS if self.locate(im,'prep_'+key,(330,0,680,40),.975)]
             title=({'region':headers[0],'stage':5} if len(headers)==1 else
                    self.text.facts(image,im,(330,0,680,37),'dimension_title'))
-            if not title:return {'state':'dimension_observing'}
             thirty=self.locate(im,'repeat_thirty',(800,340,960,382))
+            if not title:
+                # 2026-12-10 16:03 account2: the chat ticker covered the stage title for 3 minutes (prep templates
+                # .80-.87, OCR empty) and the batch paused unverified. Report the untitled preparation; the cycle
+                # names its region only from its own verified list tap (DimensionCycle.untitled_preparation).
+                return {'state':'dimension_observing','preparation_untitled':True,
+                        'repeat_thirty':bool(cost and thirty),'cancel_xy':[870,515]}
             if cost and thirty:count={'repeat':30,'red_cost':5}
             elif leading and not cost:
                 # 2026-11-13 account3: the game cleared the '30회 연속 전투' box;

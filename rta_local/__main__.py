@@ -52,7 +52,7 @@ def _start_overlays(root, config, manager):
 
 
 def main():
-    parser=argparse.ArgumentParser(description='MuMu local RTA 1.4.9: per-device input, no desktop mouse')
+    parser=argparse.ArgumentParser(description='MuMu local RTA 1.4.10: per-device input, no desktop mouse')
     parser.add_argument('--config',default='rta-config.json')
     commands=parser.add_subparsers(dest='command',required=True)
     start=commands.add_parser('start');start.add_argument('--accounts',nargs='+',choices=['account1','account2'],default=['account1','account2'])
