@@ -37,6 +37,28 @@ class ArenaNoticeTests(unittest.TestCase):
             f=classify(im,lines)
             self.assertEqual(f['today_checked'],checked)
             self.assertEqual(f['close_xy'],[425,429])
+    def test_unread_yes_is_the_mirror_of_no(self):
+        """2026-12-11 09:13 account3 (칸다소바): OCR read '아니오' but not the one-character '예' (Arena paused)."""
+        im,lines=self.fixture()
+        d=ImageDraw.Draw(im)
+        for x0 in (344,521):d.rectangle((x0,417,x0+135,474),fill=(225,175,70))     # the two gold buttons
+        lines[0]=line('룬/아티팩트를 전부 각인하지 않은 몬스터가 있습니다',260,180,450)
+        lines[-1]=line('아니오',560,437,57)
+        f=classify(im,lines)
+        self.assertEqual(f['close_xy'],[411.5,446.0])
+        plain=Image.new('RGB',im.size,(30,20,15));ImageDraw.Draw(plain).rectangle((301,318,322,339),outline=(220,210,180),width=2)
+        ImageDraw.Draw(plain).rectangle((521,417,656,474),fill=(225,175,70))      # no button on the left: no tap
+        self.assertEqual(classify(plain,lines),{})
+    def test_real_engraving_notice_without_yes_ocr(self):
+        shot=Path(__file__).resolve().parents[1]/'data-runtime/screens/88cd7fe245a542589c20c05019277669/b5cd52605197402c98365eb269f1f603.png'
+        if not shot.is_file():self.skipTest('local pause screenshot')
+        from swmanager.daily_missions import ocr_lines
+        im=Image.open(shot).convert('RGB').resize((1000,562),Image.Resampling.LANCZOS)
+        lines=ocr_lines(im)                                   # the real Windows OCR (no '예' line)
+        self.assertNotIn('예',[l['text'].replace(' ','') for l in lines])
+        f=classify(im,lines)
+        self.assertEqual((f.get('state'),f.get('today_checked')),('arena_notice',False))
+        self.assertTrue(395<f['close_xy'][0]<430)
     def test_absent_incomplete_and_purchase_never_dismissed(self):
         im,lines=self.fixture()
         for altered in ([],lines[:1],lines[1:],lines+[line('90 크리스탈 구매',250,230)],lines+[line('매크로 인증',250,230)],lines+[line('예',600,420,30)]):

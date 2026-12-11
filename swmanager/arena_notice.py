@@ -48,6 +48,23 @@ def classify(image,lines):
         ws=line['words'];left=min(w['x'] for w in ws);top=min(w['y'] for w in ws)
         right=max(w['x']+w['width'] for w in ws);bottom=max(w['y']+w['height'] for w in ws)
         if 200<left<800 and 200<top<530:candidates.append([(left+right)/2,(top+bottom)/2])
+    if not candidates:
+        # 2026-12-11 09:13 account3 (칸다소바): Windows OCR read '아니오', the checkbox label and the question but not
+        # the single-character '예' button, so the notice was unknown and Arena paused after 3 minutes. The dialog
+        # is centred: '예' is the mirror of '아니오' about x=500. Both must show the same gold button (gold edge
+        # strips, dark dialog above it, dark gap between them) before that point is used.
+        no=[line for line in lines if line['text'].replace(' ','')=='아니오']
+        if len(no)==1:
+            ws=no[0]['words'];cx=(min(w['x'] for w in ws)+max(w['x']+w['width'] for w in ws))/2
+            cy=(min(w['y'] for w in ws)+max(w['y']+w['height'] for w in ws))/2
+            yes=[1000-cx,cy]
+            def gold(px,py,dx=6,dy=10):
+                px,py=int(px),int(py)
+                p=a[max(0,py-dy):py+dy,max(0,px-dx):px+dx].reshape(-1,3).astype(int)
+                return p.size and ((p[:,0]>170)&(p[:,1]>120)&(p[:,2]<110)).mean()
+            def button(px,py):
+                return all(gold(px+d,py)>=.8 for d in (-55,-45,45,55)) and gold(px,py-40,30,6)<.1
+            if 250<yes[0]<480 and button(*yes) and button(cx,cy) and gold(500,cy,10,8)<.1:candidates=[yes]
     if len(candidates)!=1:return {}
     return {'state':'arena_notice','today_checked':bool(checked),'today_xy':[xx+ww//2,yy+hh//2],'close_xy':candidates[0]}
 
