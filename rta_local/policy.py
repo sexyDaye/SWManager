@@ -1446,6 +1446,27 @@ class LocalController(Controller):
             if not prev or prev[0]!=turn:
                 last[match]=(turn,living,prev[1] if prev else None)
             before=last[match][2]
+            # 2026-12-11 11:50 (user: "불발 3스는 아군이 죽은애가없으면 못쓴단말야 … 아군죽은애도없는데 3스를 쓰려고하네",
+            # 희옥 479a75f4 T8): half of our own turns read 3 of 4 ally bars, so the two-turn rule still fired with all
+            # four alive. 바네사's skill 3 revives by itself when it is ready at the moment an ally dies, so a dead ally
+            # next to a ready skill 3 exists only if that death fell in a cooldown. An auto-revive skill is 'armed' when
+            # one of the caster's own turns saw it on cooldown, and disarmed on a caster turn with it ready and the team full.
+            armed=self.data.setdefault('revive_armed',{})
+            if len(armed)>64:armed.clear()
+            for sid0 in self.auto_revive_skills(actor):
+                key='%s|%s|%s'%(match,actor,sid0)
+                if ready.get(sid0,ready.get(str(sid0))) is not True:armed[key]=True
+                elif living>=peak:armed[key]=False
+            blocked=[sid0 for sid0 in revive if str(sid0) in {str(x) for x in self.auto_revive_skills(actor)}
+                     and not armed.get('%s|%s|%s'%(match,actor,sid0))]
+            if blocked and living<peak and before is not None and before<peak:
+                note='%s|%s'%(match,turn)
+                if self.data.get('revive_note')!=note:
+                    self.data['revive_note']=note
+                    logging.getLogger('swmanager').info('%s revive skipped: %s skill %s never on cooldown since the team was '
+                                                        'full (it revives by itself); %d of %d bars read',
+                                                        self.account,actor,blocked[0],living,peak)
+            revive=[sid0 for sid0 in revive if sid0 not in blocked]
             if not revive or living>=peak or living==0 or before is None or before>=peak:
                 return frame
             sid=revive[0]
@@ -1464,9 +1485,66 @@ class LocalController(Controller):
             logging.getLogger('swmanager').exception('%s revive rule failed',self.account)
             return frame
 
+    def auto_revive_skills(self,actor):
+        """Revive skills of this monster that also fire by themselves when an ally takes lethal damage while they are
+        ready (바네사 'Warrior's Return': "activated instantly when another ally takes damage that causes death")."""
+        out=[]
+        for sid in (self.planner.monsters.get(str(actor),{}).get('active_skill_ids') or ()):
+            sk=self.planner.skills.get(str(sid),{})
+            text=str(sk.get('description') or '').lower()
+            if 'revive' in (sk.get('roles') or ()) and 'causes death' in text and 'activated' in text:out.append(sid)
+        return out
+
+    REVIVE_ARROW_WAIT=.6
+
+    def revive_refused(self,frame,now):
+        """2026-12-11 11:50 희옥 479a75f4 T8: skill 3 (revive) was selected with no dead ally; the game drew no ally
+        arrow, the frame then had no enemies either (enemy arrows belong to skill 1), so the basic-attack fallback had
+        nothing to aim at and the turn ran out (no_usable_action). No ally arrow for 0.6 s after the revive skill shows
+        selected = nobody to revive: select skill 1; its own arrows aim the next frame."""
+        if self.data.get('pending_action'):return None
+        if not isinstance(frame.get('captured_at'),(int,float)) or not 0<=now-frame['captured_at']<=self.MAX_FRAME_AGE:return None
+        match=frame.get('match_id');token='%s:%s'%(match,frame.get('stage_id'))
+        selection=self.data.get('selection') or {}
+        sid=selection.get('skill_id')
+        if selection.get('token')!=token or sid is None:return None
+        skill=self.planner.skills.get(str(sid),{})
+        if 'revive' not in (skill.get('roles') or ()) or frame.get('selected_skill')!=skill.get('slot'):return None
+        masks=frame.get('valid_skill_targets') or {}
+        arrows=masks.get(sid,masks.get(str(sid)))
+        probe=self.data.get('revive_probe') or {}
+        if arrows is None or arrows:
+            if probe.get('token')==token:self.data['revive_probe']=None
+            return None
+        if probe.get('token')!=token:
+            self.data['revive_probe']={'token':token,'since':frame['captured_at']};return None
+        if frame['captured_at']-probe['since']<self.REVIVE_ARROW_WAIT:return None
+        actor=frame.get('actor_com2us_id');ready=frame.get('ready_skills') or {}
+        basic=next((b for b in self.planner.monsters.get(str(actor),{}).get('active_skill_ids',())
+                    if self.planner.skills.get(str(b),{}).get('slot')==1
+                    and ready.get(b,ready.get(str(b))) is True),None)
+        if basic is None:return None
+        self.data['revive_probe']=None
+        for key in list((self.data.get('revive_armed') or {})):
+            if key.startswith('%s|%s|'%(match,actor)):self.data['revive_armed'][key]=False
+        last=self.data.get('ally_last') or {}
+        if match in last:last[match]=(frame.get('stage_id'),last[match][1],None)
+        logging.getLogger('swmanager').info('%s revive refused: no ally arrow after skill %s -> skill 1 (%s)',
+                                            self.account,sid,basic)
+        self.data['selection']={'token':token,'slot':1,'skill_id':basic,'reason':'revive refused: nobody to revive'}
+        self.data['acked']=[t for t in self.data.get('acked',()) if t!=token+':skill']
+        return self.emit('skill',1,token+':skill')
+
     def plan(self,frame,now):
         if not hasattr(self,'draft_policy'):self.draft_policy=DraftPolicy(self.planner)
         stage=frame.get('stage');frame=dict(frame)
+        if (stage=='turn' and self.planner and frame.get('verified') is True and frame.get('account')==self.account
+                and not (frame.get('paused') or frame.get('emergency') or frame.get('unresolved_transaction'))):
+            try:
+                refused=self.revive_refused(frame,now)
+            except Exception:
+                logging.getLogger('swmanager').exception('%s revive refusal check failed',self.account);refused=None
+            if refused is not None:return refused
         if stage=='turn' and frame.get('force_basic_attack') and self.planner:
             from swmanager.world_arena import catalog_decision
             upper={k:v for k,v in frame.get('ready_skills',{}).items()

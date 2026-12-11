@@ -30,14 +30,14 @@ class Replay(unittest.TestCase):
         cls.planner = SkillPlanner.load(ROOT / 'data-reference/swarfarm/catalog.json')
         cls.fav = json.loads((ROOT / 'profiles/rta-local-account2.json').read_text(encoding='utf8'))['favorites']
 
-    def run_match(self, match, actor):
+    def run_match(self, match, actor, account='account2'):
         from rta_local.policy import LocalController
         from swmanager import world_arena as wa
         wa._BOMBS.clear()
         folder = EV / match
         if not folder.exists():
             self.skipTest('evidence not kept: ' + match)
-        c = LocalController('account2', self.fav, planner=self.planner)
+        c = LocalController(account, self.fav, planner=self.planner)
         c.budget.reserve(match, 30)
         used = {}
         with mock.patch('builtins.open', _no_runtime_logs):
@@ -61,10 +61,20 @@ class Replay(unittest.TestCase):
             self.assertEqual(used.get(plant), 1164, plant)   # skill 2: bomb
             self.assertEqual(used.get(blow), 1168, blow)     # skill 3: detonate (was skill 1)
 
-    def test_vanessa_revives_a_dead_ally(self):
+    def test_vanessa_skill3_never_on_cooldown_never_revives(self):
+        # 2026-12-11 (user: "불발 3스는 아군이 죽은애가없으면 못쓴단말야"): in this match all four allies kept acting to
+        # the end (23115 at T35) and skill 3 was ready on every 바네사 turn: the 3-of-4 bars were misreads. The
+        # 12-04 F11 expectation (T19 revive) was one of them.
         used = self.run_match('925c8cad406448c181d3168dfa179450', '13812')
         self.assertEqual(used.get('turn:3'), 1240)            # 4 allies alive: no revive
-        self.assertEqual(used.get('turn:19'), 1243)           # 3 of 4 alive on this and the previous own turn
+        for turn in ('turn:19', 'turn:23', 'turn:24', 'turn:28', 'turn:29', 'turn:31', 'turn:34'):
+            self.assertNotEqual(used.get(turn), 1243, turn)
+
+    def test_heeok_479a75f4_turn8_no_revive(self):
+        # 2026-12-11 11:50 희옥: four allies alive, 3 bars read on T7 and T8 -> skill 3, no arrow, turn ran out.
+        used = self.run_match('479a75f4266842bebc3098186ca6ebb3', '13812', 'account3')
+        self.assertIn('turn:8', used)
+        self.assertNotEqual(used.get('turn:8'), 1243)
 
 
 class BombRecord(unittest.TestCase):
@@ -112,13 +122,58 @@ class ReviveRule(unittest.TestCase):
         out = c.revive_dead_allies(self.frame(2, 3))          # could be a missed HP bar
         self.assertEqual(out['ready_skills']['1233'], True)
 
-    def test_two_short_turns_select_the_revive(self):
+    def test_two_short_turns_without_a_cooldown_do_not_revive(self):
+        # Skill 3 ready the whole time: an ally dying would have been revived by it at once (user rule 12-11).
         c = self.controller()
         c.revive_dead_allies(self.frame(1, 4))
         c.revive_dead_allies(self.frame(2, 3))
         out = c.revive_dead_allies(self.frame(3, 3))
+        self.assertEqual(out['ready_skills']['1233'], True)
+        self.assertFalse(any(u.get('alive') is False for u in out['allies']))
+
+    def test_two_short_turns_after_a_cooldown_select_the_revive(self):
+        c = self.controller()
+        c.revive_dead_allies(self.frame(1, 4))
+        cooldown = self.frame(2, 3)
+        cooldown['ready_skills'] = {'1233': True, '1240': False, '1243': False}   # skill 3 spent: deaths now stay
+        c.revive_dead_allies(cooldown)
+        out = c.revive_dead_allies(self.frame(3, 3))
         self.assertEqual(out['ready_skills'], {'1233': False, '1240': False, '1243': True})
         self.assertTrue(any(u.get('alive') is False for u in out['allies']))
+
+    def test_full_team_with_skill3_ready_disarms(self):
+        c = self.controller()
+        cooldown = self.frame(1, 3)
+        cooldown['ready_skills'] = {'1233': True, '1240': False, '1243': False}
+        c.revive_dead_allies(cooldown)
+        c.revive_dead_allies(self.frame(2, 4))                 # ready and all four seen: nobody can be dead
+        c.revive_dead_allies(self.frame(3, 3))
+        out = c.revive_dead_allies(self.frame(4, 3))
+        self.assertEqual(out['ready_skills']['1233'], True)
+
+    def test_no_ally_arrow_after_revive_selects_skill_1(self):
+        with mock.patch('builtins.open', _no_runtime_logs):
+            self.no_arrow_case()
+
+    def no_arrow_case(self):
+        # 11:50 희옥 T8: skill 3 selected, the game drew no ally arrow and the frame had no enemies -> turn ran out.
+        c = self.controller()
+        c.budget.reserve('m', 30)
+        c.data['selection'] = {'token': 'm:turn:8', 'slot': 3, 'skill_id': 1243}
+        c.data['acked'] = ['m:turn:8:skill']
+        f = {**self.frame(8, 0), 'account': 'account2', 'verified': True, 'stage': 'turn', 'own_turn': True,
+             'actor_id': '13812', 'selected_skill': 3, 'valid_skill_targets': {'1243': []}, 'enemies': [],
+             'captured_at': 100.0}
+        self.assertIsNone(c.plan(dict(f), 100.05))            # first frame without arrows: wait
+        a = c.plan({**f, 'captured_at': 100.7}, 100.75)
+        self.assertEqual((a.kind, a.value), ('skill', 1))
+        self.assertEqual(c.data['selection']['skill_id'], 1233)
+        arrows = {**f, 'valid_skill_targets': {'1243': ['ally:0']}, 'captured_at': 200.0}
+        c.data['selection'] = {'token': 'm:turn:8', 'slot': 3, 'skill_id': 1243};c.data['pending_action'] = None
+        c.data['revive_probe'] = None
+        for t in (200.0, 201.0):                               # a real revive (arrow shown) is never cancelled
+            out = c.plan({**arrows, 'captured_at': t}, t + .05)
+            self.assertFalse(out is not None and out.kind == 'skill')
 
     def test_aiming_marks_arrow_allies_dead(self):
         c = self.controller()
