@@ -374,6 +374,25 @@ class SkillPanel:
                 'controls':controls,'selected_skill':selected_slot,'evidence':evidence}
 
 
+def ally_bar_hp(im,cx,top):
+    """2026-12-11 12:50 희옥 05346ec2 T1 (user: "이타도리유지는 딸피인데 왜 빛아크가 힐을 불발한테줘?"): an ally arrow's HP was
+    the spread of 'green' over five rows under the arrow, which took in the arrow's own tip and the cyan gauge's top edge
+    (b 117-123 passed b<120): 이타도리 at ~2 % read 0.94 and 아르타미엘's heal went elsewhere. Only true green (blue under
+    80 % of green) on one row counts; no fill over a cyan gauge = empty bar (0.0); None = no bar found here.
+    On 2,430 ally arrows of 985 saved frames with a gauge-confirmed bar: errors >= 0.2 old 122, this 30."""
+    reg=im[max(0,top):min(562,top+75),max(0,cx-75):min(1000,cx+75)].astype(np.int32)
+    if reg.size==0:return None
+    r,g,b=reg[...,0],reg[...,1],reg[...,2]
+    fill=(g>95)&(g*10>r*13)&(b*10<g*8)
+    rows=fill.sum(1)
+    if rows.max(initial=0)>=2:
+        xs=np.where(fill[int(rows.argmax())])[0]
+        return min(1.0,float(xs.max()-xs.min()+1)/HP_BAR_FULL_PIXELS)
+    cyan=(b>150)&(g>120)&(r<120)&(b*10>r*15)
+    if (cyan.sum(1)>=8).any():return 0.0
+    return None
+
+
 class ArrowTargets:
     """Locate a positively matched colored arrow plus its health-bar context."""
     def __init__(self,reference_image,arrow_box):

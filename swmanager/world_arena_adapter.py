@@ -1657,8 +1657,14 @@ class WorldScreenAdapter:
         timer_evidence=combat_timer(im)
         timer_fill=timer_evidence['fill']
         has_turn_timer=timer_evidence['present']
-        if not self.combat and (not has_turn_timer or self.last_stage not in
-                               ('pick','ban','leader','animation','opponent_pick')):
+        # 2026-12-11 12:47 희옥 4ef95a47 (user: "희옥 방금 공격안해서 강제패배됐는데 왜이래"): a manager restart during a
+        # battle left a fresh adapter (last_stage '') that never saw this match's draft, so every battle frame read
+        # 'unknown' for 1 min 40 s and the game ended the match for inactivity. A fresh process whose budget still holds
+        # this match as pending (queued by the previous process) may arm combat on the same independent evidence below
+        # (turn timer, verified skill panel, target arrows).
+        resumed=bool(pending) and self.last_stage==''
+        if not self.combat and (not has_turn_timer or (self.last_stage not in
+                               ('pick','ban','leader','animation','opponent_pick') and not resumed)):
             return frame('unknown',False)
         panel=self.panel.describe(im) if has_turn_timer else {}
         target_side=self.selected_target_side(panel)
@@ -1670,6 +1676,8 @@ class WorldScreenAdapter:
             recovery_targets=self.targets.describe(im,target_side=target_side)
             if not recovery_targets:return frame('unknown',False)
             self.combat=True
+            if resumed:logging.getLogger('swmanager').warning('%s world_arena battle resumed after a restart (match %s)',
+                                                              self.account,match)
         basic_ready=any(ready and self.controller.planner.skills[str(sid)]['slot']==1
                         for sid,ready in panel.get('ready_skills',{}).items())
         # 2026-11-29 (user: 매 턴 1초 안에 공격): right after our skill tap the turn timer is hidden for a moment while the
@@ -1846,6 +1854,15 @@ class WorldScreenAdapter:
                 if panel.get('selected_skill')!=skill['slot'] or ready is not True:
                     valid_targets={sid:[]}
             if side=='ally':
+                # 2026-12-11 12:50 (빛아크 heal on a 94 %-read 2 % 이타도리): an arrow ally takes the HP of the
+                # gauge-confirmed bar under it; without one, the strict fill read (ally_bar_hp); else the arrow read.
+                from .world_arena_screen import ally_bar_hp
+                for u in targets:
+                    if u.get('side')!='ally' or not u.get('arrow'):continue
+                    ax,ay=u['arrow']
+                    bar=next((b for b in ally_units if abs(b['bar'][0]-(ax-40))<=30 and 20<=b['bar'][1]-ay<=90),None)
+                    hp=bar['hp'] if bar is not None else ally_bar_hp(im,ax,ay+22)
+                    if hp is not None:u['hp']=hp
                 allies=[{k:v for k,v in u.items() if k in ('id','hp','affinity')} for u in targets if u['side']=='ally']
                 # Ally-target skill: attach the statuses read above by nearest HP-bar point (≤60 px).
                 for a,u in zip(allies,[u for u in targets if u['side']=='ally']):
