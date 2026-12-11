@@ -117,3 +117,4 @@
   - `identity-rotation.json` current=default
   - 관리자 재기동 → 로컬 명령 `relogin`(만료 확인 → 희옥 줄 선택 → 접속 도우미) → 17:09 희옥 마을 확인, 관리 재개
 - **다시 교대하려면**: 사용자가 칸다소바를 다 쓴 뒤 `enabled: true`로 되돌리고 재기동한다(사용자 요청 시).
+- 17:18 사용자 "교대켜놔요 상관없어요" → `enabled: true` 복구·재기동. 17:20 `identity rotation on: now default since 17:06`(희옥 60분 뒤 칸다소바).
