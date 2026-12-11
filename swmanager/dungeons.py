@@ -286,6 +286,25 @@ class Navigation:
         if all(hit(name) for name in ('siege_attack_defeat_banner','siege_attack_defeat_text','siege_attack_score_icon')):
             return {'state':'dungeon_promotion','close_verified':True,'close_xy':[500,245],
                     'overlay':'siege_attack_result','overlay_page':'siege_end_defeat'}
+        # 2026-12-11 14:51 다에 (user: "점령전 저렇게 패배나 승리가 뜨면 눌러서 닫도록"): 'DEFEATED / 점령전에서 2위를
+        # 하였습니다' stayed 10 min (unknown_screen_persisted, then a game restart). The defeat text template was made on
+        # another rank ('N위' differs: .718) and the village shows through the translucent box (plain text scores
+        # .94-.96 < .97). Banner + score icon as before, and the fixed white letters of '점령전에서' / '를 하였습니다' /
+        # '크리스탈' (the rank digit is outside them): this page .92/.94/.91, other screens <= .14.
+        def white_iou(name):
+            if name not in self.specs or name not in self.templates:return 0.0
+            import cv2
+            x1,y1,x2,y2=self.specs[name]['roi'];m=6
+            white=lambda z:(z.min(2)>150)&(z.max(2)>205)
+            a=white(np.asarray(im.crop([x1-m,y1-m,x2+m,y2+m]).convert('RGB'),dtype=np.float32)).astype(np.float32)
+            t=white(self.templates[name]).astype(np.float32);h,w=t.shape
+            if t.sum()<50:return 0.0
+            _,_,(x,y),_=cv2.minMaxLoc(cv2.matchTemplate(a,t,cv2.TM_SQDIFF));actual=a[y:y+h,x:x+w]
+            return float(np.logical_and(actual,t).sum()/max(1,np.logical_or(actual,t).sum()))
+        if (hit('siege_attack_defeat_banner') and hit('siege_attack_score_icon')
+                and all(white_iou(n)>=.85 for n in ('siege_result_prefix','siege_result_suffix','siege_result_crystal_label'))):
+            return {'state':'dungeon_promotion','close_verified':True,'close_xy':[500,245],
+                    'overlay':'siege_attack_result','overlay_page':'siege_end_defeat'}
         if all(hit(name) for name in ('siege_attack_victory_banner','siege_attack_victory_text','siege_attack_victory_score')):
             return {'state':'dungeon_promotion','close_verified':True,'close_xy':[500,245],
                     'overlay':'siege_attack_result','overlay_page':'siege_end_victory'}
