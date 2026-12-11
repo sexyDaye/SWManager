@@ -76,6 +76,38 @@ class Replay(unittest.TestCase):
         self.assertIn('turn:8', used)
         self.assertNotEqual(used.get('turn:8'), 1243)
 
+    def test_heeok_7bd78c50_refused_revive_uses_skill_2(self):
+        # 12:44 희옥 T14 (user: "불발 123스 다 가능하면 3스 우리팀 죽은애 없으면 2스를써야지 왜 평타를쳐요"): skill 3 had
+        # revived on its own at 12:43 (armed), 2 of 4 bars -> skill 3, no ally arrow -> the fallback pressed skill 1.
+        from rta_local.policy import LocalController
+        from swmanager import world_arena as wa
+        wa._BOMBS.clear()
+        found = list(EV.glob('7bd78c50*'))
+        if not found:
+            self.skipTest('evidence not kept')
+        c = LocalController('account3', self.fav, planner=self.planner)
+        c.budget.reserve(found[0].name, 30)
+        refused = None
+        with mock.patch('builtins.open', _no_runtime_logs):
+            for f in sorted(found[0].glob('0*.json')):
+                fr = json.loads(f.read_text(encoding='utf8'))
+                fr = fr.get('frame', fr)
+                if fr.get('stage') != 'turn':
+                    continue
+                again = [fr, {**fr, 'captured_at': fr['captured_at'] + .7}] if f.name == '0084.json' else [fr]
+                for g in again:
+                    a = c.plan(dict(g), g['captured_at'] + .05)
+                    if a:
+                        c.on_action_dispatched(a, g)
+                        c.acknowledge(a.token, True)
+                        if f.name == '0084.json':
+                            refused = a
+                if f.name == '0084.json':
+                    break
+        self.assertIsNotNone(refused)
+        self.assertEqual((refused.kind, refused.value), ('skill', 2))
+        self.assertEqual(c.data['selection']['skill_id'], 1240)
+
 
 class BombRecord(unittest.TestCase):
     def setUp(self):

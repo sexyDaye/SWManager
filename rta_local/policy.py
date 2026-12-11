@@ -1475,6 +1475,7 @@ class LocalController(Controller):
             trial={**frame,'ready_skills':{k:(v if str(k)==str(sid) else False) for k,v in ready.items()},
                    'allies':list(frame.get('allies',()))+dead}
             if catalog_decision(self.planner,trial,record=False) is None:return frame
+            self._revive_origin=(token,frame)   # the turn's frame with enemies, for a refused revive (revive_refused)
             note='%s|%s'%(match,turn)
             if self.data.get('revive_note')!=note:
                 self.data['revive_note']=note
@@ -1523,17 +1524,33 @@ class LocalController(Controller):
         basic=next((b for b in self.planner.monsters.get(str(actor),{}).get('active_skill_ids',())
                     if self.planner.skills.get(str(b),{}).get('slot')==1
                     and ready.get(b,ready.get(str(b))) is True),None)
-        if basic is None:return None
+        # 2026-12-11 12:44 (user: "불발 123스 다 가능하면 3스 우리팀 죽은애 없으면 2스를써야지 왜 평타를쳐요", 희옥
+        # 7bd78c50 T14): the refusal always fell back to skill 1. The turn's own choice without the revive skill is
+        # made on this turn's frame from before the revive (it still had the enemies); skill 1 only if none.
+        choice=(basic,1)
+        origin=getattr(self,'_revive_origin',None)
+        if origin and origin[0]==token:
+            from swmanager.world_arena import catalog_decision
+            base=origin[1]
+            no_revive={k:(False if 'revive' in (self.planner.skills.get(str(k),{}).get('roles') or ()) else v)
+                       for k,v in (base.get('ready_skills') or {}).items()}
+            try:
+                d=catalog_decision(self.planner,{**base,'ready_skills':no_revive,'valid_skill_targets':None},record=False)
+            except Exception:
+                d=None
+            if d is not None and ready.get(d.skill_id,ready.get(str(d.skill_id))) is True:choice=(d.skill_id,d.slot)
+        if choice[0] is None:return None
+        basic,slot=choice
         self.data['revive_probe']=None
         for key in list((self.data.get('revive_armed') or {})):
             if key.startswith('%s|%s|'%(match,actor)):self.data['revive_armed'][key]=False
         last=self.data.get('ally_last') or {}
         if match in last:last[match]=(frame.get('stage_id'),last[match][1],None)
-        logging.getLogger('swmanager').info('%s revive refused: no ally arrow after skill %s -> skill 1 (%s)',
-                                            self.account,sid,basic)
-        self.data['selection']={'token':token,'slot':1,'skill_id':basic,'reason':'revive refused: nobody to revive'}
+        logging.getLogger('swmanager').info('%s revive refused: no ally arrow after skill %s -> skill %s (%s)',
+                                            self.account,sid,slot,basic)
+        self.data['selection']={'token':token,'slot':slot,'skill_id':basic,'reason':'revive refused: nobody to revive'}
         self.data['acked']=[t for t in self.data.get('acked',()) if t!=token+':skill']
-        return self.emit('skill',1,token+':skill')
+        return self.emit('skill',slot,token+':skill')
 
     def plan(self,frame,now):
         if not hasattr(self,'draft_policy'):self.draft_policy=DraftPolicy(self.planner)
