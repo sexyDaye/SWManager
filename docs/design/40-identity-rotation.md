@@ -106,3 +106,14 @@
 - [ ] 훈익 쪽 게임 접속 순서(거인 던전 30회 → 월드보스) 실제 확인
 - [ ] 다음 날 10:00 월드아레나: 한 계정 30판 동안 전환 없음, 끝나면 다른 계정으로 가서 30판
 - [x] 타이틀 'Touch to Start' 판독 놓침(18:18 재로그인이 3분 멈춤 → 손으로 1번 탭) → v1.3.1에서 밝은 상태 템플릿을 추가해 수정(`swmanager/startup.py`, 시험 `tests/test_title_bright_20261209.py`).
+
+## 2026-12-11 17:0x 운영: 3번 창 교대 끔(희옥 고정)
+
+- 사용자: "내가로그인했는데 칸다소바좀쓸게 희옥 켜서 관리하고있어요"
+- 3번 창은 사용자가 다른 기기로 칸다소바에 로그인해 '로그인이 만료되었습니다' 창이 떠 있었다(17:03 remote_command_timeout 멈춤).
+- 조치(설정만, 코드 변경 없음):
+  - `manager-config.json` account3 `identity_rotation.enabled: false`
+  - `data-runtime/game-identity.json`에서 account3 제거(= 기본 계정 희옥)
+  - `identity-rotation.json` current=default
+  - 관리자 재기동 → 로컬 명령 `relogin`(만료 확인 → 희옥 줄 선택 → 접속 도우미) → 17:09 희옥 마을 확인, 관리 재개
+- **다시 교대하려면**: 사용자가 칸다소바를 다 쓴 뒤 `enabled: true`로 되돌리고 재기동한다(사용자 요청 시).
