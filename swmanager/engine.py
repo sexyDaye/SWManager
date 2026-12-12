@@ -366,11 +366,13 @@ class Worker:
             if action=='pause' and darena is not None and darena.active:
                 # 2026-12-12 17:59 칸다소바 (user "아까 멈추랄때 안멈추고 지금왜저래"): pause during Dimension Arena became a
                 # 'go home then pause' activity that waited for every wing (10 more minutes of fights), then counted
-                # the battle transitions as unknown and stopped as activity_unknown_screen. Pause means stop now:
-                # end the request and pause; the current fight finishes on the game's own auto battle.
-                darena.finish('cancelled','사용자 일시정지로 차원 아레나 중지')
+                # the battle transitions as unknown and stopped as activity_unknown_screen. Pause means stop now.
+                # 18:23 (user "재개 눌렀는데 재개를 못하네"): ending the request there also switched its screen vision off,
+                # so the resume met an unknown VICTORY screen. Keep the request as 'no more wings' (stop_for_activity):
+                # paused now; after a resume it closes the result, leaves the lobby and ends 'cancelled' at the village.
+                darena.return_for_activity()
                 self.pause('user_pause')
-                callback(command_id,'succeeded',self.name+': 차원 아레나 중지 · 일시정지(진행 중인 판은 게임 자동전투로 끝남)');return
+                callback(command_id,'succeeded',self.name+': 차원 아레나 중지 · 일시정지(진행 중인 판은 게임 자동전투로 끝남 · 재개하면 결과창 정리 후 마을 복귀)');return
             if action=='exploration:start':
                 # 2026-11-28 user: "전체 8시간 탐색전투 시작 … 크리스탈 제한없이 1회에 한해 … 다른 아레나나 월드보스
                 # 차원아레나 월드아레나 중 요청을 날릴수도있으니". The request is stored per account (one IV
@@ -590,6 +592,7 @@ class Worker:
             self.store.flag(self.id,'manual_pause',False)
             self.arena_cycle.on_resume()
             if getattr(self,'tower_cycle',None):self.tower_cycle.on_resume()
+            self.resume_dimension_arena()
             self.promotion_since=None
             self.promotion_attempts=[]
             self.paused.clear()
@@ -602,6 +605,24 @@ class Worker:
                     'resume_only':True, # Reconcile current play; this is not a new 30-run/charge request.
                     'callback':lambda *args:None,'expires':time.monotonic()+3600}
             self.history.append((time.time(), '화면 재확인 · 자동 진행 재개'))
+
+    def resume_dimension_arena(self):
+        """2026-12-12 18:23 칸다소바: a paused Dimension Arena request must not hit its stall clock on the first frame
+        back, and a Dimension Arena screen left without a request is settled instead of read as unknown."""
+        darena=getattr(self,'dimension_arena',None)
+        vision=getattr(self.rec,'darena',None)
+        if darena is None:return
+        if darena.active:
+            darena.task['progress_at']=time.time();darena.save();return
+        if vision is None:return
+        try:
+            vision.enabled=True
+            image=self.device.observe() if hasattr(self.device,'observe') else self.device.capture()
+            if self.rec.recognize(image).state.startswith('darena_'):darena.adopt_leftover()
+        except Exception:
+            LOG.exception('%s dimension arena leftover check failed',self.id)
+        finally:
+            vision.enabled=darena.active
 
     def adopt_running_dungeon(self,o,now,*,repeat_progress=None):
         """Reconcile an existing verified battle before automatic Arena work."""

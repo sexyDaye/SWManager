@@ -234,6 +234,17 @@ class DimensionArenaCycle:
         t = self.task
         return f"{t.get('fought', 0)}판 {t.get('wins', 0)}승" + (f" {t['draws']}무" if t.get('draws') else '')
 
+    def adopt_leftover(self):
+        """2026-12-12 18:23 칸다소바: resumed on a Dimension Arena screen (VICTORY) with no request left, the screen
+        was unknown (this vision is enabled only while a request runs) -> unknown_screen_persisted. Settle the screen
+        and walk home without spending a wing; ends 'cancelled' at the village with no requester."""
+        now = time.time()
+        self.task = {'enabled': True, 'id': None, 'phase': 'return', 'stop_for_activity': True, 'leftover': True,
+                     'started': now, 'progress_at': now, 'fought': 0, 'wins': 0, 'wings': None}
+        self.callback = None
+        self.save()
+        LOG.info('%s dimension arena: leftover screen after a stop; closing it and returning home', self.w.id)
+
     def return_for_activity(self):
         """Finish the current match, without spending another wing, then yield."""
         if self.active and not self.task.get('stop_for_activity'):

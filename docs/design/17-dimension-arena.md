@@ -225,4 +225,21 @@
 - 검증:
   - `tests/test_darena_pause_20261212.py` 2개(세 계정). 수정 전 실패를 확인했다.
   - 관련 65개 중 3개 실패는 1.4.16 코드에서도 같다(`test_activity_transition` 2, `test_remote_and_images` 1).
-- 운영: 칸다소바는 반영 후 '일시정지'를 다시 보내 차원 아레나 요청을 끝내고 `user_pause`로 정리했다.
+- 운영: 칸다소바는 반영 후 '일시정지'를 다시 보내 차원 아레나 요청을 끝내고 `user_pause`로 정리했다. → 이 방식은 재개를 막았다(아래 1.4.19).
+
+## 2026-12-12 18:23 — 일시정지 뒤 재개가 안 됨(칸다소바, 세 계정 공통 · v1.4.19)
+
+- 사용자: "칸다소바가 차원아레나 빅토리상태에서 일시정지가 걸려서 재개 눌렀는데 재개를 못하네 수정해요"
+- 원인:
+  - 1.4.18은 일시정지 때 차원 아레나 요청을 끝냈다(finish).
+  - 차원 아레나 화면 판독(`rec.darena.enabled`)은 요청이 살아 있을 때만 켜진다. 그래서 재개했을 때 VICTORY 결과창이 unknown으로 읽혀 18:23:23 `unknown_screen_persisted`로 다시 멈췄다.
+  - 끄면 판독 0, 켜면 `darena_result`. 세 계정 모두 실제 VICTORY·DEFEATED 화면으로 확인했다.
+- 수정:
+  1. `engine.py` 일시정지: 요청을 끝내지 않고 `return_for_activity()`(날개 더 안 씀)로 표시한 뒤 바로 `user_pause`.
+     - 재개하면 결과창 닫기 → 로비 '뒤로' → 마을에서 'cancelled'로 끝난다. 새 판은 시작하지 않는다.
+  2. `engine.py` `resume_dimension_arena()`(재개 때):
+     - 요청이 살아 있으면 멈춤 시계(`progress_at`)를 새로 잡는다. 오래 멈춘 뒤 첫 화면에서 `dimension_arena_unverified`로 끝나지 않게 하려는 것이다.
+     - 요청이 없는데 화면이 차원 아레나면 `adopt_leftover()`(`dimension_arena.py`)로 같은 정리 경로를 탄다. 요청자는 없다.
+- 검증:
+  - `tests/test_darena_pause_20261212.py` 4개(세 계정 일시정지→재개 정리, 남은 화면 정리, 일반 화면 무시, 기존 경로). 1.4.18 코드에서 2개 실패를 확인했다.
+  - 관련 102개 중 5개 실패는 오늘 수정 전과 같다.
