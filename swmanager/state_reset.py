@@ -37,6 +37,15 @@ def reset_worker(worker):
     w = worker
     cleared = []
     with w.control:
+        # 2026-12-12 16:57 옥절: a reset away from any reward screen kept the 13:44 sale-only record forever
+        # (reset_kept_unresolved_operation). A sale cannot be replayed once its reward screen is gone: retain it
+        # as unverified (the same rule as an explicit arena/dungeon request). Purchases are never touched.
+        try:
+            retire = getattr(w, 'retire_stale_sale_on_request', None)
+            if retire and w.store.unresolved(w.id) and retire():
+                cleared.append('미확인 판매(보상 화면 없음 → 미검증 보관)')
+        except Exception:
+            LOG.exception('%s stale sale retire on reset failed', w.id)
         unresolved = bool(w.operation or w.store.unresolved(w.id))
         # World Arena: drop the batch and any pending/unsettled match (history stays).
         world = getattr(w, 'world_cycle', None)

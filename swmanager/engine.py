@@ -2060,7 +2060,11 @@ class Worker:
                                              self.expected == {'verify_sale_selection'})
         if contextual:
             pass
-        elif verifying_sale and o.state in {'finished', 'sold'}:
+        elif verifying_sale and o.state in {'finished', 'sold', 'dimension_finished'}:
+            # 2026-12-12 13:44 옥절 (user "룬정리해도 계속 저러네"): a rune-full Inferas result sold its runes and
+            # the result came back read as dimension_finished (the red-energy result of the same window), not
+            # finished/sold. The sale waited for 'sold' -> transition_timeout and 'sale to confirm' for 3 h.
+            # It is the same reward grid with the same selection button: verify the empty selection.
             # Opening selection is a toggle. Wait for its actual screen ACK;
             # another tap during the entrance animation can close it again.
             if self.expected == {'verify_sale_selection'} and self.last_action == 'open_sell':
@@ -2163,11 +2167,16 @@ class Worker:
             # opening it shows dimension_running / dimension_finished (2026-11-10
             # 23:40 account3: open_repeat waited for 'running' and timed out).
             alias={'dimension_running':'running','dimension_finished':'finished'}.get(o.state)
-            if o.state not in self.expected and alias not in self.expected:
+            # 2026-12-12 옥절: after the empty-selection check on an Inferas result, Cancel returns to that same
+            # dimension_finished result (the 'finished_no_sale' ACK); it timed out the same way as the sale did.
+            settled=o.state=='dimension_finished' and 'finished_no_sale' in self.expected
+            if o.state not in self.expected and alias not in self.expected and not settled:
                 if now >= self.deadline:
                     self.pause('transition_timeout')
                 return
             self.expected = None
+            if settled:
+                return  # the Inferas owner takes its result screen back on the next frame
         if not verifying_sale and not self.dimension_cycle.exiting:
             from .dungeons import transition
             changing_action=transition(self,o,repeat_progress=repeat_progress)
