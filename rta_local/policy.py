@@ -1318,29 +1318,58 @@ class LocalController(Controller):
     # chose the transform, the fresh frame's '행동 제어' score took skill 1), T14 the human form switched back to the
     # beast with its skill 2 on cooldown. Rule, every account: beast form -> the transform whenever it is ready (free,
     # instant extra turn); human form -> never switch back (skill 1 while skill 2 cools down).
-    FORM_RULES={'21513':('only',1677),'21613':('never',1697)}
+    # 2026-12-13 (user, 다에: "풍유니는 인간폼해서 2스쓰고 게이지나 폭주가터지면 다시 동물폼으로가서 평타치고 2스쿨돌면
+    # 인간형으로가서 스킬쓰고 반복이야"): the 12-07 rule kept the human form on skill 1 while skill 2 cooled down. Now,
+    # every account: human form -> skill 2 when ready, otherwise switch back to the beast (free, instant turn);
+    # beast form -> skill 1 (no shield, no transform) until the human skill 2 has cooled down, then the transform.
+    # The human skill 2 is not on the beast's panel: count Diana's own turns (distinct turn frames) since it was used.
+    DIANA_BEAST,DIANA_HUMAN='21513','21613'
+    DIANA={'beast_basic':1702,'to_human':1677,'human_s2':1687,'human_basic':1682,'to_beast':1697}
+    DIANA_S2_TURNS=2  # skill 2 (max-skilled cooldown 3) used on Diana turn t -> transform on turn t+2, skill 2 on t+3
+
+    def _diana_track(self,frame):
+        match=str(frame.get('match_id'));stage=str(frame.get('stage_id'))
+        book=self.data.setdefault('diana_s2',{})
+        if book.get('match')!=match:book.clear();book.update(match=match,used=None,turns=[])
+        if stage not in book['turns'] and book.get('used')!=stage:book['turns'].append(stage)
+        return book
+
+    def _diana_only(self,frame,sid):
+        ready=frame.get('ready_skills') or {}
+        if not any(str(k)==str(sid) and v is True for k,v in ready.items()):return None
+        trial={**frame,'ready_skills':{k:(v if str(k)==str(sid) else (False if v is True else v)) for k,v in ready.items()},
+               'valid_skill_targets':None}  # the panel's arrow mask belongs to the previously selected skill
+        from swmanager.world_arena import catalog_decision
+        if catalog_decision(self.planner,trial,record=False) is None:return None
+        return trial
 
     def apply_form_rules(self,frame):
         try:
-            rule=self.FORM_RULES.get(str(frame.get('actor_com2us_id')))
-            ready=frame.get('ready_skills') or {}
-            if not rule:return frame
-            kind,sid=rule
-            hit=[k for k,v in ready.items() if str(k)==str(sid) and v is True]
-            if not hit:return frame
-            if kind=='only':
-                trial={**frame,'ready_skills':{k:(v if str(k)==str(sid) else (False if v is True else v)) for k,v in ready.items()},
-                       'valid_skill_targets':None}
-                from swmanager.world_arena import catalog_decision
-                if catalog_decision(self.planner,trial,record=False) is None:return frame
+            actor=str(frame.get('actor_com2us_id'))
+            if actor not in (self.DIANA_BEAST,self.DIANA_HUMAN) or not frame.get('ready_skills'):return frame
+            book=self._diana_track(frame)
+            stage=str(frame.get('stage_id'))
+            ready=frame['ready_skills']
+            def is_ready(sid):return any(str(k)==str(sid) and v is True for k,v in ready.items())
+            since=len([t for t in book['turns'] if t!=stage]) if book.get('used') else None
+            if actor==self.DIANA_HUMAN:
+                if is_ready(self.DIANA['human_s2']):
+                    trial=self._diana_only(frame,self.DIANA['human_s2']);why='skill 2'
+                    if trial is not None:book.update(used=stage,turns=[])
+                else:
+                    if since is None or since>=self.DIANA_S2_TURNS:book.update(used=stage,turns=[])  # seen cooling down: count again from here
+                    trial=self._diana_only(frame,self.DIANA['to_beast']);why='back to beast (skill 2 cooling down)'
             else:
-                trial={**frame,'ready_skills':{k:(False if str(k)==str(sid) else v) for k,v in ready.items()}}
-                if not any(v is True for v in trial['ready_skills'].values()):return frame
-            note='%s|%s'%(frame.get('match_id'),frame.get('stage_id'))
+                s2_ready=since is None or since>=self.DIANA_S2_TURNS
+                if s2_ready:
+                    trial=self._diana_only(frame,self.DIANA['to_human']);why='transform (human skill 2 ready)'
+                else:
+                    trial=self._diana_only(frame,self.DIANA['beast_basic']);why='basic (human skill 2 cooling down %s/%s)'%(since,self.DIANA_S2_TURNS)
+            if trial is None:return frame
+            note='%s|%s'%(frame.get('match_id'),stage)
             if self.data.get('form_rule_note')!=note:
                 self.data['form_rule_note']=note
-                logging.getLogger('swmanager').info('%s form rule %s: %s skill %s',self.account,frame.get('actor_com2us_id'),
-                                                    'use only' if kind=='only' else 'hold',sid)
+                logging.getLogger('swmanager').info('%s form rule %s: %s',self.account,actor,why)
             return trial
         except Exception:
             logging.getLogger('swmanager').exception('%s form rule failed',self.account)

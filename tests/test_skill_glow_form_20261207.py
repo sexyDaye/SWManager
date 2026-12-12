@@ -67,10 +67,10 @@ class DianaForm(Base):
         _, d = self.decide('diana-04ecf042-0070.json')
         self.assertEqual(d.skill_id, 1687)
 
-    def test_human_form_never_switches_back(self):
-        ruled, _ = self.decide('diana-04ecf042-0079.json')
-        self.assertIs(ruled['ready_skills'][1697], False)
-        self.assertIs(ruled['ready_skills'][1682], True)
+    def test_human_form_switches_back_while_skill_2_cools(self):
+        # 2026-12-13 user rule replaced 'never switch back' (tests/test_diana_form_cycle_20261213.py).
+        _, d = self.decide('diana-04ecf042-0079.json')
+        self.assertEqual(d.skill_id, 1697)
 
     def test_other_monsters_unchanged(self):
         from rta_local.policy import LocalController
