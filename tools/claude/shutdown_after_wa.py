@@ -1,6 +1,9 @@
 """2026-12-12 00:5x user: "칸다소바 월드아레나 완료하면 다른계정 조건없이 PC 무조건 종료해줘".
 
-Usage: pythonw -X utf8 tools/claude/shutdown_after_wa.py ACCOUNT_KEY [fallback HH:MM]
+2026-12-13 01:4x user: "어제랑똑같이 3계정다 월드아레나 끝나면 그냥 PC무조건 종료해요": ACCOUNT_KEY may list several
+keys separated by commas; the PC shuts down when every one of them is finished.
+
+Usage: pythonw -X utf8 tools/claude/shutdown_after_wa.py ACCOUNT_KEY[,KEY...] [fallback HH:MM]
 Polls data-runtime/ledger.sqlite3 flag ACCOUNT_KEY/world_arena_task every 15 s. When its World Arena batch is no
 longer enabled (wings 0 / stopped), or at the fallback time, it closes the manager window, removes
 data-runtime/RESTART_HOLD (memory: a left hold blocks the morning auto-start) and shuts the PC down. Other accounts
@@ -14,7 +17,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-KEY = sys.argv[1] if len(sys.argv) > 1 else 'account3#hunik'
+KEYS = (sys.argv[1] if len(sys.argv) > 1 else 'account3#hunik').split(',')
 FALLBACK = sys.argv[2] if len(sys.argv) > 2 else '05:00'
 LOG = ROOT / 'data-runtime' / 'shutdown-after-wa.log'
 
@@ -24,30 +27,31 @@ def log(text):
         fh.write(time.strftime('%Y-%m-%d %H:%M:%S ') + text + '\n')
 
 
-def task():
+def task(key):
     db = sqlite3.connect(ROOT / 'data-runtime' / 'ledger.sqlite3', timeout=10)
     try:
-        row = db.execute("select value from account_flags where account=? and name='world_arena_task'", (KEY,)).fetchone()
+        row = db.execute("select value from account_flags where account=? and name='world_arena_task'", (key,)).fetchone()
         return json.loads(row[0]) if row else {}
     finally:
         db.close()
 
 
-log('start: waiting for %s World Arena to finish (fallback %s)' % (KEY, FALLBACK))
+log('start: waiting for %s World Arena to finish (fallback %s)' % (','.join(KEYS), FALLBACK))
 seen = None
 done_since = None
 while True:
     try:
-        t = task()
+        tasks = {key: task(key) for key in KEYS}
     except Exception as exc:
         log('read failed: %r' % exc)
         time.sleep(15)
         continue
-    state = (t.get('enabled'), t.get('phase'), t.get('remaining'), (t.get('summary') or {}).get('played'))
+    state = tuple((key, t.get('enabled'), t.get('phase'), t.get('remaining'), (t.get('summary') or {}).get('played'))
+                  for key, t in tasks.items())
     if state != seen:
         seen = state
-        log('task enabled=%s phase=%s remaining=%s played=%s' % state)
-    finished = t.get('enabled') is not True
+        log(' | '.join('%s enabled=%s phase=%s remaining=%s played=%s' % s for s in state))
+    finished = all(t.get('enabled') is not True for t in tasks.values())
     if finished:
         done_since = done_since or time.time()
     else:
