@@ -362,6 +362,15 @@ class Worker:
                 raise ValueError('미확인 구매·판매를 먼저 확인해 주세요.')
             if action=='world_boss:stop' or (action=='pause' and self.world_boss.active):
                 self.world_boss.stop(command_id,callback,pause=action=='pause');return
+            darena=getattr(self,'dimension_arena',None)
+            if action=='pause' and darena is not None and darena.active:
+                # 2026-12-12 17:59 칸다소바 (user "아까 멈추랄때 안멈추고 지금왜저래"): pause during Dimension Arena became a
+                # 'go home then pause' activity that waited for every wing (10 more minutes of fights), then counted
+                # the battle transitions as unknown and stopped as activity_unknown_screen. Pause means stop now:
+                # end the request and pause; the current fight finishes on the game's own auto battle.
+                darena.finish('cancelled','사용자 일시정지로 차원 아레나 중지')
+                self.pause('user_pause')
+                callback(command_id,'succeeded',self.name+': 차원 아레나 중지 · 일시정지(진행 중인 판은 게임 자동전투로 끝남)');return
             if action=='exploration:start':
                 # 2026-11-28 user: "전체 8시간 탐색전투 시작 … 크리스탈 제한없이 1회에 한해 … 다른 아레나나 월드보스
                 # 차원아레나 월드아레나 중 요청을 날릴수도있으니". The request is stored per account (one IV
