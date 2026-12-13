@@ -41,6 +41,12 @@ GONE_GAP_SECONDS = 120     # game-crash restarts have their own budget: a crash 
 GONE_DAILY_LIMIT = 12
 GAP_SECONDS = 1800
 DAILY_LIMIT = 3
+# 2026-12-13 다에 (user "하나가 자꾸 안켜지네 확인해서 조치해줘"): MuMu instance hung (process not responding, ADB 'offline');
+# the account sat paused adb_disconnected and nothing restarted the instance. Paused that long with ADB still not ready
+# -> restart only that instance, wait for Android, relogin (fresh). Own budget.
+ADB_LOST_SECONDS = 180
+VM_GAP_SECONDS = 900
+VM_DAILY_LIMIT = 4
 STATIC_SAMPLES = 3
 STATIC_SPAN = 100          # seconds the static samples must cover
 STATIC_DIFF = 10.0         # mean abs grey difference (0-255) on a 48x27 thumbnail
@@ -110,12 +116,13 @@ class Watch:
         except OSError:
             LOG.warning('stall recovery state could not be saved')
 
-    def budget(self, account, now, gone=False):
-        """None if a restart is allowed now, else the reason. Game-crash restarts (gone) and stall restarts
-        count separately."""
+    def budget(self, account, now, gone=False, vm=False):
+        """None if a restart is allowed now, else the reason. Game-crash restarts (gone), instance restarts (vm) and
+        stall restarts count separately."""
         today = datetime.fromtimestamp(now, KST).strftime('%Y-%m-%d')
-        mine = [r for r in self.load().get(account, []) if bool(r.get('gone')) == gone]
-        limit, gap = (GONE_DAILY_LIMIT, GONE_GAP_SECONDS) if gone else (DAILY_LIMIT, GAP_SECONDS)
+        mine = [r for r in self.load().get(account, []) if bool(r.get('gone')) == gone and bool(r.get('vm')) == vm]
+        limit, gap = ((VM_DAILY_LIMIT, VM_GAP_SECONDS) if vm else (GONE_DAILY_LIMIT, GONE_GAP_SECONDS) if gone
+                      else (DAILY_LIMIT, GAP_SECONDS))
         if len([r for r in mine if r.get('day') == today]) >= limit:
             return 'daily limit %d reached' % limit
         last = max((r.get('at', 0) for r in mine), default=0)
@@ -123,11 +130,11 @@ class Watch:
             return 'last restart %.0f s ago' % (now - last)
         return None
 
-    def record(self, account, now, why, gone=False):
+    def record(self, account, now, why, gone=False, vm=False):
         data = self.load()
         rows = [r for r in data.get(account, []) if now - r.get('at', 0) < 7 * 86400]
         rows.append({'day': datetime.fromtimestamp(now, KST).strftime('%Y-%m-%d'), 'at': now, 'why': why,
-                     **({'gone': True} if gone else {})})
+                     **({'gone': True} if gone else {}), **({'vm': True} if vm else {})})
         data[account] = rows
         self.save(data)
 
@@ -196,6 +203,11 @@ class Watch:
         if not w.paused.is_set():
             return None
         reason = getattr(w, 'reason', '') or ''
+        if reason == 'adb_disconnected':
+            since = paused_since(w)
+            if since is None or now - since < ADB_LOST_SECONDS:
+                return None
+            return self.restart_vm(w, now, 'paused adb_disconnected %.0f min' % ((now - since) / 60))
         if reason not in RECOVERABLE:
             return None
         since = paused_since(w)
@@ -267,6 +279,59 @@ class Watch:
         LOG.warning('%s stall recovery: %s -> restart game', w.id, why)
         threading.Thread(target=self._restart_job, args=(w, why), daemon=True, name='stall-restart-' + w.id).start()
         return 'restart'
+
+    def restart_vm(self, w, now, why):
+        launcher = getattr(getattr(self.manager, 'daily_startup', None), 'launcher', None)
+        reason = self.blocked(w) or ('game launcher off' if launcher is None else None) or self.budget(w.id, now, vm=True)
+        if reason is None:
+            try:
+                if launcher.adb_ready(w.account):
+                    reason = 'ADB answers again (the worker resumes by itself)'
+            except Exception:
+                LOG.exception('%s stall recovery: ADB check failed', w.id)
+        if reason is None:
+            with self.lock:
+                if self.busy:
+                    reason = 'another restart running'
+                else:
+                    self.busy.add(w.id)
+        if reason is not None:
+            key = (w.id, reason)
+            if getattr(self, '_last_skip', None) != key:
+                self._last_skip = key
+                LOG.info('%s stall recovery: %s, no instance restart (%s)', w.id, why, reason)
+            return None
+        self.record(w.id, now, why, vm=True)
+        LOG.warning('%s stall recovery: %s -> restart MuMu instance', w.id, why)
+        threading.Thread(target=self._vm_restart_job, args=(w, why), daemon=True, name='vm-restart-' + w.id).start()
+        return 'vm_restart'
+
+    def _vm_restart_job(self, w, why):
+        m = self.manager
+        name = getattr(w, 'name', w.id)
+        try:
+            daily = m.daily_startup
+            launcher = daily.launcher
+            stop = getattr(daily, 'stop', None) or w.stop
+            launcher.restart_vm(w.account, stop)
+            launcher.prepare_android(w.account, lambda: not (m.emergency.is_set() or w.stop.is_set()),
+                                     lambda phase, detail: None, stop)
+            LOG.info('%s stall recovery: MuMu instance back, Android ready', w.id)
+            from . import relogin
+
+            def done(cid, status, detail):
+                LOG.info('%s stall recovery: relogin %s · %s', w.id, status, detail)
+                self.notify('%s: 단말 응답 없음 자동 복구 · 단말 재시작 (%s) → %s' % (name, why, detail))
+                with self.lock:
+                    self.busy.discard(w.id)
+
+            relogin.start(m, w, 'vm-%d' % time.time(), done, fresh=True)
+            return
+        except Exception as exc:
+            LOG.exception('%s stall recovery instance restart failed', w.id)
+            self.notify('%s: 단말 응답 없음 자동 복구 실패 · %s' % (name, type(exc).__name__))
+        with self.lock:
+            self.busy.discard(w.id)
 
     def _restart_job(self, w, why):
         m = self.manager

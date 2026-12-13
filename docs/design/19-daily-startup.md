@@ -231,3 +231,31 @@ ASUS 설정 경로: Advanced → APM Configuration → ErP Ready Disabled → Po
 - 세 계정이 Android 15 단말(MuMuPlayerGlobal-15.0-3/4/5)로 옮겨졌다. 접속 도우미(`mumu_launcher`)는 12·15 두 엔진을 받고 단말 엔진 번호로 켠다. 이유·글꼴 조치는 설계 37 12-10 v1.3.14 절.
 - 접속 도우미가 **꺼진 게임을 켰을 때**(`last_open_launched=True`, 값은 공유 실행기라 켠 직후 바로 읽음) 로그인 전에 `state_reset.fresh_game`으로 옛 게임 작업을 지운다. 로그인 뒤 접속 순서는 기존대로 우편함부터. 이미 실행 중인 게임은 그대로(작업 유지).
 - 화면 확인 실패 정지(`stall_recovery.SCREEN_PAUSES`)는 차단 판정·재개 모두 같은 목록을 쓴다. 월드보스 화면 확인 실패도 이제 접속 때 풀린다.
+
+## 2026-12-13 13:0x — 멈춘 MuMu 단말은 그 단말만 다시 켬(다에 보고, 세 계정 공통 · v1.4.21)
+
+- 사용자: "하나가 자꾸 안켜지네 확인해서 조치해줘"
+- 증상:
+  - 다에(MuMu 4번, 127.0.0.1:16512)가 11:41과 12:18 두 번 모두 접속에 실패했다.
+    - 11:41: 화면 인식 실패로 정지.
+    - 12:18: '접속 화면 읽기 반복 실패 · TimeoutExpired' → `adb_disconnected`.
+  - 13:07 확인:
+    - MuMu는 `start_finished`라고 보고했다.
+    - 그러나 단말 프로세스(MuMuNxDevice pid 25416)는 '응답 없음'이었다. 50분 동안 CPU 12,487초를 썼고 ADB는 `offline`이었다.
+    - MuMu의 shutdown 명령에도 반응하지 않았다.
+  - 4번 단말만 강제 종료하고 다시 켜자 25초 만에 부팅됐다. 재로그인 명령으로 13:11에 접속했다.
+- 원인:
+  - 단말 프로세스가 멈추는 것은 MuMu 쪽 문제다. 전날 02:20 PC를 `shutdown /f`로 끈 것이 영향을 줬을 수 있으나 확정은 못 했다.
+  - 관리자 쪽 빈틈: 단말이 켜져 있다고 보고되는 한, 그 단말을 다시 켜는 경로가 없었다. 12-10의 ADB 연결만 끊고 다시 잇는 조치로는 멈춘 단말이 돌아오지 않는다.
+- 수정(`swmanager/mumu_launcher.py`):
+  - `restart_vm(account)`:
+    - 그 계정 단말만 MuMu `control … shutdown`으로 끈다.
+    - 20초 안에 꺼지지 않으면, MuMu가 알려 준 그 단말의 pid를 강제 종료한다. 이때 tasklist로 MuMu 프로세스인지 먼저 확인하고, 아니면 종료하지 않는다.
+    - 그다음 다시 켠다. 다른 단말은 건드리지 않는다.
+  - `prepare_android`: Android 준비를 기다린 지 90초가 지나도 ADB가 안 되면 단말을 한 번 다시 켠다. 이 대기에서 직접 켠 단말이면 150초를 기다린다. 그 뒤 다시 기다린다.
+  - `adb_ready(account)`: 연결·부팅 확인. 안 되면 그 serial의 연결만 끊는다.
+- 멈춤 자동 복구 쪽 변경은 설계 37 같은 날 절에 적었다.
+- PC 종료 도구(`tools/claude/shutdown_after_wa.py`): PC를 끄기 전에 MuMu 단말을 먼저 정상 종료한다(`MuMuManager control -v all shutdown`).
+- 검증:
+  - `tests/test_vm_restart_20261213.py` 7개 통과. 수정 전 코드에서는 5개가 실패한다.
+  - 기동·복구 시험 80개 중 1개 실패(`test_one_active_world_arena_does_not_block_other_devices`)는 수정 전에도 실패한다.

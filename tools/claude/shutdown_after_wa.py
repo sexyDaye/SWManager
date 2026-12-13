@@ -66,6 +66,15 @@ ps = ("$p = Get-Process python,pythonw -ErrorAction SilentlyContinue | ? MainWin
       "foreach ($x in $p) { $x.CloseMainWindow() | Out-Null }")
 subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True)
 time.sleep(25)
+# 2026-12-13: the PC was switched off with 'shutdown /f' while the MuMu instances ran; the next day instance 4 hung
+# at startup. Shut the instances down first (MuMu's own command), then the PC.
+try:
+    subprocess.run([r'C:\Program Files\Netease\MuMuPlayer\nx_main\MuMuManager.exe', 'control', '-v', 'all', 'shutdown'],
+                   capture_output=True, timeout=90)
+    log('MuMu instances shut down')
+    time.sleep(20)
+except Exception as exc:
+    log('MuMu shutdown failed: %r' % exc)
 (ROOT / 'data-runtime' / 'RESTART_HOLD').unlink(missing_ok=True)
 log('manager closed, RESTART_HOLD cleared; shutdown /s /f /t 30')
 subprocess.run(['shutdown', '/s', '/f', '/t', '30'])
