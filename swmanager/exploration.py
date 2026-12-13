@@ -474,6 +474,23 @@ class ExplorationCycle:
             self.finish_operation();t.update(phase='close_purchase',recharge_checked=True);self.save();w.resume();return True
         return False
 
+    def release_for_dungeon_entry(self,o):
+        """2026-12-13 15:34 다에: a dungeon entry (world map / Cairos list) of a pending dungeon ticket is not an
+        exploration screen. An unstarted claim gives that route back instead of pausing after 180 s; it is
+        retried later from the village. Never a purchase, sale or issued start."""
+        w=self.w;t=self.task
+        ticket=w.remote_ticket or {}
+        if (not self.active or t.get('phase')!='claim'
+                or o.state not in {'dungeon_world','dungeon_list','dungeon_map'}
+                or not str(ticket.get('action','')).startswith('dungeon:') or ticket.get('home_only')
+                or any(t.get(k) for k in ('operation','operation_kind','start_sent','purchase_sent','product_verified','sale_verified'))
+                or w.operation or w.store.unresolved(w.id)):return False
+        t.update(enabled=False,phase='deferred',suspended_by='dungeon_entry',deferred_at=time.time(),
+                 retry_after=time.time()+600)
+        t.pop('unknown_since',None);self.save()
+        LOG.info('%s unstarted exploration claim gives way to the dungeon entry on %s',w.id,o.state)
+        return True
+
     def release_for_repeat(self,o):
         """A stale, unstarted claim cannot own a verified normal repeat battle.
 
@@ -629,6 +646,11 @@ class ExplorationCycle:
         ticket=w.remote_ticket or {}
         if dungeon_pending and not ticket.get('initial'):return False
         if ticket and not ticket.get('initial'):return False
+        # 2026-12-13 15:33:57 다에 (user "다에조치해"): the energy hold had just tapped open_repeat for the idle
+        # death return; 0.6 s later this probe began on the not-yet-changed village frame, the screen became
+        # the world map (not an exploration screen) and the claim paused 'exploration_screen_unverified' 180 s
+        # later. The 'initial' gap is only safe before that ticket's first tap. All accounts.
+        if getattr(w,'expected',None):return False
         arena_request=getattr(w.arena_cycle,'request',None) or {}
         if (w.arena_cycle.phase or (arena_request and not arena_request.get('returning'))
                 or w.operation or w.store.unresolved(w.id)):return False
@@ -664,6 +686,7 @@ class ExplorationCycle:
             if t.pop('unknown_since',None) is not None:self.save()
             return False
         if self.active and self.release_for_repeat(o):return False
+        if self.active and self.release_for_dungeon_entry(o):return False
         # release_for_arena obtains its own second fresh observation. Do not
         # consume an old timeout on the first frame after restarting.
         if self.active and not f.get('exploration_complete') and self.release_for_arena(o):return False

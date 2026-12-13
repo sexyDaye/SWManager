@@ -328,6 +328,13 @@ class Navigation:
         if all(name in self.specs and hit(name) for name in ('arena_weekly_title','arena_weekly_label','arena_weekly_ok')):
             return {'state':'dungeon_promotion','close_verified':True,'close_xy':[500,428],
                     'overlay':'arena_weekly_reward'}
+        # 2026-12-13 15:49 칸다소바 (user "칸다소바는 왜 또 멈췄니"): opening the Cairos list showed a one-time notice
+        # '새로운 도전을 할 수 있는 심판의 던전 [심연의 층] 난이도가 열렸습니다.' over the list -> unknown 15 s -> paused
+        # unknown_screen_persisted. Fixed first line, '확인' and the '심연의 층 ?' caption (the dungeon name in the
+        # second line varies); '확인' only acknowledges the notice. All accounts.
+        if all(name in self.specs and hit(name) for name in ('abyss_unlock_text','abyss_unlock_ok','abyss_unlock_caption')):
+            return {'state':'dungeon_promotion','close_verified':True,'close_xy':[500,420],
+                    'overlay':'abyss_unlock_notice'}
         # Search only its observed top-right slot, requiring the complete X
         # silhouette; an empty slot or a close control elsewhere is not an ad.
         name='promotion_close_generic'

@@ -288,3 +288,20 @@
   중간에 다른 화면이면 횟수 초기화, 사용자 정지(manual_pause)는 유지. 백업 `swmanager/exploration.py.bak-20261209-0850`.
 - 시험: 새 `tests/test_exploration_foreign_sale_home_20261209.py` 6개(수정 전 3개 실패) + 탐색 관련 85개 통과.
 - 반영: 08:42 재기동. 남은 확인: 다음 발생 때 `… recovered: village verified twice` 로그.
+
+## 2026-12-13 15:3x — 던전 진입 직후 시작된 탐색 확인이 월드맵에서 멈춤(다에 보고, 세 계정 · v1.4.23)
+
+- 사용자: "다에조치해"
+- 증상:
+  - 15:33:57.3에 번개 대기(energy hold)가 죽던 자동 복귀(`initial` 티켓)로 포털을 눌렀다(`open_repeat`).
+  - 0.6초 뒤, 아직 바뀌지 않은 마을 프레임에서 탐색 확인(probe)이 시작됐다('exploration state/time unknown; opening it to check').
+  - 화면은 월드맵(`dungeon_world`)으로 바뀌었다. 탐색 확인은 이 화면을 처리하지 않아 모르는 화면으로 셌고, 그동안 다른 작업도 막았다.
+  - 15:36:58에 180초가 지나 `exploration_screen_unverified`로 멈췄다(15:35 재기동은 시계를 멈추지 않음). 15:47 멈춤 자동 복구가 게임을 재시작해 재로그인했다.
+- 원인: `idle_probe_due`는 'initial' 던전 티켓이 있을 때 확인을 허용한다(첫 탭 전의 안전한 틈이라는 설계). 그러나 그 티켓이 이미 탭해 화면 전환을 기다리는 중(`w.expected`)인지는 보지 않았다.
+- 수정(`swmanager/exploration.py`):
+  - `idle_probe_due`: 자기 탭의 화면 전환을 기다리는 중(`w.expected`가 있음)이면 확인을 시작하지 않는다.
+  - `release_for_dungeon_entry`(새로 추가): 아직 아무것도 보내지 않은 확인(claim)이 던전 티켓이 있는 상태에서 월드맵·카이로스 목록·전투 지도를 보면, 그 경로를 던전 진입에 돌려준다. 확인은 10분 뒤 마을에서 다시 한다. 구매·판매·탐색 시작을 보낸 뒤에는 돌려주지 않는다.
+- 검증:
+  - `tests/test_dae_exploration_entry_20261213.py` 7개 통과(심연 안내창 2개 포함, 설계 14 같은 날 절). 수정 전 코드에서는 6개가 실패·오류.
+  - 탐색·마을·접속 순서·안내창 관련 시험 274개 모두 통과.
+  - 실제 반영: 15:55 재기동.
