@@ -89,6 +89,18 @@ def tick(w,o,now,*,repeat_progress=None):
     # its wings are spent (its dungeon ticket was cancelled by the request) and then continues. All accounts.
     darena=getattr(w,'dimension_arena',None)
     if darena is not None and darena.active:return False
+    # 2026-12-13 18:19 희옥 (user "희옥이 조치하고 쟤 언제부터 저랬던거야"): the login after the 17:33 identity switch
+    # armed the order while the automatic Inferas (red energy 126) batch was running. The game has one repeat
+    # battle, so the order's death30 'open_repeat' opened the Inferas window -> 'No recovery rule for
+    # dimension_running' and the account stood paused 1.5 h (the mailbox step had also timed out: the mailbox cycle
+    # never starts during that batch). Mailbox, death30 and World Boss (its entry stops a running repeat) wait until
+    # the batch ends; exploration (not a repeat battle) still runs. Their own timers start when the wait ends.
+    dim=getattr(w,'dimension_cycle',None)
+    if phase in {'mailbox','dungeon','world_boss'} and dim is not None and getattr(dim,'active',False):
+        if wall-float(t.get('phase_at') or 0)>30 or not t.get('dimension_wait'):
+            t.update(phase_at=wall,dimension_wait=True,detail='붉은번개 원정 끝까지 대기 · 끝나면 이어서');save(w,t)
+        return False
+    if t.pop('dimension_wait',None):save(w,t)
     # Recover the older low-energy cancellation that dropped its ticket but
     # left the morning death-change marker blocking Arena indefinitely.
     if (phase in {'dungeon','dungeon_wait','world_boss','arena'} and o.state=='dungeon_home' and w.streak>=2
