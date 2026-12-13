@@ -85,6 +85,10 @@ def tick(w,o,now,*,repeat_progress=None):
     # progress is short and finishes first; the order continues afterwards. All accounts.
     boss=getattr(w,'world_boss',None)
     if phase!='world_boss' and boss is not None and boss.active:return False
+    # 2026-12-13 15:06 칸다소바: a Dimension Arena request is an explicit user request; the order waits until
+    # its wings are spent (its dungeon ticket was cancelled by the request) and then continues. All accounts.
+    darena=getattr(w,'dimension_arena',None)
+    if darena is not None and darena.active:return False
     # Recover the older low-energy cancellation that dropped its ticket but
     # left the morning death-change marker blocking Arena indefinitely.
     if (phase in {'dungeon','dungeon_wait','world_boss','arena'} and o.state=='dungeon_home' and w.streak>=2

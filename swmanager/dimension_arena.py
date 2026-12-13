@@ -190,7 +190,12 @@ class DimensionArenaCycle:
             raise ValueError('계정이 일시정지 중입니다. 재개 후 요청해 주세요')
         if w.paused.is_set():
             w.resume()
-        if (w.remote_ticket or {}).get('initial'):
+        ticket = w.remote_ticket or {}
+        # 2026-12-13 15:06 칸다소바 (kakao '전체 차원아레나 시작'): the game-start order's death30 ticket
+        # ('morning-…-death') was still pending, so it expired during the fights at 15:11 and paused the
+        # account (remote_command_timeout). Automatic tickets (idle return, game-start order) give way to
+        # this user request; the order waits for the request and retries its dungeon step. All accounts.
+        if ticket.get('initial') or str(ticket.get('id', '')).startswith(('morning-', 'home-')):
             w.finish_remote('cancelled',w.name+': 차원아레나 요청으로 자동 던전 이동 종료')
         w.expected=None
         self.task = {'enabled': True, 'id': command_id, 'phase': 'enter', 'started': time.time(),

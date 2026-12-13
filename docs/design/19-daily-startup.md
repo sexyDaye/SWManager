@@ -259,3 +259,34 @@ ASUS 설정 경로: Advanced → APM Configuration → ErP Ready Disabled → Po
 - 검증:
   - `tests/test_vm_restart_20261213.py` 7개 통과. 수정 전 코드에서는 5개가 실패한다.
   - 기동·복구 시험 80개 중 1개 실패(`test_one_active_world_arena_does_not_block_other_devices`)는 수정 전에도 실패한다.
+
+## 2026-12-13 15:2x — 접속 순서 '던전 30회'가 마을 포털을 못 눌러 멈춤(칸다소바 보고, 세 계정 공통 · v1.4.22)
+
+- 사용자: "칸다소바는왜또멈췄니"
+- 증상:
+  - 칸다소바(3번 창)가 14:13, 14:36, 15:11에 `remote_command_timeout`으로 멈췄다. 앞의 두 번은 멈춤 자동 복구가 게임을 다시 켰다(14:23, 14:54).
+  - 매번 같은 흐름이었다.
+    1. 재로그인 → 접속 순서 시작.
+    2. 우편함 확인 못함(6분).
+    3. 탐색 실패('레이드 입구 확인 실패').
+    4. '던전 30회 준비'에서 마을 포털 탭을 누르기 직전 재확인이 5분 동안 매번 거부됐다(`facility fresh rejected=point_missing route=arena_home_basic before=[389, 372] point=None`).
+    5. 시간 초과로 정지.
+  - 같은 거부가 12-10에 392번, 12-11에 226번 있었다(모두 3번 창).
+- 원인:
+  - 마을 판독은 포털을 몸체 그림(`locate_exact_body`·내비게이션 포털 템플릿)으로 [389, 372]에서 찾았다. 진행 중 표식이 없는 빈 포털이다.
+  - 그러나 엔진의 누르기 직전 재확인(`engine.py`의 `repeat_navigation`)은 아레나 표식 찾기(`arena.locate_facility`)만 썼고, 빈 포털에서는 None을 돌려준다.
+  - 12-09 19:43 훈익 때 같은 문제를 `arena.py` 경로(아레나·활동의 시설 탭)에만 고쳤고(`navigation.locate_facility_body`로 확인), 엔진의 던전 진입 경로에는 빠져 있었다.
+  - 오늘 실제 화면으로 확인했다(세 프로필 판독기 모두 같은 결과): 몸체 찾기는 [389, 372], 표식 찾기는 None.
+- 같은 날 15:06 겹친 문제:
+  - 카톡 '전체 차원아레나 시작'이 들어왔을 때 칸다소바에는 접속 순서의 죽던 티켓(`morning-…-death`, 사용자 요청 아님)이 아직 남아 있었다.
+  - 차원아레나 요청은 'initial' 티켓만 정리했다. 그래서 그 티켓이 전투 중 15:11에 만료돼 관리 전체가 멈췄다.
+- 수정:
+  - `swmanager/engine.py`: 시설 탭 재확인에서 표식 찾기가 못 찾거나 위치가 8px 넘게 다르면, 같은 판독에 쓴 포털 몸체(`navigation.locate_facility_body`, 그다음 `arena.locate_exact_body`)로 다시 확인한다. 처음 위치에서 8px 안일 때만 누른다. 포털이 사라진 새 화면에서는 누르지 않는다.
+  - `swmanager/dimension_arena.py`: 차원아레나 요청은 자동 티켓(idle 'initial', 접속 순서 `morning-…`, `home-…`)도 '취소'로 정리한다. 사용자 요청 티켓은 그대로 둔다.
+  - `swmanager/morning_routine.py`: 차원아레나 요청이 진행 중이면 접속 순서는 기다린다. 끝나면 던전 단계를 다시 시도한다(최대 3번 규칙 그대로).
+- 검증:
+  - 오늘 칸다소바 마을 화면을 `tests/data/hunik-village-20261213/village-1000.png`로 넣었다.
+  - `tests/test_village_portal_recheck_20261213.py` 6개 통과. 수정 전 코드에서는 3개가 실패한다(포털 탭 거부, 접속 순서 티켓 남음, 접속 순서가 차원아레나 중에 던전 재요청).
+  - 관련 시험 147개 중 실패 2개(`test_darena_new_season…draw_confirm`, `test_initial_entry…scaled_clicks`)는 수정 전에도 실패한다.
+  - 첫 묶음 실행에서 `test_navigation_ack` 5개가 오류를 냈지만, 단독 실행과 재실행에서는 모두 통과했다(실시간 관리 부하 중 타이밍).
+  - 실제 반영: 15:3x 재기동. 실제 진행 확인은 아래에 적는다.

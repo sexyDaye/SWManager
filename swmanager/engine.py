@@ -2287,6 +2287,19 @@ class Worker:
             else:
                 point=self.rec.arena.locate_facility(normalized,near=before)
             tolerance=3 if idle_navigation else 8
+            if (repeat_navigation and not complete_kind and before
+                    and (not point or max(abs(a-b) for a,b in zip(point,before))>tolerance)):
+                # 2026-12-13 14:08/14:31/15:02 칸다소바 (user "칸다소바는 왜 또 멈췄니"; also 12-10 392x, 12-11 226x):
+                # the village read found the portal by its body templates (no arena marker on an idle portal), but
+                # this pre-tap recheck only tried the marker locator, which returns None there. Every tap was
+                # refused for 5 min and the game-start death30 ticket ended remote_command_timeout. The 12-09 19:43
+                # 훈익 fix (arena.py, same body proof) had not reached this dungeon path. All accounts.
+                for locate in (lambda:self.rec.navigation.locate_facility_body(normalized,before),
+                               lambda:self.rec.arena.locate_exact_body(normalized)):
+                    body=locate()
+                    if (isinstance(body,(list,tuple)) and len(body)==2
+                            and max(abs(a-b) for a,b in zip(body,before))<=tolerance):
+                        point=list(body);break
             displacement=max(abs(a-b) for a,b in zip(point,before)) if point and before else None
             if (route.get('state')!='arena_home_basic' or not before or not point
                     or displacement>tolerance):
