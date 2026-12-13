@@ -59,7 +59,7 @@ class KairosList:
         return facts
 
 def route_point(name,facts):
-    if name=='deselect_village':return facts.get('deselect_xy')  # 2026-11-27 collapsed village menu
+    if name in {'deselect_village','village_drag_up'}:return facts.get('deselect_xy')  # 2026-11-27 / 12-13 verified empty ground
     if name=='open_map_cairos':return facts.get('cairos_xy')  # 2026-12-06 panned world map (None = profile point)
     if name.startswith('choose_'):
         key=name.removeprefix('choose_')

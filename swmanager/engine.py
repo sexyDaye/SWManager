@@ -2384,6 +2384,10 @@ class Worker:
                 end=(xy[0],round(xy[1]+(-1 if name.endswith('down') else 1)*fresh_image.height*(120/562)))
                 self.device.drag(xy,end,duration_ms=350)
                 record_scroll(self,name,fresh,now)
+            elif name=='village_drag_up':
+                # 2026-12-13 칸다소바: pan the village (finger up = buildings move up) from empty ground.
+                end=(xy[0],max(round(fresh_image.height*(90/562)),round(xy[1]-fresh_image.height*(150/562))))
+                self.device.drag(xy,end,duration_ms=450)
             else:self.device.tap(xy)
             record_raid_input(self,name,fresh,now)
             if name=='close_repeat_world':self.repeat_closed_at=time.monotonic()

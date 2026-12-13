@@ -544,7 +544,14 @@ def transition(worker, observation, *, repeat_progress=None):
         if f.get('menu')=='basic' and target in ABYSS_DUNGEONS:
             # 2026-11-30: the map route only reaches a single-battle preparation. After
             # that was seen, stop with a clear reason instead of looping map->prep.
-            if ticket.get('single_prep'):raise ValueError('repeat_facility_not_found')
+            # 2026-12-13 15:56 칸다소바 (also 12-09 20:00 다에, then fixed by hand): the village camera had moved and
+            # the portal sat under the bottom menu. Before stopping, drag the village up from verified empty
+            # ground (no tap on a building), at most twice per request, and look for the portal again. All accounts.
+            if ticket.get('single_prep'):
+                if f.get('deselect_xy') and ticket.get('village_drags',0)<2:
+                    ticket['village_drags']=ticket.get('village_drags',0)+1
+                    return 'village_drag_up', {'dungeon_home'}
+                raise ValueError('repeat_facility_not_found')
             return 'open_battle_map', {'dungeon_map'}
         # 2026-11-27 18:11 account3 (also 16:38): the bottom bar showed only 형상변환/정보/편집 ('facility'
         # menu) with the battle facility off screen -> 'wait' 5 min -> remote_command_timeout. A tap on
