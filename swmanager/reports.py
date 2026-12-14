@@ -546,7 +546,7 @@ def account_summary(status, now=None):
         progress=(f"{p['count']} / {p['total']}회" if p.get('count') is not None and p.get('total') else '전투 진행 확인 중')
         if p.get('count') is not None and p.get('total') and not stale:bar=p['count']/p['total']
     elif state.startswith('exploration_') or (exploration.get('enabled') and state in {'dungeon_home','shop','charge_method','purchase_done','unknown'}):
-        title='탐색전투 · 혼돈의 마수 5단계' if exploration.get('target')=='chaos5' else '탐색전투'
+        title={'chaos5':'탐색전투 · 혼돈의 마수 5단계','kairos_dragon8':'탐색전투 · 카이로스 용의 던전'}.get(exploration.get('target'),'탐색전투')
         if pending: title+=' · '+dungeon+' 대기'
         progress=('마을로 복귀 중' if exploration.get('phase')=='exit' else
                   '8시간 탐색 중' if exploration.get('running') else

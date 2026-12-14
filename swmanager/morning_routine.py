@@ -135,9 +135,9 @@ def tick(w,o,now,*,repeat_progress=None):
 
     if phase=='exploration':
         ex=w.exploration_cycle
-        if (w.account.get('exploration',{}).get('target')!='chaos5'
-                or not w.cfg.get('exploration_enabled',True)):
-            advance(w,t,'dungeon','탐색 대상(레이드 5단계) 없음 · 던전 30회 준비');return False
+        from .exploration import managed
+        if not managed(w.account) or not w.cfg.get('exploration_enabled',True):
+            advance(w,t,'dungeon','탐색 대상 없음 · 던전 30회 준비');return False
         if w.arena_cycle.request:return False
         rid=t.get('exploration_request')
         if not rid:

@@ -54,7 +54,7 @@ def account_cfg(cfg, account):
 def exploration_due(f, cfg, account, now):
     if cfg.get('exploration_enabled') is False:
         return None
-    if (account_cfg(cfg, account).get('exploration') or {}).get('target') != 'chaos5':
+    if (account_cfg(cfg, account).get('exploration') or {}).get('target') not in {'chaos5', 'kairos_dragon8'}:
         return None
     t = f.get('exploration_timer') or {}
     if not isinstance(t, dict) or not t:

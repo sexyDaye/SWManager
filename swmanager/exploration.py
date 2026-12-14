@@ -14,6 +14,15 @@ from . import crystal_policy
 SIZE=(1000,562)
 MIN_RECHARGE_BALANCE=150  # 2026-11-13 user: no reserve; only the actual IV price.
 LOG=logging.getLogger('swmanager')
+# Managed exploration targets (account / identity `exploration.target`). 2026-12-14 user "카이로스던전 용의던전
+# 8시간으로 해주면돼": 칸다소바 has 이계 던전·이계 레이드 locked, so its exploration is Kairos 용의 던전 8 hours.
+TARGETS={'chaos5':'이계 레이드 5단계','kairos_dragon8':'카이로스 용의 던전'}
+
+def target_of(account):return ((account or {}).get('exploration') or {}).get('target')
+
+def managed(account):
+    """True when the bot keeps this account's 8-hour exploration running (raid 5 or Kairos dragon)."""
+    return target_of(account) in TARGETS
 
 class ExplorationVision:
     def __init__(self,directory,bank,energy_bank):
@@ -35,6 +44,16 @@ class ExplorationVision:
         if threshold-.03<=score<threshold:
             score=max(score,1-float(abs(cv2.GaussianBlur(a,(3,3),0)-cv2.GaussianBlur(t,(3,3),0)).mean())/255)
         return score>=threshold
+
+    def find(self,im,name,box,threshold=.96):
+        """Centre of the best match of `name` anywhere inside `box` (a list may scroll), else None."""
+        if name not in self.images:return None
+        t=self.images[name];h,w=t.shape[:2];x1,y1,x2,y2=box
+        a=np.asarray(im.crop(box),dtype=np.float32)
+        if a.shape[0]<h or a.shape[1]<w:return None
+        _,_,(x,y),_=cv2.minMaxLoc(cv2.matchTemplate(a,t,cv2.TM_SQDIFF))
+        if 1-float(abs(a[y:y+h,x:x+w]-t).mean())/255<threshold:return None
+        return [x1+x+w//2,y1+y+h//2]
 
     def number(self,raw,im,box,ratio=False):
         reader=read_energy if ratio else read_number;bank=self.energy_bank
@@ -134,13 +153,25 @@ class ExplorationVision:
                     f.update(raid='chaos',difficulty=5,hours=8)
             if key=='lobby':
                 if self.hit(im,'raid_lobby_label.png',[767,344,906,375],.96):f['raid_xy']=[826,358]
+                # 2026-12-14 칸다소바 09:33 lobby: the bright '카이로스 던전' row (the only unlocked one there).
+                if self.hit(im,'kairos_lobby_label_20261214.png',[765,167,900,198],.96):f['kairos_xy']=[832,182]
                 if self.hit(im,'lobby_energy_plus.png',[589,119,614,146],.96):f['energy_plus_xy']=[601,133]
-            if key=='preparation':f.update(hours=8,cost=500,eight_selected=self.hit(im,'eight_selected.png',[726,336,866,438]),eight_xy=[800,394])
+            # 'preparation' = Kairos window titled '용의 던전 심연 Hard' (anchor preparation_1). The 8-hour price 500 is
+            # inside the eight_selected template, so a selected 8-hour box also proves the price.
+            if key=='preparation':f.update(hours=8,cost=500,kairos='dragon',eight_selected=self.hit(im,'eight_selected.png',[726,336,866,438]),eight_xy=[800,394])
             if key=='selection':f['targets']=1 if self.mark(im,'tick') else 0
             if key in {'loot','loot_sold'}:f['sold_verified']=self.mark(im,'sold_mark')
             if key.startswith('result_'):
                 value=self.number(raw,im,[513,117,586,146],True)
                 if value is not None:f['energy']=value
+            return f
+        if (self.enabled and self.hit(im,'preparation_0.png',[430,36,582,72])
+                and self.hit(im,'preparation_2.png',[438,297,642,332])):
+            # 2026-12-14 칸다소바: the Kairos exploration window with another dungeon (or another 용의 던전 floor)
+            # shown. The 'preparation' rule above already took the verified 용의 던전 심연 Hard view.
+            f={'state':'exploration_kairos','close_xy':[897,52]}
+            xy=self.find(im,'kairos_dragon_row_20261214.png',[130,165,375,525])
+            if xy:f['dragon_xy']=xy
             return f
         if self.enabled and self.hit(im,'result_closed_0.png',[67,64,208,103]):
             # Previously unseen running layouts may supply telemetry only after
@@ -239,6 +270,7 @@ class ExplorationCycle:
                      'resources_unverified':'번개·크리스탈 숫자 확인 실패','raid_target_unverified':'레이드 5단계 확인 실패',
                      'dungeon_select_unverified':'탐색 던전 선택 확인 실패','charge_entry_unverified':'충전 버튼 확인 실패',
                      'raid_entry_unverified':'레이드 입구 확인 실패','wrong_product':'다른 상품 확인창이 떠서 취소',
+                     'kairos_entry_unverified':'카이로스 입구 확인 실패','kairos_target_unverified':'용의 던전 8시간 확인 실패',
                      'crystal_spending_disabled':'크리스탈 사용 허가 없음'}
 
     def crystals_ok(self):
@@ -259,10 +291,10 @@ class ExplorationCycle:
         return r if isinstance(r,dict) and r.get('id') else None
 
     def request(self,cid,callback,*,source='remote'):
-        """Owner request: make sure an 8-hour chaos5 exploration is running; one IV purchase allowed."""
+        """Owner request: make sure the account's 8-hour exploration is running; one IV purchase allowed."""
         w=self.w;now=time.time()
-        if w.account.get('exploration',{}).get('target')!='chaos5':
-            raise ValueError('탐색 대상(레이드 5단계 8시간)이 설정되지 않은 계정입니다.')
+        if not managed(w.account):
+            raise ValueError('탐색 대상(레이드 5단계·카이로스 용의 던전 8시간)이 설정되지 않은 계정입니다.')
         if w.operation or w.store.unresolved(w.id):raise ValueError('미확인 구매·판매를 먼저 확인해 주세요.')
         old=self.pending_request()
         if old and old.get('expires',0)>now:
@@ -691,7 +723,10 @@ class ExplorationCycle:
                 return True
             else:
                 s='exploration_sale_warning';f={**f,'xy':point('confirm_sale_warning',[413,373])}
-        raid_target = w.account.get('exploration',{}).get('target') == 'chaos5'
+        # raid_target = a managed exploration target (chaos5 raid or Kairos dragon, design 06 12-14);
+        # chaos/dragon pick that target's own screens.
+        target=target_of(w.account);raid_target=target in TARGETS
+        chaos=target=='chaos5';dragon=target=='kairos_dragon8'
         if w.paused.is_set() or w.emergency.is_set() or w.stop.is_set():return bool(self.active)
         if not w.cfg.get('exploration_enabled',True):return False
         # 2026-11-22 22:31/22:35 accounts 1·2: an exploration check that began just before a
@@ -871,7 +906,8 @@ class ExplorationCycle:
             if not t.get('sale_verified'):action='inspect_exploration_rewards';xy=[335,303]
             elif t.get('phase')=='exit':action='close_exploration_result';xy=[933,81]
             elif raid_target:
-                if (f.get('raid'),f.get('difficulty'),f.get('hours'))==('chaos',5,8):
+                if ((chaos and (f.get('raid'),f.get('difficulty'),f.get('hours'))==('chaos',5,8))
+                        or (dragon and (f.get('kairos'),f.get('hours'))==('dragon',8))):
                     t['verified_restart_target']=True;self.save()
                     action='restart_exploration';xy=f['xy']
                 elif f.get('choose_dungeon_xy'):
@@ -887,14 +923,15 @@ class ExplorationCycle:
         elif s=='exploration_lobby' and raid_target:
             if t.get('phase')=='charge_check' and f.get('energy_plus_xy'):
                 action='open_exploration_charge';xy=f['energy_plus_xy']
-            elif t.get('phase')!='charge_check' and f.get('raid_xy'):
-                action='open_exploration_raid';xy=f['raid_xy']
+            elif t.get('phase')!='charge_check' and f.get('kairos_xy' if dragon else 'raid_xy'):
+                action,xy=('open_exploration_kairos',f['kairos_xy']) if dragon else ('open_exploration_raid',f['raid_xy'])
             else:
-                reason='charge_entry_unverified' if t.get('phase')=='charge_check' else 'raid_entry_unverified'
+                reason=('charge_entry_unverified' if t.get('phase')=='charge_check' else
+                        'kairos_entry_unverified' if dragon else 'raid_entry_unverified')
                 t.update(phase='exit',wait_reason=reason);self.save()
                 action='close_exploration_lobby';xy=f['xy']
         elif s=='exploration_raid_detail':
-            if t.get('phase')=='exit' or not (raid_target and (f.get('raid'),f.get('difficulty'))==('chaos',5)):
+            if t.get('phase')=='exit' or not (chaos and (f.get('raid'),f.get('difficulty'))==('chaos',5)):
                 if t.get('phase')!='exit':
                     t.update(phase='exit',wait_reason='raid_target_unverified');self.save()
                 action='close_exploration_raid_detail';xy=f['close_xy']
@@ -902,7 +939,7 @@ class ExplorationCycle:
                 t['verified_restart_target']=True;self.save()
                 action='open_exploration_duration';xy=f['xy']
         elif s=='exploration_duration':
-            if t.get('phase')=='exit' or not t.get('verified_restart_target'):
+            if t.get('phase')=='exit' or not t.get('verified_restart_target') or not chaos:
                 t['phase']='exit';self.save()
                 action='close_exploration_preparation';xy=f['close_xy']
             elif not f.get('eight_selected'):action='select_exploration_eight_hours';xy=f['eight_xy']
@@ -926,15 +963,45 @@ class ExplorationCycle:
                 if now-t['raid_check_at']<25:return True
                 t['phase']='exit';t['wait_reason']='raid_target_unverified';self.save()
                 action='close_exploration_preparation';xy=[897,52]
+        elif s=='exploration_kairos':
+            # Kairos exploration window showing another dungeon: select 용의 던전 (its row is verified), else leave.
+            # One tap on the 용의 던전 row; still not the verified view after it (another floor, or the row did not
+            # react) -> leave, never repeat into exploration_transition_unverified.
+            if t.get('phase')!='exit' and dragon and f.get('dragon_xy') and not t.get('dragon_row_sent'):
+                t['dragon_row_sent']=True;self.save()
+                action='select_exploration_kairos_dragon';xy=f['dragon_xy']
+            else:
+                if t.get('phase')!='exit':
+                    t.update(phase='exit',wait_reason='kairos_target_unverified');self.save()
+                action='close_exploration_preparation';xy=f.get('close_xy',[897,52])
         elif s=='exploration_preparation':
             t.pop('raid_check_at',None)
-            raid_verified = (f.get('raid')=='chaos' and f.get('difficulty')==5
-                             and f.get('hours')==8 and type(f.get('cost')) is int and 0<f['cost']<=500)
+            raid_verified = ((f.get('raid')=='chaos' and f.get('difficulty')==5) if chaos else
+                             f.get('kairos')=='dragon' if dragon else False) and (
+                             f.get('hours')==8 and type(f.get('cost')) is int and 0<f['cost']<=500)
             if t.get('phase')=='exit':action='close_exploration_preparation';xy=[897,52]
             elif raid_target and not raid_verified:
-                t['phase']='exit';t['wait_reason']='raid_target_unverified';self.save()
+                t['phase']='exit';t['wait_reason']='kairos_target_unverified' if dragon else 'raid_target_unverified';self.save()
                 action='close_exploration_preparation';xy=[897,52]
-            elif not f.get('eight_selected'):action='select_exploration_eight_hours';xy=f['eight_xy']
+            elif not f.get('eight_selected') and dragon and t.get('dragon_eight_sent',0)>=2:
+                # the 8-hour box (with its 500 price) never showed as selected: unknown price/layout, leave.
+                t.update(phase='exit',wait_reason='kairos_target_unverified');self.save()
+                action='close_exploration_preparation';xy=[897,52]
+            elif not f.get('eight_selected'):
+                if dragon:t['dragon_eight_sent']=t.get('dragon_eight_sent',0)+1;self.save()
+                action='select_exploration_eight_hours';xy=f['eight_xy']
+            elif not t.get('start_sent') and dragon:
+                # Kairos 용의 던전 8 hours, verified on this window (title, 8-hour choice and its cost). Same rule as
+                # the raid duration dialog: with no crystal permission and too little energy, do not press start.
+                t.update(verified_restart_target=True,verified_raid_cost=f['cost']);self.save()
+                energy=getattr(w,'last_energy',None)
+                energy=int(energy) if str(energy).isdigit() else None
+                if not self.crystals_ok() and energy is not None and energy<f['cost']:
+                    t.update(phase='exit',funds_wait=True,wait_reason='crystal_spending_disabled',
+                             needed_energy=f['cost']);self.save()
+                    action='close_exploration_preparation';xy=[897,52]
+                else:
+                    action='start_exploration_eight_hours';xy=f['xy']
             elif not t.get('start_sent'):
                 if raid_target and not t.get('recharge_checked'):
                     t.update(phase='charge_check',verified_raid_cost=f['cost']);self.save()
