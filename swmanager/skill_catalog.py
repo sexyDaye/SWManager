@@ -202,6 +202,12 @@ def correct_misread_skills(catalog):
     # 'allies' (no tap), so the skill stayed selected and the turn idled.
     s=skills.get('3080')
     if s and s.get('target')!='enemy':patch(3080,target='enemy')
+    # 2026-12-14 Special League 20-star check (user: "리스트줬던 모든몬스터들 스킬 사용방법에대해서 미리 테스트", design 43):
+    # dark Miho 15035 S2 2357 'Chain Attack' hits twice (3.9*ATK) but swarfarm lists only the ATB-decrease effect, so it
+    # compiled as damage=False: no finishing bonus and it was not withheld from an invincible enemy. Mark it an attack.
+    s=skills.get('2357')
+    if s and s.get('damage') is False and s.get('multiplier_formula'):
+        patch(2357,damage=True,roles=sorted(set(s.get('roles') or ())|{'attack'}))
     return {**catalog,'skills':skills} if changed else catalog
 
 

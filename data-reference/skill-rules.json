@@ -65409,6 +65409,66 @@
 "name_ko": "차원의 기억(패시브)"
 }
 }
+},
+"12135": {
+"name": "Seren",
+"name_ko": "세렌",
+"skills": {
+"1": {
+"core": "damage",
+"blocked": [
+"invincible",
+"defend"
+],
+"reduced": [
+"immunity"
+],
+"requires": [],
+"counters": [],
+"strip_first": false,
+"ignores_immunity": false,
+"debuffs": [
+"공격력을 약화"
+],
+"name_ko": "연속 발사기"
+},
+"2": {
+"core": "damage",
+"blocked": [],
+"reduced": [],
+"requires": [],
+"counters": [
+"invincible",
+"defend",
+"immunity",
+"soul_protection",
+"endure",
+"shield"
+],
+"strip_first": true,
+"ignores_immunity": false,
+"debuffs": [],
+"name_ko": "죽음의 다트"
+},
+"3": {
+"core": "damage",
+"blocked": [
+"invincible",
+"defend"
+],
+"reduced": [
+"immunity"
+],
+"requires": [],
+"counters": [],
+"strip_first": false,
+"ignores_immunity": false,
+"debuffs": [
+"방어력을 약화"
+],
+"name_ko": "난폭한 친구들"
+}
+}
 }
 }
 }
