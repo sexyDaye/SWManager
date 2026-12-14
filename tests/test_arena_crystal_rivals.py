@@ -79,6 +79,7 @@ class RivalScrollTests(unittest.TestCase):
         self.f = fixture.SafetyTests(); self.f.setUp(); self.addCleanup(self.f.doCleanups)
         self.w = self.f.w; self.a = self.w.arena_cycle
         self.w.cfg['arena_rivals_enabled'] = True
+        self.w.cfg['arena_rival_search'] = True   # the old scrolling search (off by default since 2026-12-15)
         self.w.device.drag = Mock(return_value=True)
         self.a.set_phase('drain')
 

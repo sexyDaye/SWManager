@@ -1443,10 +1443,11 @@ class ArenaCycle:
                 # passed through view and settled above the top edge every time.
                 # Step down slowly, ~3 rows at a time, so every row is seen settled.
                 steps=int(scan.get('down') or 0)
-                if steps<RIVAL_SCAN_STEPS:
+                search=self.rival_search()
+                if search and steps<RIVAL_SCAN_STEPS:
                     if self.scroll_rivals(o,'down',now):self.rival_scan={**scan,'down':steps+1}
                     return True
-                if (self.phase=='drain' and not (getattr(self,'match_scan',None) or {}).get('amir')
+                if (search and self.phase=='drain' and not (getattr(self,'match_scan',None) or {}).get('amir')
                         and getattr(getattr(w.rec,'arena',None),'match',None) and w.rec.arena.match.spec):
                     # User rule 2026-11-10: rivals only for crystals. The remaining
                     # wings go to the '대전' list (defences of three or fewer).
@@ -1554,13 +1555,20 @@ class ArenaCycle:
         taps=dict(getattr(self,'rival_screen_taps',None) or {});taps[o.state]=taps.get(o.state,0)+1
         self.rival_screen_taps=taps
 
+    def rival_search(self):
+        """User 2026-12-15 ("라이벌 그냥버튼누르면 다음라이벌자동매칭인데 왜커서내리면서 찾고있꼬"): no scrolling search of the
+        rival list and no '대전' list any more. The first ready rival on screen (a visible crystal rival first), then
+        '라이벌' for every next battle. The old search (11-09 crystal scroll, 11-10 '대전' list) only with
+        manager-config "arena_rival_search": true."""
+        return bool(self.w.cfg.get('arena_rival_search'))
+
     def rival_continue_ok(self,wings):
         """'라이벌' / the popup's rival choice: draining wings that all go to rivals now (the '대전' list was
         exhausted -> Amir mode), wings left, and nothing else (request return, activity switch, World Boss,
         user pause) needs the screen."""
         w=self.w;scan=getattr(self,'match_scan',None) or {}
         activity=getattr(w,'activity',None);world_boss=getattr(w,'world_boss',None)
-        return (self.phase=='drain' and type(wings) is int and wings>=1 and bool(scan.get('amir'))
+        return (self.phase=='drain' and type(wings) is int and wings>=1 and (bool(scan.get('amir')) or not self.rival_search())
                 and not (self.request and self.request.get('returning'))
                 and not (activity is not None and getattr(activity,'active',False))
                 and not (world_boss is not None and getattr(world_boss,'active',False))

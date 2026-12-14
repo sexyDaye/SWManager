@@ -56,6 +56,7 @@ class MatchDrainTests(unittest.TestCase):
         self.w.cfg['arena_rivals_enabled'] = True
         self.w.device.drag = Mock(return_value=True)
         self.w.rec.arena = SimpleNamespace(match=SimpleNamespace(spec=SPEC))
+        self.w.cfg['arena_rival_search'] = True   # the '대전' list order (off by default since 2026-12-15)
         self.list_image = self.w.last_image = shot('m1')
         self.a.set_phase('drain')
         # m1 also shows the completed-repeat icon; pressing it first is covered

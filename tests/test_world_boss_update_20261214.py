@@ -51,6 +51,16 @@ class Recognition(unittest.TestCase):
             self.assertEqual(o.facts.get('lobby'),'v2');self.assertEqual(o.facts['start_xy'],[767,404])
             self.assertEqual(o.facts['close_xy'],[882,46])
 
+    def test_new_single_preparation_on_three_profiles(self):
+        # 2026-12-15 08:35 옥절: the 1회 preparation got a new header ('(?)' mark) and '⚡10 전투시작'; unknown -> paused 08:38.
+        image=Image.open(FIX/'account2-prep-1run-20261215.png').convert('RGB')
+        for account in ('account1','account2','account3'):
+            rec=Recognizer(ROOT/'profiles'/(account+'.json'));rec.world_boss.enabled=True
+            o=rec.recognize(image)
+            self.assertEqual(o.state,'wb_preparation',account)
+            self.assertEqual((o.facts['auto_xy'],o.facts['start_xy'],o.facts['close_xy']),([872,92],[891,391],[891,495]))
+            self.assertEqual(o.facts.get('selected_count'),0);self.assertIs(o.facts['selected_verified'],False)
+
     def test_energy_on_the_real_lobby_three_profiles(self):
         from types import SimpleNamespace
         from swmanager.world_boss import WorldBossCycle
@@ -90,7 +100,7 @@ class Flow(unittest.TestCase):
         self.c.task={'enabled':True,'id':'boss-'+uuid.uuid4().hex,'day':day(),'phase':'entry','played':played,'started':time.time()}
         self.c.save();self.c.attempts={};self.c.last_input=-1e9;self.c.ocr_cache={}
 
-    def unlock(self):self.w.store.flag(self.w.id,'world_boss_triple_unlocked',{'day':'2026-12-15','at':0})
+    def unlock(self):self.w.store.flag(self.w.id,'world_boss_triple_unlocked',{'day':'2000-01-01','at':0})   # a past day (not today)
 
     def step(self,state,facts=None,lobby_lines=None,full=None,seconds=3):
         if lobby_lines is not None:self.screen['lobby']=lobby_lines

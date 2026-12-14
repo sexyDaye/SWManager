@@ -164,7 +164,7 @@ class WorldBossVision:
             for key,box in r.get('numbers',{}).items():
                 value=self.number(raw,im,box,ratio=key in {'energy','selected_count'},counter=key in {'remaining','selected_count'})
                 if value is not None:facts[key]=value
-            if state=='wb_preparation':facts['selected_verified']=type(facts.get('selected_count')) is int and 1<=facts['selected_count']<=20
+            if facts['state']=='wb_preparation':facts['selected_verified']=type(facts.get('selected_count')) is int and 1<=facts['selected_count']<=20
             return facts
         if self.map_label is not None:
             scene=np.asarray(im.crop((0,120,1000,480)),dtype=np.float32);needle=self.map_label;h,w=needle.shape[:2]
@@ -522,7 +522,7 @@ class WorldBossCycle:
         r=self.read('prep',FULL_BOX,gap=2.0)
         if not r:return None
         starts=[p for phrase in (TRIPLE_START if triple else SINGLE_START) for p in phrase_points(r['lines'],phrase)]
-        auto=phrase_points(r['lines'],'자동배치')
+        auto=phrase_points(r['lines'],'자동배치') or self.find_template('wb_preparation_1.png',(560,30,1000,200))
         if not auto or not starts:return None
         if t.pop('unknown_since',None) is not None:self.save()
         if t.get('start_pending'):
@@ -549,6 +549,21 @@ class WorldBossCycle:
         t.pop('number_wait_key',None);t.pop('number_wait_at',None)
         LOG.info('%s world boss %s preparation read: decks %s',self.w.id,'3회' if triple else '1회',counts[:need])
         return self.execute(o,'world_boss_start',sorted(starts,key=lambda p:(p[1],p[0]))[-1],now)
+
+    def find_template(self,name,region,minimum=.95):
+        """Centre (1000x562) of a World Boss template inside region of the newest frame. 2026-12-15 08:35 옥절: Windows
+        OCR read the white '자동배치' on its dark button as '〔찬二〕', so the button is also found by its template."""
+        image=getattr(self.w,'last_image',None);vision=getattr(getattr(self.w,'rec',None),'world_boss',None)
+        if image is None or not isinstance(vision,WorldBossVision) or name not in vision.templates:return []
+        try:
+            scene=np.asarray(image.convert('RGB').resize(SIZE,Image.Resampling.LANCZOS).crop(region),dtype=np.float32)
+            needle=vision.templates[name];h,w=needle.shape[:2]
+            if scene.shape[0]<h or scene.shape[1]<w:return []
+            _,_,(x,y),_=cv2.minMaxLoc(cv2.matchTemplate(scene,needle,cv2.TM_SQDIFF))
+            if 1-float(np.mean(abs(scene[y:y+h,x:x+w]-needle)))/255<minimum:return []
+            return [[round(region[0]+x+w/2),round(region[1]+y+h/2)]]
+        except Exception:
+            LOG.exception('%s world boss template search failed',self.w.id);return []
 
     def unknown_flow(self,o,now):
         """New screens of the update without a template: only inside this flow, only by their words."""

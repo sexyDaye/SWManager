@@ -92,6 +92,7 @@ class RivalResultDecision(unittest.TestCase):
         self.assertEqual(self.a.last_tap[1], [751, 314])
 
     def test_popup_without_amir_mode_or_wings_closes_and_is_not_reopened(self):
+        self.w.cfg['arena_rival_search'] = True   # old search order: Amir mode required
         self.a.match_scan = {}
         self.see('arena_rival_popup', self.popup(), 100)
         self.assertEqual(self.w.history[-1][1], 'arena_rival_popup_close')
@@ -103,6 +104,7 @@ class RivalResultDecision(unittest.TestCase):
         self.assertEqual(self.w.history[-1][1], 'arena_rival_popup_close')
 
     def test_before_the_match_list_is_done_it_stops_so_crystal_and_match_order_decides(self):
+        self.w.cfg['arena_rival_search'] = True   # old search order: Amir mode required
         self.a.match_scan = {}
         self.see('arena_rival_result', self.result(3), 100)
         self.assertEqual(self.w.last_action, 'arena_rival_stop')
@@ -221,6 +223,28 @@ class RivalResultDecision(unittest.TestCase):
         self.a.set_phase('return'); self.a.last_tap = None
         self.see('arena_rival_confirm', dict(CONFIRM_FACTS), 110)
         self.assertEqual(self.w.history[-1][1], 'arena_rival_confirm_no')
+
+    def test_default_no_search_rival_button_continues_without_amir_mode(self):
+        # User 2026-12-15: "라이벌 그냥버튼누르면 다음라이벌자동매칭인데 왜커서내리면서 찾고있꼬".
+        self.a.match_scan = {}
+        self.see('arena_rival_result', self.result(3), 100)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_continue')
+        self.see('arena_rival_popup', self.popup(), 102)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_popup_challenge')
+
+    def test_default_rival_list_challenges_the_top_ready_rival_without_scrolling(self):
+        self.a.pending_start = False; self.a.reward_clicked = False; self.a.prebattle_wings = None
+        self.w.device.drag = Mock(return_value=True)
+        rows = [{'xy': [810, 163], 'ready': True, 'crystal': False}, {'xy': [808, 244], 'ready': False, 'crystal': True}]
+        rivals = {'arena_layout': 'arena_rivals', 'wings': 5, 'rival_rows': rows, 'rival_ready': True,
+                  'rival_crystal_ready': False, 'rival_plain_ready': True,
+                  'arena_action': 'arena_challenge', 'arena_xy': [810, 163]}
+        self.a.rival_scrolled_at = -1e9
+        for t in (100, 103, 106):
+            self.see('arena_rivals', rivals, t)
+        names = [h[1] for h in self.w.history]
+        self.assertIn('arena_challenge', names)
+        self.assertFalse([n for n in names if n.startswith('scroll_rivals') or n == 'arena_match_tab'])
 
     def test_engine_outside_the_cycle_presses_stop_only(self):
         self.w.cfg['arena_rivals_enabled'] = False
