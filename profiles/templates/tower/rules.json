@@ -471,6 +471,38 @@
     "facts": {},
     "state": "tower_battle"
   },
+  "tower_battle_glow_20261214": {
+    "anchors": [
+      {
+        "file": "tower_battle_stage_20261115_2.png",
+        "roi": [
+          895,
+          37,
+          956,
+          58
+        ],
+        "threshold": 0.97,
+        "glyph": true,
+        "glyph_threshold": 0.72,
+        "margin": 40
+      },
+      {
+        "file": "tower_battle_stable_20261115_1.png",
+        "roi": [
+          866,
+          85,
+          942,
+          103
+        ],
+        "threshold": 0.97,
+        "glyph": true,
+        "glyph_threshold": 0.95,
+        "margin": 3
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
   "tower_battle_stable_20261115": {
     "anchors": [
       {
