@@ -322,5 +322,50 @@
       84
     ],
     "threshold": 0.95
+  },
+  "update2_message": {
+    "roi": [
+      275,
+      168,
+      690,
+      200
+    ],
+    "threshold": 0.93
+  },
+  "update2_confirm": {
+    "roi": [
+      472,
+      352,
+      528,
+      386
+    ],
+    "threshold": 0.93
+  },
+  "playpass_title": {
+    "roi": [
+      365,
+      127,
+      632,
+      156
+    ],
+    "threshold": 0.93
+  },
+  "playpass_later": {
+    "roi": [
+      406,
+      434,
+      452,
+      459
+    ],
+    "threshold": 0.93
+  },
+  "npc_irene_name": {
+    "roi": [
+      845,
+      418,
+      965,
+      449
+    ],
+    "threshold": 0.93
   }
 }

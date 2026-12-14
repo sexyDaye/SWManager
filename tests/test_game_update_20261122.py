@@ -82,7 +82,10 @@ class Handling(unittest.TestCase):
         w = worker(img('game-live.png'), state='dungeon_home')
         w.update_confirmed_at = 100.0; w.update_store_opened = False
         with patch.object(startup, 'open_store') as op:
-            self.assertFalse(preflight(w, w.device.image, 120.0))
+            # 2026-12-14: a village frame inside 30 s of OK only waits (17:02 다에: the game had not closed yet).
+            self.assertTrue(preflight(w, w.device.image, 120.0))
+            self.assertEqual(w.update_confirmed_at, 100.0)
+            self.assertFalse(preflight(w, w.device.image, 135.0))
         op.assert_not_called()
         self.assertIsNone(w.update_confirmed_at)
 

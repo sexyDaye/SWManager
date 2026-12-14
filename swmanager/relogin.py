@@ -22,7 +22,9 @@ ACTIONS = frozenset({'relogin_confirm', 'relogin_select'})
 LABELS = {'relogin_confirm': '로그인 만료 확인', 'relogin_select': '계정 선택', 'startup_start': '게임 시작',
           'startup_notice_close': '공지 닫기', 'startup_notice_today': '오늘 공지 숨김', 'startup_mail_close': '우편함 닫기',
           'login_close_promotion': '광고 닫기', 'startup_download_accept': '추가 데이터 받기',
-          'startup_update_confirm': '업데이트 확인', 'startup_store_update': '스토어 업데이트', 'startup_store_play': '업데이트 후 실행'}
+          'startup_update_confirm': '업데이트 확인', 'startup_store_update': '스토어 업데이트', 'startup_store_play': '업데이트 후 실행',
+          'startup_store_promo_later': '플레이 패스 안내 닫기',
+          'startup_npc_next': '새 기능 안내 넘기기'}
 TIMEOUT = 600
 MISSING_LIMIT = 3          # 계정 선택 화면에 그 계정이 없다는 판독이 이만큼 이어지면 실패
 RUNNING = set()

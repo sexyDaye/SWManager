@@ -18,7 +18,7 @@ from .startup import open_store,STORE_OPEN_DELAY
 LOGIN_ACTIONS=frozenset({'startup_notice_today','startup_notice_close','startup_start','startup_mail_close',
                         'startup_performance_today','startup_performance_close','startup_download_accept',
                         'startup_update_confirm','startup_store_update','startup_store_play',
-                        'startup_player_ad_close'})   # 2026-11-22 forced update; 2026-12-07 MuMu player ad
+                        'startup_player_ad_close','startup_store_promo_later','startup_npc_next'})   # 2026-11-22 forced update; 2026-12-07 MuMu player ad; 2026-12-14 Play Pass offer '나중에'
 LOG=logging.getLogger(__name__)
 CLOSE_ACTIONS=LOGIN_ACTIONS-{'startup_start','startup_download_accept','startup_update_confirm','startup_store_update','startup_store_play'} | {'login_close_promotion'}
 
@@ -123,7 +123,7 @@ def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extr
             read_failures=0
             key=json.dumps(facts,sort_keys=True);stable=stable+1 if key==signature else 1;signature=key
             state=facts.get('state','unknown');action=facts.get('startup_action','')
-            if facts.get('state') in ('startup_store_update','startup_store_wait','startup_store_play'):update_at=None
+            if facts.get('state') in ('startup_store_update','startup_store_wait','startup_store_play','startup_store_promo'):update_at=None
             elif not facts and update_at is not None and not store_opened and time.monotonic()-update_at>=STORE_OPEN_DELAY:
                 store_opened=True
                 try:LOG.info('%s login-only update: Google Play page opened for %s',w.id,open_store(cfg['adb_executable'],w.account['serial']))
@@ -195,7 +195,8 @@ def run(w,cfg,allowed,progress,stop,*,transport=None,timeout=900,extra=None,extr
                     progress('game_wait',{'startup_start':'게임 접속 중','startup_mail_close':'우편함 닫는 중',
                               'startup_notice_close':'시작 광고 닫는 중','startup_notice_today':'오늘 광고 숨김 설정 중',
                               'login_close_promotion':'게임 광고 닫는 중','startup_player_ad_close':'플레이어 광고 닫는 중','startup_update_confirm':'게임 업데이트 안내 확인',
-                              'startup_store_update':'구글 플레이 업데이트 중','startup_store_play':'업데이트 후 게임 실행'}.get(action,'게임 접속 준비 중'))
+                              'startup_store_update':'구글 플레이 업데이트 중','startup_store_play':'업데이트 후 게임 실행',
+                              'startup_store_promo_later':'구글 플레이 패스 안내 닫기','startup_npc_next':'새 기능 안내 넘기기'}.get(action,'게임 접속 준비 중'))
         if stop.wait(poll):raise LaunchError('관리자 종료')
     if 'image' in locals():image.save(evidence/'timeout.png')
     raise LaunchError('게임 접속 준비 제한시간 초과')

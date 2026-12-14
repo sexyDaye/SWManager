@@ -46,6 +46,20 @@ class StartupVision:
         # store's own Update/Play button is pressed; 'Remove' is a required anchor, never a target.
         if all(n in self.specs and hit(n) for n in ('update_message','update_retry','update_confirm')):
             return {'state':'startup_update_required','startup_action':'startup_update_confirm','startup_xy':[500,339]}
+        # 2026-12-14 17:03 다에: after the in-game notice the relaunched game showed a second wording on the title
+        # screen ('최신 버전으로 업데이트가 필요합니다. (업데이트가 되지 않을 경우, 단말기를 재부팅 해주세요)', 확인 lower).
+        if all(n in self.specs and hit(n) for n in ('update2_message','update2_confirm')):
+            return {'state':'startup_update_required','startup_action':'startup_update_confirm','startup_xy':[500,369]}
+        # 2026-12-14 17:13 세 계정: the update brought an NPC line on the village ('소환사님, 이제 섬에 미니 게임 광장을
+        # 건설할 수 있게 되었어요.', 아이린). Its name plate + the dark dialog band; a tap inside the dialog box advances it.
+        if 'npc_irene_name' in self.specs and hit('npc_irene_name'):
+            band=np.asarray(im.crop((20,460,980,545)).convert('RGB'),dtype=np.float32).mean()
+            if band<90:
+                return {'state':'startup_npc_dialog','startup_action':'startup_npc_next','startup_xy':[500,505]}
+        # 2026-12-14 17:05 칸다소바: Google Play showed a 'Google Play Pass 사용해 보기' offer over the game page after
+        # the update. Only '나중에' (decline) is pressed; '확인해 보기' (the subscription offer) is never a target.
+        if all(n in self.specs and hit(n) for n in ('playpass_title','playpass_later')):
+            return {'state':'startup_store_promo','startup_action':'startup_store_promo_later','startup_xy':[429,446]}
         def text(n,minimum=.6):
             # White button text shape (IoU): colour averages cannot tell 'Update' from
             # 'Play' on the same blue button (both scored >=.93).
@@ -103,7 +117,8 @@ def mailbox_owned(w,state):
 
 STORE_OPEN_DELAY=10      # seconds after the update popup's OK before the store is opened by adb
 STORE_TIMEOUT=1800       # a store download/install can outlast the normal 15 min login budget
-STORE_STATES=('startup_update_required','startup_store_update','startup_store_wait','startup_store_play')
+STORE_STATES=('startup_update_required','startup_store_update','startup_store_wait','startup_store_play','startup_store_promo')
+UPDATE_SETTLE=30         # 2026-12-14 17:02 다에: the village showed once more right after the notice's OK
 
 
 def open_store(adb,serial,run=None):
@@ -147,8 +162,13 @@ def preflight(w,image,now):
     if not facts:
         w._startup_signature=None;w._startup_streak=0
         if getattr(w,'update_confirmed_at',None) is not None and not getattr(w,'update_store_opened',False):
-            if w.rec.recognize(image).state not in {'unknown','loading'}:
+            if (w.rec.recognize(image).state not in {'unknown','loading'}
+                    and now-w.update_confirmed_at>UPDATE_SETTLE):
                 w.update_confirmed_at=None      # the game went on: no store needed
+            elif now-w.update_confirmed_at<=UPDATE_SETTLE and w.rec.recognize(image).state not in {'unknown','loading'}:
+                # 17:02 다에: one village frame ~2 s after OK (the game had not closed yet) cleared the update and the
+                # Chrome/HIVE page that followed paused the account. Wait for the game to close before deciding.
+                return True
             else:
                 # Keep the login route (and its timeout) alive between the popup and the store.
                 store_fallback(w,now,w.cfg.get('adb_executable'),w.account.get('serial'))
