@@ -87,6 +87,17 @@ class KairosDragonTarget(unittest.TestCase):
         self.assertEqual(self.c.task['wait_reason'], 'kairos_target_unverified')
         self.assertFalse(self.w.paused.is_set())
 
+    def test_first_frame_without_a_tap_does_not_use_the_row(self):
+        """16:29 칸다소바: the first Kairos frame (streak 1) sends nothing; the mark must not be spent there."""
+        o = Observation('exploration_kairos', {'close_xy': [897, 52], 'dragon_xy': [250, 208]}, {})
+        self.fx.rec.observation = o
+        self.now += 3; self.w.streak = 1; self.w.last_action = None
+        self.c.tick(o, self.now)
+        self.assertIsNone(self.w.last_action)
+        self.assertNotIn('dragon_row_sent', self.c.task)
+        self.assertEqual(self.step('exploration_kairos', o.facts), 'select_exploration_kairos_dragon')
+        self.assertTrue(self.c.task['dragon_row_sent'])
+
     def test_eight_hour_box_that_never_selects_exits(self):
         facts = {**DRAGON, 'eight_selected': False}
         self.assertEqual(self.step('exploration_preparation', facts), 'select_exploration_eight_hours')

@@ -968,8 +968,7 @@ class ExplorationCycle:
             # One tap on the 용의 던전 row; still not the verified view after it (another floor, or the row did not
             # react) -> leave, never repeat into exploration_transition_unverified.
             if t.get('phase')!='exit' and dragon and f.get('dragon_xy') and not t.get('dragon_row_sent'):
-                t['dragon_row_sent']=True;self.save()
-                action='select_exploration_kairos_dragon';xy=f['dragon_xy']
+                action='select_exploration_kairos_dragon';xy=f['dragon_xy']   # marked once really sent (execute)
             else:
                 if t.get('phase')!='exit':
                     t.update(phase='exit',wait_reason='kairos_target_unverified');self.save()
@@ -988,8 +987,7 @@ class ExplorationCycle:
                 t.update(phase='exit',wait_reason='kairos_target_unverified');self.save()
                 action='close_exploration_preparation';xy=[897,52]
             elif not f.get('eight_selected'):
-                if dragon:t['dragon_eight_sent']=t.get('dragon_eight_sent',0)+1;self.save()
-                action='select_exploration_eight_hours';xy=f['eight_xy']
+                action='select_exploration_eight_hours';xy=f['eight_xy']   # counted once really sent (execute)
             elif not t.get('start_sent') and dragon:
                 # Kairos 용의 던전 8 hours, verified on this window (title, 8-hour choice and its cost). Same rule as
                 # the raid duration dialog: with no crystal permission and too little energy, do not press start.
@@ -1229,6 +1227,11 @@ class ExplorationCycle:
         if name=='cancel_exploration_reservation':
             t.pop('start_sent',None);t['phase']='exit';self.save()
         if name=='select_exploration_product_iv':t['product_verified']=True;self.save()
+        # 2026-12-14 16:29 칸다소바: the row mark was set on the first frame of the Kairos window, where execute waits
+        # for a second matching frame without tapping; the next frame saw the mark and left (kairos_target_unverified).
+        if name=='select_exploration_kairos_dragon':t['dragon_row_sent']=True;self.save()
+        if name=='select_exploration_eight_hours' and target_of(w.account)=='kairos_dragon8':
+            t['dragon_eight_sent']=t.get('dragon_eight_sent',0)+1;self.save()
         if name=='open_exploration_sale' and t.get('operation_kind')=='sale':t['verify_selection_opened']=True;self.save()
         self.last_input=now;self.attempts[(o.state,name)]=count+1;self.last_input_state=o.state
         if hasattr(w.device,'park_pointer'):w.device.park_pointer()

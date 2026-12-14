@@ -51,6 +51,10 @@ FOLD_XY = (934, 79)          # 1000x562: the repeat window's fold button (profil
 # 2026-12-09 19:1x: a normal dungeon repeat keeps its window open (state 'running') almost all the time, so
 # 'village only' held the rotation for 50 min. A running normal dungeon may be left: the job folds the window first.
 SWITCH_STATES = frozenset({'dungeon_home', 'running'})
+# 2026-12-14 16:22 희옥: the user switch waited on an Inferas window left open after the batch was stopped
+# ('dimension:stop' keeps the battle); its fold button is the same one (tower_fold_dimension 934,81). Only a user
+# request leaves an Inferas window; the hourly rotation still waits for it.
+USER_SWITCH_STATES = SWITCH_STATES | {'dimension_running'}
 USER_TTL = 3 * 3600         # design 42: a user switch request lives 3 hours
 USER_RETRY = 120             # design 42: a failed user switch is tried once more after 2 min
 USER_FAIL_LIMIT = 2
@@ -200,7 +204,8 @@ def reader(w, target, current, templates, ocr=None):
 
     def extra(image):
         facts = screen(w, image)
-        if facts.get('state') == 'running' and facts.get('existing_game') and not left[0]:
+        if ((facts.get('state') == 'running' and facts.get('existing_game') or facts.get('state') == 'dimension_running')
+                and not left[0]):
             return {'state': 'identity_repeat_window', 'startup_action': 'identity_fold', 'startup_xy': list(FOLD_XY)}
         if facts.get('state') == 'dungeon_home':
             key, score, _ = read_name(image, templates)
@@ -268,6 +273,22 @@ def wa_pending(manager, account, key, now=None):
     return wa_played(manager.cfg['data_dir'], account, key, day) < 30
 
 
+def user_switch_pending(w, now=None):
+    """2026-12-14 16:13 희옥: the user asked for 칸다소바 at 16:08; right after the arena wings the automatic Inferas
+    batch (red energy >= 100) started and the switch waited for it again. New automatic work does not start while a
+    user switch request is pending (live, not expired, not to the current account)."""
+    cfg = getattr(w, 'cfg', None) or {}
+    if not settings(getattr(w, 'account', None)) or not cfg.get('data_dir'):
+        return False
+    try:
+        row = load(cfg['data_dir']).get(w.id) or {}
+    except Exception:
+        return False
+    req = row.get('user_request') or {}
+    now = time.time() if now is None else now
+    return bool(req.get('to') and req.get('to') != current_key(w.account) and now - req.get('at', 0) <= USER_TTL)
+
+
 def busy(manager, w, user=False):
     """None when the slot may switch now, else why not. `user`: a user switch request (design 42) does not wait for
     the current account's World Arena daily start or its game-start routine."""
@@ -317,7 +338,7 @@ def busy(manager, w, user=False):
     initial = bool(ticket and ticket.get('initial'))
     if ticket and not initial:
         return 'remote request'
-    if w.state not in SWITCH_STATES or getattr(w, 'streak', 0) < 2:
+    if w.state not in (USER_SWITCH_STATES if user else SWITCH_STATES) or getattr(w, 'streak', 0) < 2:
         return 'not in the village or a dungeon repeat (' + str(w.state) + ')'
     if not initial and getattr(w, 'expected', None) not in (None, {'running'}, {'finished_no_sale'}):
         return 'waiting for ' + str(sorted(w.expected))

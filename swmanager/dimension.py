@@ -189,6 +189,8 @@ class DimensionCycle:
                 or w.stop.is_set() or w.store.flag(w.id,'manual_pause') or w.cfg['mode']!='live'
                 or w.operation or w.store.unresolved(w.id) or (w.remote_ticket and not w.remote_ticket.get('initial'))
                 or w.store.flag(w.id,'dungeon_change_pending') or w.tower_cycle.active):return False
+        from .identity_rotation import user_switch_pending
+        if user_switch_pending(w):return False   # 2026-12-14 16:13 희옥: the user's account switch goes first
         choice=w.store.flag(w.id,'user_dungeon_priority') or {}
         if time.time()<choice.get('until',0):
             # The user's chosen dungeon batch runs first, whatever the red energy.
