@@ -1,6 +1,7 @@
 """Daily World Boss: game-verified remaining attempts, auto selection, I/100/30 only."""
 import json
 import logging
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -67,6 +68,45 @@ def defeated_notice_of(lines):
     return {'point':point,'text':flat[:80],'seconds':remaining_seconds(text)}
 
 
+# 2026-12-14 game update (design 20): the lobby button is now '전투하기 / 남은 횟수 N/3' with a [1회 전투]/[3회 전투]
+# selector above it, and 3회 fights three decks (up to 20 each) in one entry for 30 energy (10x3). The new screens have
+# no templates yet, so inside an active World Boss task they are read with Windows OCR (words, never fixed points).
+UPDATE_DAY='2026-12-15'          # first day fought on the new client; 3회 unlocks after one full 3/3 day on it
+LOBBY_BOX=(560,220,900,460)      # selector, its open list and the button
+ENERGY_BOX=(165,6,305,42)        # top-left '323/500' (OCR)
+ENERGY_DIGITS=(200,14,290,36)    # the same counter for the game-digit reader
+FULL_BOX=(0,0,1000,562)
+TRIPLE_START=('3회전투',)        # '10x3 3회 전투'
+SINGLE_START=('전투시작','1회전투')
+REWARD_WORDS=('선택판매','선택강화','월드보스보상')
+
+
+def flat(lines):
+    return ''.join(l.get('text','') for l in lines or ()).replace(' ','')
+
+
+def phrase_points(lines,phrase):
+    """Centres (1000x562) of the shortest runs of OCR words on one line that spell phrase (spaces ignored)."""
+    found=[]
+    for line in lines or ():
+        words=line.get('words') or []
+        for j in range(len(words)):
+            text=''
+            for i in range(j,-1,-1):
+                text=words[i]['text']+text
+                if phrase in text:
+                    a,b=words[i]['xy'],words[j]['xy'];point=[round((a[0]+b[0])/2),round((a[1]+b[1])/2)]
+                    if not any(abs(point[0]-p[0])+abs(point[1]-p[1])<25 for p in found):found.append(point)
+                    break
+                if len(text)>len(phrase)+16:break
+    return found
+
+
+def remaining_of(text):
+    m=re.search(r'남은횟수([0-3Oo])/3',text or '')
+    return int(m.group(1).replace('O','0').replace('o','0')) if m else None
+
+
 class WorldBossVision:
     def __init__(self,directory,bank):
         self.root=Path(directory)/'templates/world_boss';self.enabled=False;self.bank=bank
@@ -119,7 +159,8 @@ class WorldBossVision:
                 labels=[(r['anchors'][-1],False)] if state=='wb_purchase' else [(r['anchors'][-2],True),(r['anchors'][-1],False)]
                 if not all(TowerChargeVision.digits_match(np.asarray(im.crop(a['roi']),dtype=np.float32),
                            self.templates[a['file']],white=white) for a,white in labels):continue
-            facts=dict(r.get('facts',{}));facts['state']=state
+            # 2026-12-14 game update: the new lobby ('전투하기 / 남은 횟수 N/3') is the same screen; 'as' keeps its name.
+            facts=dict(r.get('facts',{}));facts['state']=r.get('as',state)
             for key,box in r.get('numbers',{}).items():
                 value=self.number(raw,im,box,ratio=key in {'energy','selected_count'},counter=key in {'remaining','selected_count'})
                 if value is not None:facts[key]=value
@@ -228,6 +269,9 @@ class WorldBossCycle:
             self.task['played']=min(3,max(self.task.get('played',0),played));self.save();return
         data=self.daily();data.update(played=max(data.get('played',0),min(3,played)),updated=time.time())
         self.w.store.flag(self.w.id,'world_boss_daily',data)
+        if data['played']>=3 and day()>=UPDATE_DAY and not self.w.store.flag(self.w.id,'world_boss_triple_unlocked'):
+            # Game: 3회 becomes selectable after one full 3/3 day on the new client.
+            self.w.store.flag(self.w.id,'world_boss_triple_unlocked',{'day':day(),'at':time.time()})
         self.task['played']=data['played'];self.save()
 
     def start(self,cid,callback):
@@ -347,7 +391,10 @@ class WorldBossCycle:
             if starting:t.pop('start_pending',None)
             self.save();return True
         if name=='world_boss_select_product':t['product_verified']=True
-        if name=='world_boss_auto_select':t['auto_selected']=True
+        if name=='world_boss_auto_select':t.update(auto_selected=True,auto_at=time.time())
+        if name=='world_boss_open_prepare':t.update(open_prepare_at=time.time())
+        if name in {'world_boss_mode_menu','world_boss_mode_pick'}:t['mode_tap_wall']=time.time()
+        if name=='world_boss_cancel_prepare':t.pop('auto_selected',None);t.pop('auto_at',None)
         if name=='world_boss_close_purchase':t['done_closed']=True
         if name=='world_boss_enter':t['enter_at']=time.time()
         if starting:t['phase']='battle'
@@ -374,6 +421,170 @@ class WorldBossCycle:
         if w.emergency.is_set() or w.stop.is_set():return False
         w.operation=oid;w.reason='';w.paused.clear();w.store.flag(w.id,'manual_pause',False)
         t['financial_at']=time.time();self.save();return True
+
+    # ---- 2026-12-14 game update: new lobby, [1회 전투]/[3회 전투], 3-deck preparation (design 20) ----
+    def runs(self):return 3 if self.task.get('mode')=='triple' else 1
+
+    def ocr(self,box):
+        """Windows OCR of box (1000x562 coordinates) on the newest frame; word centres in 1000x562 coordinates."""
+        image=getattr(self.w,'last_image',None)
+        if image is None:return None
+        try:
+            from .daily_missions import ocr_lines
+            raw=image.convert('RGB');sx=raw.size[0]/SIZE[0];sy=raw.size[1]/SIZE[1]
+            crop=raw.crop((round(box[0]*sx),round(box[1]*sy),round(box[2]*sx),round(box[3]*sy)))
+            width,height=box[2]-box[0],box[3]-box[1]
+            if crop.width<2*width:crop=crop.resize((2*width,2*height),Image.Resampling.LANCZOS)
+            kx,ky=crop.width/width,crop.height/height
+            lines=ocr_lines(crop)
+        except Exception:
+            LOG.exception('%s world boss OCR failed',self.w.id);return None
+        out=[]
+        for line in lines or ():
+            words=[{'text':str(wd.get('text','')).replace(' ',''),
+                    'xy':[round(box[0]+(wd['x']+wd['width']/2)/kx),round(box[1]+(wd['y']+wd['height']/2)/ky)]}
+                   for wd in line.get('words') or () if wd.get('text')]
+            out.append({'text':''.join(wd['text'] for wd in words),'words':words})
+        return out
+
+    def read(self,key,box,gap=1.5):
+        """Cached OCR read (at most every gap seconds) with the previous read's text for a two-frame agreement."""
+        cache=self.__dict__.setdefault('ocr_cache',{});hit=cache.get(key);wall=time.time()
+        if hit and wall-hit['at']<gap:return hit
+        lines=self.ocr(box)
+        if lines is None:return None
+        cache[key]={'at':wall,'lines':lines,'text':flat(lines),'previous_text':hit['text'] if hit else None}
+        return cache[key]
+
+    def lobby_read(self):
+        r=self.read('lobby',LOBBY_BOX)
+        if not r:return None
+        value=remaining_of(r['text'])
+        return {'remaining':value if value is not None and value==remaining_of(r['previous_text']) else None,
+                'modes':{n:phrase_points(r['lines'],'%d회전투'%n) for n in (1,3)},'at':r['at']}
+
+    def energy_read(self):
+        """Top-left energy: the game-digit reader first (323 on the real lobby, three profiles); Windows OCR reads this
+        font's 0 as '㉧', so its fallback maps zero-like glyphs."""
+        image=getattr(self.w,'last_image',None);vision=getattr(getattr(self.w,'rec',None),'world_boss',None)
+        if image is not None and isinstance(vision,WorldBossVision):
+            try:
+                raw=image.convert('RGB');value=vision.number(raw,raw.resize(SIZE,Image.Resampling.LANCZOS),list(ENERGY_DIGITS),ratio=True)
+                if type(value) is int:return value
+            except Exception:LOG.exception('%s world boss energy read failed',self.w.id)
+        r=self.read('energy',ENERGY_BOX,gap=5)
+        text=(r or {}).get('text','').translate({ord(c):'0' for c in '㉧Oo○◯〇ㅇ'})
+        m=re.search(r'(\d{1,4})/(\d{3})',text)
+        return int(m.group(1)) if m and int(m.group(2))>=100 else None
+
+    def triple_wanted(self,remaining,modes):
+        t=self.task;flags=self.w.store
+        if remaining!=3 or t.get('force_single'):return False
+        if (flags.flag(self.w.id,'world_boss_triple_off') or {}).get('day')==day():return False
+        unlocked=flags.flag(self.w.id,'world_boss_triple_unlocked') or {}
+        shown=[n for n in (1,3) if modes[n]]
+        if shown==[3] and not unlocked:   # the game itself offers 3회
+            unlocked={'day':'','at':time.time(),'seen':True};flags.flag(self.w.id,'world_boss_triple_unlocked',unlocked)
+        if not unlocked or unlocked.get('day')==day():return False
+        energy=self.energy_read()
+        return energy is None or energy>=30   # 1회 can still use 10~29 energy
+
+    def choose_mode(self,o,read,remaining,now):
+        """'single'/'triple' when the selector shows the wanted mode (or there is none); None after an input or a wait."""
+        t=self.task;modes=read['modes'];shown=[n for n in (1,3) if modes[n]]
+        if not shown:return 'single'
+        if read['at']<=t.get('mode_tap_wall',0)+0.8:return None      # read again after the last tap
+        want=3 if self.triple_wanted(remaining,modes) else 1
+        if len(shown)==2:return self.pick_mode(o,read,want,now)       # the list is open
+        if shown[0]==want:
+            if t.pop('mode_menu',None) is not None:self.save()
+            return 'triple' if want==3 else 'single'
+        tries=t.get('mode_tries',0)
+        if tries>=2:
+            if want==3:
+                LOG.info('%s world boss: 3회 전투 not selectable, 1회 today',self.w.id)
+                self.w.store.flag(self.w.id,'world_boss_triple_off',{'day':day(),'at':time.time()})
+                return 'single'
+            LOG.info('%s world boss: 1회 전투 could not be chosen; remaining runs kept',self.w.id)
+            t.update(funds_wait=True,crystal_disabled=True,phase='return');self.save();return None
+        t.update(mode_tries=tries+1,mode_menu={'want':want,'label_xy':modes[shown[0]][0],'at':time.time()});self.save()
+        self.execute(o,'world_boss_mode_menu',modes[shown[0]][0],now);return None
+
+    def pick_mode(self,o,read,want,now):
+        t=self.task;label=(t.get('mode_menu') or {}).get('label_xy')
+        options=[p for p in read['modes'][want] if not label or abs(p[0]-label[0])+abs(p[1]-label[1])>12] or read['modes'][want]
+        t.setdefault('mode_menu',{'want':want,'at':time.time()});t['mode_menu']['at']=time.time();self.save()
+        self.execute(o,'world_boss_mode_pick',options[0],now);return None
+
+    def ocr_prep(self,o,now):
+        """The 1회/3회 preparation read by words: None unless '자동배치' and the start button are both read."""
+        t=self.task;triple=t.get('mode')=='triple'
+        r=self.read('prep',FULL_BOX,gap=2.0)
+        if not r:return None
+        starts=[p for phrase in (TRIPLE_START if triple else SINGLE_START) for p in phrase_points(r['lines'],phrase)]
+        auto=phrase_points(r['lines'],'자동배치')
+        if not auto or not starts:return None
+        if t.pop('unknown_since',None) is not None:self.save()
+        if t.get('start_pending'):
+            if time.time()-t.get('start_at',0)>60:return self.fail('world_boss_start_unverified')
+            return True
+        if t.get('before_remaining',0)<=0:return self.fail('world_boss_count_unverified')
+        cancel=phrase_points(r['lines'],'전투취소')
+        if triple and t.get('force_single'):
+            # Leave the 3-deck screen; the lobby then selects 1회 (energy or deck trouble).
+            if cancel:return self.execute(o,'world_boss_cancel_prepare',cancel[0],now)
+            return self.fail('world_boss_mode_unverified')
+        if not t.get('auto_selected'):return self.execute(o,'world_boss_auto_select',auto[0],now)
+        counts=[int(c) for c in re.findall(r'(\d{1,2})/20',r['text'])]
+        before=[int(c) for c in re.findall(r'(\d{1,2})/20',r['previous_text'] or '')]
+        need=3 if triple else 1
+        if not (len(counts)>=need and counts==before and all(1<=c<=20 for c in counts[:need])):
+            if time.time()-t.get('auto_at',time.time())>45:
+                if triple:
+                    LOG.info('%s world boss: 3-deck placement not read (%s), 1회 instead',self.w.id,counts)
+                    t['force_single']=True;self.save()
+                    if cancel:return self.execute(o,'world_boss_cancel_prepare',cancel[0],now)
+                return self.wait_number('selected')
+            return True
+        t.pop('number_wait_key',None);t.pop('number_wait_at',None)
+        LOG.info('%s world boss %s preparation read: decks %s',self.w.id,'3회' if triple else '1회',counts[:need])
+        return self.execute(o,'world_boss_start',sorted(starts,key=lambda p:(p[1],p[0]))[-1],now)
+
+    def unknown_flow(self,o,now):
+        """New screens of the update without a template: only inside this flow, only by their words."""
+        t=self.task;wall=time.time();menu=t.get('mode_menu')
+        if menu and wall-menu.get('at',0)<30:
+            read=self.lobby_read()
+            if read and read['at']>t.get('mode_tap_wall',0)+0.8 and read['modes'][1] and read['modes'][3]:
+                return self.pick_mode(o,read,menu.get('want',1),now) or True
+            return True
+        if t.get('phase')=='prepare' and wall-t.get('open_prepare_at',0)<120:
+            handled=self.ocr_prep(o,now)
+            if handled is not None:return handled
+        if t.get('start_pending') or t.get('phase') in {'battle','reward'}:
+            r=self.read('result',FULL_BOX,gap=4.0)
+            if r and any(k in r['text'] for k in REWARD_WORDS):
+                if t.pop('unknown_since',None) is not None:self.save()
+                if t.get('start_pending') and not t.get('result_credited'):
+                    self.credit(t.get('played_before_start',3-t.get('before_remaining',3))+self.runs())
+                    t.update(result_credited=True,phase='reward');self.save()
+                ok=phrase_points(r['lines'],'확인')
+                if ok:return self.execute(o,'world_boss_claim_reward',sorted(ok,key=lambda p:p[1])[-1],now)
+                return True
+        return False
+
+    def keep_unknown(self):
+        """Unknown frames inside the flow are kept for templates (every 15 s, at most 80 a day per account)."""
+        wall=time.time()
+        if wall-getattr(self,'kept_at',0)<15:return
+        self.kept_at=wall;image=getattr(self.w,'last_image',None)
+        if image is None:return
+        try:
+            folder=Path(__file__).resolve().parents[1]/'data-runtime'/'world-boss-notice';folder.mkdir(parents=True,exist_ok=True)
+            prefix='unknown-%s-%s'%(self.w.id,time.strftime('%Y%m%d'))
+            if len(list(folder.glob(prefix+'-*.png')))<80:
+                image.convert('RGB').save(folder/('%s-%s.png'%(prefix,time.strftime('%H%M%S'))))
+        except OSError:pass
 
     def tick(self,o,now):
         if not self.active:return False
@@ -420,7 +631,8 @@ class WorldBossCycle:
                    f.get('world_return_xy') or f.get('tower_back_xy') if s=='dungeon_map' else None)
             if point:return self.execute(o,'world_boss_return',point,now)
         if s=='wb_lobby':
-            remaining=f.get('remaining')
+            read=self.lobby_read() if f.get('lobby')=='v2' else None
+            remaining=(read or {}).get('remaining') if f.get('lobby')=='v2' else f.get('remaining')
             if self.daily()['played']>=3:
                 t['phase']='return';self.save();return True
             if type(remaining) is not int or not 0<=remaining<=3:return self.wait_number('remaining')
@@ -436,7 +648,18 @@ class WorldBossCycle:
             t.update(before_remaining=remaining,phase='prepare');self.save()
             if remaining==0 or self.daily()['played']>=3 or leaving:
                 t['phase']='return';self.save();return True
+            mode=self.choose_mode(o,read,remaining,now) if read else 'single'
+            if mode is None:return True
+            if t.get('mode')!=mode:
+                t['mode']=mode;self.save();LOG.info('%s world boss mode %s (remaining %d)',w.id,'3회' if mode=='triple' else '1회',remaining)
             return self.execute(o,'world_boss_open_prepare',f.get('start_xy'),now)
+        if s=='wb_preparation' and t.get('mode')=='triple':
+            handled=self.ocr_prep(o,now)
+            if handled is not None:return handled
+            if time.time()-t.get('open_prepare_at',time.time())>90 and not t.get('start_pending'):
+                t['force_single']=True;self.save()
+                return self.execute(o,'world_boss_cancel_prepare',f.get('close_xy'),now)
+            return True
         if s=='wb_preparation':
             if t.get('start_pending'):
                 if time.time()-t.get('start_at',0)>60:return self.fail('world_boss_start_unverified')
@@ -453,7 +676,7 @@ class WorldBossCycle:
             return True
         if s=='wb_result':
             if t.get('start_pending') and not t.get('result_credited'):
-                self.credit(t.get('played_before_start',3-t.get('before_remaining',3))+1)
+                self.credit(t.get('played_before_start',3-t.get('before_remaining',3))+self.runs())
                 t.update(result_credited=True,phase='reward');self.save()
             # A user may request this mode while their manual result is open.
             # Settle it, then read the game's remaining attempts in the lobby.
@@ -462,6 +685,11 @@ class WorldBossCycle:
             return self.execute(o,'world_boss_claim_reward',f.get('next_xy'),now)
         if s=='wb_shortage':
             from .crystal_policy import allowed as crystal_allowed
+            if t.get('mode')=='triple':
+                # 3회 needs 30 energy; 1회 can still use what there is. Never a crystal.
+                # Back on the 3-deck screen: cancel it there, then the lobby selects 1회.
+                t.update(force_single=True,phase='prepare',open_prepare_at=time.time());t.pop('start_pending',None);self.save()
+                return self.execute(o,'world_boss_close_shortage',f.get('close_xy'),now)
             if not crystal_allowed(w.cfg):
                 # 2026-11-24 user ("크리 안쓰도록 … 왜자꾸 30개짜리 크리 충전"): with crystals off the
                 # energy shop (I/100/30) is not even opened; close the shortage popup, keep attempts.
@@ -508,8 +736,10 @@ class WorldBossCycle:
             return self.execute(o,'arena_world',f.get('arena_xy') or [563,508],now)
         if s in {'dungeon_map','wb_map'}:
             if f.get('boss_xy'):return self.execute(o,'world_boss_enter',f['boss_xy'],now)
+        if not s.startswith('wb_') and s not in {'dungeon_home','dungeon_map','purchase_done'} and self.unknown_flow(o,now):return True
         if s.startswith('wb_'):t.pop('unknown_since',None)
         else:
+            self.keep_unknown()
             # 2026-12-10 11:25 all three: the timer had started at 09:44 before a pause, crashes and restarts, so the
             # first unknown frame after resuming (the mailbox closing) paused at once. Time away from the screen is
             # not 'observing an unknown screen' (same rule as dimension, 12-02).
@@ -517,5 +747,7 @@ class WorldBossCycle:
             if now_wall-t.get('unknown_seen',0)>60:t.pop('unknown_since',None)
             t['unknown_seen']=now_wall
             t.setdefault('unknown_since',now_wall);self.save()
-            if now_wall-t['unknown_since']>180:return self.fail('world_boss_screen_unverified')
+            # 3회 plays the chosen decks' scenes in one entry: allow longer than one 1회 battle (about 55 s).
+            if now_wall-t['unknown_since']>(420 if t.get('mode')=='triple' and t.get('phase')=='battle' else 180):
+                return self.fail('world_boss_screen_unverified')
         return True
