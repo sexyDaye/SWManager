@@ -166,6 +166,13 @@ def tower_foreground(status):
                 and not state.startswith(('arena_','world_arena_','exploration_'))
                 and (not state.startswith('dimension_') or t.get('background_dimension')))
 
+def dimension_foreground(status):
+    """2026-12-14 15:2x 다에: the red-energy Inferas batch (30 runs) ran under a '번개 회복 대기' card because the yellow
+    energy hold was still set. A running dimension batch is the account's current work, not the wait."""
+    d=status.get('dimension') or {}
+    return bool(d.get('enabled') and not d.get('inspect_only'))
+
+
 def tower_progress(status):
     t=status.get('tower') or {};state=status.get('state','')
     facts=(status.get('observed_activity') or {}).get('facts') or {}
@@ -620,12 +627,13 @@ def account_summary(status, now=None):
         else:progress='현재 화면 확인 중'
         if s.get('paused') and s.get('reason')=='Insufficient crystals':
             title='일반 던전 자원 대기';progress='사냥 대기 · 날개 5개 이상이면 아레나 진행'
-    if s.get('dungeon_energy_wait') and not s.get('paused') and not tower_foreground(s) and not (s.get('world_boss') or {}).get('enabled'):
+    if (s.get('dungeon_energy_wait') and not s.get('paused') and not tower_foreground(s) and not dimension_foreground(s)
+            and not (s.get('world_boss') or {}).get('enabled')):
         progress = '번개 회복 대기 · 확인되면 던전 30회 시작'
         badge, bar = '대기', None
     if (s.get('energy_hold') and not (s.get('rune_inventory_hold') or {}).get('enabled') and not s.get('paused') and not s.get('arena_phase')
             and not state.startswith('arena_') and not world_arena_visible(s) and not tower_foreground(s)
-            and not (s.get('world_boss') or {}).get('enabled')):
+            and not dimension_foreground(s) and not (s.get('world_boss') or {}).get('enabled')):
         from .arena import ENERGY_HOLD_RESUME
         title=dungeon+' · 심연 하드' if dungeon!='레이드' else '레이드 · 5단계'
         progress=f'번개 회복 대기 · {ENERGY_HOLD_RESUME} 이상이면 던전 30회 시작'
@@ -741,12 +749,13 @@ def readable_summary(status,now=None):
         if s.get('recharge_min_crystals',90)>90:
             detail=f"크리스탈 {s['recharge_min_crystals']:,}개 미만 · 자동 충전 중단"
     elif (s.get('energy_hold') and not (s.get('rune_inventory_hold') or {}).get('enabled') and not s.get('paused') and not s.get('arena_phase')
-            and not s.get('state','').startswith('arena_') and not world_arena_visible(s) and not tower_foreground(s)):
+            and not s.get('state','').startswith('arena_') and not world_arena_visible(s) and not tower_foreground(s)
+            and not dimension_foreground(s)):
         # 2026-11-11: account1 played World Arena under a '번개 회복 대기' card.
         headline='번개 회복 대기';badge='번개 회복 대기';tone='wait';bar=None
         # 2026-11-11 user: show held crystals (chip), not the rule; no resume rules.
         detail='';next_step=''
-    elif s.get('dungeon_energy_wait') and not s.get('paused') and not tower_foreground(s):
+    elif s.get('dungeon_energy_wait') and not s.get('paused') and not tower_foreground(s) and not dimension_foreground(s):
         headline=c['progress'];badge='자원 대기';tone='wait';bar=None
     elif s.get('paused') and reason in {'channel_repeat_insufficient_crystals','energy_recharge_setup_required'}:
         headline='번개 충전 대기';badge='자원 대기';tone='wait';bar=None

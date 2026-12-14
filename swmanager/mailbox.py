@@ -83,7 +83,7 @@ class MailVision:
     TEXT = {'home_mail_label', 'mail_close', 'mail_tab_general', 'mail_tab_guild', 'mail_tab_social', 'btn_energy',
             'btn_all_mail', 'btn_all_social', 'edialog_title', 'edialog_days', 'edialog_receive', 'edialog_cancel',
             'home_charge', 'shop_title', 'shop_heart_price', 'shop_crystal_price30', 'qty_title', 'qty_buy',
-            'qty_close', 'qty_plus', 'qty_minus'}
+            'qty_close', 'qty_plus', 'qty_minus', 'social_full_text', 'social_full_ok'}
 
     def __init__(self, directory):
         import json
@@ -135,6 +135,12 @@ class MailVision:
 
     def screen(self, image):
         im = self.norm(image)
+        # 2026-12-14 15:20/15:50 희옥: '모두 받기' on the social tab when hearts are at the cap opens
+        # '소셜 포인트 최대 보유량에 도달하여 더 이상 진행할 수 없습니다. [확인]' over the mailbox. The cycle tapped the
+        # mailbox X through it, the screen stayed unknown and the account paused twice (unknown_screen_persisted).
+        ok = self.hit(im, 'social_full_ok', .55)
+        if ok and self.hit(im, 'social_full_text', .55):
+            return {'state': 'mail_social_full', 'ok': ok}
         if self.hit(im, 'qty_title', .55) and self.hit(im, 'qty_buy', .55) and self.hit(im, 'qty_close', .55):
             heart = self.score(im, 'qty_heart')
             return {'state': 'mail_qty', 'heart_icon': heart[0] >= .88, 'heart_xy': heart[1],
@@ -238,7 +244,10 @@ class MailboxCycle:
         return heart_purchase_ok(self.w.cfg) and self.options.get('heart_purchase', True) is not False
 
     def owns(self, state):
-        need = {'mail_box': 'mailbox', 'mail_energy_dialog': 'mailbox', 'mail_shop': 'shop', 'mail_qty': 'qty'}[state]
+        need = {'mail_box': 'mailbox', 'mail_energy_dialog': 'mailbox', 'mail_social_full': 'mailbox',
+                'mail_shop': 'shop', 'mail_qty': 'qty'}[state]
+        if state == 'mail_social_full' and self.task.get('last_action') in {'receive_hearts', 'close_mailbox'}:
+            return True     # the X may have gone through the notice before it showed: still our mailbox
         return need in self.task.get('opened', [])
 
     def drag(self, label, start, end, check, now):
@@ -337,6 +346,8 @@ class MailboxCycle:
         if self.vision is None:
             self.vision = MailVision(w.rec.path.parent)
         slot = hour_slot(self.options.get('timezone', 'Asia/Seoul'))
+        if not t.get('enabled') and self.leftover(image, now):
+            return True
         if not t.get('enabled'):
             if t.get('last_slot') == slot:
                 return False
@@ -365,6 +376,8 @@ class MailboxCycle:
                 # closes 'qty'); it is ours, not someone else's window. Wait for the purchase popup / shop.
                 return True
             return False     # someone else's mailbox/shop window: leave it alone
+        if state == 'mail_social_full':
+            return self.social_full(f, now)
         if state == 'mail_energy_dialog':
             return self.energy_dialog(f, now)
         if state == 'mail_box':
@@ -436,6 +449,20 @@ class MailboxCycle:
             return True
         if self.tap('close_mailbox', MAIL_CLOSE, same, now):
             t['phase'] = 'shop' if self.heart_purchase_ok() else 'return'
+            self.save()
+        return True
+
+    def social_full(self, f, now):
+        """Hearts at the cap (2026-12-14 희옥): confirm the notice; the social tab counts as done and the mailbox
+        closes normally. Hearts are not bought outside exploration (12-10 rule), so the cap is reached by every
+        account sooner or later."""
+        t = self.task
+        check = lambda im: self.vision.screen(im).get('state') == 'mail_social_full'
+        if self.tap('social_full_ok', f['ok'], check, now):
+            if 'social' not in t['done']:
+                t['done'].append('social')
+            t['social_full'] = True
+            t['opened'] = sorted(set(t.get('opened', [])) | {'mailbox'})   # the mailbox behind it is ours to close
             self.save()
         return True
 
@@ -550,6 +577,38 @@ class MailboxCycle:
             self.log('heart purchase sent: %s x ♥500 = ♥%s', count, price)
         return True
 
+    LEFTOVER_SECONDS = 600
+
+    def leftover(self, image, now):
+        """2026-12-14 15:56 희옥: the task ran out of time while the hearts-cap notice was up; give_up pressed '확인'
+        and finished, leaving its own mailbox open (the login rule only closes the general tab) -> unknown screen,
+        paused. A mailbox the cycle opened and never closed is still closed by it for 10 minutes after the task."""
+        t = self.task
+        # The notice's '확인' was the last input: the mailbox behind it is certainly still open (15:56 the X had
+        # gone out earlier, so 'mailbox' had already left the opened list).
+        if 'mailbox' not in (t.get('opened') or []) and t.get('last_action') != 'social_full_ok':
+            return False
+        if time.time() - (t.get('finished') or 0) > self.LEFTOVER_SECONDS:
+            t['opened'] = [x for x in t.get('opened') or [] if x != 'mailbox']
+            t['last_action'] = 'leftover_dropped'
+            self.save()
+            return False
+        f = self.vision.screen(image)
+        state = f.get('state')
+        if state == 'mail_social_full':
+            self.tap('social_full_ok', f['ok'], lambda im: self.vision.screen(im).get('state') == state, now)
+            return True
+        if state == 'mail_box':
+            tab = f['tab']
+            self.tap('close_mailbox', MAIL_CLOSE, lambda im: self.vision.screen(im).get('tab') == tab, now)
+            return True
+        if state is None and now - self.last_input > 3:
+            t['opened'] = [x for x in t.get('opened') or [] if x != 'mailbox']   # closed (or someone else's now)
+            if t.get('last_action') == 'social_full_ok':
+                t['last_action'] = 'leftover_dropped'
+            self.save()
+        return False
+
     def give_up(self, image, now):
         f = self.vision.screen(image)
         state = f.get('state')
@@ -557,6 +616,8 @@ class MailboxCycle:
             state = None
         if state == 'mail_qty':
             self.tap('close_quantity', f['close'], lambda im: True, now)
+        elif state == 'mail_social_full':
+            self.tap('social_full_ok', f['ok'], lambda im: True, now)
         elif state == 'mail_energy_dialog':
             self.tap('close_energy_dialog', [601, 487], lambda im: True, now)
         elif state == 'mail_shop':
