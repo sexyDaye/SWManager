@@ -829,7 +829,11 @@ class ExplorationCycle:
             action='claim_exploration';xy=f['xy']
         elif s in {'exploration_loot','exploration_loot_sold'}:
             if t.get('operation_kind')=='sale' and not f.get('sold_verified'):
-                if time.time()-t.get('financial_at',0)<15:return True
+                # 2026-12-14 09:22 칸다소바: the warning '예' came 18 min after the sale question (the account was
+                # paused on the warning), so the 15 s SOLD wait counted from the old sale input and paused at once.
+                # Count from our latest sale input (question, warning or its tick).
+                last=max(t.get('financial_at',0),t.get('sale_confirm_at',0),t.get('warning_at',0),t.get('dont_show_at',0))
+                if time.time()-last<15:return True
                 return self.pause('exploration_sale_unverified')
             if t.get('operation_kind')=='sale' and f.get('sold_verified'):t['sold_seen']=True;self.save()
             if t.get('sale_verified'):action='close_exploration_loot';xy=f.get('close_xy',[884,49])

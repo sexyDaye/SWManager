@@ -63,6 +63,18 @@ class ExplorationRuneWarning(unittest.TestCase):
         self.assertEqual(self.step('sale_warning', {**WARNING, 'dont_show_state': None}),
                          'confirm_exploration_sale_warning')
 
+    def test_late_warning_yes_waits_for_sold_mark(self):
+        # 09:22: '예' came 18 min after the sale question (paused on the warning); the SOLD wait counts from '예'.
+        self.sell()
+        self.c.task['financial_at'] = time.time() - 1100; self.c.task['sale_confirm_at'] = time.time() - 1100
+        self.assertEqual(self.step('sale_warning', {**WARNING, 'dont_show_state': None}),
+                         'confirm_exploration_sale_warning')
+        self.step('exploration_loot', {'xy': [800, 489], 'close_xy': [884, 49], 'sold_verified': False})
+        self.assertFalse(self.w.paused.is_set())
+        self.step('exploration_loot_sold', {'xy': [800, 489], 'close_xy': [884, 49], 'sold_verified': True})
+        self.assertFalse(self.w.paused.is_set())
+        self.assertTrue(self.c.task.get('sold_seen'))
+
     def test_never_confirms_a_warning_without_its_own_sale(self):
         self.step('exploration_result_closed', {'xy': [335, 303]})
         taps = len(self.fx.adb.taps)
