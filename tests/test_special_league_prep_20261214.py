@@ -132,12 +132,153 @@ class Activation(unittest.TestCase):
             self.assertFalse(c.sl_active())
             SECTIONS['account1'] = {'enabled': True}
             self.assertFalse(c.sl_active())                 # cached for ACTIVE_RECHECK seconds
-            c._sl_active = (time.monotonic() - 999, False)
+            c._sl_active = (time.monotonic() - 999, False, None)
             self.assertTrue(c.sl_active())
         finally:
             SECTIONS.pop('account1', None)
             if saved is not None:
                 SECTIONS['account1'] = saved
+
+
+class Button(unittest.TestCase):
+    """Design 43 §8: the dashboard '스페셜 리그 시작' button (per account, no restart, between matches only)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from swmanager.skill_catalog import SkillPlanner
+        cls.planner = SkillPlanner.load(ROOT / 'data-reference/swarfarm/catalog.json')
+        i = ids()
+        cls.fav5 = [str(x) for x in json.loads((ROOT / 'profiles/world-arena-account1.json').read_text(encoding='utf-8'))['favorites']]
+        cls.cheap = [i[s] for s in ('eshir-2a', 'sisroo-2a', 'roid-2a', 'lulu-and-friends-2a', 'seren-2a')]
+
+    def setUp(self):
+        from rta_local import special_league as sl
+        self.tmp = tempfile.TemporaryDirectory()
+        self.saved = (sl.MANUAL_FILE, dict(sl.SECTIONS))
+        sl.MANUAL_FILE = Path(self.tmp.name) / 'manual.json'
+        sl.SECTIONS.pop('account1', None)
+
+    def tearDown(self):
+        from rta_local import special_league as sl
+        sl.MANUAL_FILE = self.saved[0]
+        sl.SECTIONS.clear()
+        sl.SECTIONS.update(self.saved[1])
+        self.tmp.cleanup()
+
+    def test_manual_flag(self):
+        from rta_local import special_league as sl
+        self.assertFalse(sl.manual_on('account1'))
+        sl.set_manual('account1', True)
+        self.assertTrue(sl.manual_on('account1'))
+        self.assertFalse(sl.manual_on('account2'))
+        self.assertEqual(sl.active({}, account='account1'), (True, '관리자 버튼'))
+        self.assertFalse(sl.active({'enabled': False}, account='account1')[0])
+        self.assertFalse(sl.active({}, account='account2')[0])
+        sl.set_manual('account1', False)
+        self.assertFalse(sl.active({}, account='account1')[0])
+
+    def test_install_after_restart_follows_the_button(self):
+        from rta_local import special_league as sl
+        from rta_local.policy import LocalController
+        self.assertIs(sl.controller_class_for({}, 'account1'), LocalController)
+        sl.set_manual('account1', True)
+        self.assertIs(sl.controller_class_for({}, 'account1'), sl.SpecialLeagueController)
+        self.assertIs(sl.controller_class_for({}, 'account2'), LocalController)
+        self.assertIs(sl.controller_class_for({'special_league': {'enabled': False}}, 'account1'), LocalController)
+
+    def test_team_possible(self):
+        from rta_local.special_league import team_possible
+        self.assertEqual(team_possible(self.fav5), (False, 25))
+        ok, fill = team_possible(self.fav5 + self.cheap)
+        self.assertTrue(ok)
+        self.assertLessEqual(fill, 20)
+
+    def frame(self, match, own=()):
+        avail = [x for x in self.fav5 + self.cheap if x not in own]
+        return {'verified': True, 'account': 'account1', 'captured_at': 99.9, 'stage': 'pick', 'stage_id': 'pick:3',
+                'match_id': match, 'own_turn': True, 'own': list(own), 'opponent': ['opponent:0'],
+                'monster_ids': {'opponent:0': '13812'}, 'tentative': [], 'available': avail,
+                'pick_count': 2, 'confirm_enabled': False, 'pool_verified': True, 'pool_page_key': 'p0',
+                'pool_gestures': {}}
+
+    def test_switch_in_place_between_matches(self):
+        from rta_local import special_league as sl
+        from rta_local.policy import LocalController
+        c = LocalController('account1', self.fav5 + self.cheap, planner=self.planner)
+        c.pick_hold_path = ROOT / 'tests' / 'no-such-profile.json'
+        c.prepare_policy()
+        c.budget.reserve('m1', 30)
+        c.budget.data['pending'] = {'id': 'm1'}             # a match is in progress when the button is pressed
+        same = sl.switch_controller(c, True, section={})
+        self.assertIs(same, c)
+        self.assertIsInstance(c, sl.SpecialLeagueController)
+        self.assertIsInstance(c.draft_policy, sl.SpecialLeaguePolicy)
+        own = self.fav5[:3]
+        action = c.plan(self.frame('m1', own), 100.0)          # the running draft keeps World Arena rules
+        self.assertEqual(action.kind, 'pick')
+        self.assertFalse(c.draft_policy.active)
+        self.assertFalse(c.match_mode(self.frame('m1')))
+        self.assertTrue(c.match_mode(self.frame('m2')))       # the next match is 20-star
+        sl.switch_controller(c, False, section={})
+        self.assertTrue(c.match_mode(self.frame('m2')))       # still m2: unchanged midway
+        self.assertFalse(c.match_mode(self.frame('m3')))      # off from the next match
+
+
+class Dashboard(unittest.TestCase):
+    def setUp(self):
+        from rta_local import special_league as sl
+        self.tmp = tempfile.TemporaryDirectory()
+        self.saved = (sl.MANUAL_FILE, dict(sl.SECTIONS))
+        sl.MANUAL_FILE = Path(self.tmp.name) / 'manual.json'
+
+    def tearDown(self):
+        from rta_local import special_league as sl
+        sl.MANUAL_FILE = self.saved[0]
+        sl.SECTIONS.clear()
+        sl.SECTIONS.update(self.saved[1])
+        self.tmp.cleanup()
+
+    def call(self, favorites, on=True, cfg=None):
+        import threading
+        from types import SimpleNamespace
+        from swmanager.dashboard import Dashboard as D
+        from swmanager.skill_catalog import SkillPlanner
+        from rta_local.policy import LocalController
+        planner = SkillPlanner.load(ROOT / 'data-reference/swarfarm/catalog.json')
+        c = LocalController('account1', favorites, planner=planner)
+        c.prepare_policy()
+        started = []
+        worker = SimpleNamespace(id='account1', world_cycle=SimpleNamespace(runtime=SimpleNamespace(controller=c)),
+                                 control=threading.RLock(), history=[])
+        ui = SimpleNamespace(manager=SimpleNamespace(cfg=cfg or {}), account_name=lambda w: '다에',
+                             start_world_arena_batch=lambda w: started.append(w))
+        try:
+            text = D.special_league_switch(ui, worker, on)
+        except ValueError as exc:
+            text = 'ERR ' + str(exc)
+        return text, c, started
+
+    def test_refuses_all_five_star_favorites(self):
+        from rta_local import special_league as sl
+        fav = [str(x) for x in json.loads((ROOT / 'profiles/world-arena-account1.json').read_text(encoding='utf-8'))['favorites']]
+        text, c, started = self.call(fav)
+        self.assertTrue(text.startswith('ERR 다에: 즐겨찾기'), text)
+        self.assertFalse(started)
+        self.assertFalse(sl.manual_on('account1'))
+        self.assertNotIsInstance(c, sl.SpecialLeagueController)
+
+    def test_starts_the_batch(self):
+        from rta_local import special_league as sl
+        i = ids()
+        fav = [str(x) for x in json.loads((ROOT / 'profiles/world-arena-account1.json').read_text(encoding='utf-8'))['favorites']]
+        fav += [i[s] for s in ('eshir-2a', 'sisroo-2a', 'roid-2a')]
+        text, c, started = self.call(fav)
+        self.assertIn('스페셜 리그(20성) 켬', text)
+        self.assertEqual(len(started), 1)
+        self.assertTrue(sl.manual_on('account1'))
+        self.assertIsInstance(c, sl.SpecialLeagueController)
+        text, c2, started = self.call(fav, cfg={'special_league': {'enabled': False}})
+        self.assertTrue(text.startswith('ERR'), text)
 
 
 class LobbyWatch(unittest.TestCase):

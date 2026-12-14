@@ -46,7 +46,7 @@ class Dashboard:
         self.manager=manager;self.rows=[];self.busy=set();self.errors=[]
         self.arena_batch_message='';self.local_arena_pending=set()
         self.root=r=tk.Tk()
-        r.title('Summoners · 로컬 관리자 1.6.4 — '+manager.cfg['mode'])
+        r.title('Summoners · 로컬 관리자 1.7.0 — '+manager.cfg['mode'])
         r.geometry('1140x880');r.minsize(980,720);r.configure(bg=BG)
         style=ttk.Style(r);style.theme_use('clam')
         style.configure('Battle.Horizontal.TProgressbar',background=BLUE,troughcolor=LINE,borderwidth=0,lightcolor=BLUE,darkcolor=BLUE,thickness=6)
@@ -73,7 +73,7 @@ class Dashboard:
         self.button(bottom,'전체 긴급정지',lambda:self.async_call(manager.emergency_stop),DANGER_BG,'#ffd5dc').pack(fill='x')
         # 2026-11-24 user item 5: emergency state reset (all accounts).
         self.button(bottom,'전체 상태 리셋',self.reset_all_ui,WARN_BG,AMBER).pack(fill='x',pady=(6,0))
-        self.label(bottom,'1.6.4  ·  '+manager.cfg['mode'].upper(),8,'#5f6f86').pack(anchor='w',pady=(14,0))
+        self.label(bottom,'1.7.0  ·  '+manager.cfg['mode'].upper(),8,'#5f6f86').pack(anchor='w',pady=(14,0))
         overview=self.pages['overview']
         header=tk.Frame(overview,bg=BG);header.pack(fill='x',padx=26,pady=(22,2))
         self.label(header,'계정 현황',20,bold=True).pack(side='left')
@@ -474,6 +474,22 @@ class Dashboard:
             self.close_panel()
             self.start_world_arena_batch(worker)
         self.button(win,'월드아레나 날개 소진 시작 / 이어하기',batch,PRIMARY,'#ffffff').pack(fill='x',padx=24,pady=5)
+        # 2026-12-14 design 43 §8 (user "스페셜리그 버튼누르면 월드아레나처럼 바로 진행할수있게" / "버튼 만들어"):
+        # the same World Arena run with the 20-star draft on this account; no restart, takes effect from the next match.
+        from rta_local import special_league as league
+        league_on=league.manual_on(worker.id)
+        def special(on=True):
+            self.close_panel()
+            def run():
+                try:text=self.special_league_switch(worker,on)
+                except ValueError as exc:text=str(exc)
+                self.root.after(0,lambda:self.display_notice(text))
+            threading.Thread(target=run,daemon=True).start()
+        colors=(PRIMARY,'#ffffff') if league_on else ()
+        self.button(win,'스페셜 리그(20성) 시작 / 이어하기'+(' · 켜짐' if league_on else ''),special,
+                    *colors).pack(fill='x',padx=24,pady=5)
+        if league_on:
+            self.button(win,'스페셜 리그 끄기 (월드아레나 드래프트로)',lambda:special(False)).pack(fill='x',padx=24,pady=5)
         def stop():
             if cycle:
                 with worker.control:cycle.stop_validation()
@@ -495,6 +511,31 @@ class Dashboard:
                 self.button(win,name+' 전환 후 월드아레나 30판',lambda k=key:switch(k,True)).pack(fill='x',padx=24,pady=5)
                 self.button(win,name+'으로 전환만',lambda k=key:switch(k,False)).pack(fill='x',padx=24,pady=5)
         self.button(win,'닫기',self.close_panel).pack(anchor='e',padx=24,pady=16)
+
+    def special_league_switch(self,worker,on):
+        """Design 43 §8: turn the 20-star draft on/off for this account (kept across restarts) and, when on, start the
+        World Arena batch exactly like '월드아레나 날개 소진 시작'. Refusals come back as the status-line text."""
+        from rta_local import special_league as league
+        from rta_local.policy import LocalController
+        name=self.account_name(worker);cycle=worker.world_cycle
+        if cycle is None:raise ValueError(name+': 월드아레나 프로필을 먼저 연결해야 합니다.')
+        section=self.manager.cfg.get('special_league') or {}
+        if on and section.get('enabled') is False:
+            raise ValueError(name+': manager-config.json special_league.enabled=false라 켜지 않았습니다.')
+        controller=cycle.runtime.controller
+        if not isinstance(controller,LocalController):
+            raise ValueError(name+': 월드아레나 엔진 준비 전입니다. 잠시 뒤 다시 눌러 주세요.')
+        if on:
+            ok,fill=league.team_possible(controller.favorites)
+            if not ok:
+                raise ValueError(f'{name}: 즐겨찾기 {len(set(controller.favorites))}마리로는 20성 팀을 만들 수 없습니다'
+                                 f'(가장 싼 5마리 {fill}성). 게임 즐겨찾기에 태생 2~4성을 넣고 초상 등록 뒤 다시 눌러 주세요.')
+        with worker.control:
+            league.switch_controller(controller,on,section=section)
+            worker.history.append((time.time(),'스페셜 리그 20성 '+('켬' if on else '끔')))
+        if not on:return name+': 스페셜 리그 끔 · 다음 경기부터 월드아레나 드래프트'
+        self.start_world_arena_batch(worker)
+        return name+': 스페셜 리그(20성) 켬 · 다음 경기부터 20성 드래프트 · 날개 소진 진행 시작'
 
     def start_world_arena(self,worker,daily=False):
         def run():

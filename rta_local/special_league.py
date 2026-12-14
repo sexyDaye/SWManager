@@ -15,6 +15,10 @@ Enabled only by manager-config.json "special_league" (rta_local/runner.install_l
                                                                manager can be set up before and needs no restart
   {"enabled": "auto"}                                       -> on while the World Arena lobby showed 'SPECIAL LEAGUE'
                                                                in the last 36 h (swmanager/world_arena_live lobby watch)
+  {"enabled": false}                                        -> never, not even by the dashboard button
+Dashboard button (design 43 §8): '스페셜 리그 시작' turns one account on (data-runtime/special-league/manual.json), switches
+its running controller in place (switch_controller) and starts the World Arena batch; '스페셜 리그 끄기' turns it off.
+The mode changes only between matches (a draft in progress keeps the mode it started with).
 Outside its window the controller drafts exactly like World Arena.
 """
 import json
@@ -269,21 +273,32 @@ class SpecialLeagueController(LocalController):
         super().prepare_policy()
 
     def sl_active(self):
-        """Is the 20-star rule on now? Re-read every ACTIVE_RECHECK s; a change is logged once."""
+        """Is the 20-star rule on now? Re-read every ACTIVE_RECHECK s (at once after a dashboard button); a change is
+        logged once."""
         now = time.monotonic()
         cached = self.__dict__.get('_sl_active')
-        if cached is not None and now - cached[0] < self.ACTIVE_RECHECK:
+        if cached is not None and now - cached[0] < self.ACTIVE_RECHECK and cached[2] == MANUAL_EPOCH[0]:
             return cached[1]
-        on, why = active(SECTIONS.get(self.account, SECTIONS.get(None, {'enabled': True})))
+        on, why = active(SECTIONS.get(self.account, SECTIONS.get(None, {'enabled': True})), account=self.account)
         if cached is None or cached[1] != on:
             LOG.info('%s 스페셜 리그 20성 규칙 %s (%s)', self.account, '켜짐' if on else '꺼짐 · 월드아레나와 같게 드래프트', why)
-        self._sl_active = (now, on)
+        self._sl_active = (now, on, MANUAL_EPOCH[0])
+        return on
+
+    def match_mode(self, frame):
+        """The rule for this frame's match: decided once per match, so a switch never changes a draft midway."""
+        match = frame.get('match_id')
+        if match and self.__dict__.get('_sl_match') == match:
+            return self._sl_on
+        on = self.sl_active()
+        if match:
+            self._sl_match, self._sl_on = match, on
         return on
 
     def plan(self, frame, now):
         if not hasattr(self, 'draft_policy'):
             self.draft_policy = SpecialLeaguePolicy(self.planner)
-        on = self.sl_active()
+        on = self.match_mode(frame)
         self.draft_policy.active = on
         if not on:
             return super().plan(frame, now)
@@ -321,8 +336,62 @@ class SpecialLeagueController(LocalController):
 
 
 SEEN_FILE = ROOT / 'data-runtime' / 'special-league' / 'lobby-seen.json'
+MANUAL_FILE = ROOT / 'data-runtime' / 'special-league' / 'manual.json'
 AUTO_HOURS = 36
 SECTIONS = {}      # account -> manager-config "special_league" section, set when the controller is installed
+MANUAL_EPOCH = [0]  # bumped by set_manual(): controllers re-check at once instead of after ACTIVE_RECHECK
+
+
+def manual_state(path=None):
+    try:
+        data = json.loads(Path(path or MANUAL_FILE).read_text(encoding='utf-8'))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def manual_on(account, path=None):
+    row = manual_state(path).get(str(account)) or {}
+    return row.get('on') is True
+
+
+def set_manual(account, on, path=None):
+    """Dashboard button: turn the 20-star rule on/off for one account (kept across restarts)."""
+    target = Path(path or MANUAL_FILE)
+    data = manual_state(target)
+    data[str(account)] = {'on': bool(on), 'at': datetime.now().isoformat(timespec='seconds')}
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp = target.with_suffix('.tmp')
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+    tmp.replace(target)
+    MANUAL_EPOCH[0] += 1
+    LOG.info('%s 스페셜 리그 20성 규칙 관리자 버튼으로 %s', account, '켬' if on else '끔')
+    return data[str(account)]
+
+
+def team_possible(favorites, budget=None, picks=None):
+    """(ok, cheapest five) — can these favorites make any legal 20-star team at all?"""
+    b = StarBudget(budget, picks)
+    fill = b.min_fill([str(i) for i in favorites], b.picks)
+    return (fill is not None and fill <= b.budget), fill
+
+
+def switch_controller(controller, on, path=None, section=None):
+    """Turn one account's rule on/off now, without a restart. A plain World Arena controller becomes the 20-star one
+    in place (same object: runtime and adapter keep their reference); the match in progress, if any, keeps its mode."""
+    set_manual(controller.account, on, path)
+    # Installed by the button, not by the config: only the button (and an explicit config section) decides.
+    SECTIONS.setdefault(controller.account, dict(section or {}))
+    if on and not isinstance(controller, SpecialLeagueController):
+        pending = ((getattr(controller, 'budget', None) and controller.budget.data.get('pending')) or {}).get('id')
+        controller.__class__ = SpecialLeagueController
+        controller.draft_policy = SpecialLeaguePolicy(controller.planner)
+        controller.draft_policy.active = False
+        if pending:
+            controller._sl_match, controller._sl_on = pending, False
+    if isinstance(controller, SpecialLeagueController):
+        controller.__dict__.pop('_sl_active', None)
+    return controller
 
 
 def _when(text):
@@ -340,11 +409,16 @@ def lobby_seen(path=None):
         return None
 
 
-def active(section, now=None, seen_path=None):
-    """(on, reason) for one "special_league" section. now = naive local (KST) datetime, for tests."""
+def active(section, now=None, seen_path=None, account=None, manual_path=None):
+    """(on, reason) for one "special_league" section (+ the account's dashboard button). now = naive local (KST)
+    datetime, for tests."""
     section = section or {}
     mode = section.get('enabled')
     now = now or datetime.now()
+    if mode is False:
+        return False, 'enabled: false (버튼도 무시)'
+    if account is not None and manual_on(account, manual_path):
+        return True, '관리자 버튼'
     if mode == 'auto':
         seen = lobby_seen(seen_path)
         if seen is None:
@@ -381,8 +455,10 @@ def enabled(cfg):
 
 
 def controller_class_for(cfg, account=None):
-    """manager-config.json "special_league" (see module doc) -> the 20-star engine, else World Arena's."""
-    if enabled(cfg):
+    """manager-config.json "special_league" (see module doc) or the account's dashboard button -> the 20-star
+    engine, else World Arena's."""
+    section = (cfg or {}).get('special_league') or {}
+    if enabled(cfg) or (section.get('enabled') is not False and account is not None and manual_on(account)):
         section = dict((cfg or {}).get('special_league') or {})
         SECTIONS[account] = section
         LOG.info('%s special league 20-star draft engine installed (budget %d over %d picks; %s)',
