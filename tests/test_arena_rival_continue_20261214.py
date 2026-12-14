@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SHOT = ROOT / 'tests/fixtures/arena-rival-20261214/account1-rival-result.png'
 POPUP = ROOT / 'tests/fixtures/arena-rival-20261214/account1-rival-popup.png'
 NOT_READY = ROOT / 'tests/fixtures/arena-rival-20261214/account1-rival-not-ready.png'
+CONFIRM = ROOT / 'tests/fixtures/arena-rival-20261214/account2-rival-confirm.png'
+CONFIRM_FACTS = {'arena_action': 'arena_rival_confirm_no', 'arena_xy': [588, 371], 'yes_xy': [411, 371]}
 FACTS = {'arena_action': 'arena_rival_stop', 'arena_xy': [680, 305], 'continue_xy': [320, 305]}
 
 
@@ -39,6 +41,15 @@ class RivalResultScreen(unittest.TestCase):
         for account in ('account1', 'account2', 'account3'):
             o = Recognizer(ROOT / f'profiles/{account}.json').recognize(image)
             self.assertEqual((o.state, o.facts['arena_xy']), ('arena_rival_not_ready', [499, 339]), account)
+
+
+    def test_keep_deck_confirm_after_the_popup_choice(self):
+        # 2026-12-14 21:59 옥절: '이대로 전투를 시작하시겠습니까?' [예]/[아니오] was unknown -> paused 22:09.
+        image = Image.open(CONFIRM).convert('RGB')
+        for account in ('account1', 'account2', 'account3'):
+            o = Recognizer(ROOT / f'profiles/{account}.json').recognize(image)
+            self.assertEqual(o.state, 'arena_rival_confirm', account)
+            self.assertEqual({k: o.facts[k] for k in CONFIRM_FACTS}, CONFIRM_FACTS)
 
 
 class RivalResultDecision(unittest.TestCase):
@@ -182,6 +193,34 @@ class RivalResultDecision(unittest.TestCase):
             self.see('arena_rival_result', self.result(3), 100 + 5 * i)
         self.assertTrue(self.w.paused.is_set())
         self.assertEqual(self.w.reason, 'arena_navigation_unverified')
+
+    def test_popup_choice_then_keep_deck_confirm_yes(self):
+        self.a.match_scan = {'amir': True}
+        self.see('arena_rival_popup', self.popup(), 100)
+        self.see('arena_rival_confirm', dict(CONFIRM_FACTS), 102)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_confirm_yes')
+        self.assertTrue(self.a.pending_start)
+
+    def test_confirm_without_our_recent_choice_says_no(self):
+        # After a restart (no choice in memory) or a minute later: '아니오', nothing awaited.
+        self.a.match_scan = {'amir': True}
+        self.see('arena_rival_confirm', dict(CONFIRM_FACTS), 100)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_confirm_no')
+        self.assertTrue(self.a.pending_start)      # not our popup start: the saved battle start is left alone
+        self.see('arena_rival_popup', self.popup(), 103)
+        self.see('arena_rival_confirm', dict(CONFIRM_FACTS), 200)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_confirm_no')
+        self.assertFalse(self.a.pending_start)
+
+    def test_confirm_in_return_phase_or_activity_switch_says_no(self):
+        self.a.match_scan = {'amir': True}
+        self.see('arena_rival_popup', self.popup(), 100)
+        self.w.activity = SimpleNamespace(active=True)
+        self.see('arena_rival_confirm', dict(CONFIRM_FACTS), 102)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_confirm_no')
+        self.a.set_phase('return'); self.a.last_tap = None
+        self.see('arena_rival_confirm', dict(CONFIRM_FACTS), 110)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_confirm_no')
 
     def test_engine_outside_the_cycle_presses_stop_only(self):
         self.w.cfg['arena_rivals_enabled'] = False

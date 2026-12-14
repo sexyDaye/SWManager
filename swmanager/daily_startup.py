@@ -244,7 +244,7 @@ class DailyStartup:
         frame=w.frame or {};state=w.state
         safe=(state in {'dungeon_home','running','finished','sold','restart','dungeon_restart',
                         'dungeon_map','dungeon_world','dungeon_list','dungeon_return',
-                        'arena_lobby','arena_rivals','arena_battle','arena_victory','arena_rival_result','arena_rival_popup','arena_match',
+                        'arena_lobby','arena_rivals','arena_battle','arena_victory','arena_rival_result','arena_rival_popup','arena_rival_confirm','arena_match',
                         'dimension_running','dimension_finished','tower_map','tower_battle','tower_summary',
                         'exploration_running','exploration_menu','world_arena_lobby'}
               or state.startswith('wb_')

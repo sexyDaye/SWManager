@@ -2176,5 +2176,49 @@
       121,
       497
     ]
+  },
+  "arena_rival_confirm": {
+    "anchors": [
+      {
+        "file": "arena_rival_confirm_0.png",
+        "roi": [
+          286,
+          153,
+          716,
+          179
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_rival_confirm_1.png",
+        "roi": [
+          398,
+          355,
+          428,
+          387
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_rival_confirm_2.png",
+        "roi": [
+          548,
+          355,
+          627,
+          387
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_rival_confirm_no",
+    "xy": [
+      588,
+      371
+    ],
+    "yes_xy": [
+      411,
+      371
+    ],
+    "wings_roi": null
   }
 }

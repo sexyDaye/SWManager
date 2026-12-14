@@ -16,7 +16,7 @@ EXIT_TAPS=frozenset({'arena_back','arena_close_rivals','arena_return_home','retu
 INPUT_SPACING_NEW_SCREEN=0.5   # 2026-12-10 design 41 (was 1.0, 2026-11-11): the screen already changed since the last tap
 INPUT_SPACING_SAME_SCREEN=1.5  # the tapped screen may linger ~0.8 s; never re-tap it sooner
 ARENA_PROGRESS_TAPS=frozenset({'arena_start','arena_reward','arena_result_close','arena_match_refresh','arena_refresh_streak_free',
-                               'arena_rival_continue','arena_rival_stop','arena_rival_popup_challenge'})
+                               'arena_rival_continue','arena_rival_stop','arena_rival_popup_challenge','arena_rival_confirm_yes'})
 EXIT_TAP_REPEAT_SECONDS=1.2
 RESULT_CLOSE_SETTLE_SECONDS=4.0
 RIVAL_SETTLE_SECONDS=1.8  # a rival-list fling measured ~1.4 s to stop (2026-11-09)
@@ -42,7 +42,7 @@ SAME_TAP_GUARDED={'arena_match_view','claim_exploration','inspect_exploration_re
                   # 2026-12-14 21:08 다에: '그만하기' went twice 0.55 s apart on the lingering frame; the second
                   # landed on a not-ready rival row ('대전 상대의 전투 준비가 아직 끝나지 않았습니다').
                   'arena_rival_stop','arena_rival_continue','arena_rival_not_ready_close',
-                  'arena_rival_popup_close','arena_rival_popup_challenge'}
+                  'arena_rival_popup_close','arena_rival_popup_challenge','arena_rival_confirm_yes','arena_rival_confirm_no'}
 ENERGY_HOLD_RESUME=50  # user 2026-11-11: below 50 wait, 50 or more run
 
 def enemy_hp_bars(normalized):
@@ -179,6 +179,7 @@ class ArenaVision:
             if rule.get('world_xy'):f['world_xy']=rule['world_xy']
             # 2026-12-14 game update: a rival battle ends on '라이벌' (next rival, same deck, auto kept) / '그만하기'.
             if rule.get('continue_xy'):f['continue_xy']=rule['continue_xy']
+            if rule.get('yes_xy'):f['yes_xy']=rule['yes_xy']   # '이대로 전투를 시작하시겠습니까?' 예
             # 2026-11-27 17:11 account2: '점검 중' badge over the World Arena card (game maintenance).
             # Normal Arena stays available; the World Arena entry ends its request instead of tapping.
             if state=='arena_choice_v3_maintenance':f['world_maintenance']=True
@@ -1188,7 +1189,7 @@ class ArenaCycle:
             self.set_phase('drain');self.started_at=now;self.save_context()
         if not self.phase and s in {'arena_rivals','arena_lobby','arena_choice','arena_preparation','arena_server_notice',
                                     'arena_match','arena_refresh_wait','arena_no_wings','arena_match_result','arena_refresh_streak',
-                                    'arena_rival_result','arena_rival_not_ready','arena_rival_popup'}:
+                                    'arena_rival_result','arena_rival_not_ready','arena_rival_popup','arena_rival_confirm'}:
             wings=f.get('wings')
             self.set_phase('return' if s=='arena_preparation' or (type(wings) is int and not self.should_drain(wings)) else 'probe')
             self.started_at=now
@@ -1301,7 +1302,7 @@ class ArenaCycle:
                 self.tap(o,'arena_refresh_streak_free',f['arena_xy'],now);return True
             if s=='arena_match_result':
                 self.tap(o,'arena_result_close',f['arena_xy'],now);return True
-            if s in {'arena_rival_result','arena_rival_not_ready','arena_rival_popup'}:
+            if s in {'arena_rival_result','arena_rival_not_ready','arena_rival_popup','arena_rival_confirm'}:
                 self.tap(o,f['arena_action'],f['arena_xy'],now);return True
             if s in {'arena_rivals','arena_match'}:
                 self.tap(o,'arena_close_rivals',[880,86],now);return True
@@ -1354,7 +1355,8 @@ class ArenaCycle:
                 self.tap(o,'arena_match_open',self.w.rec.arena.match.spec['open_xy'],now);return True
         if s=='arena_rival_result':return self.rival_result(o,now)
         if s=='arena_rival_popup':return self.rival_popup(o,now)
-        if s not in {'arena_rival_result','arena_rival_popup','arena_rival_not_ready'}:self.rival_screen_taps={}
+        if s=='arena_rival_confirm':return self.rival_confirm(o,now)
+        if s not in {'arena_rival_result','arena_rival_popup','arena_rival_not_ready','arena_rival_confirm'}:self.rival_screen_taps={}
         if (s=='arena_preparation' and self.pending_start and getattr(self,'rival_continue_at',None) is not None
                 and not getattr(self,'rival_continue_started',False) and f.get('arena_action')=='arena_start'):
             # '라이벌' may open the next rival's preparation (deck kept) instead of the battle itself.
@@ -1363,9 +1365,14 @@ class ArenaCycle:
         if s=='arena_rivals':
             wings=f.get('wings')
             continued=getattr(self,'rival_continue_at',None)
-            if (wings is not None and self.pending_start and not self.reward_clicked
-                    and self.prebattle_wings is not None and wings>=self.prebattle_wings and w.streak>=2
-                    and (continued is not None and now-continued>=5 or now-self.last_input>=60)):
+            waiting=(wings is not None and self.pending_start and not self.reward_clicked
+                     and self.prebattle_wings is not None and wings>=self.prebattle_wings and w.streak>=2)
+            # v1.8.1: one list frame right after a restart (no input yet in this process) is not 'a minute
+            # without a battle' — the list must also have been watched for 30 s (test_arena_wing_return).
+            if not waiting:self.stale_list_since=None
+            elif getattr(self,'stale_list_since',None) is None:self.stale_list_since=now
+            if (waiting and (continued is not None and now-continued>=5
+                             or now-self.last_input>=60 and now-self.stale_list_since>=30)):
                 # The popup's rival went back to the list without a battle, or (2026-12-14 21:35 다에, after the user's
                 # own popup battle and restarts) a saved start with the same wings waited on this list forever. A
                 # settled rival list a minute after our last input shows no battle is running: nothing to reconcile.
@@ -1603,6 +1610,27 @@ class ArenaCycle:
         if self.tap(o,'arena_rival_popup_close',f['arena_xy'],now):
             self.count_rival_tap(o);self.rival_popup_closed_at=now
             logging.getLogger('swmanager').info('%s arena rival popup: close (phase %s, wings %s)',w.id,self.phase,wings)
+        return True
+
+    def rival_confirm(self,o,now):
+        """'다음 라이벌과의 전투에서도 이전 전투에서 사용한 덱이 그대로 유지됩니다. 이대로 전투를 시작하시겠습니까?'
+        [예]/[아니오] after the popup's rival choice (2026-12-14 21:59 옥절: unknown, paused 22:09). '예' only right after
+        our own choice in the popup while it is still wanted; otherwise '아니오' and no battle is expected."""
+        w=self.w;f=o.facts
+        if not self.input_ready(o,now) or self.rival_taps_exhausted(o):return True
+        chosen=getattr(self,'rival_continue_at',None)
+        if (self.pending_start and chosen is not None and now-chosen<60 and f.get('yes_xy')
+                and self.rival_continue_ok(self.prebattle_wings)):
+            if self.tap(o,'arena_rival_confirm_yes',f['yes_xy'],now):
+                self.count_rival_tap(o)
+                logging.getLogger('swmanager').info('%s arena rival confirm: yes (wings %s)',w.id,self.prebattle_wings)
+            return True
+        if self.tap(o,'arena_rival_confirm_no',f['arena_xy'],now):
+            self.count_rival_tap(o)
+            if self.pending_start and chosen is not None:
+                self.pending_start=False;self.prebattle_wings=None;self.auto_clicked=False;self.auto_attempts=0
+            self.rival_continue_at=None;self.rival_popup_closed_at=now;self.save_context()
+            logging.getLogger('swmanager').info('%s arena rival confirm: no (phase %s)',w.id,self.phase)
         return True
 
     def tick_match(self,o,now):
