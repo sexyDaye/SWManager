@@ -1,6 +1,7 @@
 """2026-12-14 game update (user: "아레나는 이제 라이벌 버튼을누르면 이어서 진행할수있어"). A rival battle now ends
-on VICTORY/아레나 with '라이벌' (next rival, same deck, auto kept) and '그만하기'. Before this the screen was
-unknown and 다에 18:39·21:04, 옥절 21:00 stopped with arena_navigation_unverified."""
+on VICTORY/아레나 with '라이벌' and '그만하기'. '라이벌' opens a rival popup (same rows as the old list, 64 px to the
+left); the chosen rival is fought with the same deck, auto kept. Before this the screen was unknown and
+다에 18:39·21:04, 옥절 21:00 stopped with arena_navigation_unverified."""
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,6 +12,7 @@ import test_safety as fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOT = ROOT / 'tests/fixtures/arena-rival-20261214/account1-rival-result.png'
+POPUP = ROOT / 'tests/fixtures/arena-rival-20261214/account1-rival-popup.png'
 NOT_READY = ROOT / 'tests/fixtures/arena-rival-20261214/account1-rival-not-ready.png'
 FACTS = {'arena_action': 'arena_rival_stop', 'arena_xy': [680, 305], 'continue_xy': [320, 305]}
 
@@ -22,6 +24,15 @@ class RivalResultScreen(unittest.TestCase):
             o = Recognizer(ROOT / f'profiles/{account}.json').recognize(image)
             self.assertEqual(o.state, 'arena_rival_result', account)
             self.assertEqual((o.facts['wings'], o.facts['arena_xy'], o.facts['continue_xy']), (3, [680, 305], [320, 305]))
+
+    def test_rival_popup_rows(self):
+        image = Image.open(POPUP).convert('RGB')
+        for account in ('account1', 'account2', 'account3'):
+            o = Recognizer(ROOT / f'profiles/{account}.json').recognize(image)
+            self.assertEqual(o.state, 'arena_rival_popup', account)
+            f = o.facts
+            self.assertEqual((f['wings'], f['arena_xy'], f['plain_xy'], f['crystal_xy']), (2, [815, 86], [753, 163], None))
+            self.assertEqual([r['ready'] for r in f['rival_rows']], [True, False, False, False, False])
 
     def test_not_ready_rival_notice(self):
         image = Image.open(NOT_READY).convert('RGB')
@@ -48,14 +59,37 @@ class RivalResultDecision(unittest.TestCase):
     def result(self, wings=3):
         return {**FACTS, 'wings': wings}
 
-    def test_amir_mode_continues_with_the_rival_button(self):
+    def popup(self, crystal=None, plain=(753, 163), wings=3):
+        return {'arena_action': 'arena_rival_popup_close', 'arena_xy': [815, 86], 'wings': wings, 'rival_rows': [],
+                'crystal_xy': list(crystal) if crystal else None, 'plain_xy': list(plain) if plain else None,
+                'rival_crystal_ready': bool(crystal), 'rival_plain_ready': bool(plain)}
+
+    def test_amir_mode_opens_the_popup_and_fights_amir(self):
         self.a.match_scan = {'amir': True}
         self.see('arena_rival_result', self.result(3), 100)
-        self.assertEqual(self.w.last_action, 'arena_rival_continue')
-        self.assertEqual(self.w.history[-1][1], "arena_rival_continue")
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_continue')
+        self.see('arena_rival_popup', self.popup(), 102)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_popup_challenge')
         self.assertTrue(self.a.pending_start)
         self.assertEqual(self.a.prebattle_wings, 3)
         self.assertFalse(self.a.reward_clicked)
+
+    def test_popup_prefers_a_ready_crystal_rival(self):
+        self.a.match_scan = {'amir': True}
+        self.see('arena_rival_popup', self.popup(crystal=(751, 314)), 100)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_popup_challenge')
+        self.assertEqual(self.a.last_tap[1], [751, 314])
+
+    def test_popup_without_amir_mode_or_wings_closes_and_is_not_reopened(self):
+        self.a.match_scan = {}
+        self.see('arena_rival_popup', self.popup(), 100)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_popup_close')
+        self.assertFalse(self.a.pending_start and self.a.prebattle_wings == 3)
+        self.a.match_scan = {'amir': True}
+        self.see('arena_rival_result', self.result(3), 104)     # back on the result right after a close
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_stop')
+        self.see('arena_rival_popup', self.popup(wings=0), 200)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_popup_close')
 
     def test_before_the_match_list_is_done_it_stops_so_crystal_and_match_order_decides(self):
         self.a.match_scan = {}
@@ -69,6 +103,12 @@ class RivalResultDecision(unittest.TestCase):
         self.assertEqual(self.w.last_action, 'arena_rival_stop')
         self.see('arena_rival_result', {**FACTS}, 110)
         self.assertEqual(self.w.last_action, 'arena_rival_stop')
+
+    def test_return_phase_closes_the_popup(self):
+        self.a.match_scan = {'amir': True}
+        self.a.set_phase('return')
+        self.see('arena_rival_popup', self.popup(), 100)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_popup_close')
 
     def test_return_phase_and_a_returning_request_stop(self):
         self.a.match_scan = {'amir': True}
@@ -86,7 +126,7 @@ class RivalResultDecision(unittest.TestCase):
 
     def test_preparation_after_continue_starts_once(self):
         self.a.match_scan = {'amir': True}
-        self.see('arena_rival_result', self.result(3), 100)
+        self.see('arena_rival_popup', self.popup(), 100)
         prep = {'arena_action': 'arena_start', 'arena_xy': [867, 394], 'defenders': 4}
         self.see('arena_preparation', prep, 102)
         self.assertEqual(self.w.last_action, 'arena_start')
@@ -96,7 +136,7 @@ class RivalResultDecision(unittest.TestCase):
 
     def test_back_on_the_list_without_a_battle_is_not_awaited(self):
         self.a.match_scan = {'amir': True}
-        self.see('arena_rival_result', self.result(3), 100)
+        self.see('arena_rival_popup', self.popup(), 100)
         rows = [{'xy': [810, 163], 'ready': True, 'crystal': False}]
         rivals = {'arena_layout': 'arena_rivals', 'wings': 3, 'rival_rows': rows, 'rival_ready': True,
                   'rival_crystal_ready': False, 'rival_plain_ready': True,

@@ -17,7 +17,7 @@ STATE_NAMES.update({'arena_rivals':'아레나 최상단 라이벌 확인','arena
                     'arena_battle':'아레나 전투 중',
                     'arena_choice':'일반 아레나 선택','arena_preparation':'아레나 기존 편성 확인',
                     'arena_battle_off':'아레나 자동전투 켜기','arena_victory':'아레나 승리 보상',
-                    'arena_rival_result':'아레나 라이벌 결과(다음 라이벌/그만하기)',
+                    'arena_rival_result':'아레나 라이벌 결과(다음 라이벌/그만하기)','arena_rival_popup':'아레나 다음 라이벌 선택',
                     'arena_notice':'아레나 장비 안내 확인','arena_offer0':'게임 광고 닫기','arena_offer1':'게임 광고 닫기'})
 STATE_NAMES.update({'tower_choice':'시험의탑 선택','tower_map':'시험의탑 층 확인',
                     'tower_modes':'시험의탑 난이도 선택','tower_preparation':'시험의탑 편성 확인',

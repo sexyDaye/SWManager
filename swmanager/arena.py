@@ -16,7 +16,7 @@ EXIT_TAPS=frozenset({'arena_back','arena_close_rivals','arena_return_home','retu
 INPUT_SPACING_NEW_SCREEN=0.5   # 2026-12-10 design 41 (was 1.0, 2026-11-11): the screen already changed since the last tap
 INPUT_SPACING_SAME_SCREEN=1.5  # the tapped screen may linger ~0.8 s; never re-tap it sooner
 ARENA_PROGRESS_TAPS=frozenset({'arena_start','arena_reward','arena_result_close','arena_match_refresh','arena_refresh_streak_free',
-                               'arena_rival_continue','arena_rival_stop'})
+                               'arena_rival_continue','arena_rival_stop','arena_rival_popup_challenge'})
 EXIT_TAP_REPEAT_SECONDS=1.2
 RESULT_CLOSE_SETTLE_SECONDS=4.0
 RIVAL_SETTLE_SECONDS=1.8  # a rival-list fling measured ~1.4 s to stop (2026-11-09)
@@ -41,7 +41,8 @@ SAME_TAP_REPEAT_SECONDS=3
 SAME_TAP_GUARDED={'arena_match_view','claim_exploration','inspect_exploration_rewards','open_exploration_sale','tower_close_map',
                   # 2026-12-14 21:08 다에: '그만하기' went twice 0.55 s apart on the lingering frame; the second
                   # landed on a not-ready rival row ('대전 상대의 전투 준비가 아직 끝나지 않았습니다').
-                  'arena_rival_stop','arena_rival_continue','arena_rival_not_ready_close'}
+                  'arena_rival_stop','arena_rival_continue','arena_rival_not_ready_close',
+                  'arena_rival_popup_close','arena_rival_popup_challenge'}
 ENERGY_HOLD_RESUME=50  # user 2026-11-11: below 50 wait, 50 or more run
 
 def enemy_hp_bars(normalized):
@@ -186,6 +187,7 @@ class ArenaVision:
             if canonical=='arena_preparation' and not entry_only:f['defenders']=self.match.defenders(normalized)
             # Both rival rules read every row; the old rule's fixed point was Amir's row.
             if state in {'arena_rivals','arena_rivals_live'} and not entry_only:f.update(self.rival_buttons(normalized))
+            if rule.get('rows_shift') and not entry_only:f.update(self.rival_buttons(normalized,rule['rows_shift']))
             if state.startswith('arena_world'):
                 back=rule['anchors'][-1]['roi']
                 f['world_return_xy']=[(back[0]+back[2])/2,(back[1]+back[3])/2]
@@ -254,14 +256,15 @@ class ArenaVision:
             if 1-float(np.sqrt(max(0,value)/max(1,np.sum(t[mask>0]**2))))>=.90:return True
         return False
 
-    def rival_rows(self,im):
+    def rival_rows(self,im,shift=0):
         """All visible rival rows at any scroll offset: button point, ready/waiting, crystal reward.
 
         2026-11-09 list: Amir (honor only, always ready) then nine crystal rivals
         with cooldowns. Rows are found by their button words, not a fixed grid.
+        2026-12-14: the '라이벌' popup after a rival battle has the same rows `shift` px to the left.
         """
         light=lambda z:((z.min(2)>145)&(z.max(2)-z.min(2)<120)).astype(np.float32)
-        x1,y1,x2,y2=756,104,858,520
+        x1,y1,x2,y2=756+shift,104,858+shift,520
         region=light(np.asarray(im.crop((x1,y1,x2,y2)),dtype=np.float32))
         found=[]
         kernel=np.ones((3,3),np.uint8)
@@ -288,7 +291,7 @@ class ArenaVision:
         rgb=np.asarray(im,dtype=np.int16)
         for row in found:
             cy=row['xy'][1]
-            band=rgb[max(0,cy-34):cy+6,600:740]   # reward pills sit just above the button word
+            band=rgb[max(0,cy-34):cy+6,600+shift:740+shift]   # reward pills sit just above the button word
             r,g,b=band[...,0],band[...,1],band[...,2]
             pink=(r>190)&(b>110)&(g<110)&(r>g*1.7)
             row['crystal']=bool(pink.sum()>=25)
@@ -333,9 +336,14 @@ class ArenaVision:
                 extra.append(best[1])
         return extra
 
-    def rival_buttons(self,im):
+    def rival_buttons(self,im,shift=0):
         """Prefer a ready crystal rival; Amir (no crystal) only when none is ready."""
-        rows=self.rival_rows(im)
+        rows=self.rival_rows(im,shift)
+        if shift:   # the popup: no fixed-grid fallback (that grid is the old list's)
+            crystal=[r for r in rows if r['ready'] and r['crystal']]
+            plain=[r for r in rows if r['ready'] and not r['crystal']]
+            return {'rival_rows':rows,'rival_crystal_ready':bool(crystal),'rival_plain_ready':bool(plain),
+                    'crystal_xy':crystal[0]['xy'] if crystal else None,'plain_xy':plain[0]['xy'] if plain else None}
         if rows:
             crystal=[r for r in rows if r['ready'] and r['crystal']]
             plain=[r for r in rows if r['ready'] and not r['crystal']]
@@ -1180,7 +1188,7 @@ class ArenaCycle:
             self.set_phase('drain');self.started_at=now;self.save_context()
         if not self.phase and s in {'arena_rivals','arena_lobby','arena_choice','arena_preparation','arena_server_notice',
                                     'arena_match','arena_refresh_wait','arena_no_wings','arena_match_result','arena_refresh_streak',
-                                    'arena_rival_result','arena_rival_not_ready'}:
+                                    'arena_rival_result','arena_rival_not_ready','arena_rival_popup'}:
             wings=f.get('wings')
             self.set_phase('return' if s=='arena_preparation' or (type(wings) is int and not self.should_drain(wings)) else 'probe')
             self.started_at=now
@@ -1224,7 +1232,7 @@ class ArenaCycle:
             # Village resource bars can be covered by monsters. Navigate only
             # through verified menus to the clear rival counter; no battle is
             # authorized until that counter has been read.
-        if self.phase=='probe' and s in {'arena_rivals','arena_rival_result'} and type(f.get('wings')) is int:
+        if self.phase=='probe' and s in {'arena_rivals','arena_rival_result','arena_rival_popup'} and type(f.get('wings')) is int:
             self.set_phase('drain' if self.should_drain(f['wings']) else 'return')
         if self.phase=='probe' and s.startswith('arena_world') and type(f.get('wings')) is int:
             self.set_phase('drain' if self.should_drain(f['wings']) else 'return')
@@ -1293,7 +1301,7 @@ class ArenaCycle:
                 self.tap(o,'arena_refresh_streak_free',f['arena_xy'],now);return True
             if s=='arena_match_result':
                 self.tap(o,'arena_result_close',f['arena_xy'],now);return True
-            if s in {'arena_rival_result','arena_rival_not_ready'}:
+            if s in {'arena_rival_result','arena_rival_not_ready','arena_rival_popup'}:
                 self.tap(o,f['arena_action'],f['arena_xy'],now);return True
             if s in {'arena_rivals','arena_match'}:
                 self.tap(o,'arena_close_rivals',[880,86],now);return True
@@ -1345,7 +1353,8 @@ class ArenaCycle:
             if s=='arena_lobby' and scan.get('rivals_done') and not scan.get('amir'):
                 self.tap(o,'arena_match_open',self.w.rec.arena.match.spec['open_xy'],now);return True
         if s=='arena_rival_result':return self.rival_result(o,now)
-        if s!='arena_rival_result':self.rival_result_taps=0
+        if s=='arena_rival_popup':return self.rival_popup(o,now)
+        if s not in {'arena_rival_result','arena_rival_popup','arena_rival_not_ready'}:self.rival_screen_taps={}
         if (s=='arena_preparation' and self.pending_start and getattr(self,'rival_continue_at',None) is not None
                 and not getattr(self,'rival_continue_started',False) and f.get('arena_action')=='arena_start'):
             # '라이벌' may open the next rival's preparation (deck kept) instead of the battle itself.
@@ -1525,43 +1534,72 @@ class ArenaCycle:
 
     RIVAL_RESULT_MAX_TAPS=3
 
+    def rival_taps_exhausted(self,o):
+        """Three taps on the same rival screen that never changed it: stop safely."""
+        if (getattr(self,'rival_screen_taps',None) or {}).get(o.state,0)>=self.RIVAL_RESULT_MAX_TAPS:
+            self.w.pause('arena_navigation_unverified');return True
+        return False
+
+    def count_rival_tap(self,o):
+        taps=dict(getattr(self,'rival_screen_taps',None) or {});taps[o.state]=taps.get(o.state,0)+1
+        self.rival_screen_taps=taps
+
+    def rival_continue_ok(self,wings):
+        """'라이벌' / the popup's rival choice: draining wings that all go to rivals now (the '대전' list was
+        exhausted -> Amir mode), wings left, and nothing else (request return, activity switch, World Boss,
+        user pause) needs the screen."""
+        w=self.w;scan=getattr(self,'match_scan',None) or {}
+        activity=getattr(w,'activity',None);world_boss=getattr(w,'world_boss',None)
+        return (self.phase=='drain' and type(wings) is int and wings>=1 and bool(scan.get('amir'))
+                and not (self.request and self.request.get('returning'))
+                and not (activity is not None and getattr(activity,'active',False))
+                and not (world_boss is not None and getattr(world_boss,'active',False))
+                and not w.store.flag(w.id,'manual_pause'))
+
     def rival_result(self,o,now):
         """2026-12-14 game update (user: "아레나는 이제 라이벌 버튼을누르면 이어서 진행할수있어"): after a rival battle and
-        its reward the result shows '라이벌' (next rival battle with the same deck, auto kept) and '그만하기'.
-        '라이벌' only while draining wings that all go to rivals (the '대전' list was exhausted -> Amir mode), wings
-        are left, and nothing else (request return, activity switch, World Boss) needs the screen. Otherwise
-        '그만하기', which returns to the rival list where the usual crystal-first / '대전' order decides."""
+        its reward the result shows '라이벌' and '그만하기'. '라이벌' opens a rival popup over the stadium (21:2x 다에,
+        same rows as the old list 64 px to the left); the chosen rival is fought with the same deck, auto kept.
+        '라이벌' only when rival_continue_ok; otherwise '그만하기', back to the rival list where the usual
+        crystal-first / '대전' order decides."""
         w=self.w;f=o.facts
-        if not self.input_ready(o,now):return True
-        taps=getattr(self,'rival_result_taps',0)
-        if taps>=self.RIVAL_RESULT_MAX_TAPS:
-            w.pause('arena_navigation_unverified');return True
+        if not self.input_ready(o,now) or self.rival_taps_exhausted(o):return True
         wings=f.get('wings')
-        scan=getattr(self,'match_scan',None) or {}
-        activity=getattr(w,'activity',None)
-        world_boss=getattr(w,'world_boss',None)
-        go_on=(self.phase=='drain' and type(wings) is int and wings>=1 and bool(f.get('continue_xy'))
-               and bool(scan.get('amir'))
-               and not (self.request and self.request.get('returning'))
-               and not (activity is not None and getattr(activity,'active',False))
-               and not (world_boss is not None and getattr(world_boss,'active',False))
-               and not w.store.flag(w.id,'manual_pause'))
-        if go_on:
-            if not self.tap(o,'arena_rival_continue',f['continue_xy'],now):return True
-            self.rival_result_taps=taps+1
-            # The game starts the next battle itself: account it like our own start.
-            self.pending_start=True;self.prebattle_wings=wings
-            self.reward_clicked=False;self.reward_attempts=0
-            self.auto_clicked=True;self.auto_attempts=0   # the game keeps auto on; an auto-off battle is re-enabled
-            self.rival_continue_at=now;self.rival_continue_started=False
-            self.save_context()
-            w.store.event(w.id,{'kind':'arena_rival_continue','wings':wings})
-            logging.getLogger('swmanager').info('%s arena rival continue (wings %s)',w.id,wings)
+        # The popup was just closed without a choice: do not reopen it.
+        reopen=now-getattr(self,'rival_popup_closed_at',-1e9)>=60
+        if self.rival_continue_ok(wings) and f.get('continue_xy') and reopen:
+            if self.tap(o,'arena_rival_continue',f['continue_xy'],now):
+                self.count_rival_tap(o)
+                logging.getLogger('swmanager').info('%s arena rival result: next rival popup (wings %s)',w.id,wings)
             return True
         if self.tap(o,'arena_rival_stop',f['arena_xy'],now):
-            self.rival_result_taps=taps+1;self.rival_continue_at=None
-            logging.getLogger('swmanager').info('%s arena rival result: stop (phase %s, wings %s, amir %s)',
-                                                w.id,self.phase,wings,bool(scan.get('amir')))
+            self.count_rival_tap(o);self.rival_continue_at=None
+            logging.getLogger('swmanager').info('%s arena rival result: stop (phase %s, wings %s, amir %s)',w.id,self.phase,wings,
+                                                bool((getattr(self,'match_scan',None) or {}).get('amir')))
+        return True
+
+    def rival_popup(self,o,now):
+        """The '라이벌' popup: a ready crystal rival first, else Amir (only in Amir mode); otherwise close (X)."""
+        w=self.w;f=o.facts
+        if not self.input_ready(o,now) or self.rival_taps_exhausted(o):return True
+        wings=f.get('wings')
+        choice=f.get('crystal_xy') or f.get('plain_xy')
+        if self.rival_continue_ok(wings) and choice:
+            if not self.tap(o,'arena_rival_popup_challenge',choice,now):return True
+            self.count_rival_tap(o)
+            # The game starts the battle with the previous deck: account it like our own start.
+            self.pending_start=True;self.prebattle_wings=wings
+            self.reward_clicked=False;self.reward_attempts=0
+            self.auto_clicked=True;self.auto_attempts=0   # auto is kept; an auto-off battle is re-enabled as usual
+            self.rival_continue_at=now;self.rival_continue_started=False
+            self.save_context()
+            kind='crystal' if f.get('crystal_xy') else 'amir'
+            w.store.event(w.id,{'kind':'arena_rival_continue','rival':kind,'wings':wings})
+            logging.getLogger('swmanager').info('%s arena rival popup chosen=%s point=%s wings=%s',w.id,kind,choice,wings)
+            return True
+        if self.tap(o,'arena_rival_popup_close',f['arena_xy'],now):
+            self.count_rival_tap(o);self.rival_popup_closed_at=now
+            logging.getLogger('swmanager').info('%s arena rival popup: close (phase %s, wings %s)',w.id,self.phase,wings)
         return True
 
     def tick_match(self,o,now):

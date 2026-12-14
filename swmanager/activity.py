@@ -164,7 +164,7 @@ class ActivityTransition:
                 return True
         if s in {'running','finished','sold','dungeon_stop_confirm','sell_select','sell_confirm','sale_warning',
                  'arena_battle','arena_battle_off','arena_battle_paused','arena_notice','arena_server_notice',
-                 'arena_victory','arena_match_result','arena_rival_result'}:
+                 'arena_victory','arena_match_result','arena_rival_result','arena_rival_popup'}:
             if t.pop('unknown_since',None) is not None:self.save()
         if t['goal']=='ameria_counter_unverified':
             ticket = w.remote_ticket or {}
@@ -257,6 +257,7 @@ class ActivityTransition:
         routes={'arena_match_result':('arena_result_close',f.get('arena_xy')),
                 'arena_rival_result':('arena_rival_stop',f.get('arena_xy')),   # 2026-12-14: '그만하기', never '라이벌'
                 'arena_rival_not_ready':('arena_rival_not_ready_close',f.get('arena_xy')),
+                'arena_rival_popup':('arena_rival_popup_close',f.get('arena_xy')),
                 'arena_rivals':('arena_close_rivals',[880,86]),'arena_lobby':('arena_back',[950,514]),
                 'arena_match':('arena_close_rivals',[880,86]),
                 'arena_refresh_wait':('arena_dialog_close',f.get('close_xy')),'arena_no_wings':('arena_dialog_close',f.get('close_xy')),

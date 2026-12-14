@@ -714,7 +714,7 @@ class Worker:
 
     # Normal Arena screens the World Arena entry router cannot leave by itself (the arena 'return' phase closes them).
     ARENA_INNER_SCREENS=frozenset({'arena_lobby','arena_rivals','arena_match','arena_preparation','arena_refresh_wait',
-                                   'arena_no_wings','arena_match_result','arena_refresh_streak','arena_rival_result','arena_rival_not_ready'})
+                                   'arena_no_wings','arena_match_result','arena_refresh_streak','arena_rival_result','arena_rival_not_ready','arena_rival_popup'})
 
     def world_start_wait_reason(self):
         """An explicit World Arena start waits for a running bounded activity.
@@ -1236,7 +1236,7 @@ class Worker:
                 raise ValueError('Purchase completion evidence missing')
             return 'close_purchase', {'shop_after_purchase'}
         if s in {'arena_notice','arena_server_notice','arena_victory','arena_match_result','arena_battle_paused','arena_rival_result',
-                 'arena_rival_not_ready'}:
+                 'arena_rival_not_ready','arena_rival_popup'}:
             # 2026-11-11 QA (account3 08:46 arena_notice on the way to World
             # Arena; account2 arena_victory): dismissal-only arena screens seen
             # outside an arena cycle. Close them with the arena's own verified
@@ -1522,7 +1522,7 @@ class Worker:
                              'tower_map','tower_modes','tower_preparation','tower_pause','tower_choice','battle_repeat_complete'})
                 if o.state=='tower_defeat' and o.facts.get('failure_verified'):safe.add('tower_defeat')
                 if o.state=='tower_defeat_result' and o.facts.get('defeat_verified'):safe.add('tower_defeat_result')
-                safe.update({'arena_match','arena_refresh_wait','arena_no_wings','arena_match_result','arena_refresh_streak','arena_rival_result','arena_rival_not_ready'})
+                safe.update({'arena_match','arena_refresh_wait','arena_no_wings','arena_match_result','arena_refresh_streak','arena_rival_result','arena_rival_not_ready','arena_rival_popup'})
                 safe.update({'arena_choice','arena_lobby','arena_rivals','arena_preparation','arena_battle','arena_battle_off','arena_victory','arena_notice','arena_server_notice'})
             if (self.cfg.get('auto_initial_dragon',False) and not self.operation
                     and not self.store.unresolved(self.id)):
