@@ -672,6 +672,25 @@ class ExplorationCycle:
         if (s=='sell_confirm' and getattr(w,'last_action',None)=='sell_exploration_runes'
                 and f.get('sale_confirmed') in (True,'true','1') and not t.get('operation')):
             s='exploration_sale_confirm';f={**f,'xy':[414,341]}
+        # 2026-12-14 09:04 칸다소바 (user "칸다소바 왜또멈췄니"): the exploration sale of a selection holding a 6-star
+        # legendary rune raised '6성 전설 등급이거나 6성 +12이상 강화된 룬이 포함되어 있습니다' with '오늘 하루 다시보지
+        # 않기'. The exploration anchors know only the gem/grindstone warning, so the generic 'sale_warning' read
+        # was an unknown screen for 180 s -> 'exploration_screen_unverified'. Same rule as the dungeon/Inferas
+        # sale (design 07 11-09 '판매 경고도 자동 예', 11-19 tick '다시보지 않기' once, then 예), only for the sale
+        # this task itself sent. All accounts (same profile points).
+        if (s=='sale_warning' and f.get('warning_confirmed') in (True,'true','1')
+                and t.get('operation_kind')=='sale' and t.get('operation')):
+            acts=w.rec.profile.get('actions',{});size=w.rec.profile.get('size') or [1920,1080]
+            def point(key,default):
+                raw=acts.get(key)
+                return [raw[i]*SIZE[i]/size[i] for i in range(2)] if raw else default
+            unticked=(f.get('dont_show_label') in (True,'true','1') and f.get('dont_show_state')=='unchecked')
+            if unticked and t.get('dont_show_operation')!=t.get('operation'):
+                s='exploration_sale_warning_dont_show';f={**f,'xy':point('check_sale_warning_dont_show',[399,292])}
+            elif unticked and time.time()-float(t.get('dont_show_at') or 0)<2:
+                return True
+            else:
+                s='exploration_sale_warning';f={**f,'xy':point('confirm_sale_warning',[413,373])}
         raid_target = w.account.get('exploration',{}).get('target') == 'chaos5'
         if w.paused.is_set() or w.emergency.is_set() or w.stop.is_set():return bool(self.active)
         if not w.cfg.get('exploration_enabled',True):return False
@@ -834,6 +853,8 @@ class ExplorationCycle:
             if t.get('operation'):return True
             if w.last_action!='sell_exploration_runes':return self.pause('exploration_sale_unverified')
             action='confirm_exploration_sale';xy=f['xy'];financial='sale'
+        elif s=='exploration_sale_warning_dont_show':
+            action='check_exploration_sale_warning_dont_show';xy=f['xy']
         elif s=='exploration_sale_warning':
             if (t.get('operation_kind')!='sale' or not t.get('operation')
                     or not w.account.get('sale_conditions_confirmed')):
@@ -1116,6 +1137,8 @@ class ExplorationCycle:
             t.update(reservation_sent=True,reservation_at=time.time())
         if name=='confirm_exploration_purchase':t.update(purchase_sent=True,purchase_at=time.time())
         if name=='confirm_exploration_sale_warning':t.update(warning_sent=True,warning_at=time.time())
+        if name=='check_exploration_sale_warning_dont_show':
+            t.update(dont_show_operation=t.get('operation'),dont_show_at=time.time())
         if name=='confirm_exploration_sale':t['sale_confirm_at']=time.time()
         self.save()
         try:sent=w.arena_cycle.tap(o,name,xy,now,checked_frame=checked_frame)

@@ -305,3 +305,14 @@
   - `tests/test_dae_exploration_entry_20261213.py` 7개 통과(심연 안내창 2개 포함, 설계 14 같은 날 절). 수정 전 코드에서는 6개가 실패·오류.
   - 탐색·마을·접속 순서·안내창 관련 시험 274개 모두 통과.
   - 실제 반영: 15:55 재기동.
+
+## 2026-12-14 09:04 칸다소바: 탐색 판매 중 '6성 전설 룬' 경고창에서 정지 (v1.4.26)
+
+사용자: "칸다소바 왜또멈췄니"
+
+- 경과: 09:04 탐색 보상을 받고 선택 판매 → 판매 확인 '예'까지 정상. 이어 "6성 전설 등급이거나 6성 +12이상 강화된 룬이 포함되어 있습니다. 정말 판매하시겠습니까?"(오늘 하루 다시보지 않기 칸 있음)가 떴다. 공용 판독은 `sale_warning`(warning_confirmed·dont_show_label·unchecked)으로 읽었지만, 탐색은 '영웅 등급 이상 보석/연마석' 경고창(`exploration_sale_warning`)만 알아 모르는 화면으로 180초를 세고 09:07:27 `exploration_screen_unverified`로 정지. 09:17 멈춤 복구는 판매 확인 대기 중이라 재로그인하지 않았다.
+- 조치(`exploration.tick`, 세 계정): 탐색이 직접 보낸 판매(operation_kind='sale', operation 있음) 중에 확인된 `sale_warning`이면, 던전·인페라스 판매와 같은 규칙으로 처리한다(설계 07 11-09 '판매 경고도 자동 예', 11-19 '다시보지 않기' 1번 체크). '오늘 하루 다시보지 않기'가 비어 있으면 판매 1건당 1번 체크하고(프로필 `check_sale_warning_dont_show`), 2초 안에 표시가 안 바뀌어도 '예'(`confirm_sale_warning`)를 누른다. 탐색 판매가 아닌 경고창은 누르지 않는다.
+- 검증:
+  - 실제 화면 `tests/data/explore-rune-warning-20261214/warning-1000.png`: 세 프로필 모두 `sale_warning`으로 읽힌다.
+  - `tests/test_exploration_rune_warning_20261214.py` 4개 통과. 수정 전 코드에서는 2개가 실패한다.
+  - 탐색 관련 시험 156개 모두 통과.
