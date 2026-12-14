@@ -2056,5 +2056,57 @@
       120,
       550
     ]
+  },
+  "arena_rival_result": {
+    "anchors": [
+      {
+        "file": "arena_rival_result_0.png",
+        "roi": [
+          286,
+          291,
+          354,
+          318
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_rival_result_1.png",
+        "roi": [
+          635,
+          291,
+          727,
+          318
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      },
+      {
+        "file": "arena_rival_result_2.png",
+        "roi": [
+          466,
+          125,
+          534,
+          151
+        ],
+        "threshold": 0.965,
+        "match": "light_shape"
+      }
+    ],
+    "action": "arena_rival_stop",
+    "xy": [
+      680,
+      305
+    ],
+    "continue_xy": [
+      320,
+      305
+    ],
+    "wings_roi": [
+      68,
+      478,
+      121,
+      497
+    ]
   }
 }

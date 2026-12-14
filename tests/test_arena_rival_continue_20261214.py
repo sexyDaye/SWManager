@@ -1,0 +1,119 @@
+"""2026-12-14 game update (user: "아레나는 이제 라이벌 버튼을누르면 이어서 진행할수있어"). A rival battle now ends
+on VICTORY/아레나 with '라이벌' (next rival, same deck, auto kept) and '그만하기'. Before this the screen was
+unknown and 다에 18:39·21:04, 옥절 21:00 stopped with arena_navigation_unverified."""
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
+from PIL import Image
+from swmanager.vision import Recognizer, Observation
+import test_safety as fixture
+
+ROOT = Path(__file__).resolve().parents[1]
+SHOT = ROOT / 'tests/fixtures/arena-rival-20261214/account1-rival-result.png'
+FACTS = {'arena_action': 'arena_rival_stop', 'arena_xy': [680, 305], 'continue_xy': [320, 305]}
+
+
+class RivalResultScreen(unittest.TestCase):
+    def test_all_three_profiles_read_the_screen_and_its_wings(self):
+        image = Image.open(SHOT).convert('RGB')
+        for account in ('account1', 'account2', 'account3'):
+            o = Recognizer(ROOT / f'profiles/{account}.json').recognize(image)
+            self.assertEqual(o.state, 'arena_rival_result', account)
+            self.assertEqual((o.facts['wings'], o.facts['arena_xy'], o.facts['continue_xy']), (3, [680, 305], [320, 305]))
+
+
+class RivalResultDecision(unittest.TestCase):
+    def setUp(self):
+        self.f = fixture.SafetyTests(); self.f.setUp(); self.addCleanup(self.f.doCleanups)
+        self.w = self.f.w; self.a = self.w.arena_cycle
+        self.w.cfg['arena_rivals_enabled'] = True
+        self.a.open_completed_badge = lambda *args: False
+        self.a.set_phase('drain')
+        self.a.pending_start = True; self.a.reward_clicked = True; self.a.auto_clicked = True; self.a.prebattle_wings = 4
+
+    def see(self, state, facts, now):
+        o = Observation(state, facts, {})
+        self.w.rec.observation = o; self.w.streak = 2
+        self.a.recent_exit_taps = {}
+        return self.a.tick(o, now)
+
+    def result(self, wings=3):
+        return {**FACTS, 'wings': wings}
+
+    def test_amir_mode_continues_with_the_rival_button(self):
+        self.a.match_scan = {'amir': True}
+        self.see('arena_rival_result', self.result(3), 100)
+        self.assertEqual(self.w.last_action, 'arena_rival_continue')
+        self.assertEqual(self.w.history[-1][1], "arena_rival_continue")
+        self.assertTrue(self.a.pending_start)
+        self.assertEqual(self.a.prebattle_wings, 3)
+        self.assertFalse(self.a.reward_clicked)
+
+    def test_before_the_match_list_is_done_it_stops_so_crystal_and_match_order_decides(self):
+        self.a.match_scan = {}
+        self.see('arena_rival_result', self.result(3), 100)
+        self.assertEqual(self.w.last_action, 'arena_rival_stop')
+        self.assertEqual(self.w.history[-1][1], "arena_rival_stop")
+
+    def test_no_wings_or_unread_wings_stop(self):
+        self.a.match_scan = {'amir': True}
+        self.see('arena_rival_result', self.result(0), 100)
+        self.assertEqual(self.w.last_action, 'arena_rival_stop')
+        self.see('arena_rival_result', {**FACTS}, 110)
+        self.assertEqual(self.w.last_action, 'arena_rival_stop')
+
+    def test_return_phase_and_a_returning_request_stop(self):
+        self.a.match_scan = {'amir': True}
+        self.a.set_phase('return')
+        self.see('arena_rival_result', self.result(3), 100)
+        self.assertEqual(self.w.last_action, 'arena_rival_stop')
+
+    def test_activity_switch_stops(self):
+        self.a.match_scan = {'amir': True}
+        self.w.activity = SimpleNamespace(active=True)
+        o = Observation('arena_rival_result', self.result(3), {})
+        self.w.rec.observation = o; self.w.streak = 2
+        self.a.rival_result(o, 100)
+        self.assertEqual(self.w.last_action, 'arena_rival_stop')
+
+    def test_preparation_after_continue_starts_once(self):
+        self.a.match_scan = {'amir': True}
+        self.see('arena_rival_result', self.result(3), 100)
+        prep = {'arena_action': 'arena_start', 'arena_xy': [867, 394], 'defenders': 4}
+        self.see('arena_preparation', prep, 102)
+        self.assertEqual(self.w.last_action, 'arena_start')
+        taps = len(self.f.adb.taps)
+        self.see('arena_preparation', prep, 106)
+        self.assertEqual(len(self.f.adb.taps), taps)
+
+    def test_back_on_the_list_without_a_battle_is_not_awaited(self):
+        self.a.match_scan = {'amir': True}
+        self.see('arena_rival_result', self.result(3), 100)
+        rows = [{'xy': [810, 163], 'ready': True, 'crystal': False}]
+        rivals = {'arena_layout': 'arena_rivals', 'wings': 3, 'rival_rows': rows, 'rival_ready': True,
+                  'rival_crystal_ready': False, 'rival_plain_ready': True,
+                  'arena_action': 'arena_challenge', 'arena_xy': [810, 163]}
+        self.a.rival_scrolled_at = -1e9
+        self.see('arena_rivals', rivals, 110)
+        self.assertFalse(self.a.pending_start)
+
+    def test_three_ignored_taps_pause(self):
+        self.a.match_scan = {}
+        for i in range(4):
+            self.see('arena_rival_result', self.result(3), 100 + 5 * i)
+        self.assertTrue(self.w.paused.is_set())
+        self.assertEqual(self.w.reason, 'arena_navigation_unverified')
+
+    def test_engine_outside_the_cycle_presses_stop_only(self):
+        self.w.cfg['arena_rivals_enabled'] = False
+        self.a.set_phase('')
+        self.a.request = None
+        self.f.screen('arena_rival_result', self.result(3), 100)
+        names = [h[1] for h in self.w.history]
+        self.assertIn('arena_rival_stop', names)
+        self.assertNotIn('arena_rival_continue', names)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -59,7 +59,7 @@ def _screen(w,image):
         observation=w.rec.recognize(image) if hasattr(w.rec,'recognize') else None
     finally:
         if boss_vision is not None:boss_vision.enabled=previous_boss_enabled
-    if observation and (observation.state in {'running','finished','sold','arena_battle','arena_battle_off','arena_victory',
+    if observation and (observation.state in {'running','finished','sold','arena_battle','arena_battle_off','arena_victory','arena_rival_result',
             'arena_preparation','arena_lobby','arena_rivals','arena_match','arena_match_result','tower_battle','tower_result','tower_summary',
             'dimension_running','dimension_finished','exploration_running','shop','charge_method','energy_required',
             'restart','dungeon_restart','sell_select','sell_confirm','sale_warning',

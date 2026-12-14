@@ -15,7 +15,8 @@ SIZE=(1000,562)
 EXIT_TAPS=frozenset({'arena_back','arena_close_rivals','arena_return_home','return_home_map','tower_close_map'})
 INPUT_SPACING_NEW_SCREEN=0.5   # 2026-12-10 design 41 (was 1.0, 2026-11-11): the screen already changed since the last tap
 INPUT_SPACING_SAME_SCREEN=1.5  # the tapped screen may linger ~0.8 s; never re-tap it sooner
-ARENA_PROGRESS_TAPS=frozenset({'arena_start','arena_reward','arena_result_close','arena_match_refresh','arena_refresh_streak_free'})
+ARENA_PROGRESS_TAPS=frozenset({'arena_start','arena_reward','arena_result_close','arena_match_refresh','arena_refresh_streak_free',
+                               'arena_rival_continue','arena_rival_stop'})
 EXIT_TAP_REPEAT_SECONDS=1.2
 RESULT_CLOSE_SETTLE_SECONDS=4.0
 RIVAL_SETTLE_SECONDS=1.8  # a rival-list fling measured ~1.4 s to stop (2026-11-09)
@@ -172,6 +173,8 @@ class ArenaVision:
             if state=='arena_draw_result':f['arena_result']='draw'
             # Chooser layouts differ (2 cards vs Arena/World/Dimension cards).
             if rule.get('world_xy'):f['world_xy']=rule['world_xy']
+            # 2026-12-14 game update: a rival battle ends on '라이벌' (next rival, same deck, auto kept) / '그만하기'.
+            if rule.get('continue_xy'):f['continue_xy']=rule['continue_xy']
             # 2026-11-27 17:11 account2: '점검 중' badge over the World Arena card (game maintenance).
             # Normal Arena stays available; the World Arena entry ends its request instead of tapping.
             if state=='arena_choice_v3_maintenance':f['world_maintenance']=True
@@ -1173,7 +1176,8 @@ class ArenaCycle:
             self.auto_attempts=self.reward_attempts=0
             self.set_phase('drain');self.started_at=now;self.save_context()
         if not self.phase and s in {'arena_rivals','arena_lobby','arena_choice','arena_preparation','arena_server_notice',
-                                    'arena_match','arena_refresh_wait','arena_no_wings','arena_match_result','arena_refresh_streak'}:
+                                    'arena_match','arena_refresh_wait','arena_no_wings','arena_match_result','arena_refresh_streak',
+                                    'arena_rival_result'}:
             wings=f.get('wings')
             self.set_phase('return' if s=='arena_preparation' or (type(wings) is int and not self.should_drain(wings)) else 'probe')
             self.started_at=now
@@ -1217,7 +1221,7 @@ class ArenaCycle:
             # Village resource bars can be covered by monsters. Navigate only
             # through verified menus to the clear rival counter; no battle is
             # authorized until that counter has been read.
-        if self.phase=='probe' and s=='arena_rivals' and type(f.get('wings')) is int:
+        if self.phase=='probe' and s in {'arena_rivals','arena_rival_result'} and type(f.get('wings')) is int:
             self.set_phase('drain' if self.should_drain(f['wings']) else 'return')
         if self.phase=='probe' and s.startswith('arena_world') and type(f.get('wings')) is int:
             self.set_phase('drain' if self.should_drain(f['wings']) else 'return')
@@ -1286,6 +1290,8 @@ class ArenaCycle:
                 self.tap(o,'arena_refresh_streak_free',f['arena_xy'],now);return True
             if s=='arena_match_result':
                 self.tap(o,'arena_result_close',f['arena_xy'],now);return True
+            if s=='arena_rival_result':
+                self.tap(o,'arena_rival_stop',f['arena_xy'],now);return True
             if s in {'arena_rivals','arena_match'}:
                 self.tap(o,'arena_close_rivals',[880,86],now);return True
             if s=='arena_lobby':
@@ -1335,8 +1341,23 @@ class ArenaCycle:
                 return True
             if s=='arena_lobby' and scan.get('rivals_done') and not scan.get('amir'):
                 self.tap(o,'arena_match_open',self.w.rec.arena.match.spec['open_xy'],now);return True
+        if s=='arena_rival_result':return self.rival_result(o,now)
+        if s!='arena_rival_result':self.rival_result_taps=0
+        if (s=='arena_preparation' and self.pending_start and getattr(self,'rival_continue_at',None) is not None
+                and not getattr(self,'rival_continue_started',False) and f.get('arena_action')=='arena_start'):
+            # '라이벌' may open the next rival's preparation (deck kept) instead of the battle itself.
+            if self.tap(o,'arena_start',f['arena_xy'],now):self.rival_continue_started=True
+            return True
         if s=='arena_rivals':
             wings=f.get('wings')
+            if (wings is not None and self.pending_start and not self.reward_clicked
+                    and getattr(self,'rival_continue_at',None) is not None and self.prebattle_wings is not None
+                    and wings>=self.prebattle_wings and w.streak>=2 and now-self.rival_continue_at>=5):
+                # '라이벌' went back to the list without a battle (no wing spent): nothing to reconcile.
+                w.store.event(w.id,{'kind':'arena_rival_continue_no_battle','wings':wings})
+                logging.getLogger('swmanager').info('%s arena rival continue: back on the list without a battle (wings %s)',w.id,wings)
+                self.pending_start=False;self.prebattle_wings=None;self.auto_clicked=False;self.auto_attempts=0
+                self.rival_continue_at=None;self.save_context()
             if wings is None:
                 if not self.diagnostic_saved and w.last_image is not None:
                     # 2026-12-04 12:20 옥절: storage maintenance had removed the empty run folder and this diagnostic
@@ -1497,6 +1518,47 @@ class ArenaCycle:
         # Loading, animations and absent optional notices require observation,
         # never a blind close/back click. Persistent unknown screens stop safely.
         if self.started_at and now-self.started_at>900:w.pause('arena_cycle_timeout')
+        return True
+
+    RIVAL_RESULT_MAX_TAPS=3
+
+    def rival_result(self,o,now):
+        """2026-12-14 game update (user: "아레나는 이제 라이벌 버튼을누르면 이어서 진행할수있어"): after a rival battle and
+        its reward the result shows '라이벌' (next rival battle with the same deck, auto kept) and '그만하기'.
+        '라이벌' only while draining wings that all go to rivals (the '대전' list was exhausted -> Amir mode), wings
+        are left, and nothing else (request return, activity switch, World Boss) needs the screen. Otherwise
+        '그만하기', which returns to the rival list where the usual crystal-first / '대전' order decides."""
+        w=self.w;f=o.facts
+        if not self.input_ready(o,now):return True
+        taps=getattr(self,'rival_result_taps',0)
+        if taps>=self.RIVAL_RESULT_MAX_TAPS:
+            w.pause('arena_navigation_unverified');return True
+        wings=f.get('wings')
+        scan=getattr(self,'match_scan',None) or {}
+        activity=getattr(w,'activity',None)
+        world_boss=getattr(w,'world_boss',None)
+        go_on=(self.phase=='drain' and type(wings) is int and wings>=1 and bool(f.get('continue_xy'))
+               and bool(scan.get('amir'))
+               and not (self.request and self.request.get('returning'))
+               and not (activity is not None and getattr(activity,'active',False))
+               and not (world_boss is not None and getattr(world_boss,'active',False))
+               and not w.store.flag(w.id,'manual_pause'))
+        if go_on:
+            if not self.tap(o,'arena_rival_continue',f['continue_xy'],now):return True
+            self.rival_result_taps=taps+1
+            # The game starts the next battle itself: account it like our own start.
+            self.pending_start=True;self.prebattle_wings=wings
+            self.reward_clicked=False;self.reward_attempts=0
+            self.auto_clicked=True;self.auto_attempts=0   # the game keeps auto on; an auto-off battle is re-enabled
+            self.rival_continue_at=now;self.rival_continue_started=False
+            self.save_context()
+            w.store.event(w.id,{'kind':'arena_rival_continue','wings':wings})
+            logging.getLogger('swmanager').info('%s arena rival continue (wings %s)',w.id,wings)
+            return True
+        if self.tap(o,'arena_rival_stop',f['arena_xy'],now):
+            self.rival_result_taps=taps+1;self.rival_continue_at=None
+            logging.getLogger('swmanager').info('%s arena rival result: stop (phase %s, wings %s, amir %s)',
+                                                w.id,self.phase,wings,bool(scan.get('amir')))
         return True
 
     def tick_match(self,o,now):

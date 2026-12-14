@@ -17,6 +17,7 @@ STATE_NAMES.update({'arena_rivals':'아레나 최상단 라이벌 확인','arena
                     'arena_battle':'아레나 전투 중',
                     'arena_choice':'일반 아레나 선택','arena_preparation':'아레나 기존 편성 확인',
                     'arena_battle_off':'아레나 자동전투 켜기','arena_victory':'아레나 승리 보상',
+                    'arena_rival_result':'아레나 라이벌 결과(다음 라이벌/그만하기)',
                     'arena_notice':'아레나 장비 안내 확인','arena_offer0':'게임 광고 닫기','arena_offer1':'게임 광고 닫기'})
 STATE_NAMES.update({'tower_choice':'시험의탑 선택','tower_map':'시험의탑 층 확인',
                     'tower_modes':'시험의탑 난이도 선택','tower_preparation':'시험의탑 편성 확인',
@@ -263,7 +264,7 @@ def arena_refresh_visible(status):
     if (status.get('arena_inflight') or status.get('arena_opponent_pending')
             or status.get('arena_returning') or status.get('arena_phase')=='return'):return False
     if state in {'arena_preparation','arena_notice','arena_battle','arena_battle_off',
-                 'arena_battle_paused','arena_victory','arena_match_result','arena_draw_offer',
+                 'arena_battle_paused','arena_victory','arena_match_result','arena_rival_result','arena_draw_offer',
                  'arena_draw_confirm'}:return False
     return True
 
@@ -296,7 +297,7 @@ def arena_activity(status):
             label+=f" · 갱신 {r.get('count',0)}/{r.get('max',3)}회 · "+(f'{left}초 후 갱신' if left>0 else '갱신 가능')
     elif state in {'arena_preparation','arena_notice'}:label='아레나 전투 준비 중'
     elif state in {'arena_battle','arena_battle_off'}:label='아레나 전투 중'
-    elif state=='arena_victory':label='아레나 보상 수령 중'
+    elif state in {'arena_victory','arena_rival_result'}:label='아레나 보상 수령 중'
     elif arena_transition_active(status):label='아레나 진행 중'
     elif phase=='return' or status.get('arena_returning'):label='던전 복귀 중'
     elif phase=='probe':label='날개 확인 중'
@@ -592,7 +593,7 @@ def account_summary(status, now=None):
     elif state.startswith('arena_') or s.get('arena_phase') or s.get('arena_returning') or s.get('arena_inflight'):
         title=((arena_return_dungeon + ('로 복귀 중' if arena_return_dungeon == '레이드' else '으로 복귀 중')) if s.get('arena_phase')=='return' or s.get('arena_returning') else
                '아레나 전투 중' if state in {'arena_battle','arena_battle_off'} else
-               '아레나 보상 수령' if state=='arena_victory' else
+               '아레나 보상 수령' if state in {'arena_victory','arena_rival_result'} else
                '아레나 날개 확인' if s.get('arena_phase')=='probe' else
                '아레나 날개 소모 중' if s.get('arena_phase')=='drain' else '아레나 입장 준비')
         if state in {'arena_match','arena_refresh_wait'}:

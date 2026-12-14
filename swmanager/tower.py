@@ -681,7 +681,7 @@ class TowerCycle:
                 self.last_progress=now;self.save()
                 w.history.append((time.time(),'시탑 패배 확인 · 기존 편성으로 현재 층부터 자동진행 재시도'))
             return True
-        actual_arena=s in {'arena_choice','arena_lobby','arena_rivals','arena_preparation','arena_battle','arena_battle_off','arena_victory','arena_notice'}
+        actual_arena=s in {'arena_choice','arena_lobby','arena_rivals','arena_preparation','arena_battle','arena_battle_off','arena_victory','arena_rival_result','arena_notice'}
         if actual_arena:
             if t.get('suspended_by')!='arena':
                 t['suspended_by']='arena';self.save()
