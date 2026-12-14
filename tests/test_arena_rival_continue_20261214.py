@@ -162,6 +162,19 @@ class RivalResultDecision(unittest.TestCase):
         self.see('arena_rival_not_ready', facts, 110)
         self.assertEqual(self.w.history[-1][1], 'arena_rival_not_ready_close')
 
+    def test_saved_start_with_unchanged_wings_is_cleared_after_a_minute(self):
+        # 2026-12-14 21:35 다에: pending_start, reward not clicked, prebattle 2, list shows 2 -> waited for good.
+        self.a.reward_clicked = False; self.a.prebattle_wings = 2; self.a.last_input = 100
+        rows = [{'xy': [810, 163], 'ready': True, 'crystal': False}]
+        rivals = {'arena_layout': 'arena_rivals', 'wings': 2, 'rival_rows': rows, 'rival_ready': True,
+                  'rival_crystal_ready': False, 'rival_plain_ready': True,
+                  'arena_action': 'arena_challenge', 'arena_xy': [810, 163]}
+        self.a.rival_scrolled_at = -1e9
+        self.see('arena_rivals', rivals, 130)
+        self.assertTrue(self.a.pending_start)          # within a minute: may still be the start's transition
+        self.see('arena_rivals', rivals, 170)
+        self.assertFalse(self.a.pending_start)
+
     def test_three_ignored_taps_pause(self):
         self.a.match_scan = {}
         for i in range(4):

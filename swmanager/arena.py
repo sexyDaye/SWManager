@@ -1362,12 +1362,15 @@ class ArenaCycle:
             return True
         if s=='arena_rivals':
             wings=f.get('wings')
+            continued=getattr(self,'rival_continue_at',None)
             if (wings is not None and self.pending_start and not self.reward_clicked
-                    and getattr(self,'rival_continue_at',None) is not None and self.prebattle_wings is not None
-                    and wings>=self.prebattle_wings and w.streak>=2 and now-self.rival_continue_at>=5):
-                # '라이벌' went back to the list without a battle (no wing spent): nothing to reconcile.
+                    and self.prebattle_wings is not None and wings>=self.prebattle_wings and w.streak>=2
+                    and (continued is not None and now-continued>=5 or now-self.last_input>=60)):
+                # The popup's rival went back to the list without a battle, or (2026-12-14 21:35 다에, after the user's
+                # own popup battle and restarts) a saved start with the same wings waited on this list forever. A
+                # settled rival list a minute after our last input shows no battle is running: nothing to reconcile.
                 w.store.event(w.id,{'kind':'arena_rival_continue_no_battle','wings':wings})
-                logging.getLogger('swmanager').info('%s arena rival continue: back on the list without a battle (wings %s)',w.id,wings)
+                logging.getLogger('swmanager').info('%s arena: start without a battle cleared on the rival list (wings %s)',w.id,wings)
                 self.pending_start=False;self.prebattle_wings=None;self.auto_clicked=False;self.auto_attempts=0
                 self.rival_continue_at=None;self.save_context()
             if wings is None:
