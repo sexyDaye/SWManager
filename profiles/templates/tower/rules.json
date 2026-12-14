@@ -1598,6 +1598,103 @@
     "facts": {},
     "state": "tower_battle"
   },
+  "tower_battle_20261214": {
+    "anchors": [
+      {
+        "file": "tower_battle_0.png",
+        "roi": [
+          867,
+          86,
+          960,
+          103
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_gear_20261214.png",
+        "roi": [
+          22,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true,
+        "glyph_threshold": 0.85
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_battle_boss_20261214": {
+    "anchors": [
+      {
+        "file": "tower_battle_boss_0.png",
+        "roi": [
+          867,
+          166,
+          960,
+          183
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_gear_20261214.png",
+        "roi": [
+          22,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true,
+        "glyph_threshold": 0.85
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
+  "tower_battle_boss_bar_100_20261214": {
+    "anchors": [
+      {
+        "file": "tower_battle_boss_bar_100_0.png",
+        "roi": [
+          854,
+          110,
+          920,
+          142
+        ],
+        "threshold": 0.965,
+        "glyph": true
+      },
+      {
+        "file": "tower_battle_gear_20261214.png",
+        "roi": [
+          22,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true,
+        "glyph_threshold": 0.85
+      },
+      {
+        "file": "tower_battle_boss_bar_100_2.png",
+        "roi": [
+          30,
+          10,
+          950,
+          13
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
   "tower_summary": {
     "anchors": [
       {

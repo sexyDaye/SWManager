@@ -19,5 +19,17 @@ class BattleGlow(unittest.TestCase):
             self.assertEqual(r.tower.facts(im.resize(size, Image.Resampling.LANCZOS)).get('state'), 'tower_battle', size)
 
 
+class BossNewGear(unittest.TestCase):
+    """19:54~19:57 Hard 80 boss: the game update (12-14) changed the battle settings icon (grey gear -> white gear on
+    a dark square), so the boss rules (which need the old gear) all missed and the Trial paused. New-gear rules."""
+    def test_boss_80_with_new_gear(self):
+        r = Recognizer(ROOT / 'profiles/account3.json')
+        im = Image.open(ROOT / 'tests/data/tower-hard80-20261214/battle-boss-80-kandasoba.png').convert('RGB')
+        for size in (im.size, (1280, 720), (1000, 562)):
+            f = r.tower.facts(im.resize(size, Image.Resampling.LANCZOS))
+            self.assertEqual(f.get('state'), 'tower_battle', size)
+            self.assertEqual(f.get('floor'), 80, size)
+
+
 if __name__ == '__main__':
     unittest.main()
