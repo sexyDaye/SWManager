@@ -260,7 +260,11 @@ def install_local_policy(cycle):
                           'at':time.time(),'recovered_by':'entry_path_fix_3'},phase='starting')
         cycle.task.pop('start_error',None)
     old=cycle.runtime.controller
-    local=LocalController(cycle.w.id,old.favorites,data=old.data,planner=old.planner)
+    # Design 43 (user 2026-12-14): the Special League 20-star engine, only while manager-config.json says
+    # {"special_league": {"enabled": true}}; otherwise the World Arena engine is unchanged.
+    from .special_league import controller_class_for
+    controller_class=controller_class_for(getattr(cycle.w,'cfg',None),cycle.w.id)
+    local=controller_class(cycle.w.id,old.favorites,data=old.data,planner=old.planner)
     local.planner.target_policy='debuff_hp'
     local.planner.target_account=cycle.w.id
     local.prepare_policy() # File parsing and draft mechanics stay outside live turns.

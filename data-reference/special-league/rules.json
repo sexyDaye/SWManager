@@ -1,0 +1,7 @@
+{
+  "rule": "20star",
+  "budget": 20,
+  "picks": 5,
+  "note": "design 43: total natural stars of the five picks <= 20. overrides: {\"com2us_id\": stars} when the game shows a different grade",
+  "overrides": {}
+}
