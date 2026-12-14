@@ -809,6 +809,9 @@ class TowerCycle:
                 if w.streak<w.cfg.get('stable_frames',2):return True
                 w.pause('tower_untracked_battle');return True
             t['phase']='battle'
+            # 2026-12-14 16:42 칸다소바 하드 74층: a 9-minute boss fight alternated battle frames with unknown ones (skill
+            # name banners); the unknown clock was never reset by a battle frame and paused after 180 s.
+            self.unknown_since=None
             floor=f.get('floor')
             if type(floor) is int and t.get('batch_start',101)<=floor<=t.get('batch_end',0) and floor!=t.get('current_floor'):
                 t['current_floor']=floor;t['updated']=time.time();self.save()
