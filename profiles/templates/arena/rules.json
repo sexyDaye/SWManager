@@ -2108,5 +2108,35 @@
       121,
       497
     ]
+  },
+  "arena_rival_not_ready": {
+    "anchors": [
+      {
+        "file": "arena_rival_not_ready_0.png",
+        "roi": [
+          255,
+          205,
+          748,
+          234
+        ],
+        "threshold": 0.965
+      },
+      {
+        "file": "arena_rival_not_ready_1.png",
+        "roi": [
+          470,
+          325,
+          530,
+          353
+        ],
+        "threshold": 0.965
+      }
+    ],
+    "action": "arena_rival_not_ready_close",
+    "xy": [
+      499,
+      339
+    ],
+    "wings_roi": null
   }
 }

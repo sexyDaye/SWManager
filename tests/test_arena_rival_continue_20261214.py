@@ -11,6 +11,7 @@ import test_safety as fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOT = ROOT / 'tests/fixtures/arena-rival-20261214/account1-rival-result.png'
+NOT_READY = ROOT / 'tests/fixtures/arena-rival-20261214/account1-rival-not-ready.png'
 FACTS = {'arena_action': 'arena_rival_stop', 'arena_xy': [680, 305], 'continue_xy': [320, 305]}
 
 
@@ -21,6 +22,12 @@ class RivalResultScreen(unittest.TestCase):
             o = Recognizer(ROOT / f'profiles/{account}.json').recognize(image)
             self.assertEqual(o.state, 'arena_rival_result', account)
             self.assertEqual((o.facts['wings'], o.facts['arena_xy'], o.facts['continue_xy']), (3, [680, 305], [320, 305]))
+
+    def test_not_ready_rival_notice(self):
+        image = Image.open(NOT_READY).convert('RGB')
+        for account in ('account1', 'account2', 'account3'):
+            o = Recognizer(ROOT / f'profiles/{account}.json').recognize(image)
+            self.assertEqual((o.state, o.facts['arena_xy']), ('arena_rival_not_ready', [499, 339]), account)
 
 
 class RivalResultDecision(unittest.TestCase):
@@ -98,9 +105,27 @@ class RivalResultDecision(unittest.TestCase):
         self.see('arena_rivals', rivals, 110)
         self.assertFalse(self.a.pending_start)
 
+    def test_lingering_frame_never_gets_a_second_stop_within_three_seconds(self):
+        # 2026-12-14 21:08 다에: two '그만하기' 0.55 s apart, the second hit a not-ready rival row.
+        self.a.match_scan = {}
+        self.see('arena_rival_result', self.result(3), 100)
+        taps = len(self.f.adb.taps)
+        self.a.last_input = -1e9           # even when another caller's clock lets the spacing pass
+        self.see('arena_rival_result', self.result(3), 100.6)
+        self.assertEqual(len(self.f.adb.taps), taps)
+
+    def test_not_ready_notice_is_closed_in_drain_and_return(self):
+        facts = {'arena_action': 'arena_rival_not_ready_close', 'arena_xy': [499, 339]}
+        self.see('arena_rival_not_ready', facts, 100)
+        self.assertEqual(self.w.last_action, 'arena_rival_not_ready_close')
+        self.a.set_phase('return'); self.a.last_tap = None
+        self.see('arena_rival_not_ready', facts, 110)
+        self.assertEqual(self.w.history[-1][1], 'arena_rival_not_ready_close')
+
     def test_three_ignored_taps_pause(self):
         self.a.match_scan = {}
         for i in range(4):
+            self.a.last_tap = None
             self.see('arena_rival_result', self.result(3), 100 + 5 * i)
         self.assertTrue(self.w.paused.is_set())
         self.assertEqual(self.w.reason, 'arena_navigation_unverified')

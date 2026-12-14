@@ -38,7 +38,10 @@ RIVALS_TAB_XY=[165,196]          # '라이벌' tab under '대전' (1920x1080: 31
 RIVAL_STABLE_LIMIT_SECONDS=6.0  # a flickering re-read must not hold the drain forever
 SAME_TAP_REPEAT_SECONDS=3
 # A second tap on these lands on the next screen's content (item/monster info).
-SAME_TAP_GUARDED={'arena_match_view','claim_exploration','inspect_exploration_rewards','open_exploration_sale','tower_close_map'}
+SAME_TAP_GUARDED={'arena_match_view','claim_exploration','inspect_exploration_rewards','open_exploration_sale','tower_close_map',
+                  # 2026-12-14 21:08 다에: '그만하기' went twice 0.55 s apart on the lingering frame; the second
+                  # landed on a not-ready rival row ('대전 상대의 전투 준비가 아직 끝나지 않았습니다').
+                  'arena_rival_stop','arena_rival_continue','arena_rival_not_ready_close'}
 ENERGY_HOLD_RESUME=50  # user 2026-11-11: below 50 wait, 50 or more run
 
 def enemy_hp_bars(normalized):
@@ -1177,7 +1180,7 @@ class ArenaCycle:
             self.set_phase('drain');self.started_at=now;self.save_context()
         if not self.phase and s in {'arena_rivals','arena_lobby','arena_choice','arena_preparation','arena_server_notice',
                                     'arena_match','arena_refresh_wait','arena_no_wings','arena_match_result','arena_refresh_streak',
-                                    'arena_rival_result'}:
+                                    'arena_rival_result','arena_rival_not_ready'}:
             wings=f.get('wings')
             self.set_phase('return' if s=='arena_preparation' or (type(wings) is int and not self.should_drain(wings)) else 'probe')
             self.started_at=now
@@ -1290,8 +1293,8 @@ class ArenaCycle:
                 self.tap(o,'arena_refresh_streak_free',f['arena_xy'],now);return True
             if s=='arena_match_result':
                 self.tap(o,'arena_result_close',f['arena_xy'],now);return True
-            if s=='arena_rival_result':
-                self.tap(o,'arena_rival_stop',f['arena_xy'],now);return True
+            if s in {'arena_rival_result','arena_rival_not_ready'}:
+                self.tap(o,f['arena_action'],f['arena_xy'],now);return True
             if s in {'arena_rivals','arena_match'}:
                 self.tap(o,'arena_close_rivals',[880,86],now);return True
             if s=='arena_lobby':
