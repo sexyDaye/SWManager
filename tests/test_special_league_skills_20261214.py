@@ -21,7 +21,9 @@ ICONS = ROOT / 'data-reference/swarfarm/icons/skills'
 
 def low_star_monsters():
     sl = json.loads((ROOT / 'data-reference/special-league/s35sl-lucksack.json').read_text(encoding='utf8'))['monsters']
-    return {k: v['ko'] for k, v in sorted(sl.items(), key=lambda kv: kv[1]['rank']) if v['stars'] <= 4}
+    # The table now holds every monster (714, design 43 §7); the checked list stays the 75 most picked.
+    return {k: v['ko'] for k, v in sorted(sl.items(), key=lambda kv: kv[1]['rank'])
+            if v['stars'] <= 4 and v['rank'] <= 75}
 
 
 class SpecialLeagueSkills(unittest.TestCase):

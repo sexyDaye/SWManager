@@ -7,13 +7,21 @@ battle, ban, leader and recognition stay shared. Only the pick ranking knows the
   unknown = 5, so an unknown monster can never push a team over the budget),
 - a candidate is legal only if the stars already used + its stars + the cheapest way to fill the remaining picks
   from our pool fit in the budget (20 over 5 picks),
-- score = World Arena individual score (+ S35 SL statistics) + 0.8 x the best team the remaining stars can still
-  buy (knapsack) + a small bonus for the World Arena team-aware order.
-Enabled only by manager-config.json {"special_league": {"enabled": true}} (rta_local/runner.install_local_policy).
+- score = World Arena individual score (+ S35 SL statistics + pair synergy with our picks) + 0.8 x the best team
+  the remaining stars can still buy (knapsack) + a small bonus for the World Arena team-aware order.
+Enabled only by manager-config.json "special_league" (rta_local/runner.install_local_policy), design 43 §7:
+  {"enabled": true}                                         -> always on
+  {"enabled": true, "from": "2026-12-22 00:00", "until": "2027-01-05 00:00"}  -> on inside the window (KST), so the
+                                                               manager can be set up before and needs no restart
+  {"enabled": "auto"}                                       -> on while the World Arena lobby showed 'SPECIAL LEAGUE'
+                                                               in the last 36 h (swmanager/world_arena_live lobby watch)
+Outside its window the controller drafts exactly like World Arena.
 """
 import json
 import logging
 import math
+import time
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
@@ -61,12 +69,44 @@ def stars(identity):
     return value
 
 
+STATS_FILE = 's35sl-lucksack.json'
+PAIRS_FILE = 's35sl-duo.json'
+
+
 @lru_cache(maxsize=1)
-def sl_stats():
+def _stats_doc():
     try:
-        return json.loads((DATA / 's35sl-lucksack.json').read_text(encoding='utf-8')).get('monsters', {})
+        return json.loads((DATA / STATS_FILE).read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return {}
+
+
+def sl_stats():
+    return _stats_doc().get('monsters', {})
+
+
+def canonical(identity):
+    """Collab/renamed twin -> the id the statistics are keyed by (Tetsuya 31112 -> Megumi 30512)."""
+    key = str(identity)
+    return (_stats_doc().get('aliases') or {}).get(key, key)
+
+
+def stat_row(identity):
+    return sl_stats().get(canonical(identity))
+
+
+@lru_cache(maxsize=1)
+def sl_pairs():
+    """Same-team pairs of the 20-star league: {'a|b' (sorted ids): {'picks', 'win_rate'}}."""
+    try:
+        return json.loads((DATA / PAIRS_FILE).read_text(encoding='utf-8')).get('pairs', {})
+    except (OSError, ValueError):
+        return {}
+
+
+def pair_row(a, b):
+    x, y = sorted((canonical(a), canonical(b)))
+    return sl_pairs().get('%s|%s' % (x, y))
 
 
 class StarBudget:
@@ -124,6 +164,7 @@ def best_fill(values, pool, k, budget):
 class SpecialLeaguePolicy(DraftPolicy):
     SL_WR_PRIOR = 200      # pseudo-games toward 50 % (rows have 3,000-87,000 picks)
     SL_PICK_WEIGHT = 20    # x pick rate (Eshir 2A 75 % -> +15)
+    SL_PAIR_PRIOR = 400    # pseudo-games toward 'no synergy' (pairs listed from ~200 picks)
     LOOKAHEAD = .8         # value of what the remaining stars can still buy
     BASE_RANK_BONUS = 8    # World Arena team-aware order: first +8 ... last 0
 
@@ -132,22 +173,46 @@ class SpecialLeaguePolicy(DraftPolicy):
         self.budget = StarBudget()
         self.sl_pool = None    # set by SpecialLeagueController per pick turn: every pickable favorite
         self.sl_last = {}
+        self.active = True     # False outside the league window: plain World Arena drafting
 
     def sl_prior(self, identity):
-        row = sl_stats().get(str(identity))
+        row = stat_row(identity)
         if not row:
             return 0.0
         n = row['picks']
         delta = (row['win_rate'] - .5) * n / (n + self.SL_WR_PRIOR)
         return 100 * self.DATA_WEIGHT * delta + self.SL_PICK_WEIGHT * row['pick_rate']
 
+    def sl_synergy(self, identity, own):
+        """Design 43 §7: how much better the S35 20-star league won with this monster next to each of our picks than
+        the two monsters' own win rates predict (shrunk toward 0 for rare pairs). Sisroo+Eshir 56.7 % over
+        16,173 picks against 55.5/52.6 -> about +6.5."""
+        total = 0.0
+        a = stat_row(identity)
+        for other in own:
+            if str(other) == str(identity):
+                continue
+            row = pair_row(identity, other)
+            if not row:
+                continue
+            b = stat_row(other)
+            expected = ((a['win_rate'] if a else .5) + (b['win_rate'] if b else .5)) / 2
+            n = row['picks']
+            total += 100 * self.DATA_WEIGHT * (row['win_rate'] - expected) * n / (n + self.SL_PAIR_PRIOR)
+        return total
+
     def individual_terms(self, identity, own, account, opponents, counts=None, already=None, pressure=None):
         t = super().individual_terms(identity, own, account, opponents, counts, already, pressure)
-        t['sl_prior'] = self.sl_prior(identity)
+        if self.active:
+            t['sl_prior'] = self.sl_prior(identity)
+            t['sl_synergy'] = self.sl_synergy(identity, own)
         return t
 
     def pick_order(self, available, own, account=None, opponents=(), picks_left=1):
         base = list(super().pick_order(available, own, account, opponents, picks_left))
+        if not self.active:
+            self.sl_last = {}
+            return base
         own = tuple(own)
         slots = self.budget.picks - len(own)
         if slots <= 0 or not base:
@@ -185,7 +250,8 @@ class SpecialLeaguePolicy(DraftPolicy):
                         'picks_left': picks_left, 'chosen': chosen,
                         'candidates': [{'id': c, 'stars': stars(c), 'score': None if first[c] is None
                                         else round(first[c], 1), 'individual': round(values.get(c, 0), 1),
-                                        'sl_prior': round(self.sl_prior(c), 1)} for c in order[:8]],
+                                        'sl_prior': round(self.sl_prior(c), 1),
+                                        'sl_synergy': round(self.sl_synergy(c, own), 1)} for c in order[:8]],
                         'no_legal_pick': not chosen}
         if not chosen:
             LOG.error('special league: no pick fits %d/%d stars with %d slots left (own %s); cheapest first',
@@ -195,15 +261,32 @@ class SpecialLeaguePolicy(DraftPolicy):
 
 class SpecialLeagueController(LocalController):
     """World Arena controller with the 20-star pick ranking and a confirm guard."""
+    ACTIVE_RECHECK = 60     # seconds between window checks
 
     def prepare_policy(self):
         if not hasattr(self, 'draft_policy'):
             self.draft_policy = SpecialLeaguePolicy(self.planner)
         super().prepare_policy()
 
+    def sl_active(self):
+        """Is the 20-star rule on now? Re-read every ACTIVE_RECHECK s; a change is logged once."""
+        now = time.monotonic()
+        cached = self.__dict__.get('_sl_active')
+        if cached is not None and now - cached[0] < self.ACTIVE_RECHECK:
+            return cached[1]
+        on, why = active(SECTIONS.get(self.account, SECTIONS.get(None, {'enabled': True})))
+        if cached is None or cached[1] != on:
+            LOG.info('%s 스페셜 리그 20성 규칙 %s (%s)', self.account, '켜짐' if on else '꺼짐 · 월드아레나와 같게 드래프트', why)
+        self._sl_active = (now, on)
+        return on
+
     def plan(self, frame, now):
         if not hasattr(self, 'draft_policy'):
             self.draft_policy = SpecialLeaguePolicy(self.planner)
+        on = self.sl_active()
+        self.draft_policy.active = on
+        if not on:
+            return super().plan(frame, now)
         if frame.get('stage') == 'pick' and frame.get('verified') is True and frame.get('account') == self.account:
             frame = dict(frame)
             own = list(frame.get('own') or [])
@@ -237,14 +320,72 @@ class SpecialLeagueController(LocalController):
         return action
 
 
+SEEN_FILE = ROOT / 'data-runtime' / 'special-league' / 'lobby-seen.json'
+AUTO_HOURS = 36
+SECTIONS = {}      # account -> manager-config "special_league" section, set when the controller is installed
+
+
+def _when(text):
+    try:
+        return datetime.strptime(str(text).strip()[:16].replace('T', ' '), '%Y-%m-%d %H:%M')
+    except ValueError:
+        return datetime.strptime(str(text).strip()[:10], '%Y-%m-%d')
+
+
+def lobby_seen(path=None):
+    """Unix time the World Arena lobby last showed the Special League (swmanager/world_arena_live), or None."""
+    try:
+        return float(json.loads(Path(path or SEEN_FILE).read_text(encoding='utf-8'))['seen_at'])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def active(section, now=None, seen_path=None):
+    """(on, reason) for one "special_league" section. now = naive local (KST) datetime, for tests."""
+    section = section or {}
+    mode = section.get('enabled')
+    now = now or datetime.now()
+    if mode == 'auto':
+        seen = lobby_seen(seen_path)
+        if seen is None:
+            return False, 'auto: 로비에서 스페셜 리그를 아직 못 봄'
+        age = (now.timestamp() - seen) / 3600
+        return (age <= AUTO_HOURS), 'auto: 로비 확인 %.1f시간 전' % age
+    if mode is not True:
+        return False, 'enabled 아님'
+    try:
+        start = _when(section['from']) if section.get('from') else None
+        end = _when(section['until']) if section.get('until') else None
+    except ValueError:
+        LOG.error('special league: from/until unreadable %r; rule stays off', section)
+        return False, '기간 형식 오류'
+    if start and now < start:
+        return False, '시작 전 (%s)' % start
+    if end and now >= end:
+        return False, '종료 (%s)' % end
+    return True, ('기간 %s ~ %s' % (start, end)) if (start or end) else '항상'
+
+
 def enabled(cfg):
-    return ((cfg or {}).get('special_league') or {}).get('enabled') is True
+    """The 20-star controller is installed (it may still wait for its window or for the lobby)."""
+    section = (cfg or {}).get('special_league') or {}
+    mode = section.get('enabled')
+    if mode == 'auto':
+        return True
+    if mode is not True:
+        return False
+    try:
+        return not (section.get('until') and datetime.now() >= _when(section['until']))
+    except ValueError:
+        return False
 
 
 def controller_class_for(cfg, account=None):
-    """manager-config.json {"special_league": {"enabled": true}} -> the 20-star engine, else World Arena's."""
+    """manager-config.json "special_league" (see module doc) -> the 20-star engine, else World Arena's."""
     if enabled(cfg):
-        LOG.info('%s special league 20-star draft engine installed (budget %d over %d picks)',
-                 account, rules()['budget'], rules()['picks'])
+        section = dict((cfg or {}).get('special_league') or {})
+        SECTIONS[account] = section
+        LOG.info('%s special league 20-star draft engine installed (budget %d over %d picks; %s)',
+                 account, rules()['budget'], rules()['picks'], active(section)[1])
         return SpecialLeagueController
     return LocalController

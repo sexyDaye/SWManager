@@ -101,7 +101,7 @@ class Engine(unittest.TestCase):
         p = self.policy()
         self.assertGreater(p.sl_prior(self.ids['eshir-2a']), 15)
         self.assertLess(p.sl_prior(self.ids['iunu']), 0)
-        self.assertEqual(p.sl_prior('13812'), 0.0)
+        self.assertEqual(p.sl_prior('99999'), 0.0)       # 13812 is in the full table since design 43 §7
         self.assertIn('sl_prior', p.individual_terms(self.ids['eshir-2a'], (), 'account1', ()))
 
     def test_only_fives_reports_no_legal_pick(self):

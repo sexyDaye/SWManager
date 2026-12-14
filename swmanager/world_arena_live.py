@@ -78,6 +78,41 @@ class WorldVision:
             self.jobs[key]=POOL.submit(label,crop)
         f=self.jobs[key]
         return f.result() if f.done() and not f.exception() else ''
+    # Design 43 §7 (2026-12-14, user: "미리필요한기능 만들어놔요 스페셜리그 별20개대전은 이미 기존에도 여러번 시행한적이있어요"):
+    # read-only Special League watch. Every SL_EVERY s on the idle World Arena lobby (wings read), OCR the ranked-entry button and the
+    # season caption (top right, '월드 아레나 시즌 종료' today); a 'SPECIAL'/'스페셜' reading is written to
+    # data-runtime/special-league/lobby-seen.json (special_league {"enabled": "auto"} turns the 20-star rule on from it)
+    # and the lobby frame is saved once a day there, to fit the entry to the real screen. No input is ever sent.
+    SL_BOXES=((770,222,965,285),(800,95,1000,145))
+    SL_WORDS=('스페셜','SPECIAL','20성','별20')
+    SL_EVERY=1800
+    SL_TRIES=40
+    def watch_special_league(self,im):
+        try:
+            now=time.time();st=self.__dict__.setdefault('sl_watch',{'at':0.0,'tries':0})
+            if now-st['at']<self.SL_EVERY:return None
+            texts=[self.caption(im,box) for box in self.SL_BOXES]
+            st['tries']+=1
+            if not all(texts) and st['tries']<self.SL_TRIES:return None     # OCR jobs still running
+            st['at']=now;st['tries']=0
+            seen=any(w in t.upper() for t in texts for w in self.SL_WORDS)
+            folder=Path(self.__dict__.get('sl_dir') or self.root.parents[2]/'data-runtime'/'special-league')
+            folder.mkdir(parents=True,exist_ok=True)
+            stamp=datetime.now(ZoneInfo('Asia/Seoul'))
+            with open(folder/'lobby-watch.jsonl','a',encoding='utf-8') as fh:
+                fh.write(json.dumps({'at':stamp.isoformat(timespec='seconds'),'texts':texts,'seen':seen},ensure_ascii=False)+'\n')
+            if seen:
+                (folder/'lobby-seen.json').write_text(json.dumps({'seen_at':now,'at':stamp.isoformat(timespec='seconds'),
+                                                                  'texts':texts},ensure_ascii=False),encoding='utf-8')
+                shot=folder/('lobby-%s.png'%stamp.strftime('%Y%m%d'))
+                if not shot.exists():im.save(shot)
+            if seen!=st.get('seen'):
+                st['seen']=seen
+                LOG.info('스페셜 리그 로비 감시: %s %s',('보임' if seen else '안 보임'),texts)
+            return seen
+        except Exception:
+            LOG.exception('special league lobby watch failed')
+            return None
     def confirm(self,im):
         crop=np.asarray(im.crop((540,6,720,52)))
         edge=cv2.Canny(crop,60,150);_,score,_,xy=cv2.minMaxLoc(cv2.matchTemplate(edge,self.confirm_template,cv2.TM_CCOEFF_NORMED))
@@ -111,6 +146,8 @@ class WorldVision:
             if wings is None:
                 text=self.caption(im,(53,532,125,551));ratio=re.fullmatch(r'(\d{1,2})/30',text)
                 if ratio and 0<=int(ratio[1])<=30:wings=int(ratio[1])
+            # Design 43 §7: after the wings read, so its OCR fallback never waits behind the watch.
+            if wings is not None:self.watch_special_league(im)
             return {'stage':'lobby','wings':wings,'xy':[863,253]}
         if self.hit(im,'world_title'):
             caption=self.caption(im)
