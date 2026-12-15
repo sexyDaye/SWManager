@@ -20,8 +20,15 @@ def outlined_glyphs(image,threshold):
     for index,(x,y,w,h,area) in enumerate(stats[1:],1):
         if x<=0 or y<=0 or x+w>=mask.shape[1] or y+h>=mask.shape[0] or w<2 or h<6 or area<5:continue
         glyph=(labels[y:y+h,x:x+w]==index).astype('uint8')
-        result.append((x,cv2.resize(glyph,(20,32),interpolation=cv2.INTER_NEAREST)))
-    return [g for x,g in sorted(result,key=lambda item:item[0])]
+        result.append((x,cv2.resize(glyph,(20,32),interpolation=cv2.INTER_NEAREST),(x,y,w,h)))
+    # 2026-12-15 21:3x account1 '시험의 탑 - 43층': at full size the outlines of '4' and '3' touched and
+    # closed a small gold pocket between them (h 9 px vs 34 px digits): '4','?','3' while the 1000-px read
+    # gave 43, so the two reads never agreed and the account paused (tower_preparation_unverified).
+    # Digits of one number share one height; a part under 60 % of the tallest is not a digit.
+    if result:
+        tallest=max(r[2][3] for r in result)
+        result=[r for r in result if r[2][3]>=tallest*.6]
+    return [g for x,g,_ in sorted(result,key=lambda item:item[0])]
 
 class TowerVision:
     def __init__(self,directory,bank):
