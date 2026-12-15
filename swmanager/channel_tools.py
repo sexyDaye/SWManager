@@ -8,6 +8,13 @@ from zoneinfo import ZoneInfo
 
 UNHANDLED = object()
 
+def tower_busy(worker):
+    """시험의탑을 진행 중이거나 시탑으로 바꾸는 중인 계정 (전체 시탑 중지 대상, 2026-12-15)."""
+    tower=getattr(worker,'tower_cycle',None);activity=getattr(worker,'activity',None)
+    return bool(tower is not None and tower.active or activity is not None and getattr(activity,'active',False)
+                and str(activity.task.get('goal','')).startswith('tower:'))
+
+
 def menu():
     from .channel_menu import home
     return home()
@@ -207,6 +214,33 @@ def handle(commands, owner, text):
     from .channel_menu import home, branch, account_branch
     numbers=[w.id.removeprefix('account') for w in manager.workers] if manager is not None else ['1','2','3']
     if text in {'홈','시작','메뉴','도움말','명령어','안녕','안녕하세요','편의 메뉴','편의메뉴','기능','기능 목록','계정관리','계정 관리'}:return home(manager.workers)
+    # 2026-12-15 user: "일괄 시탑노말 시탑하드도 기능만들어줘요" (design 08): every account gets the same
+    # tower:normal / tower:hard / tower:stop request as its own 시험의탑 button, through queue_command.
+    tower_batch=re.fullmatch(r'(?:전체|모두|모든\s*계정|일괄)\s*(?:시험의\s*탑|시탑)\s*(노말|하드|중지)(?:\s*(?:시작|진행|실행))?',text)
+    if tower_batch:
+        from .reports import account_summary
+        action='tower:'+{'노말':'normal','하드':'hard','중지':'stop'}[tower_batch[1]]
+        title='전체 시험의탑 '+tower_batch[1]
+        results=[];accepted=existing=blocked=0
+        for worker in manager.workers:
+            name=account_summary(worker.status())['name']
+            # tower:stop is a settle-and-pause request in the engine: never send it to an account
+            # that is not on the tower (it would stop that account's dungeon management).
+            if action=='tower:stop' and not tower_busy(worker):
+                results.append(name+' · 시험의탑 진행 중 아님 · 그대로 둠');continue
+            try:
+                _,created=commands.queue_command(owner,worker.id,action)
+                if created:accepted+=1;state='접수'
+                else:existing+=1;state='기존 요청 유지'
+                results.append(name+' · '+state)
+            except ValueError as exc:
+                blocked+=1;results.append(name+' · 접수 불가\n'+str(exc))
+        tail=('시험의탑 관리를 중지합니다(진행 중인 전투는 끝까지).' if action=='tower:stop' else
+              '현재 전투·보상 정리 후 기존 5마리로 10층씩 '+tower_batch[1]+' 100층까지 진행합니다.')
+        description=(f'새 접수 {accepted} · 기존 요청 {existing} · 접수 불가 {blocked}\n\n'+'\n\n'.join(results)+
+            '\n\n'+tail+'\n접수는 완료가 아닙니다. 결과 조회 또는 전체 현황에서 확인하세요.') if results else '연결된 계정이 없습니다.'
+        return branch(title+' · 요청 결과',description,
+            [('결과 조회','결과 조회'),('전체 현황','현황'),('메뉴','메뉴')])
     arena_batch=re.fullmatch(r'(?:전체|모두|모든\s*계정)\s*(차원\s*아레나|일반\s*아레나|아레나|날개\s*소모)(?:\s*날개\s*소모)?(?:\s*(?:시작|실행))?',text)
     if arena_batch:
         from .reports import account_summary
@@ -260,7 +294,8 @@ def handle(commands, owner, text):
     if text=='기록·설정 메뉴':
         return branch('기록·설정','필요한 항목을 선택하세요.',[('최근 요청 결과','결과 조회'),('통계','통계'),('충전 내역','충전 내역'),('아메리아 조회','아메리아 조회'),('전체 관리','전체 관리 메뉴'),('설정','설정 메뉴'),('메뉴','메뉴')])
     if text=='시험의탑 메뉴':
-        return branch('시험의탑','계정을 선택하세요.',[(f'{n}번 시험의탑',f'{n}번 시험의탑 메뉴') for n in numbers]+[('홈','홈')])
+        return branch('시험의탑','계정을 선택하세요. 전체 버튼은 모든 계정에 한 번에 요청합니다.',[(f'{n}번 시험의탑',f'{n}번 시험의탑 메뉴') for n in numbers]+
+                      [('전체 노말','전체 시험의탑 노말 시작'),('전체 하드','전체 시험의탑 하드 시작'),('전체 중지','전체 시험의탑 중지'),('홈','홈')])
     tower_menu=re.fullmatch(r'([123])\s*번\s*시험의탑 메뉴',text)
     if tower_menu:
         from .channel_menu import account_branch

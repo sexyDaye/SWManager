@@ -46,7 +46,7 @@ class Dashboard:
         self.manager=manager;self.rows=[];self.busy=set();self.errors=[]
         self.arena_batch_message='';self.local_arena_pending=set()
         self.root=r=tk.Tk()
-        r.title('Summoners · 로컬 관리자 1.8.3 — '+manager.cfg['mode'])
+        r.title('Summoners · 로컬 관리자 1.9.0 — '+manager.cfg['mode'])
         r.geometry('1140x880');r.minsize(980,720);r.configure(bg=BG)
         style=ttk.Style(r);style.theme_use('clam')
         style.configure('Battle.Horizontal.TProgressbar',background=BLUE,troughcolor=LINE,borderwidth=0,lightcolor=BLUE,darkcolor=BLUE,thickness=6)
@@ -73,7 +73,7 @@ class Dashboard:
         self.button(bottom,'전체 긴급정지',lambda:self.async_call(manager.emergency_stop),DANGER_BG,'#ffd5dc').pack(fill='x')
         # 2026-11-24 user item 5: emergency state reset (all accounts).
         self.button(bottom,'전체 상태 리셋',self.reset_all_ui,WARN_BG,AMBER).pack(fill='x',pady=(6,0))
-        self.label(bottom,'1.8.3  ·  '+manager.cfg['mode'].upper(),8,'#5f6f86').pack(anchor='w',pady=(14,0))
+        self.label(bottom,'1.9.0  ·  '+manager.cfg['mode'].upper(),8,'#5f6f86').pack(anchor='w',pady=(14,0))
         overview=self.pages['overview']
         header=tk.Frame(overview,bg=BG);header.pack(fill='x',padx=26,pady=(22,2))
         self.label(header,'계정 현황',20,bold=True).pack(side='left')
@@ -110,6 +110,10 @@ class Dashboard:
         batch_row(3,'리플레이',[('수집 시작',lambda:self.replay_study('전체 리플레이 수집'),True),
                                 ('수집 중지',lambda:self.replay_study('전체 리플레이 중지'),False),
                                 ('수집 현황',lambda:self.replay_study('전체 리플레이 현황'),False)],'관전 녹화 · 100경기마다 자동 분석')
+        # 2026-12-15 user: "일괄 시탑노말 시탑하드도 기능만들어줘요" (design 08): 계정별 시험의탑 버튼과 같은 요청을 모든 계정에.
+        batch_row(4,'시험의탑',[('노말 시작',lambda:self.start_all_tower('normal'),True),
+                                ('하드 시작',lambda:self.start_all_tower('hard'),True),
+                                ('중지',lambda:self.start_all_tower('stop'),False)],'기존 5마리 · 10층씩 100층까지 · 크리스탈 구매 없음')
         result=tk.Frame(panel,bg='#0f1620',padx=12,pady=7);result.grid(row=5,column=0,columnspan=3,sticky='ew',pady=(8,0))
         self.label(result,'요청 결과',8,MUTED,True).pack(anchor='w')
         self.arena_batch_result=self.label(result,'버튼을 누르면 계정별 접수 결과가 여기에 표시됩니다. 현재 전투·보상 정리 후 진행합니다.',9,MUTED)
@@ -789,6 +793,44 @@ class Dashboard:
                             detail=str(exc) if isinstance(exc,ValueError) else '요청을 시작하지 못했습니다'
                             results.append(name+' · 접수 불가 · '+detail)
                     self.arena_batch_message=title+'\n'+('\n'.join(results) or '연결된 계정이 없습니다.')
+            except Exception as exc:
+                self.arena_batch_message=title+' · 요청 실패 · '+str(exc)
+            finally:self.busy.discard(key)
+        self.async_call(start)
+
+    def start_all_tower(self,target):
+        """Batch 시험의탑 노말/하드/중지 (2026-12-15, design 08). Kakao '전체 시험의탑 …' shares the guards."""
+        import uuid
+        words={'normal':'노말','hard':'하드','stop':'중지'}
+        if target not in words:raise ValueError('지원하지 않는 시험의탑 일괄 요청입니다')
+        key='batch:tower:'+target
+        if key in self.busy:return
+        self.busy.add(key)
+        title='전체 시험의탑 '+words[target]
+        self.arena_batch_message=title+' · 요청 접수 중…'
+        def start():
+            try:
+                commands=getattr(getattr(self.manager,'skill_server',None),'commands',None)
+                if commands:
+                    reply=commands.handle('local-dashboard',title+('' if target=='stop' else ' 시작'))
+                    description=reply['template']['outputs'][0]['textCard']['description']
+                    self.arena_batch_message=title+'\n'+description.split('\n\n접수는 완료가 아닙니다',1)[0].replace('\n\n','\n')
+                    return
+                results=[]
+                from .channel_tools import tower_busy
+                for worker in self.manager.workers:
+                    name=self.account_name(worker)
+                    if target=='stop' and not tower_busy(worker):
+                        results.append(name+' · 시험의탑 진행 중 아님 · 그대로 둠');continue
+                    def done(cid,status,detail,w=worker):
+                        w.history.append((time.time(),detail))
+                        if status!='succeeded':self.errors.append(self.account_name(w)+' · '+detail)
+                    try:
+                        worker.start_remote(uuid.uuid4().hex,'tower:'+target,done)
+                        results.append(name+' · 접수')
+                    except Exception as exc:
+                        results.append(name+' · 접수 불가 · '+(str(exc) if isinstance(exc,ValueError) else '요청을 시작하지 못했습니다'))
+                self.arena_batch_message=title+'\n'+('\n'.join(results) or '연결된 계정이 없습니다.')
             except Exception as exc:
                 self.arena_batch_message=title+' · 요청 실패 · '+str(exc)
             finally:self.busy.discard(key)
