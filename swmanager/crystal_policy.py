@@ -26,6 +26,12 @@ Exploration is always restarted (user 2026-12-04 14:0x "응 낮에 탐색 끝나
 8-hour cost is not covered, at any time of day, without a request. Safety limit: EXPLORATION_DAILY_MAX
 purchases per account per Korean day (an 8-hour exploration runs at most 3 times a day). Turned off only by
 ``"exploration_crystal_restart": false`` in manager-config.json. Every other path stays blocked.
+
+Trial Tower II (user 2026-12-15 23:2x "시탑에서 번개 부족하면 무한루프에 빠지던데 시탑한정으로 60개 크리스탈로
+계속번충하도록 해요 노말, 하드대상"): while a Trial Tower run (normal/hard) is short of energy, the II product
+(200 energy / 60 crystals) may be bought, again and again, with no request. Safety limit TOWER_DAILY_MAX per
+account per Korean day (``"tower_crystal_daily_max"`` changes it). Turned off only by
+``"tower_crystal_recharge": false`` in manager-config.json. Only the Tower shortage asks this.
 """
 import time
 import uuid
@@ -38,6 +44,9 @@ GRANT_SCOPES = {'exploration'}
 EXPLORATION_DAILY_FLAG = 'exploration_crystal_daily'
 EXPLORATION_DAILY_MAX = 3
 EXPLORATION_PRICE = 150
+TOWER_DAILY_FLAG = 'tower_crystal_daily'
+TOWER_DAILY_MAX = 20
+TOWER_PRICE = 60
 KST = ZoneInfo('Asia/Seoul')
 
 
@@ -67,6 +76,45 @@ def exploration_restart_ok(cfg, store, account):
     if (cfg or {}).get('exploration_crystal_restart', True) is False:
         return False
     return int(exploration_today(store, account).get('count') or 0) < EXPLORATION_DAILY_MAX
+
+
+def tower_today(store, account):
+    d = store.flag(account, TOWER_DAILY_FLAG) or {}
+    return d if isinstance(d, dict) and d.get('day') == kst_day() else {'day': kst_day(), 'count': 0}
+
+
+def tower_daily_max(cfg):
+    try:
+        return max(0, int((cfg or {}).get('tower_crystal_daily_max', TOWER_DAILY_MAX)))
+    except (TypeError, ValueError):
+        return TOWER_DAILY_MAX
+
+
+def tower_recharge_ok(cfg, store, account):
+    """Standing Trial Tower II permission (user 12-15): on unless the config turns it off, under the daily limit."""
+    if (cfg or {}).get('tower_crystal_recharge', True) is False:
+        return False
+    return int(tower_today(store, account).get('count') or 0) < tower_daily_max(cfg)
+
+
+def note_tower_purchase(store, account):
+    """The Tower II confirm input was sent: count it for today."""
+    d = tower_today(store, account)
+    d.update(count=int(d.get('count') or 0) + 1, last_at=time.time())
+    d.pop('drop_explained', None)
+    store.flag(account, TOWER_DAILY_FLAG, d)
+    return d
+
+
+def explain_tower_drop(store, account, drop):
+    """A drop of exactly 60 within 3 minutes of a Tower II confirm is that purchase (once)."""
+    d = store.flag(account, TOWER_DAILY_FLAG) or {}
+    if (isinstance(d, dict) and drop == TOWER_PRICE and d.get('last_at')
+            and time.time() - float(d['last_at']) <= 180 and not d.get('drop_explained')):
+        d['drop_explained'] = time.time()
+        store.flag(account, TOWER_DAILY_FLAG, d)
+        return True
+    return False
 
 
 def note_exploration_purchase(store, account, request_id=None):

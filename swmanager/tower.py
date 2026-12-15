@@ -1,5 +1,6 @@
 """Account-local Trial of Ascension. Progress is observed, never inferred."""
 import json
+import logging
 import time
 from pathlib import Path
 import cv2
@@ -8,6 +9,7 @@ from PIL import Image
 from .numeric import read_number,_read_text,rank_glyph,bank_matrix
 import re
 from PIL import ImageOps
+LOG=logging.getLogger('swmanager.tower')
 
 SIZE=(1000,562)
 
@@ -373,6 +375,17 @@ class TowerCycle:
 
     def save(self):self.w.store.flag(self.w.id,'tower_task',self.task)
 
+    ENERGY_WAIT_SECONDS=600
+
+    def wait_for_energy(self):
+        """2026-12-15 23:2x: the shop closed unbought during a Trial shortage. Wait 10 minutes for natural energy
+        instead of pressing start again at once (the batch otherwise looped every 4 s)."""
+        t=self.task
+        t.update(energy_wait_until=time.time()+self.ENERGY_WAIT_SECONDS,inflight=False)
+        t.pop('energy_detour',None);self.save()
+        self.w.history.append((time.time(),'시탑 번개 부족 · 충전 불가(크리스탈 60 미만·하루 한도·설정) · 10분 자연 회복 대기'))
+        LOG.info('%s tower energy wait %ds (shop closed unbought)',self.w.id,self.ENERGY_WAIT_SECONDS)
+
     def snapshot(self,label):
         if label not in {'normal-100','hard-100','normal-map','hard-map'}:return
         if label in self.task.get('proofs',{}) or self.w.last_image is None:return
@@ -651,6 +664,10 @@ class TowerCycle:
             if not w.operation and not w.store.unresolved(w.id):
                 if self.tap(o,'tower_fold_dimension',[934,81],now):w.expected=None
             return True
+        if s=='dungeon_energy_notice' and time.time()<t.get('energy_wait_until',0):
+            if f.get('arena_xy') and not w.operation and not w.store.unresolved(w.id):
+                self.tap(o,'tower_close_energy_notice',f['arena_xy'],now)
+            return True
         if s=='dungeon_energy_notice' and f.get('charge_shop_xy'):
             t['energy_detour']=True;t['needs_reconcile']=True;self.save()
             self.tap(o,'tower_open_charge_shop',f['charge_shop_xy'],now)
@@ -834,6 +851,10 @@ class TowerCycle:
             if type(floor) is not int or not 1<=floor<=100 or f.get('team_count')!=5:
                 if now-self.last_progress>120:w.pause('tower_preparation_unverified')
                 return True
+            if t.get('energy_wait_until'):
+                if time.time()<t['energy_wait_until']:
+                    self.last_progress=now;return True   # natural energy; no start input until then
+                t.pop('energy_wait_until',None);self.save()
             if t.get('inflight'):
                 if floor==t.get('batch_end',0)+1:
                     t['cleared'][t['mode']]=t['batch_end'];t['inflight']=False;t['reward_stage']=None;t['loot_collected']=False;self.save()

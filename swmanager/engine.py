@@ -769,6 +769,20 @@ class Worker:
                     'after a purchase screen' if recent else 'no purchase screen seen; manual?')
         if recent and not self.crystal_spending_allowed():
             if self.explained_by_grant(prev[0]-value):return False
+            from . import crystal_policy
+            store=getattr(self,'store',None)
+            if store is not None and crystal_policy.explain_tower_drop(store,self.id,prev[0]-value):
+                LOG.info('%s crystal drop 60 = the Trial Tower II purchase',self.id);return False
+            # 2026-12-15 23:24 옥절: during a Trial shortage the II charge (927 -> 867, energy 3 -> 205) was bought
+            # while the bot was cancelling another prompt, and this guard paused the account. A drop of exactly the
+            # II price while a Tower run is active is that allowed purchase (user rule 12-15).
+            tower_cycle=getattr(self,'tower_cycle',None)
+            if (store is not None and prev[0]-value==crystal_policy.TOWER_PRICE and tower_cycle is not None
+                    and tower_cycle.active and crystal_policy.tower_recharge_ok(self.cfg,store,self.id)):
+                crystal_policy.note_tower_purchase(store,self.id)
+                d=store.flag(self.id,crystal_policy.TOWER_DAILY_FLAG) or {};d['drop_explained']=time.time()
+                store.flag(self.id,crystal_policy.TOWER_DAILY_FLAG,d)
+                LOG.info('%s crystal drop 60 during a Trial run = the Tower II charge (counted)',self.id);return False
             self.pause('crystal_drop_unexplained')
             return True
         return False
@@ -965,12 +979,17 @@ class Worker:
                    self.cfg.get('recharge_min_crystals',90))
 
     def tower_charge_authorized(self):
-        if not self.crystal_spending_allowed():return False
+        # 2026-12-15 23:2x user "시탑한정으로 60개 크리스탈로 계속번충하도록 해요 노말, 하드대상": the Trial II
+        # (200/60) is allowed during a Tower shortage even with crystals off (crystal_policy.tower_recharge_ok).
         tower=getattr(self,'tower_cycle',None)
-        return bool(tower and tower.active and tower.task.get('energy_detour'))
+        if not (tower and tower.active and tower.task.get('energy_detour')):return False
+        if self.crystal_spending_allowed():return True
+        from . import crystal_policy
+        store=getattr(self,'store',None)
+        return store is not None and crystal_policy.tower_recharge_ok(self.cfg,store,self.id)
 
     def check_charge(self, facts, verify_balance=True):
-        if not self.crystal_spending_allowed():
+        if not self.crystal_spending_allowed() and not self.tower_charge_authorized():
             raise ValueError('crystal_spending_disabled')
         from . import blessing_mode
         if blessing_mode.consuming(self) and not self.ameria_authorized():
@@ -1162,7 +1181,7 @@ class Worker:
                 raise ValueError('Repeat count is not 30')
             return 'start', {'running', 'energy_required', 'charge_method', 'battle_continue_confirm'}
         if s == 'energy_required':
-            if not self.crystal_spending_allowed():
+            if not self.crystal_spending_allowed() and not tower:
                 # The popup offers only the charge route; the shop is closed
                 # unbought there and the energy hold takes over.
                 return 'open_charge', {'charge_method', 'shop'}
@@ -1175,9 +1194,10 @@ class Worker:
         if s == 'charge_method':
             return 'charge_shop', {'shop'}
         if s == 'shop':
-            if not self.crystal_spending_allowed() and not self.operation:
+            if not self.crystal_spending_allowed() and not tower and not self.operation:
                 self.baseline=None;self.balance_probe_active=False
                 self.no_crystal_shop_close=True
+                self.tower_shop_unbought=True
                 return 'close_shop', self.charge_return_states()|{'dungeon_list','dungeon_restart','dungeon_energy_notice','dungeon_home'}
             if ('energy' in f and self.integer(f,'energy')>=100 and not self.operation
                     and not (self.remote_ticket and self.remote_ticket['action']=='purchase')):
@@ -1191,6 +1211,7 @@ class Worker:
                 return 'close_shop', {'running','finished','sold','restart'}
             if 'balance' in f and self.integer(f,'balance') < self.recharge_floor() and not self.operation:
                 self.baseline=None
+                self.tower_shop_unbought=True
                 if self.channel_charge_route:
                     return 'close_shop', self.charge_return_states()
                 self.block_crystal_recharge()
@@ -1216,7 +1237,7 @@ class Worker:
             if tower:self.baseline.update(purpose='tower',product='II',gain=200,price=60)
             return 'select_product', {'purchase_confirm'}
         if s == 'purchase_confirm':
-            if not self.crystal_spending_allowed() and not self.operation:
+            if not self.crystal_spending_allowed() and not tower and not self.operation:
                 self.baseline = None
                 return 'cancel_purchase', {'shop'}
             if self.integer(f, 'energy') >= 100 and not self.remote_ticket:
@@ -2377,6 +2398,9 @@ class Worker:
                 remote = remote or self.ameria_authorized() or self.tower_charge_authorized()
                 self.check_charge(fresh.facts, verify_balance=False)
                 price=60 if self.tower_charge_authorized() else 90
+                if price==60 and not self.crystal_spending_allowed():
+                    from . import crystal_policy
+                    crystal_policy.note_tower_purchase(self.store,self.id)   # counted before the YES input
                 self.operation = self.store.begin(self.id, 'purchase', self.period(), price,
                                                    n+1 if remote or c.get('max_count') is None else c['max_count'],
                                                    used+price if remote or c.get('max_crystals') is None else c['max_crystals'])
@@ -2390,6 +2414,13 @@ class Worker:
                 self.recharge_confirmed = True
                 if self.remote_ticket and self.remote_ticket['action']=='purchase':
                     self.finish_remote('succeeded',self.name+': 번개 300개 충전 완료 · 구매 완료 화면 확인. 던전 종료 후 룬 선택판매·재시작을 이어갑니다.')
+            if name=='close_shop' and getattr(self,'tower_shop_unbought',False):
+                # 2026-12-15 23:2x: a Trial shortage that cannot be charged (crystals below 60, the daily limit, or
+                # the setting off) restarted the batch every 4 s (energy notice -> shop -> close -> start).
+                self.tower_shop_unbought=False
+                tower_cycle=getattr(self,'tower_cycle',None)
+                if tower_cycle is not None and tower_cycle.active and tower_cycle.task.get('energy_detour'):
+                    tower_cycle.wait_for_energy()
             self.last_action = name
             if name == 'confirm_purchase':
                 self.purchase_confirmation_at = time.monotonic() if realtime else now
