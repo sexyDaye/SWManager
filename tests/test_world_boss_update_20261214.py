@@ -95,6 +95,14 @@ class Recognition(unittest.TestCase):
             o=rec.recognize(Image.open(new/'account1-triple-result.png').convert('RGB'))
             self.assertEqual((o.state,o.facts.get('runs'),o.facts.get('next_xy')),('wb_result',3,[500,520]),account)
 
+    def test_real_three_run_reward_is_closed_by_its_x_on_three_profiles(self):
+        # 2026-12-16 08:53: '월드보스 보상' of three runs has only X / 선택 강화 / 선택 판매; never the sell/upgrade buttons.
+        new=ROOT/'tests/fixtures/world-boss-20261216'
+        for account in ('account1','account2','account3'):
+            rec=Recognizer(ROOT/'profiles'/(account+'.json'));rec.world_boss.enabled=True
+            o=rec.recognize(Image.open(new/'account1-triple-reward.png').convert('RGB'))
+            self.assertEqual((o.state,o.facts.get('next_xy')),('wb_reward',[875,47]),account)
+
     def test_energy_on_the_real_lobby_three_profiles(self):
         from types import SimpleNamespace
         from swmanager.world_boss import WorldBossCycle
