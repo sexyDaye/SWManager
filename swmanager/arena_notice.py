@@ -3,6 +3,7 @@ import hashlib
 import json
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -80,12 +81,54 @@ def classify(image,lines):
     return {'state':'arena_notice','today_checked':bool(checked),'today_xy':[xx+ww//2,yy+hh//2],'close_xy':candidates[0]}
 
 class EquipmentNotice:
-    def __init__(self):self.signature=None;self.cached={}
+    """Equipment notice by Windows OCR, read beside the account's loop (2026-12-15).
+
+    2026-12-15 21:4x (user "아니 0.5초맞아요? 아직도 왜이렇게 느려요"): while a Trial batch or an Arena start
+    was in flight this ran PowerShell OCR synchronously on EVERY new frame (~1.5 s), so each account's
+    recognition took 1.6 s (tick log p50 1656 ms) and every tap waited for it. The notice is a still
+    dialog: OCR now starts only when two consecutive frames are alike, one job at a time, in the
+    background, and its text is used only for frames that still look like the frame it read. The
+    checkbox and the buttons are always classified from the CURRENT frame's pixels (checked/unchecked
+    frames look alike; an old answer must never untick 'today').
+    """
+    SAME=3.0      # mean abs difference of the 96x54 gray thumbnails (0-255) for "the same still screen"
+
+    def __init__(self):
+        self.signature=None;self.cached={}
+        self.lock=threading.Lock();self.job=None;self.previous=None
+        self.results=[]   # [(thumbnail, OCR lines or None)] newest last, a few still screens
+
+    @staticmethod
+    def thumbnail(image):
+        return np.asarray(image.convert('L').resize((96,54),Image.Resampling.BOX),dtype=np.float32)
+
+    @classmethod
+    def alike(cls,a,b):
+        return a is not None and b is not None and a.shape==b.shape and float(np.abs(a-b).mean())<=cls.SAME
+
     def facts(self,image):
+        thumb=self.thumbnail(image)
+        with self.lock:
+            hit=next(((True,lines) for seen,lines in reversed(self.results) if self.alike(seen,thumb)),(False,None))
+            if hit[0]:
+                self.previous=thumb
+        if hit[0]:
+            if not hit[1]:return {}
+            return classify(image.resize((1000,562),Image.Resampling.LANCZOS),hit[1])
+        with self.lock:
+            still=self.alike(self.previous,thumb);self.previous=thumb
+            if still and (self.job is None or not self.job.is_alive()):
+                self.job=threading.Thread(target=self.read,args=(image.copy(),thumb),name='equipment-notice-ocr',daemon=True)
+                self.job.start()
+        return {}
+
+    def read(self,image,thumb):
+        lines=self.ocr(image)
+        with self.lock:
+            self.results=(self.results+[(thumb,lines)])[-4:]
+
+    def ocr(self,image):
         im=image.resize((1000,562),Image.Resampling.LANCZOS)
-        signature=hashlib.sha256(im.tobytes()).digest()
-        if signature==self.signature:return dict(self.cached)
-        self.signature=signature;self.cached={}
         try:
             with tempfile.TemporaryDirectory(prefix='summoners-notice-') as directory:
                 path=Path(directory)/'notice.png';im.save(path)
@@ -93,6 +136,9 @@ class EquipmentNotice:
                 source=Path(__file__).with_name('windows_ocr.ps1').read_text(encoding='utf-8')
                 command=source.replace('param([Parameter(Mandatory=$true)][string]$ImagePath)',"$ImagePath='"+str(path).replace("'","''")+"'",1)
                 result=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-Command',command],capture_output=True,timeout=8,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-                if result.returncode==0:self.cached=classify(im,json.loads(result.stdout.decode('utf-8-sig')))
+                if result.returncode==0:
+                    lines=json.loads(result.stdout.decode('utf-8-sig'))
+                    # Keep the text only when it can be a notice (classify's own first word rules).
+                    return lines if classify(im,lines) else None
         except (OSError,ValueError,subprocess.TimeoutExpired):pass
-        return dict(self.cached)
+        return None
