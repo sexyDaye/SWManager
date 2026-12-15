@@ -19,7 +19,8 @@ NOWAIT = SimpleNamespace(wait=lambda s: False)
 
 class FakeMuMu:
     """MuMu CLI + adb + tasklist/taskkill for one hung instance (index 4, pid 25416)."""
-    def __init__(self, ignores_shutdown=True, tasklist='"MuMuNxDevice.exe","25416","Console","1","262,264 K"'):
+    def __init__(self, ignores_shutdown=True, tasklist='"MuMuNxDevice.exe","25416","Console","1","262,264 K"', flat=False):
+        self.flat = flat   # 2026-12-16: the real CLI prints the instance itself for one --vmindex
         self.calls = []
         self.running = True
         self.hung = True
@@ -30,8 +31,9 @@ class FakeMuMu:
         self.calls.append(args)
         out, code = '', 0
         if 'info' in args:
-            out = json.dumps({'4': {'is_process_started': self.running, 'pid': 25416 if self.running else None,
-                                    'player_state': 'start_finished' if self.running else 'stopped'}})
+            info = {'is_process_started': self.running, 'pid': 25416 if self.running else None,
+                    'player_state': 'start_finished' if self.running else 'stopped'}
+            out = json.dumps(dict(info, index='4') if self.flat else {'4': info})
         elif 'control' in args and args[-1] == 'shutdown':
             if not self.ignores_shutdown:
                 self.running = False
@@ -76,6 +78,21 @@ class Launcher(unittest.TestCase):
         for args in fake.calls:   # only instance 4 is controlled
             if 'control' in args:
                 self.assertEqual(args[args.index('--vmindex') + 1], '4')
+
+    def test_flat_info_output_still_ends_the_hung_player(self):
+        # 2026-12-16 08:2x 칸다소바: real 'info --vmindex N' output is flat; it was read as 'not started'.
+        fake = FakeMuMu(flat=True)
+        self.launcher(fake).prepare_android(self.account, lambda: True, lambda p, d: None, NOWAIT)
+        self.assertIn(['taskkill', '/PID', '25416', '/F'], fake.calls)
+        names = [a[-1] for a in fake.calls if 'control' in a]
+        self.assertEqual(names, ['shutdown', 'launch'])
+
+    def test_parse_info_both_shapes(self):
+        flat = json.dumps({'index': '3', 'pid': 20288, 'is_process_started': True})
+        keyed = json.dumps({'3': {'pid': 20288, 'is_process_started': True}})
+        for text in (flat, keyed):
+            self.assertEqual(MuMuLauncher.parse_info(text, '3').get('pid'), 20288)
+        self.assertEqual(MuMuLauncher.parse_info(flat, '4'), {})
 
     def test_clean_shutdown_needs_no_kill(self):
         fake = FakeMuMu(ignores_shutdown=False)

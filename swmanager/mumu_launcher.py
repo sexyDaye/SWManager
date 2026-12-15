@@ -41,9 +41,19 @@ class MuMuLauncher:
     VM_STALL_SECONDS=90          # instance already running when the wait began
     VM_BOOT_STALL_SECONDS=150    # instance launched by this wait (before the 180 s Android timeout)
 
+    @staticmethod
+    def parse_info(text,index):
+        # 2026-12-16 08:2x 칸다소바: 'info --vmindex 3' prints the instance itself ({"index": "3", "pid": ...}), not
+        # {"3": {...}}. Read as {} it looked stopped, so restart_vm never ended the hung player and launch was a no-op.
+        raw=json.loads(text)
+        if not isinstance(raw,dict):return {}
+        if str(raw.get('index'))==str(index):return raw
+        inner=raw.get(str(index))
+        return inner if isinstance(inner,dict) else {}
+
     def vm_info(self,account):
         index=self.binding(account)
-        return json.loads(self.command([self.cli,'info','--vmindex',index])).get(index,{})
+        return self.parse_info(self.command([self.cli,'info','--vmindex',index]),index)
 
     def adb_ready(self,account):
         """True when this serial is an ADB 'device' with Android booted. Drops only this serial's transport when not."""
@@ -86,8 +96,7 @@ class MuMuLauncher:
         index=self.binding(account)
         if not self.cli.is_file() or not self.adb.is_file():raise LaunchError('MuMu 실행 파일 확인 필요')
         if not allowed():raise LaunchError('정지 또는 거래 확인으로 시작 차단')
-        raw=json.loads(self.command([self.cli,'info','--vmindex',index]))
-        info=raw.get(index,{})
+        info=self.parse_info(self.command([self.cli,'info','--vmindex',index]),index)
         launched=False
         if not info.get('is_process_started'):
             launched=True
