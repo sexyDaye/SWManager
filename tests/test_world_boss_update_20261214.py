@@ -88,6 +88,13 @@ class Recognition(unittest.TestCase):
                 c.ocr_cache={'deck%d'%i:{'at':0,'text':'%d/20'%decks[i]} for i in range(3)}   # an earlier equal read
                 self.assertEqual(c.deck_counts(),decks,(account,name))
 
+    def test_real_three_run_result_on_three_profiles(self):
+        new=ROOT/'tests/fixtures/world-boss-20261216'
+        for account in ('account1','account2','account3'):
+            rec=Recognizer(ROOT/'profiles'/(account+'.json'));rec.world_boss.enabled=True
+            o=rec.recognize(Image.open(new/'account1-triple-result.png').convert('RGB'))
+            self.assertEqual((o.state,o.facts.get('runs'),o.facts.get('next_xy')),('wb_result',3,[500,520]),account)
+
     def test_energy_on_the_real_lobby_three_profiles(self):
         from types import SimpleNamespace
         from swmanager.world_boss import WorldBossCycle
@@ -216,6 +223,18 @@ class Flow(unittest.TestCase):
             self.assertEqual(self.point('world_boss_start'),[[889,391]],account)
             self.assertEqual(self.c.runs(),3)
             self.assertFalse(self.w.paused.is_set())
+
+    def test_restart_does_not_reuse_an_old_auto_select_time(self):
+        prep={'auto_xy':[905,91],'start_xy':[889,391],'close_xy':[890,497],'decks':3,'selected_verified':False}
+        self.unlock();self.v2(3,3);self.v2(3,3)
+        self.c.task.update(auto_selected=True,auto_at=time.time()-800)   # tapped before a restart
+        self.screen['decks']=20
+        self.step('wb_preparation',prep)
+        self.assertNotIn('world_boss_cancel_prepare',self.names())
+        self.step('wb_preparation',prep)
+        self.assertEqual(self.point('world_boss_start'),[[889,391]])
+        self.step('wb_result',{'next_xy':[500,520],'runs':3})
+        self.assertEqual(self.c.daily()['played'],3)
 
     def test_three_deck_screen_while_one_run_is_wanted_is_cancelled(self):
         prep={'auto_xy':[905,91],'start_xy':[889,391],'close_xy':[890,497],'decks':3,'selected_verified':False}

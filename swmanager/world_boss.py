@@ -543,17 +543,20 @@ class WorldBossCycle:
             # 1회 wanted (energy under 30, 3회 off today, deck trouble): leave; the lobby selects 1회.
             return self.execute(o,'world_boss_cancel_prepare',f.get('close_xy'),now)
         if not t.get('auto_selected'):return self.execute(o,'world_boss_auto_select',f.get('auto_xy'),now)
+        # 2026-12-16 08:47 옥절: auto_at was kept from before a restart (08:34), so the 45 s limit hit on the first
+        # frame and the 3회 was cancelled. The limit counts from this process's first look at the screen too.
+        seen=self.__dict__.setdefault('triple_prep_seen',time.time())
         counts=self.deck_counts()
         if counts==[0,0,0] and not t.get('auto_retry') and time.time()-t.get('auto_at',0)>8:
             t['auto_retry']=True;self.save()   # e.g. auto_selected kept over a restart before the tap landed
             return self.execute(o,'world_boss_auto_select',f.get('auto_xy'),now)
         if counts is None or not all(1<=c<=20 for c in counts):
-            if time.time()-t.get('auto_at',time.time())>45:
+            if time.time()-max(t.get('auto_at',0),seen)>45:
                 LOG.info('%s world boss: 3-deck placement not read (%s), 1회 instead',self.w.id,counts)
-                t['force_single']=True;self.save()
+                t['force_single']=True;self.save();self.__dict__.pop('triple_prep_seen',None)
                 return self.execute(o,'world_boss_cancel_prepare',f.get('close_xy'),now)
             return True
-        t.pop('auto_retry',None)
+        t.pop('auto_retry',None);self.__dict__.pop('triple_prep_seen',None)
         LOG.info('%s world boss 3회 preparation read: decks %s',self.w.id,counts)
         return self.execute(o,'world_boss_start',f.get('start_xy'),now)
 
