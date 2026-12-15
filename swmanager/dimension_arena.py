@@ -33,6 +33,11 @@ EMPTY_SLOTS = ('leader', 'left', 'right', 'bottom')   # prep_slot_empty_* templa
 DRAW_YES = [411, 370]         # '전투를 무승부로 종료하시겠습니까?' -> 예 (2026-12-05 18:30)
 DRAW_BUTTON = [82, 94]        # in-battle 'DRAW' button (top left) of a long stalemate (2026-12-05)
 DRAW_TEXT_BOX = (34, 80, 125, 110)   # its 'DRAW' letters; matched as a brightness-free mask
+# 2026-12-15: opponent card parts used to recognise the same opponent again (draw -> never again).
+CARD_NAME = (-85, 270, 85, 302)      # name line, x relative to the card's 전투 button centre
+CARD_AVATAR = (-36, 192, 36, 262)    # profile picture
+AVOID_NAME, AVOID_AVATAR = .975, .93  # different cards: name .90-.95, picture .60-.79; same card 1.00
+AVOID_KEEP = 60
 INPUT_SPACING = 1.2
 STALL_SECONDS = 900
 
@@ -44,24 +49,61 @@ class DimensionArenaVision:
         self.specs = json.loads(path.read_text(encoding='utf8')) if path.exists() else {}
         self.templates = {k: np.asarray(Image.open(self.root / f'{k}.png').convert('RGB'), np.float32)
                           for k in self.specs if (self.root / f'{k}.png').exists()}
-        mask = self.root / 'battle_draw_button_mask.png'
-        self.draw_mask = np.asarray(Image.open(mask).convert('L')) > 127 if mask.exists() else None
+        # 2026-12-15 옥절: the first mask (12-05) is the button dimmed by the confirmation popup (thin strokes);
+        # the plain bright button has thicker letters (IoU .57). Either sample counts.
+        self.draw_masks = [np.asarray(Image.open(p).convert('L')) > 127 for p in
+                           (self.root / 'battle_draw_button_mask.png', self.root / 'battle_draw_button_mask_2.png')
+                           if p.exists()]
+        self.draw_mask = self.draw_masks[0] if self.draw_masks else None
         self.enabled = False
+        self.avoid = []          # [(name, avatar)] float32 crops of opponents never challenged again
+        self.last_list = None    # the last verified opponent-list frame (1000x562)
 
     def draw_button(self, im):
         """2026-12-05 user (via 옥절 session): "다에계정처럼 차레나도 draw나오면 누르도록".
 
         The only sample is dimmed by the confirmation popup, so compare the shape of the bright,
         colourless 'DRAW' letters (IoU), not their brightness. Own sample 1.00, 70 other arena frames <= .08."""
-        if self.draw_mask is None:
+        if not self.draw_masks:
             return False
         a = np.asarray(im.crop(DRAW_TEXT_BOX), np.float32)
-        if a.shape[:2] != self.draw_mask.shape:
-            return False
         g = a.mean(2); s = a.max(2) - a.min(2)
         m = (g > max(90, .72 * float(np.percentile(g, 99)))) & (s < 45)
-        union = int((m | self.draw_mask).sum())
-        return union > 0 and float((m & self.draw_mask).sum()) / union >= .6
+        for ref in self.draw_masks:
+            if m.shape != ref.shape:
+                continue
+            union = int((m | ref).sum())
+            if union > 0 and float((m & ref).sum()) / union >= .6:
+                return True
+        return False
+
+    @staticmethod
+    def card(im, slot):
+        """(name, avatar) crops of one opponent card on the list (1000x562)."""
+        cx = LIST_FIGHT[slot][0]
+        return tuple(np.asarray(im.crop((cx + b[0], b[1], cx + b[2], b[3])), np.float32) for b in (CARD_NAME, CARD_AVATAR))
+
+    @staticmethod
+    def similar(im, slot, crop, box, margin=4):
+        import cv2
+        cx = LIST_FIGHT[slot][0]
+        a = np.asarray(im.crop((cx + box[0] - margin, box[1] - margin, cx + box[2] + margin, box[3] + margin)), np.float32)
+        h, w = crop.shape[:2]
+        if a.shape[0] < h or a.shape[1] < w:
+            return 0.0
+        _, _, (x, y), _ = cv2.minMaxLoc(cv2.matchTemplate(a, crop, cv2.TM_SQDIFF))
+        return 1 - float(np.mean(np.abs(a[y:y + h, x:x + w] - crop))) / 255
+
+    def avoided(self, im):
+        """User 2026-12-15: a dimension-arena draw opponent is never challenged again. Both the name line
+        and the profile picture must match one saved opponent."""
+        out = []
+        for slot in LIST_FIGHT:
+            for name, avatar in self.avoid:
+                if (self.similar(im, slot, name, CARD_NAME) >= AVOID_NAME
+                        and self.similar(im, slot, avatar, CARD_AVATAR) >= AVOID_AVATAR):
+                    out.append(slot); break
+        return out
 
     def score(self, im, name):
         import cv2
@@ -115,7 +157,9 @@ class DimensionArenaVision:
             return None
         im = normalized
         if self.hit(im, 'list_title'):
-            return {'state': 'darena_list'}
+            self.last_list = im
+            avoid = self.avoided(im) if self.avoid else []
+            return {'state': 'darena_list', 'avoid': avoid} if avoid else {'state': 'darena_list'}
         # 2026-12-05 17:50 new season: the game asks '모든 슬롯에 몬스터가 배치되지 않았습니다.
         # 이대로 전투를 진행하시겠습니까?' after 전투시작 with an empty slot. Only '아니오' is answered.
         if self.hit(im, 'prep_incomplete_popup'):
@@ -172,6 +216,61 @@ class DimensionArenaCycle:
         self.callback = None
         self.last_input = -1e9
         self.last_state = None
+        self.load_avoid()
+
+    def avoid_dir(self):
+        return Path(self.w.cfg.get('data_dir', 'data-runtime')) / 'darena-avoid' / self.w.id
+
+    def load_avoid(self):
+        """User 2026-12-15: opponents of a dimension-arena draw are never challenged again (per account)."""
+        vision = getattr(self.w.rec, 'darena', None)
+        if vision is None or not hasattr(vision, 'avoid'):
+            return
+        crops = []
+        for entry in self.w.store.flag(self.w.id, 'darena_avoid') or []:
+            try:
+                crops.append(tuple(np.asarray(Image.open(entry[k]).convert('RGB'), np.float32) for k in ('name', 'avatar')))
+            except Exception:
+                LOG.warning('%s dimension arena: avoid entry unreadable %s', self.w.id, entry)
+        vision.avoid = crops
+
+    def remember_pick(self, slot):
+        """Keep the chosen card (name line + picture) until this match's result is read."""
+        vision = getattr(self.w.rec, 'darena', None)
+        im = getattr(vision, 'last_list', None)
+        if im is None:
+            self.task.pop('picked', None); return
+        self.drop_pick()
+        folder = self.avoid_dir(); folder.mkdir(parents=True, exist_ok=True)
+        stamp = time.strftime('%Y%m%d-%H%M%S')
+        paths = {}
+        for key, crop in zip(('name', 'avatar'), vision.card(im, slot)):
+            paths[key] = str(folder / f'pick-{stamp}-{key}.png')
+            Image.fromarray(crop.astype(np.uint8)).save(paths[key])
+        self.task['picked'] = dict(paths, slot=slot, at=time.time())
+
+    def drop_pick(self):
+        """Delete the remembered card files of a match that did not end in a draw."""
+        picked = self.task.pop('picked', None) or {}
+        for key in ('name', 'avatar'):
+            try:
+                if picked.get(key):
+                    Path(picked[key]).unlink()
+            except OSError:
+                pass
+
+    def avoid_picked(self):
+        """A draw: the picked opponent joins this account's never-again list (most recent AVOID_KEEP)."""
+        picked = self.task.get('picked')
+        if not picked:
+            LOG.warning('%s dimension arena: draw without a remembered opponent card', self.w.id)
+            return
+        entries = list(self.w.store.flag(self.w.id, 'darena_avoid') or [])
+        entries.append({'name': picked['name'], 'avatar': picked['avatar'], 'at': time.time(), 'slot': picked.get('slot')})
+        self.w.store.flag(self.w.id, 'darena_avoid', entries[-AVOID_KEEP:])
+        LOG.info('%s dimension arena: draw opponent (%s card) added to the never-again list (%d)',
+                 self.w.id, picked.get('slot'), len(entries[-AVOID_KEEP:]))
+        self.load_avoid()
 
     @property
     def active(self):
@@ -351,6 +450,10 @@ class DimensionArenaCycle:
                 if interrupted:
                     self.finish('cancelled','새 관리로 전환 · '+self.summary())
                     return False
+                if t.get('all_avoided'):
+                    self.finish('succeeded', '차원 아레나 상대 3명이 모두 예전 무승부 상대라 멈춤(날개 %s개 남김) · %s'
+                                % (t.get('wings') if t.get('wings') is not None else '?', self.summary()))
+                    return False
                 if t.get('deck_missing'):
                     # 2026-12-05 new season: the deck was empty; no pause, normal management continues.
                     self.finish('failed', '차원 아레나 새 시즌 %s 덱이 비어 있어 진행하지 않았습니다 · 게임에서 덱 배치 후 다시 요청 · %s'
@@ -391,7 +494,18 @@ class DimensionArenaCycle:
         if s == 'darena_list':
             # User 2026-11-13 (later): always the leftmost opponent, whatever
             # its points (the list is ordered high -> low, left -> right).
-            self.tap(o, 'darena_pick_left', LIST_FIGHT['left'], now)
+            # User 2026-12-15: skip an opponent we drew with before (the next card to the right).
+            avoid = set(f.get('avoid') or ())
+            slot = next((k for k in ('left', 'middle', 'right') if k not in avoid), None)
+            if slot is None:
+                if self.tap(o, 'darena_close_list', LIST_CLOSE, now):
+                    t['all_avoided'] = True; t['phase'] = 'return'; self.save()
+                    LOG.info('%s dimension arena: all three opponents are draw opponents; ending', w.id)
+                return True
+            if slot != 'left':
+                LOG.info('%s dimension arena: skipping draw opponents %s, picking %s', w.id, sorted(avoid), slot)
+            if self.tap(o, 'darena_pick_' + slot, LIST_FIGHT[slot], now):
+                self.remember_pick(slot); self.save()
             return True
         if s == 'darena_prep':
             if f.get('empty_slots'):
@@ -413,6 +527,11 @@ class DimensionArenaCycle:
                 result = 'draw' if f.get('draw') else 'victory' if f.get('victory') else 'defeat'   # draw: 2026-12-05
                 t.update(in_battle=False, fought=t.get('fought', 0) + 1, wins=t.get('wins', 0) + (result == 'victory'),
                          draws=t.get('draws', 0) + (result == 'draw'))
+                if result == 'draw':
+                    self.avoid_picked()      # user 2026-12-15: never challenge this opponent again
+                    t.pop('picked', None)
+                else:
+                    self.drop_pick()
                 self.save()
                 LOG.info('%s dimension arena: %s (%s)', w.id, result, self.summary())
                 try:
