@@ -67,19 +67,54 @@ class _ReadContext:
 
     def rank(self, glyph):
         if self.patterns is None:
-            self.patterns = []
-            for digit, variants in self.bank.items():
-                patterns = np.asarray(variants, dtype=bool)
-                self.patterns.append((digit, patterns, patterns.sum(axis=(1, 2))))
-        glyph_pixels = np.count_nonzero(glyph)
-        scores = []
-        for digit, patterns, pattern_pixels in self.patterns:
-            intersections = np.logical_and(glyph, patterns).sum(axis=(1, 2))
-            unions = pattern_pixels + glyph_pixels - intersections
-            best = float(np.max(intersections / np.maximum(1, unions)))
-            scores.append((best, digit))
-        scores.sort(reverse=True)
-        return scores
+            self.patterns = bank_matrix(self.bank)
+        return rank_glyph(glyph, self.patterns)
+
+
+# 2026-12-15 design 41 (user: "시탑돌리는데 반응도 늦고 인식도늦어 … 0.5초"): a glyph was compared with
+# every stored variant one digit at a time and the bank was rebuilt for every read (tower floor
+# 150 ms of a 174 ms battle frame). One matrix product gives the same integer intersections, so
+# the IoU values, their order and every reading are unchanged (tests/test_numeric_matrix_20261215.py).
+_BANKS = {}
+
+
+def bank_matrix(bank):
+    """Flattened variants of a digit bank, cached per bank object (banks are loaded once)."""
+    key = id(bank)
+    size = sum(len(v) for v in bank.values())
+    cached = _BANKS.get(key)
+    if cached is not None and cached[0] is bank and cached[1] == size:
+        return cached[2]
+    digits = []; rows = []; starts = []; offset = 0
+    for digit, variants in bank.items():
+        patterns = np.asarray(variants, dtype=bool)
+        if not len(patterns):
+            continue
+        digits.append(digit); starts.append(offset); offset += len(patterns)
+        rows.append(patterns.reshape(len(patterns), -1))
+    flat = np.concatenate(rows) if rows else np.zeros((0, 0), bool)
+    data = (digits, np.asarray(starts, dtype=np.intp), flat.astype(np.float32), flat.sum(axis=1).astype(np.int64))
+    _BANKS.pop(key, None)
+    while len(_BANKS) >= 64:  # banks built per call (ameria) must not accumulate
+        _BANKS.pop(next(iter(_BANKS)))
+    _BANKS[key] = (bank, size, data)
+    return data
+
+
+def rank_glyph(glyph, data):
+    """[(best IoU, digit), ...] best first: identical to the per-digit logical_and loop."""
+    digits, starts, flat, pattern_pixels = data
+    if not digits:
+        return []
+    g = np.asarray(glyph, dtype=bool).reshape(-1)
+    glyph_pixels = int(np.count_nonzero(g))
+    intersections = (flat @ g.astype(np.float32)).astype(np.int64)  # exact: counts <= 640
+    unions = pattern_pixels + glyph_pixels - intersections
+    ratios = intersections / np.maximum(1, unions)
+    best = np.maximum.reduceat(ratios, starts)
+    scores = [(float(b), d) for b, d in zip(best, digits)]
+    scores.sort(reverse=True)
+    return scores
 
 
 def _read_text(image, bank, fraction, digit_minimum=.78, margin=.05, *, context=None):

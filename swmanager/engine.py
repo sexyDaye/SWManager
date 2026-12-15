@@ -1631,6 +1631,7 @@ class Worker:
             self.device.frame_hook=None if (self.world_cycle and self.world_cycle.active) else framecache_normalized
         if prime and not self.account.get('observation_only') and (
                 self.remote_ticket or self.expected or self.activity.active or self.exploration_cycle.active
+                or getattr(getattr(self,'tower_cycle',None),'active',False)
                 or self.arena_cycle.phase or (self.world_cycle and (
                     self.world_cycle.active or self.world_cycle.task.get('start_requested')))
                 or self.state not in {'waiting','running','unknown'} and not idle_world):
@@ -2822,7 +2823,10 @@ class Worker:
                 and not self.remote_ticket and not getattr(self,'boot_preparing',False)
                 and time.time()-(self.history[-1][0] if self.history else 0)>8):
             return idle
+        # 2026-12-15 design 41 (user: "시탑돌리는데 반응도 늦고 인식도늦어"): a Trial run waited the idle 1 s
+        # after every 'unknown' transition frame between its result/chest/loot/next-floor taps.
         if (self.expected or self.activity.active or self.exploration_cycle.active
+                or getattr(getattr(self,'tower_cycle',None),'active',False)
                 or (self.world_cycle and self.world_cycle.task.get('start_requested'))):
             return active
         # Deferred resource checks and inactive World Arena telemetry do not

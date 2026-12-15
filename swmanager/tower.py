@@ -5,7 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
-from .numeric import read_number,_read_text
+from .numeric import read_number,_read_text,rank_glyph,bank_matrix
 import re
 from PIL import ImageOps
 
@@ -310,12 +310,10 @@ class TowerVision:
                 for threshold in (80,95,110,125,140,155):
                     digits=[]
                     for glyph in outlined_glyphs(crop,threshold):
-                        scores=[]
-                        for digit,variants in self.outline_bank.items():
-                            if digit not in '0123456789':continue
-                            score=np.logical_and(glyph,variants).sum(axis=(1,2))/np.maximum(1,np.logical_or(glyph,variants).sum(axis=(1,2)))
-                            scores.append((float(score.max()),digit))
-                        scores.sort(reverse=True)
+                        # 2026-12-15 design 41: one matrix product, same IoU values and order (numeric.rank_glyph).
+                        if getattr(self,'_outline_digits',None) is None:
+                            self._outline_digits={d:v for d,v in self.outline_bank.items() if d in '0123456789'}
+                        scores=rank_glyph(glyph,bank_matrix(self._outline_digits))
                         if len(scores)<2 or scores[0][0]<.78 or scores[0][0]-scores[1][0]<.05:
                             digits=[];break
                         digits.append(scores[0][1])
