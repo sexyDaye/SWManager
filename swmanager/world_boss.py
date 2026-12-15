@@ -76,6 +76,7 @@ LOBBY_BOX=(560,220,900,460)      # selector, its open list and the button
 ENERGY_BOX=(165,6,305,42)        # top-left '323/500' (OCR)
 ENERGY_DIGITS=(200,14,290,36)    # the same counter for the game-digit reader
 FULL_BOX=(0,0,1000,562)
+DECK_BOXES=((30,149,78,170),(30,207,78,226),(30,264,78,283))   # 3-deck preparation tabs '1 N/20' (2026-12-16)
 TRIPLE_START=('3회전투',)        # '10x3 3회 전투'
 SINGLE_START=('전투시작','1회전투')
 REWARD_WORDS=('선택판매','선택강화','월드보스보상')
@@ -425,7 +426,7 @@ class WorldBossCycle:
     # ---- 2026-12-14 game update: new lobby, [1회 전투]/[3회 전투], 3-deck preparation (design 20) ----
     def runs(self):return 3 if self.task.get('mode')=='triple' else 1
 
-    def ocr(self,box):
+    def ocr(self,box,scale=2):
         """Windows OCR of box (1000x562 coordinates) on the newest frame; word centres in 1000x562 coordinates."""
         image=getattr(self.w,'last_image',None)
         if image is None:return None
@@ -434,7 +435,7 @@ class WorldBossCycle:
             raw=image.convert('RGB');sx=raw.size[0]/SIZE[0];sy=raw.size[1]/SIZE[1]
             crop=raw.crop((round(box[0]*sx),round(box[1]*sy),round(box[2]*sx),round(box[3]*sy)))
             width,height=box[2]-box[0],box[3]-box[1]
-            if crop.width<2*width:crop=crop.resize((2*width,2*height),Image.Resampling.LANCZOS)
+            if crop.width<scale*width:crop=crop.resize((scale*width,scale*height),Image.Resampling.LANCZOS)
             kx,ky=crop.width/width,crop.height/height
             lines=ocr_lines(crop)
         except Exception:
@@ -447,11 +448,11 @@ class WorldBossCycle:
             out.append({'text':''.join(wd['text'] for wd in words),'words':words})
         return out
 
-    def read(self,key,box,gap=1.5):
+    def read(self,key,box,gap=1.5,scale=2):
         """Cached OCR read (at most every gap seconds) with the previous read's text for a two-frame agreement."""
         cache=self.__dict__.setdefault('ocr_cache',{});hit=cache.get(key);wall=time.time()
         if hit and wall-hit['at']<gap:return hit
-        lines=self.ocr(box)
+        lines=self.ocr(box,scale) if scale!=2 else self.ocr(box)
         if lines is None:return None
         cache[key]={'at':wall,'lines':lines,'text':flat(lines),'previous_text':hit['text'] if hit else None}
         return cache[key]
@@ -516,9 +517,50 @@ class WorldBossCycle:
         t.setdefault('mode_menu',{'want':want,'at':time.time()});t['mode_menu']['at']=time.time();self.save()
         self.execute(o,'world_boss_mode_pick',options[0],now);return None
 
+    def deck_counts(self):
+        """The three 'N/20' deck tabs, each read alone (enlarged) and twice equal; None until then."""
+        reads=[self.read('deck%d'%i,box,gap=1.0,scale=6) for i,box in enumerate(DECK_BOXES)]
+        fix=lambda s:(s or '').translate({ord(c):'0' for c in 'Oo㉧'})
+        out=[]
+        for r in reads:
+            if not r:return None
+            seen=re.search(r'(\d{1,2})/20',fix(r['text']));before=re.search(r'(\d{1,2})/20',fix(r['previous_text']))
+            if not seen or not before or seen.group(1)!=before.group(1):return None
+            out.append(int(seen.group(1)))
+        return out
+
+    def triple_prep(self,o,f,now):
+        """2026-12-16 08:35 다에·옥절·칸다소바: the real 3-deck preparation was unknown, and whole-screen OCR missed
+        '3회 전투' and two of the three 'N/20' among the monster pictures, so all three paused at 08:38. Now a template
+        rule (wb_preparation_triple, decks=3) names the screen and each deck tab is read alone."""
+        t=self.task
+        if t.pop('unknown_since',None) is not None:self.save()
+        if t.get('start_pending'):
+            if time.time()-t.get('start_at',0)>60:return self.fail('world_boss_start_unverified')
+            return True
+        if t.get('before_remaining',0)<=0:return self.fail('world_boss_count_unverified')
+        if t.get('mode')!='triple' or t.get('force_single'):
+            # 1회 wanted (energy under 30, 3회 off today, deck trouble): leave; the lobby selects 1회.
+            return self.execute(o,'world_boss_cancel_prepare',f.get('close_xy'),now)
+        if not t.get('auto_selected'):return self.execute(o,'world_boss_auto_select',f.get('auto_xy'),now)
+        counts=self.deck_counts()
+        if counts==[0,0,0] and not t.get('auto_retry') and time.time()-t.get('auto_at',0)>8:
+            t['auto_retry']=True;self.save()   # e.g. auto_selected kept over a restart before the tap landed
+            return self.execute(o,'world_boss_auto_select',f.get('auto_xy'),now)
+        if counts is None or not all(1<=c<=20 for c in counts):
+            if time.time()-t.get('auto_at',time.time())>45:
+                LOG.info('%s world boss: 3-deck placement not read (%s), 1회 instead',self.w.id,counts)
+                t['force_single']=True;self.save()
+                return self.execute(o,'world_boss_cancel_prepare',f.get('close_xy'),now)
+            return True
+        t.pop('auto_retry',None)
+        LOG.info('%s world boss 3회 preparation read: decks %s',self.w.id,counts)
+        return self.execute(o,'world_boss_start',f.get('start_xy'),now)
+
     def ocr_prep(self,o,now):
         """The 1회/3회 preparation read by words: None unless '자동배치' and the start button are both read."""
         t=self.task;triple=t.get('mode')=='triple'
+        if o.state=='wb_preparation' and o.facts.get('decks')==3:return self.triple_prep(o,o.facts,now)
         r=self.read('prep',FULL_BOX,gap=2.0)
         if not r:return None
         starts=[p for phrase in (TRIPLE_START if triple else SINGLE_START) for p in phrase_points(r['lines'],phrase)]
@@ -676,7 +718,7 @@ class WorldBossCycle:
             if t.get('mode')!=mode:
                 t['mode']=mode;self.save();LOG.info('%s world boss mode %s (remaining %d)',w.id,'3회' if mode=='triple' else '1회',remaining)
             return self.execute(o,'world_boss_open_prepare',f.get('start_xy'),now)
-        if s=='wb_preparation' and t.get('mode')=='triple':
+        if s=='wb_preparation' and (t.get('mode')=='triple' or f.get('decks')==3):
             handled=self.ocr_prep(o,now)
             if handled is not None:return handled
             if time.time()-t.get('open_prepare_at',time.time())>90 and not t.get('start_pending'):

@@ -72,6 +72,22 @@ class Recognition(unittest.TestCase):
             o=rec.recognize(Image.open(new/'account1-lobby-triple-3of3.png').convert('RGB'))
             self.assertEqual((o.state,o.facts.get('lobby')),('wb_lobby','v2'),account)
 
+    def test_real_three_deck_preparation_on_three_profiles(self):
+        # 2026-12-16 08:35 three accounts: the 3-deck screen was unknown and whole-screen OCR missed its words (08:38 pause).
+        from types import SimpleNamespace
+        from swmanager.world_boss import WorldBossCycle
+        new=ROOT/'tests/fixtures/world-boss-20261216'
+        for account in ('account1','account2','account3'):
+            rec=Recognizer(ROOT/'profiles'/(account+'.json'));rec.world_boss.enabled=True
+            for name,decks in (('account2-triple-prep-filled.png',[20,20,20]),('account1-triple-prep-empty.png',[0,0,0])):
+                image=Image.open(new/name)
+                o=rec.recognize(image.convert('RGB'))
+                self.assertEqual((o.state,o.facts.get('decks')),('wb_preparation',3),(account,name))
+                self.assertEqual((o.facts['auto_xy'],o.facts['start_xy'],o.facts['close_xy']),([905,91],[889,391],[890,497]))
+                c=WorldBossCycle.__new__(WorldBossCycle);c.task={};c.w=SimpleNamespace(last_image=image,id=account)
+                c.ocr_cache={'deck%d'%i:{'at':0,'text':'%d/20'%decks[i]} for i in range(3)}   # an earlier equal read
+                self.assertEqual(c.deck_counts(),decks,(account,name))
+
     def test_energy_on_the_real_lobby_three_profiles(self):
         from types import SimpleNamespace
         from swmanager.world_boss import WorldBossCycle
@@ -102,8 +118,9 @@ class Flow(unittest.TestCase):
         update=patch.object(wb,'UPDATE_DAY','2000-01-01');update.start();self.addCleanup(update.stop)
         self.c.callback=Mock();self.reset()
 
-    def fake_ocr(self,box):
+    def fake_ocr(self,box,scale=2):
         if box==wb.ENERGY_BOX:return [line(('%d/500'%self.energy,250,20))]
+        if box in wb.DECK_BOXES:return [line(('%d/20'%self.screen.get('decks',0),55,160))]
         if box==wb.LOBBY_BOX:return self.screen.get('lobby',[])
         return self.screen.get('full',[])
 
@@ -182,6 +199,32 @@ class Flow(unittest.TestCase):
             self.v2(3,3);self.v2(3,3)      # only '3회 전투' shown: the game offers it
             self.assertEqual(self.c.task['mode'],'triple',account)
             self.assertIn('world_boss_open_prepare',self.names())
+
+    def test_three_deck_template_screen_auto_places_and_starts_three_runs(self):
+        prep={'auto_xy':[905,91],'start_xy':[889,391],'close_xy':[890,497],'decks':3,'selected_verified':False}
+        for account in ('account1','account2','account3'):
+            self.w.id=account;self.reset();self.unlock();self.w.arena_cycle.tap.reset_mock()
+            self.v2(3,3);self.v2(3,3)
+            self.assertEqual(self.c.task['mode'],'triple')
+            self.screen['decks']=0
+            self.step('wb_preparation',prep)
+            self.assertEqual(self.point('world_boss_auto_select'),[[905,91]])
+            self.step('wb_preparation',prep);self.step('wb_preparation',prep)
+            self.assertNotIn('world_boss_start',self.names())          # still 0/20
+            self.screen['decks']=20
+            self.step('wb_preparation',prep);self.step('wb_preparation',prep)
+            self.assertEqual(self.point('world_boss_start'),[[889,391]],account)
+            self.assertEqual(self.c.runs(),3)
+            self.assertFalse(self.w.paused.is_set())
+
+    def test_three_deck_screen_while_one_run_is_wanted_is_cancelled(self):
+        prep={'auto_xy':[905,91],'start_xy':[889,391],'close_xy':[890,497],'decks':3,'selected_verified':False}
+        self.energy=20;self.unlock()
+        self.v2(3,1);self.v2(3,1)
+        self.assertEqual(self.c.task['mode'],'single')
+        self.step('wb_preparation',prep)
+        self.assertEqual(self.point('world_boss_cancel_prepare'),[[890,497]])
+        self.assertNotIn('world_boss_start',self.names())
 
     def test_three_run_result_on_old_screens_counts_three(self):
         self.reset();self.unlock()
