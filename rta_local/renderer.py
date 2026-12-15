@@ -19,6 +19,11 @@ _DLL_LOCK = threading.RLock()
 _OWNERS = {}
 REVERIFY_SECONDS = 120
 RECHECK_SECONDS = 15
+UNPROVEN_RETRY_SECONDS = 5   # 2026-12-15: first connect during animation (no match, no mismatch proof)
+
+
+class RendererUnproven(OSError):
+    """No renderer frame matched ADB while the ADB screen itself was moving."""
 
 
 class MuMuRenderer:
@@ -141,14 +146,28 @@ class MuMuRenderer:
                 return frame, started, time.monotonic()
             baseline = reference()
             self._open()
-            if not self.matches_reference(self._capture(), baseline[0]):
-                raise OSError('MuMu renderer/ADB frame mismatch')
+            mine = self._capture()
+            if not self.matches_reference(mine, baseline[0]):
+                # 2026-12-15 (design 03/41, user "시탑 … 반응속도 느리고 특정계정은 멈춰있는데"): the first
+                # connect compared ONE ADB frame (~0.4 s read) with the renderer frame taken after it; during
+                # Trial battle animation they always differed, the renderer was dropped for 60 s and every
+                # ADB-captured input frame outlived the 2 s limit (windows_frame_expired, 10-50 s stalls).
+                # The renderer frame must still equal an ADB frame of this VM: the one before it, the one
+                # right after it, or a second renderer frame against that later ADB frame.
+                second = reference()
+                later = self._capture()
+                if not (self.matches_reference(mine, second[0]) or self.matches_reference(later, second[0])):
+                    if not self.matches_reference(baseline[0], second[0]):
+                        raise RendererUnproven('MuMu renderer unverified while the screen moves')
+                    raise OSError('MuMu renderer/ADB frame mismatch')
+                baseline = second
             self.verify_at = time.monotonic() + REVERIFY_SECONDS
             LOG.info('MuMu VM %d renderer capture verified against ADB (handle %d)', self.index, self.handle)
             return baseline
         except (AttributeError, OSError, ValueError) as error:
             self._close()
-            self.retry_at = time.monotonic() + 60
+            # A moving screen proves nothing either way: try again soon instead of a minute of ADB frames.
+            self.retry_at = time.monotonic() + (UNPROVEN_RETRY_SECONDS if isinstance(error, RendererUnproven) else 60)
             LOG.info('MuMu VM %d using ADB capture (%s: %s)', self.index, type(error).__name__, error)
             return baseline
         finally:
