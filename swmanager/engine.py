@@ -1253,22 +1253,22 @@ class Worker:
 
     def tick(self, now=None):
         # Resume cannot reset a transition while an old capture/input is in flight.
-        asked=time.monotonic()
+        asked=time.perf_counter()   # perf_counter: timing only, never the loop's monotonic clock
         with self.control, (self.device.transaction() if hasattr(self.device, 'transaction') else nullcontext()):
-            self.perf_note('lock',time.monotonic()-asked)
+            self.perf_note('lock',time.perf_counter()-asked)
             self._tick(now)
 
     def perf_note(self,name,seconds):
         """2026-12-15 design 41 (user "아니 0.5초맞아요? 아직도 왜이렇게 느려요"): per-account tick timing,
         one log line a minute (p50/p90 ms), so a slow step is measured instead of guessed."""
         try:
-            perf=self.__dict__.setdefault('_perf',{'since':time.monotonic()})
+            perf=self.__dict__.setdefault('_perf',{'since':time.perf_counter()})
             perf.setdefault(name,[]).append(seconds*1000)
-            if name=='gap' and time.monotonic()-perf['since']>=60:
+            if name=='gap' and time.perf_counter()-perf['since']>=60:
                 q=lambda v:'%d/%d'%(sorted(v)[len(v)//2],sorted(v)[min(len(v)-1,int(len(v)*.9))])
                 LOG.info('%s tick ms p50/p90 (%d ticks, state=%s): %s',self.id,len(perf.get('gap',[])),getattr(self,'state',None),
                          ' '.join('%s=%s'%(k,q(v)) for k,v in perf.items() if k!='since' and v))
-                self._perf={'since':time.monotonic()}
+                self._perf={'since':time.perf_counter()}
         except Exception:
             pass
 
@@ -1628,9 +1628,9 @@ class Worker:
                 and hasattr(self.device,'observe_passive')):
             self.last_image=self.device.observe_passive()
         else:
-            captured=time.monotonic()
+            captured=time.perf_counter()
             self.last_image = (self.device.observe() if hasattr(self.device, 'observe') else self.device.capture())
-            self.perf_note('capture',time.monotonic()-captured)
+            self.perf_note('capture',time.perf_counter()-captured)
         self.last_seen = time.time()
         self.last_image_seen=self.last_seen
         # 2026-12-10 design 41: where a World Arena frame's time goes before its decision (one line per 150 ticks).
@@ -1772,9 +1772,9 @@ class Worker:
             self.rec.arena.notice_enabled=bool((self.arena_cycle.phase and self.arena_cycle.pending_start
                                                and not self.arena_cycle.auto_clicked and not self.arena_cycle.reward_clicked)
                                                or (self.tower_cycle.active and self.tower_cycle.task.get('inflight')))
-        recognized=time.monotonic()
+        recognized=time.perf_counter()
         o = self.rec.recognize(self.last_image)
-        self.perf_note('recognize',time.monotonic()-recognized)
+        self.perf_note('recognize',time.perf_counter()-recognized)
         if (self.tower_cycle.active
                 and o.state in {'dungeon_energy_notice','energy_required','charge_method','shop'}
                 and not self.tower_cycle.task.get('energy_detour')):
@@ -2865,9 +2865,9 @@ class Worker:
     def run(self):
         previous_start=None
         while not self.stop.is_set():
-            started=time.monotonic()
-            if previous_start is not None:self.perf_note('gap',started-previous_start)
-            previous_start=started
+            started=time.monotonic();clock=time.perf_counter()
+            if previous_start is not None:self.perf_note('gap',clock-previous_start)
+            previous_start=clock
             try:
                 self.extend_user_wait()
                 self.tick()
@@ -2906,7 +2906,7 @@ class Worker:
                     # Count scan time toward the general active poll interval
                     # but yield briefly when a scan overruns its time budget.
                     delay=max(min(.01,delay),delay-elapsed)
-            self.perf_note('tick',time.monotonic()-started)
+            self.perf_note('tick',time.perf_counter()-clock)
             self.perf_note('sleep',delay)
             self.stop.wait(delay)
 

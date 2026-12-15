@@ -12,14 +12,20 @@ def remember_facts(image,directory):
     from pathlib import Path
     normalized=image.convert('RGB').resize((1000,562),Image.Resampling.LANCZOS)
     root=Path(directory)/'templates/live'
-    try:
-        label=np.asarray(Image.open(root/'continue_remember_label.png').convert('RGB'),dtype=float)
-        empty=np.asarray(Image.open(root/'continue_remember_empty.png').convert('RGB'),dtype=float)
+    try:empty=np.asarray(Image.open(root/'continue_remember_empty.png').convert('RGB'),dtype=float)
     except OSError:return {'remember_state':'unknown'}
     def score(a,b):
         return max(1-np.abs(a-b).mean()/255,1-np.abs(cv2.GaussianBlur(a,(3,3),0)-cv2.GaussianBlur(b,(3,3),0)).mean()/255)
-    actual_label=np.asarray(normalized.crop((420,280,616,304)),dtype=float)
-    if score(actual_label,label)<.97:return {'remember_state':'unknown'}
+    # 2026-12-15 22:38 account2 (user "담번에 발생하면 너가 7일닫기누르고 돌리도록"): the game changed the label to
+    # '7일간 다시 보지 않기' (shorter), so the square moved 9 px right and the old label never matched; the
+    # dungeon start paused twice (battle_continue_checkbox_unverified). Each label carries its own square.
+    box=None
+    for name,area,square in (('continue_remember_label.png',(420,280,616,304),(388,281,411,304)),
+                             ('continue_remember_label_7d.png',(428,280,600,304),(397,281,420,304))):
+        try:label=np.asarray(Image.open(root/name).convert('RGB'),dtype=float)
+        except OSError:continue
+        if score(np.asarray(normalized.crop(area),dtype=float),label)>=.97:box=square;break
+    if box is None:return {'remember_state':'unknown'}
     def classify(crop):
         a=np.asarray(crop,dtype=float)
         # Left corners/bottom frame cannot be replaced by a free-floating tick.
@@ -32,11 +38,11 @@ def remember_facts(image,directory):
                 and ink[11:20,8:14].sum()>=3 and ink[3:14,13:22].sum()>=4):return 'checked'
         if ink.sum()<=2 and score(a,empty)>=.975:return 'unchecked'
         return 'unknown'
-    normal=normalized.crop((388,281,411,304))
-    bounds=[v*image.size[i%2]/(1000,562)[i%2] for i,v in enumerate((388,281,411,304))]
+    normal=normalized.crop(box)
+    bounds=[v*image.size[i%2]/(1000,562)[i%2] for i,v in enumerate(box)]
     native=image.convert('RGB').transform((23,23),Image.Transform.EXTENT,bounds,Image.Resampling.BICUBIC)
     a,b=classify(normal),classify(native)
-    return {'remember_state':a if a==b else 'unknown','remember_xy':[399.5,292.5]}
+    return {'remember_state':a if a==b else 'unknown','remember_xy':[(box[0]+box[2])/2,(box[1]+box[3])/2]}
 
 
 def verified(o):return o.state==POPUP and o.facts.get('confirmed') in (True,'true','1')
