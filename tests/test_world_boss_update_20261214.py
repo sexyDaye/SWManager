@@ -61,6 +61,17 @@ class Recognition(unittest.TestCase):
             self.assertEqual((o.facts['auto_xy'],o.facts['start_xy'],o.facts['close_xy']),([872,92],[891,391],[891,495]))
             self.assertEqual(o.facts.get('selected_count'),0);self.assertIs(o.facts['selected_verified'],False)
 
+    def test_triple_notice_and_triple_lobby_on_three_profiles(self):
+        # 2026-12-16 08:26 다에·옥절: '월드보스 3회 전투를 이용할 수 있습니다.' over a dimmed lobby -> unknown, paused 08:29.
+        new=ROOT/'tests/fixtures/world-boss-20261216'
+        for account in ('account1','account2','account3'):
+            rec=Recognizer(ROOT/'profiles'/(account+'.json'));rec.world_boss.enabled=True
+            for name in ('account1-triple-notice.png','account2-triple-notice-rank-tip.png'):
+                o=rec.recognize(Image.open(new/name).convert('RGB'))
+                self.assertEqual((o.state,o.facts.get('close_xy')),('wb_triple_notice',[614,247]),(account,name))
+            o=rec.recognize(Image.open(new/'account1-lobby-triple-3of3.png').convert('RGB'))
+            self.assertEqual((o.state,o.facts.get('lobby')),('wb_lobby','v2'),account)
+
     def test_energy_on_the_real_lobby_three_profiles(self):
         from types import SimpleNamespace
         from swmanager.world_boss import WorldBossCycle
@@ -160,6 +171,17 @@ class Flow(unittest.TestCase):
             self.assertEqual(self.c.task['phase'],'return')
             self.assertEqual(self.names().count('world_boss_start'),1)
             self.assertNotIn('world_boss_open_shop',self.names())
+
+    def test_triple_notice_is_closed_then_the_lobby_picks_three_runs(self):
+        for account in ('account1','account2','account3'):
+            self.w.id=account;self.reset();self.w.arena_cycle.tap.reset_mock()
+            self.w.store.flag(account,'world_boss_triple_unlocked',None)
+            self.step('wb_triple_notice',{'close_xy':[614,247]})
+            self.assertEqual(self.point('world_boss_close_triple_notice'),[[614,247]])
+            self.assertFalse(self.w.paused.is_set())
+            self.v2(3,3);self.v2(3,3)      # only '3회 전투' shown: the game offers it
+            self.assertEqual(self.c.task['mode'],'triple',account)
+            self.assertIn('world_boss_open_prepare',self.names())
 
     def test_three_run_result_on_old_screens_counts_three(self):
         self.reset();self.unlock()

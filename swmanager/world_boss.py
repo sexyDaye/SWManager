@@ -645,6 +645,14 @@ class WorldBossCycle:
             point=(f.get('close_xy') if s.startswith('wb_') else
                    f.get('world_return_xy') or f.get('tower_back_xy') if s=='dungeon_map' else None)
             if point:return self.execute(o,'world_boss_return',point,now)
+        if s=='wb_triple_notice':
+            # 2026-12-16 08:26 다에·옥절: the first lobby after 3회 opened shows '월드보스 3회 전투를 이용할 수
+            # 있습니다.' over a dimmed lobby (only the selector and 전투하기 lit), so the lobby was unknown and both
+            # paused at 08:29 (world_boss_screen_unverified). One tap on the notice closes it. All accounts.
+            if not t.get('triple_notice_at'):
+                t['triple_notice_at']=time.time();self.save()
+                LOG.info('%s world boss: 3회 전투 notice; closing it',w.id)
+            return self.execute(o,'world_boss_close_triple_notice',f.get('close_xy'),now)
         if s=='wb_lobby':
             read=self.lobby_read() if f.get('lobby')=='v2' else None
             remaining=(read or {}).get('remaining') if f.get('lobby')=='v2' else f.get('remaining')
