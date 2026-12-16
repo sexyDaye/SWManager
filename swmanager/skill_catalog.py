@@ -435,7 +435,13 @@ LEADER_TIERS={'Attack Speed':3,'HP':2}
 def leader_value(monster,roster_monsters=()):
     """2026-11-20 user rule (all modes): 1) Attack Speed lead, 2) HP lead, 3) any
     other lead usable in Arena. Guild/Dungeon/World Boss leads do not count.
-    An element-only lead ranks after a general/arena lead of the same kind."""
+    An element-only lead ranks after a general/arena lead of the same kind.
+
+    2026-12-16 (design 33, 12-16 section): an element-only lead that covers fewer than 3 of the fielded four drops
+    below every team-wide lead (tier 0). Before, the tier was compared first, so 갑수's Dark-only HP +50% (often on
+    갑수 alone or one more) outranked 조세핀's accuracy / 퓨어바닐라's resistance lead for all four. 옥절 with such a
+    lead: 16/44 (36%) vs 53% otherwise (12-07~: 8/29 vs 132/246); top-player replays with both kinds available led
+    with the narrow one in 47 of 750 teams (6%), won 43% doing so vs 50%."""
     lead=(monster or {}).get('leader_skill') or {}
     area=lead.get('area')
     if area not in ('General','Arena','Element'):return None
@@ -444,6 +450,8 @@ def leader_value(monster,roster_monsters=()):
     if area=='Element' or lead.get('element'):
         covered=sum(m.get('element')==lead.get('element') for m in roster_monsters) if roster_monsters else 0
         scope=0 if covered<3 else .5
+        if scope==0:
+            tier=0
     return (tier,scope,lead.get('amount') or 0)
 
 def best_leader(monsters,remaining,identities=None,speed_capped=False):
