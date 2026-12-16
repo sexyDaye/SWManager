@@ -566,3 +566,9 @@ DB: `data-runtime/world-arena.sqlite3` `rta_matches(account, day, result='victor
 - 게임 계정(identity)이 지정되면 경기 기록은 `data-runtime/identity-<키>/world-arena.sqlite3`(`game_identity.journal_path`), 작업 상태는 `account3#<키>` 플래그. 희옥 판수·명예훈장·통계에 섞이지 않음.
 - identity에 `world_arena_profile`이 없으면 프로필 None → 엔진 미연결(다른 계정 즐겨찾기로 밴픽하지 않음). `engine.py`는 엔진이 없으면 `install_local_policy`를 건너뜀(13:39 첫 재기동이 이 지점에서 시작 실패 → 13:44 수정 후 재기동).
 - 주의: `DraftPolicy.FIXED_CORE['account3']`·`LEADER_ORDER['account3']`(희옥용)는 창 번호 기준이라 훈익이 같은 몬스터를 즐겨찾기에 두면 그대로 적용됨.
+
+## 2026-12-16 09:35 각인 경고창 '7일간 다시 보지 않기' (v1.9.14)
+- 증상: 옥절 월드아레나 일일 시작에서 "즐겨찾기에 등록된 몬스터 중 룬/아티팩트를 전부 각인하지 않은 몬스터가 있습니다" 창이 떴다. 09:35부터 `world_arena_engraving_warning`만 반복하고 입력이 없었다.
+- 원인: 12-15 탐색 시작 창(설계 06)과 같은 게임 변경이다. 체크 글자가 '7일간 다시 보지 않기'로 짧아져 상자가 1000 기준 x 383–404에서 393–413으로 10px 옮겨졌다. 고정 위치(383–406)로 읽어 'unknown'이 되었다.
+- 변경(`world_arena_adapter` engraving_warning): 상자를 두 세로 테두리(19~22px 간격, 각 12점 이상)로 찾는다. 못 찾으면 옛 위치를 쓴다. 체크 판정과 '오늘/7일' 체크 탭은 찾은 상자 중심에서 한다. '예'(412,390)는 같다.
+- 시험: `test_world_arena_screen.test_seven_day_label_square_moved_right_20261216`(실제 옥절 화면 미체크·체크 판정, 옛 화면 위치 유지). 같은 모듈의 기존 오류 4개는 전부터다.

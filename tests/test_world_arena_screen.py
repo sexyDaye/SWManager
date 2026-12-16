@@ -249,6 +249,23 @@ class ScreenContracts(unittest.TestCase):
         a.profile['allow_incomplete_engraving']=False
         f=a.describe(image,time.monotonic());self.assertFalse(f['verified']);self.assertFalse(f['controls'])
 
+    def test_seven_day_label_square_moved_right_20261216(self):
+        # 09:35 account2: '7일간 다시 보지 않기' moved the square 10 px right; it read 'unknown' and WA stopped.
+        from PIL import ImageDraw
+        a,c=self.adapter();a.profile['allow_incomplete_engraving']=True
+        image=Image.open(ROOT/'tests/fixtures/wa-engraving-7d-20261216/account2-unchecked.png').convert('RGB')
+        f=a.describe(image,time.monotonic())
+        self.assertEqual((f['stage'],f['remember_state']),('engraving_warning','unchecked'))
+        self.assertTrue(f['verified']);self.assertTrue(400<=f['controls']['remember_notice'][0]*1000/image.size[0]<=406)
+        self.assertEqual(c.plan(f,time.monotonic()).kind,'remember_notice')
+        checked=image.resize((1000,562));d=ImageDraw.Draw(checked)
+        d.line([(397,329),(402,335),(410,322)],fill=(240,200,40),width=3)
+        f=a.describe(checked.resize(image.size),time.monotonic())
+        self.assertEqual(f['remember_state'],'checked');self.assertTrue(f['confirm_enabled'])
+        first=Image.open(ROOT/'qa-native/world-arena-20261031/engraving-warning-unchecked.jpg').convert('RGB')
+        old=a.describe(first,time.monotonic())
+        self.assertAlmostEqual(old['controls']['remember_notice'][0]*1000/first.size[0],394,delta=1.5)
+
 
 
 

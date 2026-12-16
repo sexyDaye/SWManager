@@ -1361,13 +1361,21 @@ class WorldScreenAdapter:
                                  controls={'close_result':[500,300]})
         if all(n in self.vision.spec and self.vision.hit(pil,n)
                for n in ('engraving_warning_body','engraving_warning_cancel')):
-            box=im[318:340,383:406]
+            # 2026-12-16 09:35 account2: the label became '7일간 다시 보지 않기' (shorter) and the square moved
+            # 10 px right (383-404 -> 393-413); the old fixed box read 'unknown' and World Arena sat on the dialog.
+            # Find the square by its two vertical edges (19-22 px apart), else keep the old place.
+            region=im[316:342,376:430]
+            edge=((region[...,0]>150)&(region[...,1]>130)&(region[...,2]>85)).sum(0)
+            pairs=[(int(edge[l]+edge[r]),l+376) for l in range(0,25) for r in range(l+19,min(len(edge),l+23))
+                   if edge[l]>=12 and edge[r]>=12]
+            left=max(pairs)[1] if pairs else 383
+            box=im[318:340,left:left+23]
             yellow=(box[...,0]>180)&(box[...,1]>150)&(box[...,2]<120)
             border=(box[...,0]>150)&(box[...,1]>130)&(box[...,2]>85)
             state='checked' if yellow.mean()>.12 else 'unchecked' if border.mean()>.10 else 'unknown'
             allowed=self.profile.get('allow_incomplete_engraving') is True
             controls={}
-            if allowed and state=='unchecked':controls['remember_notice']=[394,329]
+            if allowed and state=='unchecked':controls['remember_notice']=[left+11,329]
             if allowed and state=='checked':controls['confirm_notice']=[412,390]
             return frame('engraving_warning',allowed and state!='unknown',remember_state=state,
                          allow_incomplete_engraving=allowed,confirm_enabled=state=='checked',controls=controls)
