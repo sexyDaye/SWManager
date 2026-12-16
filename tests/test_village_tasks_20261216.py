@@ -129,7 +129,7 @@ def worker(image):
 
 
 class Flow(unittest.TestCase):
-    def run_flow(self, popup_title, crystals_after=904):
+    def run_flow(self, popup_title, crystals_after=904, popup_image=None):
         w = worker(img('dae-village-max.png'))
         c = VillageTaskCycle(w)
         answers = {'crystals': [line('904', 0)], 'popup': [line(popup_title, 0)],
@@ -156,7 +156,12 @@ class Flow(unittest.TestCase):
         self.assertEqual(c.task['last_action'], 'shop_cell')
         for key, state in c.task['cells'].items():
             self.assertIn(state.split(' ')[0], {'skip', 'opened', 'sold'}, key)
-        step('dae-popup-scroll.png')
+        if popup_image is None:
+            step('dae-popup-scroll.png')
+        else:
+            w.device.image = popup_image
+            clock[0] += 2.0
+            c.tick_image(popup_image, clock[0])
         return w, c, step
 
     def test_unwanted_item_is_cancelled(self):
@@ -199,6 +204,43 @@ class Guards(unittest.TestCase):
         c.read = lambda image, kind, crop: [line('874', 0)]
         c.tick_image(w.device.image, 100.0)
         self.assertEqual(w.paused_reason, 'village_shop_crystal_changed')
+
+
+def crystal_priced(name):
+    """The real popup with the blue mana gem left of the price repainted as a red crystal."""
+    import numpy as np
+    v = VillageVision('profiles')
+    im = img(name)
+    a = np.asarray(im).copy()
+    x, y = v.popup(VillageVision.norm(im))['buy']
+    box = a[y + 2:y + 24, x - 72:x - 16]
+    r, g, b = box[..., 0].astype(int), box[..., 1].astype(int), box[..., 2].astype(int)
+    blue = (b > 150) & (r < 140)
+    box[blue] = (225, 40, 130)
+    return Image.fromarray(a)
+
+
+class CrystalGuards(unittest.TestCase):
+    """12-16 tower session: never pay with crystals (AGENTS.md); the shop buys with mana only."""
+    def test_crystal_price_is_read_as_crystal(self):
+        v = VillageVision('profiles')
+        for name in ('dae-popup-scroll.png', 'okjeol-popup-rune.png', 'okjeol-guild-popup.png'):
+            n = VillageVision.norm(crystal_priced(name))
+            self.assertEqual(v.currency(n, v.popup(n)['buy']), 'crystal', name)
+
+    def test_wanted_item_with_crystal_price_is_cancelled(self):
+        w, c, step = Flow.run_flow(Flow(), '신비의 소환서 x1', popup_image=crystal_priced('dae-popup-scroll.png'))
+        self.assertEqual(c.task['last_action'], 'popup_cancel')
+        self.assertNotIn('confirm_yes', [a for a in c.task.get('actions', [])])
+        self.assertEqual(c.task['bought'], [])
+
+    def test_confirmation_mentioning_crystals_is_refused(self):
+        w, c, step = Flow.run_flow(Flow(), '신비의 소환서 x1')
+        self.assertEqual(c.task['last_action'], 'popup_buy')
+        c.read = lambda image, kind, crop: [line('크리스탈 90개로 구입하시겠습니까?', 0)]
+        step('dae-confirm.png')
+        self.assertEqual(c.task['last_action'], 'confirm_no')
+        self.assertEqual(c.task['bought'], [])
 
 
 if __name__ == '__main__':

@@ -1,7 +1,8 @@
 """Hourly, account-local collection of already completed daily missions.
 
-This never completes missions, summons monsters, or enters the mailbox. A
-running repeat battle is folded and restored through the existing guarded UI.
+A running repeat battle is folded and restored through the existing guarded UI.
+2026-12-16 (design 44 C): below score 100 the cycle also does the cheap missions (friend points, unknown-scroll
+summons with mana) through mission_extras.MissionExtras; it never enters the mailbox and never pays crystals.
 """
 import hashlib
 import json
@@ -127,6 +128,8 @@ class DailyMissionCycle:
         self.w=worker;self.options=worker.cfg.get('daily_missions',{})
         self.task=worker.store.flag(worker.id,'daily_missions') or {}
         self.vision=None;self.last_input=-1e9;self.empty_frames=0
+        from .mission_extras import MissionExtras
+        self.extras=MissionExtras(self)
 
     def save(self):self.w.store.flag(self.w.id,'daily_missions',self.task)
 
@@ -166,6 +169,7 @@ class DailyMissionCycle:
         if not self.options.get('enabled') or w.cfg['mode']!='live':return False
         slot=hour_slot(timezone=self.options.get('timezone','Asia/Seoul'))
         if not t.get('enabled') and t.get('last_slot')==slot:return False
+        if not t.get('enabled') and self.extras.complete_today():return False # score 100 and last reward claimed
         if w.paused.is_set() or w.emergency.is_set() or w.stop.is_set():return False
         world=w.world_cycle
         if world and world.active and (world.runtime.controller.budget.data.get('pending') or world.last_facts.get('stage')!='lobby'):return False
@@ -181,7 +185,8 @@ class DailyMissionCycle:
             if not mission and o.state not in {'dungeon_home','running','restart','dungeon_restart','dungeon_world','dungeon_list','dungeon_map'} and not world_facts:return False
             self.task=t={'enabled':True,'slot':slot,'started':time.time(),'phase':'route','background':o.state=='running'}
             self.empty_frames=0;self.save()
-        if time.time()-t['started']>240:
+        limit=240+(420 if self.extras.enabled() and not self.extras.day().get('complete') else 0)
+        if time.time()-t['started']>limit:
             w.pause('daily_missions_unverified');return True
         if t.get('sale_oid'):
             if rune and rune['identity']==t['sale_identity']:
@@ -193,6 +198,8 @@ class DailyMissionCycle:
             if mission or rune:
                 w.store.finish(t.pop('sale_oid'),'confirmed');t.pop('sale_identity',None);t.pop('sale_confirm_sent',None);self.save()
             else:return True
+        extra=self.extras.handle(image,now)
+        if extra is not None:return extra
         if rune:
             policy=rune['policy']
             if policy in {'keep','sell'}:self.tap(policy,rune[policy],image,rune,now)
@@ -205,7 +212,8 @@ class DailyMissionCycle:
                 self.empty_frames=0;self.tap('milestone',mission['milestone'],image,mission,now)
             else:
                 self.empty_frames+=1
-                if self.empty_frames>=2:self.tap('close',mission['close'],image,mission,now)
+                if self.empty_frames>=2 and not self.extras.plan(image,now):
+                    self.tap('close',mission['close'],image,mission,now)
             return True
         o=w.rec.recognize(image)
         if t.get('phase')=='closing' and o.state=='dungeon_home':

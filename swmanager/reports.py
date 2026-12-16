@@ -148,6 +148,7 @@ REASONS.update({'tower_retry_unverified':'시탑 재도전 화면 전환 미확�
 REASONS['tower_retry_controls_unverified']='시탑 패배 후 재도전 버튼 확인 대기'
 REASONS['tower_ready_unverified']='시탑 지도에서 READY 층을 못 읽음 · 입력 중단'
 REASONS['village_shop_crystal_changed']='상점 구매 중 크리스탈 감소 · 확인 필요(설계 44)'
+REASONS['daily_summon_return_unverified']='미션 소환 뒤 마을 전투 시설을 못 찾음 · 화면 확인 필요(설계 44 C)'
 REASONS.update({'dimension_target_unverified':'차원 지역·5단계 확인 필요',
                 'dimension_screen_unverified':'차원 화면 확인 대기 · 입력 중단',
                 'dimension_transition_unverified':'차원 화면 전환 미확인 · 반복 입력 중단',
