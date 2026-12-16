@@ -42,6 +42,7 @@ class Screens(unittest.TestCase):
                     'dae-summon-ready': 'summon_ready', 'okjeol-summon-ready': 'summon_ready',
                     'dae-summon-result': 'summon_result', 'okjeol-summon-result': 'summon_result',
                     'okjeol-friend-list': 'friend_list', 'okjeol-friend-dialog': 'friend_dialog',
+                    'heeok-social-max': 'social_max',
                     'okjeol-friend-after': None, 'okjeol-summon-anim': None, 'dae-missions-rows': None,
                     'dae-village-main': None, 'dae-village-summon-field': None}
         for name, screen in expected.items():
@@ -179,6 +180,24 @@ class Flow(unittest.TestCase):
         self.assertEqual(x.t['last_action'], 'extra_friend_ok')
         self.run_step(c, x, 'okjeol-friend-after')
         self.run_step(c, x, 'okjeol-friend-list')
+        self.assertEqual(x.t['last_action'], 'extra_community_close')
+        self.assertIsNone(self.run_step(c, x, 'dae-village-main'))
+        self.assertNotIn('extra', x.t)
+
+    def test_friend_social_points_full(self):
+        """12-16 22:0x 희옥 (3000 hearts): '소셜 포인트 최대 보유량 … 계속 진행하시겠습니까?' -> 예, not abandoned."""
+        c = cycle(img('dae-missions-rows'))
+        x = MissionExtras(c)
+        self.run_step(c, x, 'dae-missions-rows', {'score': [line('35/100')], 'rows': [line('우정 나누기 (0/5)', 549)]})
+        self.run_step(c, x, 'okjeol-popup-summon')
+        self.run_step(c, x, 'okjeol-friend-list')
+        self.assertEqual(x.t['last_action'], 'extra_send_all')
+        for _ in range(6):                               # 12 s on the popup: still handled, never abandoned
+            self.assertTrue(self.run_step(c, x, 'heeok-social-max'))
+        self.assertEqual(x.t['last_action'], 'extra_social_max_yes')
+        self.assertIn('extra', x.t)
+        self.run_step(c, x, 'okjeol-friend-list')
+        self.run_step(c, x, 'okjeol-friend-list')               # 2.5 s after the last tap
         self.assertEqual(x.t['last_action'], 'extra_community_close')
         self.assertIsNone(self.run_step(c, x, 'dae-village-main'))
         self.assertNotIn('extra', x.t)

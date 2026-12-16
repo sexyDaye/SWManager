@@ -5,7 +5,8 @@ User 2026-12-16 16:0x: "일일미션을 깨야하는데 모든 미션을 깰 필
 
 After the cycle has claimed every finished row and milestone, the score 'N/100' is read. Below 100:
   1. 우정 나누기 (친구에게 소셜 포인트 보내기 5회): row 바로가기 -> popup 바로가기 -> friend list -> '모두 보내기' ->
-     '확인' -> X. No camera move.
+     '확인' -> X. No camera move. With 3000 hearts the game first asks '소셜 포인트 최대 보유량에 도달하여 …
+     계속 진행하시겠습니까?': '예' (the send still counts; nothing is bought - 12-16 22:0x 희옥 stuck 8 min there).
   2. 소환사의 본분 (몬스터 소환 3회): row 바로가기 -> popup 바로가기 -> summon circle -> the '미지의 소환서' row
      (OCR; never any other scroll: 다에 has 바람의/신비의 소환서 in the same list) -> '소환 ◆300'(mana) as many
      times as the row still needs -> 확인 -> X. The game moved the camera to the summon circle in another field
@@ -43,6 +44,7 @@ POPUP_GO = (500, 400)
 POPUP_CLOSE = (774, 112)
 FRIEND_SEND = (452, 164)
 FRIEND_OK = (500, 338)
+SOCIAL_MAX_YES = (411, 371)          # '소셜 포인트 최대 보유량 … 계속 진행하시겠습니까?' 예
 STEPS = ('friend', 'summon')
 KEYS = {'friend': ('우정나누기', '소셜포인트'), 'summon': ('소환사의본분', '몬스터소환')}
 
@@ -130,6 +132,8 @@ class ExtraVision:
             return 'summon_ready' if ready else 'summon'
         if self.hit(im, 'popup_title') and self.hit(im, 'popup_go'):
             return 'mission_popup'
+        if self.hit(im, 'social_yes') and self.hit(im, 'social_no'):
+            return 'social_max'
         if self.hit(im, 'friend_ok') and not self.hit(im, 'friend_send_all'):
             return 'friend_dialog'
         if self.hit(im, 'friend_send_all'):
@@ -356,6 +360,9 @@ class MissionExtras:
                 if self.tap('community_close', COMMUNITY_CLOSE, self.is_screen('friend_list'), now):
                     e['sub'] = 'closed'
                     self.c.save()
+            return True
+        if screen == 'social_max':
+            self.tap('social_max_yes', SOCIAL_MAX_YES, self.is_screen('social_max'), now)
             return True
         if screen == 'friend_dialog':
             self.tap('friend_ok', FRIEND_OK, self.is_screen('friend_dialog'), now)
