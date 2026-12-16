@@ -1,6 +1,6 @@
 """Wait until the Trial of Ascension run needs attention (Claude's background watcher, 2026-12-16).
 
-Exits when an account pauses (runtime.log 'WARNING accountN paused'), when a tower task of account1-3 stops being
+Exits when a world-arena batch finishes ('world_arena request finished'), when an account pauses (runtime.log 'WARNING accountN paused'), when a tower task of account1-3 stops being
 enabled (finished or cancelled), or after --minutes. Prints the floors of every account at exit.
 Usage: .venv/Scripts/python.exe -X utf8 tools/claude/tower_watch.py [--minutes 50]
 """
@@ -44,6 +44,10 @@ def main():
                 text = f.read().decode('utf8', 'replace')
             offset = size
             hit = re.findall(r'.*WARNING (account\d) paused: \S+.*', text)
+            done = re.findall(r'.*INFO (account\d) world_arena request finished.*', text)
+            if done:
+                reason = 'world arena finished: ' + ' | '.join(d[:120] for d in done)
+                break
             if hit:
                 reason = 'paused: ' + ' | '.join(h[:160] for h in hit)
                 break

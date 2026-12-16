@@ -188,3 +188,10 @@ start → phase='bootstrap' → 탑 화면 이동 → 현재 층 확인(verified
 - 원인: 09:31:34~09:34:11 보스전이 층 표시 없는 unknown 화면으로만 보여 `unknown_since`가 09:31:34부터 흐름(진행 중이면 180초 한도라 정지 안 함). `tower_defeat_wait` 처리는 같은 시계를 120초 한도로 검사해 첫 프레임에서 157초 → 정지.
 - 수정(`swmanager/tower.py`): 패배 연출은 별도 `defeat_wait_since`(다른 화면이면 매 tick 지움)로 처음 본 때부터 120초. 이때 `unknown_since`는 지움.
 - 검증: `tests/test_tower_defeat_hard60_20261216.py` DefeatWaitClock(옛 코드는 257초에 정지, 새 코드는 378초에 정지) + 시탑 시험 72개 통과. 재기동 후 옥절 재개.
+
+## 2026-12-16 10:23 보스층 전투 화면을 몰라 정지 (v1.9.16, 세 계정 공통)
+
+- 증상: 다에 하드 60층 보스전 10:20:24부터 unknown만 3분 → 진행 중 180초 한도로 `tower_unknown_screen`. 옥절 09:31~09:34 같은 층에서 2.5분 unknown도 같은 원인(1.9.13 계기).
+- 원인: 보스층 화면은 맨 위 보스 체력바, 'Stage 60'이 (875,112) 근처로 내려가고 '자동 진행중' 표시 없음. 기존 `tower_battle_boss_bar_80/100*` 규칙은 체력바 한 줄(30,10~950,13)까지 견본과 같아야 해 체력이 깎이면(점수 .81~.87) 실패.
+- 수정: `profiles/templates/tower/rules.json`에 `tower_battle_boss_stage_20261216` 추가 — 'Stage' 글자(`tower_battle_boss_bar_80_0.png`, 글리프 .85)와 왼쪽 아래 톱니(`tower_battle_gear_20261214.png`, 글리프 .85)만 봄. 층수는 기존 stage 읽기로 60.
+- 검증: 다에 연속 캡처 3장 + 정지 순간 저장 화면 1장 모두 `tower_battle` floor 60(수정 전 unknown). 전체 화면 1,746장 재판독에서 새 규칙에 맞은 7장 모두 시탑 보스전(60·70·80층). 시험 BossBattleWithoutAutoLabel(세 프로필) + 시탑 시험 73개 통과. 규칙 파일 시각 갱신으로 재기동 없이 반영 후 다에 재개.

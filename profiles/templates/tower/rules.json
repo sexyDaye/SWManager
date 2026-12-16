@@ -1695,6 +1695,36 @@
     "facts": {},
     "state": "tower_battle"
   },
+  "tower_battle_boss_stage_20261216": {
+    "anchors": [
+      {
+        "file": "tower_battle_boss_bar_80_0.png",
+        "roi": [
+          875,
+          112,
+          939,
+          141
+        ],
+        "threshold": 0.965,
+        "glyph": true,
+        "glyph_threshold": 0.85
+      },
+      {
+        "file": "tower_battle_gear_20261214.png",
+        "roi": [
+          22,
+          510,
+          49,
+          538
+        ],
+        "threshold": 0.965,
+        "glyph": true,
+        "glyph_threshold": 0.85
+      }
+    ],
+    "facts": {},
+    "state": "tower_battle"
+  },
   "tower_summary": {
     "anchors": [
       {
