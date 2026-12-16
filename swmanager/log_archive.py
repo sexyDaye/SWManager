@@ -109,6 +109,24 @@ def world_arena(data, day):
     return rows
 
 
+def okjeol_kpi(data, day):
+    """2026-12-16 design 33 daily cycle: 옥절 World Arena KPI section (tools/claude/okjeol_daily.py), only for a finished
+    day of the real data-runtime (once per archived day, never in the hourly refresh of today, never for test dirs).
+    Also appends that day's line to data-runtime/okjeol-kpi-daily.jsonl. Any failure leaves the summary as it was."""
+    root = Path(__file__).resolve().parent.parent
+    if day >= today_kst() or Path(data).resolve() != (root / 'data-runtime').resolve():
+        return []
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('okjeol_daily', root / 'tools' / 'claude' / 'okjeol_daily.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.section(day)
+    except Exception:
+        LOG.exception('okjeol daily KPI for %s failed', day)
+        return []
+
+
 def summarize(data_dir, day, source=None):
     data = Path(data_dir)
     source = Path(source) if source else (data / 'runtime.log' if day == today_kst() else data / 'logs' / f'runtime-{day}.log')
@@ -146,6 +164,7 @@ def summarize(data_dir, day, source=None):
             c = wa[account]
             out.append(f'- {account}: {sum(c.values())}판 {c["victory"]}승 {c["defeat"]}패' + (f' {c["draw"]}무' if c['draw'] else ''))
         out.append('')
+    out += okjeol_kpi(data, day)
     out += ['## 정지 (계정·사유별)', '']
     if pause_count:
         for (account, reason), n in sorted(pause_count.items(), key=lambda x: (x[0][0], -x[1])):
