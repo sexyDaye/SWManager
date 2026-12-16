@@ -1,0 +1,128 @@
+{
+ "chest": {
+  "box": [
+   521,
+   199,
+   549,
+   226
+  ],
+  "source": "v16512.png"
+ },
+ "bolt": {
+  "box": [
+   324,
+   234,
+   342,
+   256
+  ],
+  "source": "v16512.png"
+ },
+ "gem": {
+  "box": [
+   325,
+   85,
+   343,
+   104
+  ],
+  "source": "v16512.png"
+ },
+ "menu_buy_word": {
+  "box": [
+   731,
+   521,
+   772,
+   547
+  ],
+  "source": "a2.png"
+ },
+ "magic_title": {
+  "box": [
+   735,
+   30,
+   850,
+   62
+  ],
+  "source": "a8.png"
+ },
+ "guild_title": {
+  "box": [
+   700,
+   30,
+   880,
+   62
+  ],
+  "source": "a3.png"
+ },
+ "shop_close": {
+  "box": [
+   945,
+   28,
+   980,
+   64
+  ],
+  "source": "a8.png"
+ },
+ "refresh_word": {
+  "box": [
+   860,
+   93,
+   960,
+   120
+  ],
+  "source": "a8.png"
+ },
+ "popup_cancel": {
+  "box": [
+   358,
+   418,
+   412,
+   448
+  ],
+  "source": "a9.png"
+ },
+ "popup_buy_word": {
+  "box": [
+   194,
+   408,
+   241,
+   437
+  ],
+  "source": "a9.png"
+ },
+ "confirm_yes": {
+  "box": [
+   395,
+   328,
+   435,
+   360
+  ],
+  "source": "b1.png"
+ },
+ "confirm_no": {
+  "box": [
+   545,
+   328,
+   620,
+   360
+  ],
+  "source": "b1.png"
+ },
+ "sold": {
+  "box": [
+   712,
+   288,
+   780,
+   318
+  ],
+  "source": "b3.png"
+ },
+ "max_word": {
+  "box": [
+   315,
+   259,
+   356,
+   274
+  ],
+  "source": "v16512.png"
+ }
+}

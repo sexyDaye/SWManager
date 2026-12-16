@@ -184,6 +184,8 @@ class Worker:
         self.daily_cycle=DailyMissionCycle(self)
         from .mailbox import MailboxCycle   # 2026-11-21 mailbox energy + heart energy purchase
         self.mailbox_cycle=MailboxCycle(self)
+        from .village_tasks import VillageTaskCycle   # 2026-12-16 design 44: shop purchases + full buildings
+        self.village_cycle=VillageTaskCycle(self)
         from .world_boss import WorldBossCycle
         self.world_boss=WorldBossCycle(self)
         from .challenge import ChallengeService
@@ -1715,6 +1717,11 @@ class Worker:
                 and self.daily_cycle.tick_image(self.last_image,time.monotonic() if realtime else now)):
             self.unrecognized_since=None;return
         marks.append(('daily',time.monotonic()))
+        if (not service and not self.world_boss.active
+                and not (self.activity.active and self.activity.task.get('goal')=='world_boss')
+                and self.village_cycle.tick_image(self.last_image,time.monotonic() if realtime else now)):
+            self.unrecognized_since=None;return
+        marks.append(('village',time.monotonic()))
         if not service and self.world_cycle and self.activity.active:
             if self.world_cycle.leave_for_activity(self.last_image,time.monotonic() if realtime else now):return
         if not service and self.world_cycle and self.world_cycle.active:

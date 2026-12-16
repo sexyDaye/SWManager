@@ -334,6 +334,9 @@ class MailboxCycle:
         world = w.world_cycle
         if world and world.active:
             return False
+        village = getattr(w, 'village_cycle', None)       # design 44: a shop run owns the village
+        if village is not None and village.active:
+            return False
         return True
 
     def tick_image(self, image, now):

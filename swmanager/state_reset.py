@@ -119,7 +119,8 @@ def _clear_jobs(w, unresolved, cleared, why):
         cleared.append('아레나')
     for name, label in (('dimension_arena', '차원아레나'), ('activity', '전환 요청'), ('tower_cycle', '시험의탑'),
                         ('dimension_cycle', '차원(인페라스)'), ('exploration_cycle', '탐색'),
-                        ('world_boss', '월드보스'), ('mailbox_cycle', '우편함'), ('daily_cycle', '일일미션')):
+                        ('world_boss', '월드보스'), ('mailbox_cycle', '우편함'), ('daily_cycle', '일일미션'),
+                        ('village_cycle', '상점·건물')):
         cycle = getattr(w, name, None)
         if cycle is None:
             continue
