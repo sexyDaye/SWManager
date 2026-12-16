@@ -223,3 +223,10 @@
   - 닫은 뒤나 다른 화면이 되면 표시를 지운다. 10분이 지나면 손대지 않는다.
   - 시험 5건을 더해 모두 10건이다.
 - **실전 확인(16:00 재기동)**: 희옥이 16:00:39에 우편함을 닫았다. 이어서 탐색 확인(이미 진행 중, 3시간 5분 남음) → 월드보스(오늘 3/3 완료) → 아레나 날개 소진으로 정상 진행했다.
+
+## 2026-12-17 08:33 — 접속 뒤 '12월의 따스한 한정 패키지' 상점에서 세 계정 정지 (`dungeons.py` `Navigation`, 세 계정 · v1.12.3)
+- 사용자: "예외처리잘해요"(패키지 상점 화면 첨부).
+- 원인: 접속 도우미가 출석 이벤트를 닫은 뒤 한정 패키지 상점이 떴다. 닫기 X가 오른쪽 캐릭터의 크리스탈 지팡이 끝에 겹쳐, 일반 광고 X 판독(`promotion_close_generic`, 금색 X 모양 IoU ≥ .85)이 .818로 떨어졌다. 다에·옥절·희옥 모두 60초 판독 실패 → 08:34 `unknown_screen_persisted` 정지. 다에는 08:45 멈춤 복구 재로그인으로 빠져나옴.
+- 변경: 왼쪽 아래 '상점' 표시(`package_shop_label`)와 아래쪽 청약철회 안내문(`package_shop_footer`)이 둘 다 맞을 때(오늘 세 계정 1.000/.996, 시탑 규칙 `package_shop_generic_20261116`과 같은 그림) 같은 X 모양을 .75로 받아 찾은 X만 누른다. 가격 버튼(₩/크리스탈)은 누르지 않는다. 템플릿 `profiles/templates/dungeon/package_shop_label.png`·`package_shop_footer.png`, 함수 `Navigation._x_glyph`.
+- 검증: 오늘 정지 화면 4장(세 계정) × 프로필 3개 모두 `dungeon_promotion` overlay=package_shop, 누를 자리 (974,67). 최근 실제 화면 1,600장 재생: package_shop 80장(모두 패키지 상점), 지난 광고 닫기 화면 155장에서 패키지 상점 117장은 예전 일반 X와 같은 자리, 차이 0. 시험 `tests/test_package_shop_close_20261217.py` 2개 통과. 관련 시험 promo 7·attendance 4 통과, startup 74 중 1개 실패(`test_manager_launch_startup_20261117` 월드아레나 대기 — 수정 전에도 같은 실패, 무관).
+- 남은 확인: 재기동 뒤 다음 접속에서 이 상점이 자동으로 닫히는지 로그(`login_close_promotion` overlay=package_shop)로 확인.

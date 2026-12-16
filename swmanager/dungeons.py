@@ -188,6 +188,21 @@ class Navigation:
                 return [x0+x+w//2,y0+y+h//2]
         return None
 
+    def _x_glyph(self, im, threshold):
+        """Centre of the gold close X in the top-right promotion slot when its silhouette IoU reaches threshold."""
+        name='promotion_close_generic'
+        if name not in self.templates:return None
+        import cv2
+        x1,y1,x2,y2=self.specs[name]['roi'];margin=6
+        mask=lambda a:((a[...,0]>180)&(a[...,1]>160)&(a[...,0]>a[...,2]*1.15)&(a[...,1]>a[...,2]*1.05)).astype(np.float32)
+        needle=mask(self.templates[name]);h,w=needle.shape
+        region=mask(np.asarray(im.crop((x1-margin,y1-margin,x2+margin,y2+margin)),dtype=np.float32))
+        if needle.sum()<40:return None
+        _,_,(x,y),_=cv2.minMaxLoc(cv2.matchTemplate(region,needle,cv2.TM_SQDIFF))
+        actual=region[y:y+h,x:x+w]
+        overlap=np.logical_and(actual,needle).sum()/max(1,np.logical_or(actual,needle).sum())
+        return [x1-margin+x+w//2,y1-margin+y+h//2] if overlap>=threshold else None
+
     def facts(self, image, promotion_only=False, normalized=None):
         if not self.specs:
             return {}
@@ -335,6 +350,15 @@ class Navigation:
         if all(name in self.specs and hit(name) for name in ('abyss_unlock_text','abyss_unlock_ok','abyss_unlock_caption')):
             return {'state':'dungeon_promotion','close_verified':True,'close_xy':[500,420],
                     'overlay':'abyss_unlock_notice'}
+        # 2026-12-17 08:33 다에·옥절·희옥 (user "예외처리잘해요"): after the attendance popup the login showed the
+        # '12월의 따스한 한정 패키지' package shop (prices in won, or crystals on 옥절) and all three accounts paused
+        # unknown_screen_persisted. Its X sits on the character's crystal staff, so the generic X silhouette scores .818
+        # (< .85). The shop label at the bottom left and the refund footer are fixed (1.000 / .996 on all three); with
+        # both verified the same X silhouette at .75 is enough. Only the located X is tapped, never a price button.
+        if 'package_shop_label' in self.specs and hit('package_shop_label') and hit('package_shop_footer'):
+            point=self._x_glyph(im,.75)
+            if point:
+                return {'state':'dungeon_promotion','close_verified':True,'close_xy':point,'overlay':'package_shop'}
         # Search only its observed top-right slot, requiring the complete X
         # silhouette; an empty slot or a close control elsewhere is not an ad.
         name='promotion_close_generic'

@@ -1600,5 +1600,23 @@
       450
     ],
     "threshold": 0.96
+  },
+  "package_shop_label": {
+    "roi": [
+      16,
+      416,
+      107,
+      451
+    ],
+    "threshold": 0.97
+  },
+  "package_shop_footer": {
+    "roi": [
+      24,
+      527,
+      857,
+      549
+    ],
+    "threshold": 0.97
   }
 }
