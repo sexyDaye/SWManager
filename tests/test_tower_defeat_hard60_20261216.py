@@ -4,7 +4,7 @@
 import unittest
 from pathlib import Path
 from PIL import Image
-from swmanager.vision import Recognizer
+from swmanager.vision import Recognizer, Observation
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,6 +17,32 @@ class HardSixtyDefeat(unittest.TestCase):
             self.assertEqual(o.state, 'tower_defeat', account)
             self.assertEqual((o.facts.get('retry_xy'), o.facts.get('mode'), o.facts.get('failed_floor')),
                              ([302, 305], 'hard', 60), account)
+
+
+class DefeatWaitClock(unittest.TestCase):
+    # 2026-12-16 09:34 옥절 하드 60층: 2.5 minutes of unknown boss-fight frames, then the first DEFEATED frame
+    # paused at once (tower_retry_controls_unverified) because it reused the battle's unknown clock.
+    def setUp(self):
+        import test_safety as fixture
+        self.f = fixture.SafetyTests(); self.f.setUp(); self.addCleanup(self.f.doCleanups)
+        self.w = self.f.w; self.t = self.w.tower_cycle
+        self.t.task = {'enabled': True, 'target': 'both', 'mode': 'hard', 'verified_mode': 'hard', 'phase': 'battle',
+                       'inflight': True, 'batch_start': 60, 'batch_end': 60, 'current_floor': 60, 'cleared': {'hard': 59}}
+
+    def observed(self, state, facts):
+        o = Observation(state, facts, {}); self.w.rec.observation = o; self.w.streak = 2; return o
+
+    def test_defeated_animation_gets_its_own_clock_after_long_unknown_boss_fight(self):
+        self.t.tick(self.observed('unknown', {}), 100)
+        self.t.tick(self.observed('unknown', {}), 250)
+        self.assertFalse(self.w.paused.is_set())
+        wait = {'defeat_verified': True, 'mode': 'hard', 'failed_floor': 60}
+        self.t.tick(self.observed('tower_defeat_wait', wait), 257)
+        self.assertFalse(self.w.paused.is_set())
+        self.t.tick(self.observed('tower_defeat_wait', wait), 300)
+        self.assertFalse(self.w.paused.is_set())
+        self.t.tick(self.observed('tower_defeat_wait', wait), 378)
+        self.assertTrue(self.w.paused.is_set())
 
 
 if __name__ == '__main__':

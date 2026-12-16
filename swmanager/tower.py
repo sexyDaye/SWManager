@@ -603,6 +603,7 @@ class TowerCycle:
     def tick(self,o,now):
         if not self.active:return False
         w=self.w;t=self.task;s=o.state;f=o.facts
+        if s!='tower_defeat_wait':self.defeat_wait_since=None
         if w.paused.is_set() or w.emergency.is_set() or w.stop.is_set():return True
         if t.get('entry_pending'):
             # An explicit Trial entry supersedes an older automatic home route.
@@ -685,8 +686,12 @@ class TowerCycle:
                 self.unknown_since=None
                 self.reward_tap(o,'tower_advance_defeat',f.get('continue_xy'),now)
             else:
-                if self.unknown_since is None:self.unknown_since=now
-                elif now-self.unknown_since>120:w.pause('tower_retry_controls_unverified')
+                # 2026-12-16 09:34 옥절 하드 60층: a 2.5-minute boss fight showed unknown frames (no floor label) after
+                # the last battle frame; the shared unknown clock then paused on the FIRST DEFEATED frame. The
+                # DEFEATED animation gets its own 120 s clock that starts when it is first seen.
+                self.unknown_since=None
+                if getattr(self,'defeat_wait_since',None) is None:self.defeat_wait_since=now
+                elif now-self.defeat_wait_since>120:w.pause('tower_retry_controls_unverified')
             return True
         if s=='tower_defeat':
             if not f.get('failure_verified') or not f.get('retry_xy'):return True

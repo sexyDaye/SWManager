@@ -181,3 +181,10 @@ start → phase='bootstrap' → 탑 화면 이동 → 현재 층 확인(verified
 - 수정: 이 화면에서 자른 변형 `victory_prefix_defeat_hard_60.png`(96×26, 387,125)·`victory_hard_suffix_defeat_60.png`(520,125) 추가. 코드 변경 없음(`victory_prefix_*`·`victory_hard_suffix_*` 변형은 자동으로 읽음).
 - 검증: 연속 캡처 8장 모두 `tower_defeat` hard 60 retry_xy [302,305](수정 전 8장 모두 unknown). 시탑 화면 740장 옛/새 비교: 달라진 것은 같은 60층 패배 화면 1장(모름→패배)뿐, 94층 전투 1장의 층수 차이는 옛 견본으로 다시 돌려도 같아 무관. 시험 `tests/test_tower_defeat_hard60_20261216.py`(세 프로필) + 시탑 시험 71개 통과.
 - 반영: 재기동 없이 `profiles/templates/tower/rules.json` 시각 갱신으로 TowerVision이 견본을 다시 읽게 함(규칙 파일 mtime 변화 시 재초기화) → 옥절 재개.
+
+## 2026-12-16 09:34 패배 연출 첫 화면에서 정지 (v1.9.13, 세 계정 공통)
+
+- 증상: 1.9.12로 옥절이 하드 60층 재도전(09:30:25)에 성공한 뒤, 두 번째 패배의 첫 'DEFEATED' 프레임(09:34:11)에서 즉시 `tower_retry_controls_unverified`.
+- 원인: 09:31:34~09:34:11 보스전이 층 표시 없는 unknown 화면으로만 보여 `unknown_since`가 09:31:34부터 흐름(진행 중이면 180초 한도라 정지 안 함). `tower_defeat_wait` 처리는 같은 시계를 120초 한도로 검사해 첫 프레임에서 157초 → 정지.
+- 수정(`swmanager/tower.py`): 패배 연출은 별도 `defeat_wait_since`(다른 화면이면 매 tick 지움)로 처음 본 때부터 120초. 이때 `unknown_since`는 지움.
+- 검증: `tests/test_tower_defeat_hard60_20261216.py` DefeatWaitClock(옛 코드는 257초에 정지, 새 코드는 378초에 정지) + 시탑 시험 72개 통과. 재기동 후 옥절 재개.
