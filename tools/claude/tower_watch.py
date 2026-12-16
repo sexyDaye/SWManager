@@ -31,7 +31,7 @@ def main():
     end = time.time() + a.minutes * 60
     offset = LOG.stat().st_size
     start = towers()
-    live = {k for k, v in start.items() if v['enabled'] and k in ('account1', 'account2', 'account3')}
+    live = {k for k, v in start.items() if v['enabled'] and k.split('#')[0] in ('account1', 'account2', 'account3')}
     reason = 'timeout'
     while time.time() < end:
         time.sleep(30)
@@ -43,8 +43,10 @@ def main():
                 f.seek(offset)
                 text = f.read().decode('utf8', 'replace')
             offset = size
-            hit = re.findall(r'.*WARNING (account\d) paused: \S+.*', text)
-            done = re.findall(r'.*INFO (account\d) world_arena request finished.*', text)
+            watched = {k.split('#')[0] for k in live}
+            hit = [h for h in re.findall(r'.*WARNING account\d paused: \S+.*', text)
+                   if re.search(r'WARNING (account\d)', h).group(1) in watched]
+            done = re.findall(r'.*INFO account\d world_arena request finished.*', text)
             if done:
                 reason = 'world arena finished: ' + ' | '.join(d[:120] for d in done)
                 break
