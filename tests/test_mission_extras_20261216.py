@@ -201,6 +201,16 @@ class Flow(unittest.TestCase):
         self.assertEqual(c.w.device.taps, [])
         self.assertNotIn('extra', x.t)
 
+    def test_route_per_game_account(self):
+        routes = {'account1': ROUTE_DAE, 'account1#hunik': ROUTE_DAE[:1]}
+        c = cycle(img('okjeol-missions-90'), {'enabled': True, 'summon_return': routes})
+        x = MissionExtras(c)
+        self.assertEqual(x.return_drags(), ROUTE_DAE)
+        c.w.account = {'identity': 'hunik'}
+        self.assertEqual(x.return_drags(), ROUTE_DAE[:1])
+        c.w.account = {'identity': 'other'}
+        self.assertEqual(x.return_drags(), [])                         # never another village's route
+
     def test_disabled(self):
         c = cycle(img('okjeol-missions-90'), {'enabled': True, 'complete_to_100': False})
         self.assertFalse(MissionExtras(c).plan(img('okjeol-missions-90'), 100.0))

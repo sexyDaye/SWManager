@@ -308,7 +308,11 @@ class MissionExtras:
         return True
 
     def return_drags(self):
+        """Per village: window 3 holds two game accounts (design 40), 'account3#hunik' before 'account3'."""
         routes = self.options().get('summon_return') or {}
+        identity = (getattr(self.w, 'account', None) or {}).get('identity')
+        if identity:
+            return routes.get(self.w.id + '#' + identity) or []
         return routes.get(self.w.id) or []
 
     # -- screens of an extra step -----------------------------------------------
