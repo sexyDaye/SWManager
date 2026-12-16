@@ -194,7 +194,9 @@ class Flow(unittest.TestCase):
         x = MissionExtras(c)
         rows = [line('소환사의 본분 (2/3)', 357)]
         self.assertTrue(self.run_step(c, x, 'okjeol-missions-90', {'score': [line('90/100')], 'rows': rows}))
-        self.assertEqual(x.t['last_action'], 'extra_list_up')          # friend row searched once below
+        self.assertEqual(x.t['last_action'], 'extra_list_up')          # friend row searched below (3 drags)
+        self.assertTrue(self.run_step(c, x, 'okjeol-missions-90'))
+        self.assertTrue(self.run_step(c, x, 'okjeol-missions-90'))
         self.assertFalse(self.run_step(c, x, 'okjeol-missions-90'))
         self.assertEqual(c.w.device.taps, [])
         self.assertNotIn('extra', x.t)

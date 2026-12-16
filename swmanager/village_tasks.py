@@ -458,9 +458,12 @@ class VillageTaskCycle:
                 lines = self.read(image, 'crystals', self.crystal_crop)
                 if lines is None:
                     return True
-                values = [number(l['text']) for l in lines if number(l['text']) is not None]
+                # '1,026' may come back split ('1,' / '026'): the HUD box holds one number only.
+                joined = number(''.join(l['text'] for l in lines))
+                values = [joined] if joined is not None and joined < 1_000_000 else []
                 if len(values) != 1:
                     t['crystal_unread'] = t.get('crystal_unread', 0) + 1
+                    self.log('crystal count unread (%s): %r', t['crystal_unread'], [l['text'] for l in lines])
                     self.save()
                     if t['crystal_unread'] >= 3:
                         self.finish('crystals unread: shop skipped')

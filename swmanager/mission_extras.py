@@ -293,9 +293,10 @@ class MissionExtras:
             self.log('score %s -> %s (%s/%s) via 바로가기', score, step, row['done'], row['need'])
             self.tap('row_go', [ROW_GO_X, row['y']], lambda im: self.c.vision.screen(im).get('state') == 'daily_missions', now)
             return True
-        # Rows not visible (claimed rows above them): drag the list once, then give up for this cycle.
-        if not self.t.get('list_dragged'):
-            self.t['list_dragged'] = True
+        # Rows not visible (claimed rows above them): drag the list up to 3 times, then give up for this cycle.
+        self.log('score %s: rows for %s not found in %r', score, todo, [l['text'] for l in rows_lines])
+        if self.t.get('list_drags', 0) < 3:          # finished rows can sit above the open ones
+            self.t['list_drags'] = self.t.get('list_drags', 0) + 1
             self.c.save()
             self.drag('list_up', (500, 480), (500, 300), now)
             return True
