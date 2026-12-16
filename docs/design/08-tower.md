@@ -203,3 +203,10 @@ start → phase='bootstrap' → 탑 화면 이동 → 현재 층 확인(verified
 - 수정: 사용자 스크린샷(MuMu 창 1335×791, 위 40px 제목줄 제외 → 1000×562)에서 READY를 잘라 `profiles/templates/tower/ready_label_boss60_20261216.png`와 1픽셀 어긋난 자름 `ready_label_boss60b_20261216.png` 추가(스크린샷 자름은 부분 픽셀 위치에 민감 — 서로 .944). 실제 프레임과 스크린샷 경로 차이는 일반 READY로 재보면 약 .03이라 실제 점수 .94~.97 예상. **실제 보스층 지도 프레임이 생기면 그걸로 바꿀 것.**
 - 무한 대기 막기: `TowerCycle.tick` 지도 분기에서 READY 없는 지도(완료 지도·복귀·모드 전환 제외)가 90초 이어지면 `tower_ready_unverified`('시탑 지도에서 READY 층을 못 읽음 · 입력 중단')로 정지 → 정지 화면이 저장되어 다음 견본 재료가 됨. 지도를 벗어나면 시계 초기화.
 - 검증: 새 시험 4개(세 프로필 × 3크기에서 READY (375,165), 77층 일반 READY 그대로, 90초 정지, 지도 벗어나면 초기화) + 시탑 시험 38개 통과. 거짓 양성: 저장 화면·견본·시험 프레임 489장에서 새 견본 최고 .87(일반 READY 위), 그 밖 ≤.84.
+
+## 2026-12-16 12:12 시탑 II 확인 창 여는 도중 프레임 정지 (v1.10.2, 세 계정 공통)
+
+- 증상: 옥절 하드 67층 시작 → 번개 2 → 상점 II 선택(12:12:32.1) → 다음 프레임(32.8) `purchase_confirm` product III/300/90 → `Unverified recharge product or price` 정지. 화면은 실제로 '💎60에 구입하시겠습니까?'(II, 정상).
+- 원인: 저장 화면(정지 순간)은 확인 창이 커지는 애니메이션 중. `TowerChargeVision` 확인 판독(문구 .953 < .985, 숫자 불일치) 실패 → 일반 상점 판독으로 넘어가 뒤에 보이는 'III … 90' 카드를 읽음. 엔진은 확인 창 사실이 기대와 다르면 한 프레임에도 바로 정지.
+- 수정(`swmanager/vision.py`): 시탑 충전 허가 중(`tower_charge.enabled`) 예/아니오 버튼이 보이는데 60 확인이 안 되면 `unknown`(증거 `tower_charge_confirm_unverified`)으로 돌려 기다림. 이 창에 입력은 하지 않음. 진짜 90/150 창이면 계속 모름 → 시탑 모름 시계로 정지(구매 없음).
+- 검증: 정지 순간 화면 → 세 프로필 모두 unknown, 자리 잡은 화면 → II/60. 시험 `tests/test_tower_charge_confirm_anim_20261216.py` + 시탑 충전·크리스탈 정책 시험 31개 통과. test_safety의 임시 프로필 TowerChargeVision 생성 오류(templates/exploration/shop.png 없음)는 이번 수정과 무관한 기존 오류.

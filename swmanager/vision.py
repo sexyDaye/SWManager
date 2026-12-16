@@ -360,10 +360,17 @@ class Recognizer:
         if arena and arena['state'].startswith('arena_offer'):
             return Observation('dungeon_promotion',{'close_verified':True},{'promotion':True,'arena_offer':arena['state']})
         if self.tower_charge.enabled:
+            confirm=bool(signal('purchase_yes') and signal('purchase_no'))
             charge=self.tower_charge.facts(original_image,sample((1000,562)),
-                shop=bool(signal('shop_title')),confirm=bool(signal('purchase_yes') and signal('purchase_no')),
+                shop=bool(signal('shop_title')),confirm=confirm,
                 balance=signal('recharge_balance'),energy=signal('recharge_energy'))
             if charge:return Observation(charge.pop('state'),charge,{'tower_charge':True})
+            if confirm:
+                # 2026-12-16 12:12 옥절 시탑 II: the '60에 구입하시겠습니까?' prompt was caught mid-animation (prompt .953,
+                # digits unmatched); the general shop reader then labelled it III/300/90 from the card behind it and the
+                # engine paused at once ('Unverified recharge product or price'). During a Trial charge an unverified
+                # prompt is a wait (no input); a real 90/150 prompt stays unknown and the Trial clock pauses later.
+                return Observation('unknown',{},{'tower_charge':True,'tower_charge_confirm_unverified':True})
         tower=self.tower.facts(original_image,normalized=sample((1000,562)),allow_failure=not matches or matches==['battle_failed'])
         if tower:return Observation(tower.pop('state'),tower,{'tower':True})
         if 'battle_failed' in matches:return Observation('battle_failed',{},evidence)
