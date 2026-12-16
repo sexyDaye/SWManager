@@ -753,7 +753,11 @@ class LocalRunner:
             if self.retire_unaccepted_queue(frame,now):return None
             saved=c.data['pending_action']
             if (saved.get('kind')=='queue' and frame.get('verified') is True and frame.get('account')==c.account
-                    and frame.get('stage') in ('pick','ban','leader','turn','result')):
+                    and (frame.get('stage') in ('pick','ban','leader','turn','result')
+                         # 2026-12-16 09:35 account2: the engraving warning appears only after the queue tap was
+                         # accepted; a restart left that queue unacknowledged and the dialog was never answered.
+                         or (frame.get('stage')=='engraving_warning'
+                             and str(saved.get('token','')).startswith(str(frame.get('match_id'))+':')))):
                 # 2026-11-10 account1: a restart during matchmaking left the queue
                 # tap unacknowledged; the match was played (and lost) and its
                 # result screen was never closed. A verified draft/battle/result

@@ -572,3 +572,7 @@ DB: `data-runtime/world-arena.sqlite3` `rta_matches(account, day, result='victor
 - 원인: 12-15 탐색 시작 창(설계 06)과 같은 게임 변경이다. 체크 글자가 '7일간 다시 보지 않기'로 짧아져 상자가 1000 기준 x 383–404에서 393–413으로 10px 옮겨졌다. 고정 위치(383–406)로 읽어 'unknown'이 되었다.
 - 변경(`world_arena_adapter` engraving_warning): 상자를 두 세로 테두리(19~22px 간격, 각 12점 이상)로 찾는다. 못 찾으면 옛 위치를 쓴다. 체크 판정과 '오늘/7일' 체크 탭은 찾은 상자 중심에서 한다. '예'(412,390)는 같다.
 - 시험: `test_world_arena_screen.test_seven_day_label_square_moved_right_20261216`(실제 옥절 화면 미체크·체크 판정, 옛 화면 위치 유지). 같은 모듈의 기존 오류 4개는 전부터다.
+- 이어서(1.9.15): 1.9.14 재기동 뒤에도 그대로였다.
+  - 원인: 재기동 전에 보낸 '랭킹전'(queue) 입력이 확인되지 않은 채 남아 있었다. 재기동 뒤에는 밴픽·전투·결과 화면만 그 입력의 확인으로 인정했고, 그 밖에는 `unresolved_input_after_restart`로 입력을 막았다.
+  - 변경: 같은 경기(match_id 일치)의 각인 경고창도 queue 입력이 받아들여졌다는 증거로 인정한다(`world_arena_runtime`). 다른 경기의 경고창은 인정하지 않는다.
+  - 시험: `test_world_arena_runtime.test_restart_queue_acknowledged_by_engraving_warning_20261216`(40개 통과).

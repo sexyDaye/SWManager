@@ -163,6 +163,17 @@ class RuntimeTests(unittest.TestCase):
         self.assertIsNone(self.r.step(self.frame(1,opponent=list('fghij')),1))
         self.assertEqual(self.reports[0]['reason'],'unresolved_input_after_restart')
 
+    def test_restart_queue_acknowledged_by_engraving_warning_20261216(self):
+        # 09:35 account2: the queue tap was saved, the manager restarted on the engraving warning, and the dialog
+        # was never answered. The warning of the same match proves the queue was accepted.
+        self.c.data['pending_action']={'kind':'queue','token':'match:queue','value':None}
+        f=self.frame(1,'engraving_warning',allow_incomplete_engraving=True,remember_state='unchecked',confirm_enabled=False)
+        a=self.r.step(f,1)
+        self.assertEqual(self.reports,[]);self.assertEqual(a.kind,'remember_notice')
+        # another match's warning does not acknowledge it
+        self.setUp();self.c.data['pending_action']={'kind':'queue','token':'other:queue','value':None}
+        self.assertIsNone(self.r.step(f,1));self.assertEqual(self.reports[0]['reason'],'unresolved_input_after_restart')
+
     def test_lost_recognition_is_reported_instead_of_silent_wait(self):
         self.r.step(self.frame(1,opponent=list('fghij')),1)
         self.r.step({'account':'account1','verified':False,'captured_at':3.1},3.1)
