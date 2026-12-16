@@ -172,3 +172,12 @@ start → phase='bootstrap' → 탑 화면 이동 → 현재 층 확인(verified
 - **시험**:
   - `tests/test_tower_crystal_20261215.py` 4개: 세 계정 II만 구매, 부족·시탑 아님이면 금지, 하루 한도·설정 끄기, 사지 못하면 10분 동안 시작 입력 0회, 60 감소 인정·90/시탑 아님은 정지.
   - 기존 크리스탈·시탑 시험 35개 통과. `test_recharge_priority` dimmed_confirmation 1개는 전부터 실패.
+
+## 2026-12-16 09:18 옥절 하드 60층 패배 뒤 재도전 못 누름 (v1.9.12, 세 계정 공통)
+
+- 사용자 지시(09:0x): 오늘 네 계정 모두 시탑 노말 100·하드 100. 세 창 `tower:both`(노말은 이미 100).
+- 증상: 옥절 하드 60층(보스층) 패배 → 결과·전리품 정리(09:18:34~35) 뒤 'DEFEATED / 전투 준비 ⚡5 / 그만하기' 화면. 로그는 `tower_defeat`와 `unknown`이 번갈아 찍히고 재도전 입력 0번 → 09:20:36 `tower_unknown_screen`.
+- 원인: 60층 보스의 흰 날개가 제목 '시험의 탑 60층(Hard)' 뒤를 덮어 `victory_prefix*` 견본 점수 .89~.91(기준 .94), 윤곽 보조도 .80 미만. 화면이 미세하게 움직여 가끔만 넘으니 같은 판독이 두 번 이어지지 않아 입력 안전장치(두 프레임 일치·새 캡처 일치)에 계속 걸림.
+- 수정: 이 화면에서 자른 변형 `victory_prefix_defeat_hard_60.png`(96×26, 387,125)·`victory_hard_suffix_defeat_60.png`(520,125) 추가. 코드 변경 없음(`victory_prefix_*`·`victory_hard_suffix_*` 변형은 자동으로 읽음).
+- 검증: 연속 캡처 8장 모두 `tower_defeat` hard 60 retry_xy [302,305](수정 전 8장 모두 unknown). 시탑 화면 740장 옛/새 비교: 달라진 것은 같은 60층 패배 화면 1장(모름→패배)뿐, 94층 전투 1장의 층수 차이는 옛 견본으로 다시 돌려도 같아 무관. 시험 `tests/test_tower_defeat_hard60_20261216.py`(세 프로필) + 시탑 시험 71개 통과.
+- 반영: 재기동 없이 `profiles/templates/tower/rules.json` 시각 갱신으로 TowerVision이 견본을 다시 읽게 함(규칙 파일 mtime 변화 시 재초기화) → 옥절 재개.
