@@ -146,6 +146,7 @@ def interval_minutes(value):
 REASONS.update({'activity_home_timeout':'메인 복귀 시간 초과 · 입력 중단','activity_unknown_screen':'메인 복귀 중 미확인 화면 · 입력 중단','activity_route_unverified':'메인 복귀 경로 전환 미확인 · 반복 입력 중단','tower_background_setup_failed':'백그라운드 용던 새 시작 실패 · 상태 재확인 필요','tower_background_open_unverified':'완료된 던전 열기 결과 미확인','tower_background_return_unverified':'던전 정산 후 시탑 복귀 미확인'})
 REASONS.update({'tower_retry_unverified':'시탑 재도전 화면 전환 미확인 · 반복 입력 중단','tower_pause_resume_unverified':'시탑 PAUSE 해제 결과 미확인'})
 REASONS['tower_retry_controls_unverified']='시탑 패배 후 재도전 버튼 확인 대기'
+REASONS['tower_ready_unverified']='시탑 지도에서 READY 층을 못 읽음 · 입력 중단'
 REASONS.update({'dimension_target_unverified':'차원 지역·5단계 확인 필요',
                 'dimension_screen_unverified':'차원 화면 확인 대기 · 입력 중단',
                 'dimension_transition_unverified':'차원 화면 전환 미확인 · 반복 입력 중단',

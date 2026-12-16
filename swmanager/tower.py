@@ -604,6 +604,7 @@ class TowerCycle:
         if not self.active:return False
         w=self.w;t=self.task;s=o.state;f=o.facts
         if s!='tower_defeat_wait':self.defeat_wait_since=None
+        if s!='tower_map':self.map_no_ready_since=None
         if w.paused.is_set() or w.emergency.is_set() or w.stop.is_set():return True
         if t.get('entry_pending'):
             # An explicit Trial entry supersedes an older automatic home route.
@@ -977,7 +978,13 @@ class TowerCycle:
                 if type(floor) is int and 1<=floor<=100:
                     t['current_floor']=floor
                     if t.get('cleared',{}).get(mode,0)>=floor:t['cleared'][mode]=floor-1
+                self.map_no_ready_since=None
                 self.save();self.tap(o,'tower_select_floor',f['ready_xy'],now);return True
+            # 2026-12-16 11:57 옥절 하드 60층: 보스층 READY(붉은 투구 아이콘 아래)를 못 읽어 지도에서 말없이 대기했다.
+            # READY 없는 지도가 90초 이어지면 화면을 남기고 정지해 알린다(완료 지도·복귀·모드 전환은 위에서 처리). 설계 08.
+            if getattr(self,'map_no_ready_since',None) is None:self.map_no_ready_since=now
+            elif now-self.map_no_ready_since>90:
+                self.map_no_ready_since=None;w.pause('tower_ready_unverified');return True
             if type(floor) is not int:return True
             if t.get('inflight'):
                 if floor==t.get('batch_end',0)+1:

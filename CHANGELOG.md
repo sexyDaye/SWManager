@@ -7,6 +7,9 @@
 
 버전 값은 `VERSION` 파일, `rta_local/__init__.py`, `swmanager/__init__.py`, 대시보드 제목(`swmanager/dashboard.py`)에 함께 적는다. 커밋 태그는 `v1.0.0` 형식.
 
+## 1.10.1 (2026-12-16)
+- **시탑 보스층 READY 못 읽음**(설계 08 12-16 11:57 절, 세 계정 공통): 옥절 하드 60층 지도에서 보스층 READY(붉은 투구 아이콘 아래)가 기존 견본과 배경이 달라 .86(<.94) → `ready_xy` 없이 지도에서 말없이 대기, 사용자가 수동 진행. 사용자 스크린샷에서 자른 견본 `ready_label_boss60_20261216`·`ready_label_boss60b_20261216`(1픽셀 어긋난 자름) 추가. 지도에서 READY가 90초 안 보이면 `tower_ready_unverified`로 화면을 남기고 정지(전엔 무한 대기). 시험 `tests/test_tower_ready_boss_20261216.py`.
+
 ## 1.10.0 (2026-12-16)
 - **옥절 월드아레나 일일 지표 주기**(설계 33 12-16 절 D): `tools/claude/okjeol_daily.py` — 그날·7일 승률, 승점, 선픽/후픽, 6턴 크게 뒤짐, 좁은 속성 리더 판, 변경별 진행(100판이면 전 7일과 z검정 판정), 다음 후보 신호(BH 보정). 관리자가 지난 날짜 일일 요약(`data-runtime/daily/daily-날짜.md`)을 만들 때 '옥절 월드아레나 지표' 절로 넣고 `data-runtime/okjeol-kpi-daily.jsonl`에 한 줄 남김(`swmanager/log_archive.okjeol_kpi`, 실제 data-runtime의 지난 날짜만, 실패해도 요약 유지).
 
