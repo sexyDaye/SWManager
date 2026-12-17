@@ -317,6 +317,15 @@ def busy(manager, w, user=False):
         return 'game start routine: ' + str(morning_routine.task(w).get('phase'))
     if getattr(w.dimension_cycle, 'active', False):
         return 'red energy (dimension) batch'
+    # 2026-12-17: the village chores own the screen for a minute or two; a switch in the middle loses them for the day
+    # on this slot (window 3 is rarely idle between World Arena batches).
+    exploration = getattr(w, 'exploration_cycle', None)
+    if exploration is not None and getattr(exploration, 'active', False):
+        return 'exploration'
+    for name, label in (('mailbox_cycle', 'mailbox'), ('daily_cycle', 'daily missions'), ('village_cycle', 'village shop')):
+        cycle = getattr(w, name, None)
+        if cycle is not None and (getattr(cycle, 'task', None) or {}).get('enabled'):
+            return label
     if getattr(getattr(w, 'dimension_arena', None), 'task', {}).get('enabled'):
         return 'dimension arena'
     if getattr(w.world_boss, 'active', False):
@@ -397,6 +406,8 @@ class Rotation:
                 row.pop('wa_on_village', None)
             elif row.get('arm_on_village') and not row.get('wa_on_village') and self.arm_routine(w):
                 row.pop('arm_on_village', None)
+            elif not row.get('wa_on_village') and self.routine_due(w):
+                self.arm_routine(w)
             why = self.decide(w, row)
             if why:
                 key, reason = why
@@ -434,6 +445,26 @@ class Rotation:
             return True
         morning_routine.arm(w, day, 'rotation-%d' % time.time())
         return True
+
+    def routine_due(self, w):
+        """2026-12-17 (user "일일미션 월드아레나 아레나 월드보스 에너지받기 상점갱신후 구매 등등 다 제대로 관리하고있니?"): the
+        game-start routine was armed only after a switch this rotation made. 칸다소바 came in at 09:04 by another way
+        (game_identity_switch) and 희옥's 08:30 start was login-only, so neither ran it today: mailbox (energy gifts) last
+        12-16 08:00 / 13:00, exploration left unread since 12-13 / 12-16. Whoever is in the slot runs it once a day,
+        after its World Arena daily start (that one comes first, as after a 'world arena due' switch)."""
+        from . import morning_routine
+        from .daily_startup import load_settings
+        try:
+            if not load_settings(self.manager.cfg).get('morning_routine'):
+                return False
+        except (OSError, ValueError, KeyError):
+            return False
+        if morning_routine.task(w).get('day') == today() or morning_routine.active(w):
+            return False
+        world = getattr(w, 'world_cycle', None)
+        if world is not None and (world.active or (world.task or {}).get('start_requested')):
+            return False
+        return not wa_pending(self.manager, w.account, current_key(w.account))
 
     def decide(self, w, row, now=None):
         """(target key, reason) when a switch should start now."""

@@ -201,6 +201,46 @@ class Decide(unittest.TestCase):
         self.assertIsNone(self.rotation.decide(w, {'since': now - 3 * 3600}, now))
 
 
+class VillageChores(unittest.TestCase):
+    """2026-12-17: window 3 had no mailbox since 12-16 and unread exploration; the routine armed only after own switches."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.manager = SimpleNamespace(cfg={'data_dir': self.tmp.name}, emergency=threading.Event(),
+                                       daily_startup=None, workers=[])
+        self.rotation = rot.Rotation(self.manager)
+        for target, value in ((rot, 'wa_pending'),):
+            p = patch.object(target, value, return_value=False); p.start(); self.addCleanup(p.stop)
+        p = patch('swmanager.morning_routine.active', return_value=False); p.start(); self.addCleanup(p.stop)
+        p = patch('swmanager.daily_startup.load_settings', return_value={'morning_routine': True}); p.start()
+        self.addCleanup(p.stop)
+
+    def test_chores_hold_the_switch(self):
+        now = time.time()
+        busy = SimpleNamespace(task={'enabled': True})
+        for kw in ({'exploration_cycle': SimpleNamespace(active=True)}, {'mailbox_cycle': busy},
+                   {'daily_cycle': busy}, {'village_cycle': busy}):
+            with self.subTest(list(kw)[0]):
+                self.assertIsNone(self.rotation.decide(worker(**kw), {'since': now - 3 * 3600}, now))
+        idle = SimpleNamespace(task={'enabled': False})
+        self.assertEqual(self.rotation.decide(worker(mailbox_cycle=idle, village_cycle=idle,
+                                                     exploration_cycle=SimpleNamespace(active=False)),
+                                              {'since': now - 3 * 3600}, now), ('hunik', 'rotation'))
+
+    def test_routine_runs_once_a_day_for_whoever_is_in_the_slot(self):
+        with patch('swmanager.morning_routine.task', return_value={'day': '2026-12-16'}):
+            self.assertTrue(self.rotation.routine_due(worker()))
+            # Its World Arena daily start comes first; a running batch is not interrupted.
+            self.assertFalse(self.rotation.routine_due(worker(world_cycle=SimpleNamespace(active=True, task={}))))
+            with patch.object(rot, 'wa_pending', return_value=True):
+                self.assertFalse(self.rotation.routine_due(worker()))
+        with patch('swmanager.morning_routine.task', return_value={'day': rot.today()}):
+            self.assertFalse(self.rotation.routine_due(worker()))
+        with patch('swmanager.daily_startup.load_settings', return_value={'morning_routine': False}), \
+                patch('swmanager.morning_routine.task', return_value={}):
+            self.assertFalse(self.rotation.routine_due(worker()))
+
+
 class Wiring(unittest.TestCase):
     def test_wa_daily_marker_per_game_account(self):
         from swmanager.wa_daily_auto import marker_key

@@ -25,6 +25,10 @@ class Decide(unittest.TestCase):
         self.assertTrue(decide([line('각인된 소환서', 0)], 0)[0])
         self.assertFalse(decide([line('미지의 소환서 x7', 0)], 0)[0])
         self.assertFalse(decide([line('소환서 조각 X10', 0), line('조각을 모두 모으면 불 속성 전투 매머드', 20)], 0)[0])
+        # 2026-12-17 guild shop: '구매한 길드원 N/30' above the name is not the title (real OCR reads below).
+        for header in ('매한길드원[071뙤', '된卜낄드원0/30', '구매한 길드원 2/30'):
+            self.assertTrue(decide([line(header, 0), line('전설의 소환서 조각 x10', 20)], 0)[0], header)
+        self.assertFalse(decide([line('구매한 길드원 0/30', 0), line('소환서 조각 X10', 20)], 0)[0])
 
     def test_runes(self):
         rune = lambda title, main, stars: decide([line(title, 0), line(main, 30), line('공격속도 +2', 60)], stars)[0]

@@ -37,6 +37,7 @@ CRYSTAL_BOX = (870, 118, 990, 145)        # village HUD crystal count
 TEXT = {'menu_buy_word', 'magic_title', 'guild_title', 'shop_close', 'refresh_word', 'popup_cancel',
         'popup_buy_word', 'confirm_yes', 'confirm_no', 'sold'}
 WANT_ITEMS = ('신비의소환서', '각인', '빛과어둠의소환서', '전설의소환서')
+GUILD_HEADER = re.compile(r'드원|구매한|\d+/30')
 WANT_MAIN = {'공격속도': False, '체력': True, '방어력': True, '치명피해': True}   # name -> must be a percentage
 SCAN_SECONDS = 20
 RUN_TIMEOUT = 300
@@ -61,6 +62,9 @@ def number(text):
 def decide(lines, stars):
     """Item window OCR lines (+ yellow star count of its cell) -> (buy, reason)."""
     rows = sorted(lines, key=lambda l: l['words'][0]['y'])
+    # 2026-12-17: in the guild magic shop the item window starts with '구매한 길드원 0/30' above the name; that line
+    # was taken as the title ('매한길드원[071뙤', '된卜낄드원0/30'), so no guild item could be read or bought.
+    rows = [l for l in rows if not GUILD_HEADER.search(squash(l['text']))]
     if not rows:
         return False, 'no text'
     title = squash(rows[0]['text'])
