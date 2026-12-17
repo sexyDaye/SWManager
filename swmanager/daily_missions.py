@@ -187,6 +187,13 @@ class DailyMissionCycle:
             self.empty_frames=0;self.save()
         limit=240+(420 if self.extras.enabled() and not self.extras.day().get('complete') else 0)
         if time.time()-t['started']>limit:
+            # 2026-12-17 08:59 다에: the user's hands on the window (08:49-08:59) ran the 11-minute clock out; the task
+            # kept its 08:48 start, so every resume (and the manager restart) paused again at once and the account
+            # stayed stuck. Give up this hour's check (rewards stay in the mission list for the next hour); a sent
+            # rune sale keeps its record and only restarts its clock so it is never repeated blindly.
+            if t.get('sale_oid'):t['started']=time.time()
+            else:t.update(enabled=False,last_slot=t['slot'],finished=time.time(),phase='timeout')
+            self.save();w.expected=None
             w.pause('daily_missions_unverified');return True
         if t.get('sale_oid'):
             if rune and rune['identity']==t['sale_identity']:
