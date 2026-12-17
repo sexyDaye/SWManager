@@ -30,6 +30,20 @@ class ReservationTests(unittest.TestCase):
                 self.assertFalse(r.exploration.facts(bad,bad).get('repeat_paused'))
             active=Image.open(ROOT/'qa-native/tower-all-20261115/account1-exploration-current-20261116.png').convert('RGB')
             self.assertEqual(r.recognize(active).state,'exploration_running')
+    def test_seven_day_label_dialog_all_accounts(self):
+        # 2026-12-17 09:39 account1: the box label is now '7일간 다시 보지 않기'; the old label anchor never matched,
+        # the dialog read 'unknown' and the start paused (exploration_start_unverified).
+        im=Image.open(ROOT/'tests/fixtures/exploration-reservation-20261217/dae-reservation-7d.png').convert('RGB')
+        for account in ('account1','account2','account3'):
+            r=Recognizer(ROOT/f'profiles/{account}.json')
+            for size in ((1000,562),(1920,1080)):
+                o=r.recognize(im.resize(size,Image.Resampling.LANCZOS))
+                self.assertEqual(o.state,'exploration_reservation')
+                self.assertEqual(o.facts['remember_state'],'unchecked')
+            for box in ((260,164,743,226),(420,280,614,304),(355,354,463,394),(535,354,637,394)):
+                bad=im.resize((1000,562),Image.Resampling.LANCZOS)
+                ImageDraw.Draw(bad).rectangle(box,fill='black')
+                self.assertNotEqual(r.recognize(bad).state,'exploration_reservation')
     def worker(self,account):
         f=ExplorationFlow();f.setUp();self.addCleanup(f.doCleanups)
         f.c.task.update(start_sent=True,start_at=time.time(),verified_restart_target=True)

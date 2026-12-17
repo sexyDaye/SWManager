@@ -117,7 +117,19 @@
           614,
           304
         ],
-        "threshold": 0.98
+        "threshold": 0.98,
+        "alternatives": [
+          {
+            "file": "reservation_7d_20261217.png",
+            "roi": [
+              420,
+              280,
+              614,
+              304
+            ],
+            "threshold": 0.98
+          }
+        ]
       },
       {
         "file": "reservation_yes_20261116.png",

@@ -125,7 +125,10 @@ class ExplorationVision:
             return {'state':'exploration_raid_check', **target}
         for key,rule in self.rules.items():
             if rule.get('private') and not self.enabled and key!='purchase':continue
-            if not all(self.hit(im,a['file'],a['roi'],a['threshold']) for a in rule['anchors']):continue
+            # 2026-12-17 09:39 account1: the reservation box label became '7일간 다시 보지 않기' (design 06 12-15 22:38),
+            # so the old label anchor never matched and the start paused; an anchor may list alternatives.
+            if not all(any(self.hit(im,x['file'],x['roi'],x['threshold']) for x in [a,*a.get('alternatives',())])
+                       for a in rule['anchors']):continue
             if key=='purchase' and not self.exact_label(im,'purchase',[369,202,415,233]):continue
             if key=='shop' and not (self.exact_label(im,'shop',[808,378,875,410]) and
                                     self.exact_label(im,'shop',[815,317,859,333])):continue
