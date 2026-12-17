@@ -164,6 +164,28 @@ class Flow(unittest.TestCase):
             c.tick_image(popup_image, clock[0])
         return w, c, step
 
+    def test_building_menu_is_not_dungeon_home(self):
+        """12-17 10:09 다에: the recognizer reads the selected-building menu (구매/정보/편집) as 'unknown'."""
+        w = worker(img('dae-village-collected.png'))
+        v = VillageVision('profiles')
+        home = w.rec.recognize
+        w.rec.recognize = lambda im: (SimpleNamespace(state='unknown', facts={})
+                                      if v.menu_buy(VillageVision.norm(im)) else home(im))
+        c = VillageTaskCycle(w)
+        c.read = lambda image, kind, crop: {'crystals': [line('904', 0)]}[kind]
+        clock = [100.0]
+
+        def step(name):
+            w.device.image = img(name)
+            clock[0] += 2.0
+            return c.tick_image(w.device.image, clock[0])
+        step('dae-village-collected.png')
+        self.assertEqual(c.task['last_action'], 'shop_chest')
+        self.assertEqual(w.rec.recognize(img('dae-menu-buy.png')).state, 'unknown')
+        self.assertTrue(step('dae-menu-buy.png'))
+        self.assertEqual(c.task['last_action'], 'shop_open')
+        self.assertTrue(c.task['enabled'])
+
     def test_unwanted_item_is_cancelled(self):
         w, c, step = self.run_flow('미지의 소환서 x5')
         self.assertEqual(c.task['last_action'], 'popup_cancel')

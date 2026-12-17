@@ -405,6 +405,11 @@ class VillageTaskCycle:
                 self.save()
                 self.log('chest building opened an unknown window: closed, ignored for 1 h')
             return True
+        if t['phase'] == 'menu':
+            # 2026-12-17 10:09 다에: with a building selected the bottom menu reads 구매/정보/편집, which the recognizer
+            # does not call 'dungeon_home'; the menu was never handled, the run ended on 'unknown screen' and the
+            # account paused (unknown_screen_persisted) with the shop building still selected.
+            return self.on_village(image, im, None, now)
         o = w.rec.recognize(image)
         if o.state == 'dungeon_home':
             return self.on_village(image, im, o, now)
