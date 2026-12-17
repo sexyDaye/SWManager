@@ -620,7 +620,12 @@ class Worker:
         try:
             vision.enabled=True
             image=self.device.observe() if hasattr(self.device,'observe') else self.device.capture()
-            if self.rec.recognize(image).state.startswith('darena_'):darena.adopt_leftover()
+            # 2026-12-17 16:54 희옥: resumed on the shared arena picker (아레나/월드 아레나/차원 아레나 cards), which the
+            # Dimension Arena vision reads as 'darena_choice'. The adopted leftover made the World Arena batch wait for
+            # it ('차원아레나 날개 소모가 끝나면') while the World Arena preflight owned that screen, so the leftover never
+            # ticked and nothing moved. The picker holds nothing to settle; normal management leaves it.
+            state=self.rec.recognize(image).state
+            if state.startswith('darena_') and state!='darena_choice':darena.adopt_leftover()
         except Exception:
             LOG.exception('%s dimension arena leftover check failed',self.id)
         finally:

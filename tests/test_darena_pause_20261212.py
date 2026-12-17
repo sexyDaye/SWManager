@@ -84,6 +84,15 @@ class PauseDuringDimensionArena(unittest.TestCase):
         w.resume()
         self.assertFalse(w.dimension_arena.active)
 
+    def test_resume_on_the_shared_arena_picker_adopts_nothing_all_accounts(self):
+        # 2026-12-17 16:54 희옥: the 3-card picker reads as 'darena_choice'; adopting it deadlocked the World Arena batch.
+        for account in ACCOUNTS:
+            w, adb, rec = self.worker(account)
+            w.pause('user_pause')
+            rec.observation = Observation('darena_choice', {'maintenance': False}, {'verified': True})
+            w.resume()
+            self.assertFalse(w.dimension_arena.active, account)
+
     def test_pause_without_dimension_arena_keeps_the_old_route(self):
         w, adb, rec = self.worker('account2')
         w.start_remote('p1', 'pause', lambda *a: None)
