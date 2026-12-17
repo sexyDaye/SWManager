@@ -185,6 +185,16 @@ class DailyMissionCycle:
             if not mission and o.state not in {'dungeon_home','running','restart','dungeon_restart','dungeon_world','dungeon_list','dungeon_map'} and not world_facts:return False
             self.task=t={'enabled':True,'slot':slot,'started':time.time(),'phase':'route','background':o.state=='running'}
             self.empty_frames=0;self.save()
+        # 2026-12-17 13:02 희옥: right after a world-arena game the '12월의 따스한 한정 패키지' shop opened; this cycle
+        # owned every frame (final 'return True') so the central verified ad handler never closed it, and after 11
+        # minutes the hour timed out and paused (daily_missions_unverified). A verified ad yields to that handler,
+        # like the mailbox, arena, dimension and activity cycles already do (never while a rune sale is open: the
+        # central handler pauses on an unresolved operation, so the sale path below keeps those frames).
+        promo={}
+        if not mission and not rune and not t.get('sale_oid') and image is not None:
+            nav=getattr(getattr(w,'rec',None),'navigation',None)
+            promo=(nav.facts(image,promotion_only=True) if nav else {}) or {}
+            if promo.get('state')!='dungeon_promotion':promo={}
         limit=240+(420 if self.extras.enabled() and not self.extras.day().get('complete') else 0)
         if time.time()-t['started']>limit:
             # 2026-12-17 08:59 다에: the user's hands on the window (08:49-08:59) ran the 11-minute clock out; the task
@@ -199,6 +209,19 @@ class DailyMissionCycle:
                     t.update(enabled=False,last_slot=t['slot'],finished=time.time(),phase='timeout')
                     self.save();LOG.warning('%s daily missions timed out; mission list closed, next hour retries',w.id)
                     return True
+                if promo:
+                    t.update(enabled=False,last_slot=t['slot'],finished=time.time(),phase='timeout')
+                    self.save();w.expected=None
+                    LOG.warning('%s daily missions timed out on an ad; it is closed, next hour retries',w.id)
+                    return False
+                # 13:13 희옥: a timeout on the plain village (no list, no rune, nothing open) needs no pause either;
+                # normal management goes on and the next hour retries.
+                if (not mission and not rune and image is not None and getattr(w,'rec',None)
+                        and w.rec.recognize(image).state=='dungeon_home'):
+                    t.update(enabled=False,last_slot=t['slot'],finished=time.time(),phase='timeout')
+                    self.save();w.expected=None
+                    LOG.warning('%s daily missions timed out on the village; next hour retries',w.id)
+                    return False
                 t.update(enabled=False,last_slot=t['slot'],finished=time.time(),phase='timeout')
             self.save();w.expected=None
             w.pause('daily_missions_unverified');return True
@@ -212,6 +235,11 @@ class DailyMissionCycle:
             if mission or rune:
                 w.store.finish(t.pop('sale_oid'),'confirmed');t.pop('sale_identity',None);t.pop('sale_confirm_sent',None);self.save()
             else:return True
+        if promo:
+            if t.get('yielded_promotion')!=promo.get('overlay','generic'):
+                t['yielded_promotion']=promo.get('overlay','generic');self.save()
+                LOG.info('%s daily missions yield to ad close (%s)',w.id,t['yielded_promotion'])
+            return False
         extra=self.extras.handle(image,now)
         if extra is not None:return extra
         if rune:
