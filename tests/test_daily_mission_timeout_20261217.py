@@ -39,6 +39,18 @@ class Timeout(unittest.TestCase):
         self.assertFalse(DailyMissionCycle.tick_image(c, None, time.time()))
         self.assertIsNone(c.w.paused_reason)
 
+    def test_open_mission_list_is_closed_without_pause(self):
+        slot = hour_slot(timezone='Asia/Seoul')
+        c = fake({'enabled': True, 'slot': slot, 'started': time.time() - 700, 'phase': 'collecting'})
+        c.vision.screen = lambda image: {'claim': None, 'milestone': None, 'close': [958, 21]}
+        taps = []
+        c.tap = lambda kind, point, image, facts, now: taps.append((kind, point)) or True
+        self.assertTrue(DailyMissionCycle.tick_image(c, None, time.time()))
+        self.assertEqual(taps, [('close', [958, 21])])
+        self.assertIsNone(c.w.paused_reason)
+        self.assertFalse(c.task['enabled'])
+        self.assertEqual(c.task['last_slot'], slot)
+
     def test_sent_sale_keeps_its_record(self):
         c = fake({'enabled': True, 'slot': 'x', 'started': time.time() - 700, 'phase': 'sale', 'sale_oid': 7})
         self.assertTrue(DailyMissionCycle.tick_image(c, None, time.time()))

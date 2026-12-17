@@ -192,7 +192,14 @@ class DailyMissionCycle:
             # stayed stuck. Give up this hour's check (rewards stay in the mission list for the next hour); a sent
             # rune sale keeps its record and only restarts its clock so it is never repeated blindly.
             if t.get('sale_oid'):t['started']=time.time()
-            else:t.update(enabled=False,last_slot=t['slot'],finished=time.time(),phase='timeout')
+            else:
+                # 09:22: the timeout left the mission list open, so the resume paused at once on an unknown screen.
+                # The verified list's own X closes it and management goes on without a pause.
+                if mission and mission.get('close') and self.tap('close',mission['close'],image,mission,now):
+                    t.update(enabled=False,last_slot=t['slot'],finished=time.time(),phase='timeout')
+                    self.save();LOG.warning('%s daily missions timed out; mission list closed, next hour retries',w.id)
+                    return True
+                t.update(enabled=False,last_slot=t['slot'],finished=time.time(),phase='timeout')
             self.save();w.expected=None
             w.pause('daily_missions_unverified');return True
         if t.get('sale_oid'):

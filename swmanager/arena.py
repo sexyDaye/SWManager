@@ -559,10 +559,15 @@ class ArenaVision:
                 if score>=.53 or (score>=.42 and coverage>=.90):
                     candidates.append((priority,float(score),x,y,w,h))
                 scores[max(0,sy-h):sy+h+1,max(0,sx-w):sx+w+1]=np.inf
-        points={};validated=[]
+        points={};validated=[];rejected=[]
         for _,_,x,y,w,h in sorted(candidates,reverse=True):
             point=[left+x+w//2,top+y+h//2]
             if any(max(abs(a-b) for a,b in zip(point,old))<=20 for old in validated):continue
+            # 2026-12-17 09:08 다에: a COMPLETE word with neither swords nor an event medallion matched at 13 scales
+            # on the same spot; each failed swords + medallion search cost ~200 ms, so the village recognition took
+            # 3.5 s and every fresh-frame tap failed with windows_frame_expired (daily missions, morning routine).
+            # Neither marker found above one scale of the word is found above the same word at another scale.
+            if any(max(abs(a-b) for a,b in zip(point,old))<=8 for old in rejected):continue
             # COMPLETE letters and an independent crossed-swords marker must
             # agree spatially. Neither a bright building nor the word alone
             # can authorize opening a facility.
@@ -585,7 +590,8 @@ class ArenaVision:
                         break
                 if swords:break
             if not swords and not self.complete_event_context(
-                    above,scene[y+h:min(420,y+h+100),max(0,x-35):min(800,x+w+35)]):continue
+                    above,scene[y+h:min(420,y+h+100),max(0,x-35):min(800,x+w+35)]):
+                rejected.append(point);continue
             validated.append(point)
             actual_kind='exploration' if self.is_exploration_marker(normalized,point) else 'repeat'
             if kind is None or kind==actual_kind:points.setdefault(actual_kind,point)
