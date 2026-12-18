@@ -59,6 +59,9 @@ class RivalResultDecision(unittest.TestCase):
         self.w.cfg['arena_rivals_enabled'] = True
         self.a.open_completed_badge = lambda *args: False
         self.a.set_phase('drain')
+        # 2026-12-18: these cases are about the result/popup controls; the rows below the fold were already looked at
+        # this drain (the look-below scan has its own tests in test_arena_rival_below_20261218).
+        import time; self.a.rival_below_empty_at = time.monotonic()
         self.a.pending_start = True; self.a.reward_clicked = True; self.a.auto_clicked = True; self.a.prebattle_wings = 4
 
     def see(self, state, facts, now):

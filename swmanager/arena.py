@@ -1450,9 +1450,13 @@ class ArenaCycle:
                 # Step down slowly, ~3 rows at a time, so every row is seen settled.
                 steps=int(scan.get('down') or 0)
                 search=self.rival_search()
-                if search and steps<RIVAL_SCAN_STEPS:
+                # 2026-12-18 옥절 10:57 (사용자 "라이벌이 계속 몇명씩 남아있고"): seven crystal rivals were ready in rows
+                # 5-10, below the fold; the drain only read rows 1-4 and gave its wings to Amir. Look below only when no
+                # crystal rival is visible, at most two slow steps, and not again this drain once nothing was there.
+                if (search or not self.rivals_below_empty()) and steps<RIVAL_SCAN_STEPS:
                     if self.scroll_rivals(o,'down',now):self.rival_scan={**scan,'down':steps+1}
                     return True
+                if not search and steps>=RIVAL_SCAN_STEPS:self.rival_below_empty_at=time.monotonic()
                 if (search and self.phase=='drain' and not (getattr(self,'match_scan',None) or {}).get('amir')
                         and getattr(getattr(w.rec,'arena',None),'match',None) and w.rec.arena.match.spec):
                     # User rule 2026-11-10: rivals only for crystals. The remaining
@@ -1593,7 +1597,7 @@ class ArenaCycle:
         reopen=now-getattr(self,'rival_popup_closed_at',-1e9)>=60
         if self.rival_continue_ok(wings) and f.get('continue_xy') and reopen:
             if self.tap(o,'arena_rival_continue',f['continue_xy'],now):
-                self.count_rival_tap(o)
+                self.count_rival_tap(o);self.popup_scan={};self.last_popup_rows=None
                 logging.getLogger('swmanager').info('%s arena rival result: next rival popup (wings %s)',w.id,wings)
             return True
         if self.tap(o,'arena_rival_stop',f['arena_xy'],now):
@@ -1602,12 +1606,40 @@ class ArenaCycle:
                                                 bool((getattr(self,'match_scan',None) or {}).get('amir')))
         return True
 
+    def rivals_below_empty(self):
+        """Rows below the fold were looked at this drain and held no ready crystal rival (cooldowns are hours long)."""
+        return time.monotonic()-getattr(self,'rival_below_empty_at',-1e9)<1800
+
     def rival_popup(self,o,now):
-        """The '라이벌' popup: a ready crystal rival first, else Amir (only in Amir mode); otherwise close (X)."""
+        """The '라이벌' popup: a ready crystal rival first, else Amir (only in Amir mode); otherwise close (X).
+
+        2026-12-18 옥절 10:57: the popup opens at the top (Amir + rows 2-4); six ready crystal rivals sat in rows 5-10
+        and the last wing went to Amir. When no crystal rival is visible, look below once per drain (two slow steps,
+        the same swipe as the rival list), then come back up to Amir. A visible crystal rival never scrolls."""
         w=self.w;f=o.facts
         if not self.input_ready(o,now) or self.rival_taps_exhausted(o):return True
+        if time.monotonic()-getattr(self,'rival_scrolled_at',-1e9)<RIVAL_SETTLE_SECONDS:return True  # list still moving
         wings=f.get('wings')
         choice=f.get('crystal_xy') or f.get('plain_xy')
+        if self.rival_continue_ok(wings) and not f.get('crystal_xy'):
+            scan=getattr(self,'popup_scan',None) or {}
+            steps=int(scan.get('down') or 0)
+            if not self.rivals_below_empty():
+                # Decide on a settled, repeated reading (the popup slides in; partial frames read 1-3 rows).
+                rows=[(r['xy'][1]//6,r['ready'],r['crystal']) for r in f.get('rival_rows') or []]
+                stable=rows==getattr(self,'last_popup_rows',None);self.last_popup_rows=rows
+                settled_for=time.monotonic()-getattr(self,'rival_scrolled_at',-1e9)-RIVAL_SETTLE_SECONDS
+                if 'seen' not in scan:scan={**scan,'seen':now};self.popup_scan=scan
+                if settled_for<0 or (not stable and now-scan['seen']<RIVAL_STABLE_LIMIT_SECONDS):return True
+                if steps<RIVAL_SCAN_STEPS:
+                    if self.scroll_rivals(o,'down',now):
+                        self.popup_scan={k:v for k,v in scan.items() if k!='seen'}|{'down':steps+1}
+                    return True
+                self.rival_below_empty_at=time.monotonic()
+                logging.getLogger('swmanager').info('%s arena rival popup: no ready crystal rival below; Amir this drain',w.id)
+            if not f.get('plain_xy') and not scan.get('up'):
+                if self.scroll_rivals(o,'up',now):self.popup_scan={k:v for k,v in scan.items() if k!='seen'}|{'up':True}
+                return True
         if self.rival_continue_ok(wings) and choice:
             if not self.tap(o,'arena_rival_popup_challenge',choice,now):return True
             self.count_rival_tap(o)
@@ -1615,6 +1647,7 @@ class ArenaCycle:
             self.pending_start=True;self.prebattle_wings=wings
             self.reward_clicked=False;self.reward_attempts=0
             self.auto_clicked=True;self.auto_attempts=0   # auto is kept; an auto-off battle is re-enabled as usual
+            self.popup_scan={};self.last_popup_rows=None
             self.rival_continue_at=now;self.rival_continue_started=False
             self.save_context()
             kind='crystal' if f.get('crystal_xy') else 'amir'
@@ -1867,7 +1900,7 @@ class ArenaCycle:
         if time.monotonic()-recent.get('scroll_rivals_'+direction,-1e9)<EXIT_TAP_REPEAT_SECONDS:return False
         if w.operation or w.store.unresolved(w.id) or w.paused.is_set() or w.emergency.is_set() or w.stop.is_set():return False
         image=w.device.capture();fresh=w.rec.recognize(image)
-        if fresh.state!=o.state or fresh.facts.get('arena_layout',fresh.state) not in {'arena_rivals','arena_match'}:return False
+        if fresh.state!=o.state or fresh.facts.get('arena_layout',fresh.state) not in {'arena_rivals','arena_match','arena_rival_popup'}:return False
         if direction=='down':
             top,bottom=450,450-RIVAL_STEP_ROWS*81   # slow: moves exactly 3 rows, no fling
         else:
@@ -1876,7 +1909,7 @@ class ArenaCycle:
         end=(round(550*image.width/1000),round(bottom*image.height/562))
         if direction=='down':w.device.drag(start,end,duration_ms=RIVAL_STEP_SWIPE_MS)
         else:w.device.drag(start,end)
-        self.rival_scrolled_at=time.monotonic();self.last_rival_rows=None
+        self.rival_scrolled_at=time.monotonic();self.last_rival_rows=None;self.last_popup_rows=None
         self.last_input=now;w.streak=0;w.last_action='scroll_rivals_'+direction;self.last_input_screen=(o.state,o.facts.get('arena_layout'))
         self.recent_exit_taps={**recent,'scroll_rivals_'+direction:time.monotonic()}
         w.history.append((time.time(),'scroll_rivals_'+direction))
@@ -1915,7 +1948,7 @@ class ArenaCycle:
 
     def set_phase(self,phase):
         if phase!=self.phase:
-            self.rival_scan={}
+            self.rival_scan={};self.popup_scan={};self.rival_below_empty_at=-1e9
             ended=phase=='return' or (not phase and self.phase=='return')
             self.match_scan={} if ended else {k:v for k,v in self.match_scan.items() if k in self.REFRESH_KEEP}
         if not phase or not self.phase:self.started_at=0;self.deselect_attempts=0
