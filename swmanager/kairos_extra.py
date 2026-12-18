@@ -60,7 +60,8 @@ class KairosList:
 
 def route_point(name,facts):
     if name in {'deselect_village','village_drag_up'}:return facts.get('deselect_xy')  # 2026-11-27 / 12-13 verified empty ground
-    if name=='open_map_cairos':return facts.get('cairos_xy')  # 2026-12-06 panned world map (None = profile point)
+    if name=='open_map_cairos':return facts.get('cairos_xy')
+    if name=='close_repeat_busy':return facts.get('ok_xy')  # 2026-12-18 '연속전투 진행 중' notice [확인]  # 2026-12-06 panned world map (None = profile point)
     if name.startswith('choose_'):
         key=name.removeprefix('choose_')
         return facts.get('hard_xy') if key=='hard' else (facts.get('dungeon_choices') or {}).get(key)

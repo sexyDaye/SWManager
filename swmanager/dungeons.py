@@ -1,5 +1,6 @@
 """Account-local dungeon changes; only verified Abyss Hard, 30 runs."""
 import json
+import time
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -380,6 +381,11 @@ class Navigation:
         if hit('event_close') and hit('event_back') and hit('event_label'):
             return {'state':'dungeon_promotion','close_verified':True}
         if promotion_only:return {}
+        # 2026-12-18 08:48 옥절: a 30-run repeat battle was already running, the village portal was not found, and
+        # the world-map route tapped Cairos -> '연속전투 진행 중에는 해당 전투를 진행할 수 없습니다.' [확인] -> unknown,
+        # paused 15 s later. Read the notice (sentence + its 확인) so the dungeon route can close it. All accounts.
+        if hit('repeat_busy_text') and hit('repeat_busy_ok'):
+            return {'state':'dungeon_repeat_busy','ok_xy':[500,338]}
         kairos=self.kairos.facts(im)
         if kairos.get('dungeon') in {'steel','punisher'}:return kairos
         if all(hit(name) for name in ('complete30_title','complete30_message','complete30_again')):
@@ -483,6 +489,11 @@ def transition(worker, observation, *, repeat_progress=None):
         # Energy-hold settlement may inspect it, but must not select another
         # dungeon below 50. Already-open preparation follows the same exit.
         ticket.update(home_only=True,energy_hold_return=True)
+    if state=='dungeon_repeat_busy':
+        # The game itself says a repeat battle is running: close the notice, go home, start nothing (all accounts).
+        ticket.update(home_only=True,repeat_busy=True)
+        worker.repeat_running_at=time.monotonic()
+        return 'close_repeat_busy', {'dungeon_list','dungeon_map','dungeon_home','dungeon_world'}
     if not ticket.get('home_only'):
         from .raid import transition as raid_transition
         raid_action=raid_transition(worker,observation,target)
@@ -498,6 +509,9 @@ def transition(worker, observation, *, repeat_progress=None):
         if state=='dungeon_world':return 'close_repeat_world', {'dungeon_home','dungeon_map'}
         if state=='dungeon_list':return 'close_map_list', {'dungeon_map','dungeon_home','dungeon_world'}
         if state=='dungeon_home':
+            if ticket.get('repeat_busy'):
+                worker.finish_remote('cancelled',worker.name+': 연속전투 진행 중 확인 · 던전 새로 시작 안 함')
+                return None
             if ticket.get('energy_hold_return'):
                 worker.arena_cycle.mark_hold_settled()
                 worker.finish_remote('cancelled',worker.name+': 에너지 50 이상일 때 던전 자동 재개')

@@ -95,6 +95,7 @@ def validate_config(config):
 
 class Worker:
     REPEAT_CLOSE_GRACE = 3.0  # seconds a closed repeat window may still be on screen
+    REPEAT_RUNNING_HOLD = 900.0  # 2026-12-18: no idle dungeon entry this long after a repeat battle was seen running
     SALE_DONT_SHOW_WAIT = 2.0  # seconds a ticked '오늘 하루 다시보지 않기' may take to show
 
     def __init__(self, account, config, adb, recognizer, store, notifier, emergency, session):
@@ -1877,6 +1878,8 @@ class Worker:
         actual_dungeon=o.facts.get('dungeon')
         actual_verified=(actual_dungeon=='raid' and o.facts.get('difficulty')=='5' or
                          actual_dungeon in ABYSS_DUNGEONS and preparation_verified(o.facts))
+        if o.state=='running' and o.facts.get('battle_supported') is not False:
+            self.repeat_running_at=time.monotonic()   # 2026-12-18: see the idle dungeon entry below
         if (self.streak>=2 and o.state=='running' and actual_verified
                 and o.facts.get('battle_supported') is True and not self.remote_ticket
                 and not self.activity.active and not self.operation
@@ -2024,7 +2027,12 @@ class Worker:
         if (not rune_hold and self.cfg.get('auto_initial_dragon',False) and self.cfg['mode']=='live' and o.state in {'dungeon_world','dungeon_list','dungeon_home','dungeon_map','dungeon_return'}
                 and not self.remote_ticket and not self.operation and not self.store.unresolved(self.id)
                 and not self.store.flag(self.id,'dungeon_change_pending')
-                and now>=self.initial_entry_failed_until and self.streak>=self.cfg['stable_frames']):
+                and now>=self.initial_entry_failed_until and self.streak>=self.cfg['stable_frames']
+                and time.monotonic()-getattr(self,'repeat_running_at',-1e9)>=self.REPEAT_RUNNING_HOLD):
+            # 2026-12-18 08:48 옥절: 08:46:40 its 30-run repeat battle was verified running; after the village shop the
+            # portal was not found, so this idle entry took the world-map route into Cairos and the game refused it
+            # ('연속전투 진행 중에는 …') -> unknown -> paused. A batch seen running in the last 15 minutes is the
+            # account's dungeon: no idle entry until then (the hourly/arena checks still open it). All accounts.
             # Only verified idle navigation screens can initiate the default.
             # Existing battles and explicit account-local changes retain priority.
             # This is local idle recovery, not a durable user dungeon command.

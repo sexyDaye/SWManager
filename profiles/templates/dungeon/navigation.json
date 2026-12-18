@@ -1618,5 +1618,32 @@
       549
     ],
     "threshold": 0.97
+  },
+  "facility_body_dae_20261218": {
+    "roi": [
+      501,
+      258,
+      584,
+      312
+    ],
+    "threshold": 0.94
+  },
+  "repeat_busy_text": {
+    "roi": [
+      272,
+      184,
+      722,
+      218
+    ],
+    "threshold": 0.95
+  },
+  "repeat_busy_ok": {
+    "roi": [
+      440,
+      320,
+      560,
+      356
+    ],
+    "threshold": 0.95
   }
 }

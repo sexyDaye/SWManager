@@ -549,6 +549,7 @@ DB: `data-runtime/world-arena.sqlite3` `rta_matches(account, day, result='victor
   - 오독 방지: 실제 로비 60장 재생에서 Windows OCR이 약 5% 틀림(929→1929, 949→929; 승점만 따로 읽으면 20%로 더 나쁨). 직전 기준값과 60점 넘게 차이 나면 무시하고 '의심값'으로 둠 → 다음 방문에서 같은 값이면 기준값만 갱신하고 그 판독으로는 멈추지 않음. 기준값이 없을 때는 목표+150 초과 값으로 멈추지 않음.
   - `swmanager/wa_daily_auto.py`(관리자 시작 시 스레드): 계정 설정 `world_arena_daily_auto_from`("HH:MM", 한국 시간) 이후 하루 1번, 버튼·카톡과 같은 `world_arena_controls.start_worker`로 30판 시작. 일시정지·수동정지·긴급정지·이미 진행 중·목표 도달 계정은 건드리지 않음(start_worker가 재개까지 하므로). 성공하면 그날은 끝(사용자가 낮에 멈추면 다시 켜지 않음), 날개 소진 거절도 그날 끝, 그 밖의 거절은 10분 뒤 재시도. 기록 `data-runtime/wa-daily-auto.json`.
   - 설정: 옥절(account2)만 `world_arena_stop_at_points: 1200`, `world_arena_daily_auto_from: "09:30"`(09~12시 승률 51%가 가장 나음, 아침 접속 순서 뒤). 다에·희옥은 설정 없음 → 동작 변화 없음.
+  - 2026-12-18 08:4x 사용자 "다에도 매일 자동": 다에(account1)에도 `"world_arena_daily_auto_from": "09:30"`(목표 승점 없음). 12-16·12-17 다에는 설정이 없어 월드아레나 0판이었다. 3번 창은 `"10:00"`(설계 40). 12-18 다에는 새벽 요청으로 이미 30판을 해서 오늘 09:30 시도는 '날개 모두 사용'으로 그날 끝, 12-19부터 자동.
 - 시험: `tests/test_wa_points_target_20261206.py` 11개(실제 로비 프레임 재생 포함)·`tests/test_wa_daily_auto_20261206.py` 3개 통과. 관련 `test_world_arena_batch`·`test_wa_practice_20261204`·`test_world_arena_live` 61개 중 1개 실패(`test_request_progress_display_uses_total_instead_of_today` — 보고 문구, 이번 수정 경로 아님).
 - 백업: `swmanager/world_arena_live.py.bak-20261206-1845`, `swmanager/app.py.bak-20261206-1900`, `manager-config.json.bak-20261206-1845`.
 - 남은 확인: [ ] 재기동 반영 후 옥절 로비마다 로그 `lobby points`(무시·기준 갱신 포함), [ ] 12-07 09:30 뒤 `world arena daily auto start`.
