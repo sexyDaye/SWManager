@@ -73,6 +73,26 @@ def marker_key(worker):
     return worker.id + '#' + key if key else worker.id
 
 
+ENTRY_RETRY_SECONDS = 120
+ENTRY_RETRY_MAX = 3
+
+
+def entry_failed(cycle, mark):
+    """True when today's accepted start never reached a running batch and the request is gone (2026-12-19).
+
+    09:30 옥절: start_worker accepted, but the lobby entry halted 90 s later (world_arena_entry_screen_required, a
+    finished dungeon in the village); the marker already said done, so after the 09:44 relogin no start came and
+    옥절 played 0 World Arena matches until the user asked at 11:2x. A start that did run (the batch became active
+    at any pass) stays done, so a run the user stops later that day is still not restarted.
+    """
+    task = getattr(cycle, 'task', None) or {}
+    if mark.get('confirmed') or cycle.active or task.get('start_requested'):
+        return False
+    if time.time() - mark.get('at', 0) < ENTRY_RETRY_SECONDS:
+        return False
+    return task.get('phase') in ('halted', 'stopped', 'starting') and mark.get('entry_retries', 0) < ENTRY_RETRY_MAX
+
+
 def tick(manager, now=None, path=None):
     """Try today's start for each opted-in account; returns {account: outcome} for this pass."""
     from .world_arena_controls import start_worker
@@ -86,7 +106,26 @@ def tick(manager, now=None, path=None):
         if not due(account, now):
             continue
         mark = marks.get(marker_key(worker)) or {}
-        if mark.get('day') == today and (mark.get('done') or time.time() - mark.get('tried', 0) < RETRY_SECONDS):
+        retries = 0
+        if mark.get('day') == today and mark.get('done'):
+            cycle = getattr(worker, 'world_cycle', None)
+            if cycle is None:
+                continue
+            if not mark.get('confirmed') and 'at' in mark and cycle.active:
+                mark['confirmed'] = True       # the batch is running: today's start really happened
+                marks[marker_key(worker)] = mark
+                _save(path, marks)
+                continue
+            if 'at' not in mark or not entry_failed(cycle, mark):
+                continue
+            error = str((getattr(cycle, 'task', None) or {}).get('start_error') or '')
+            if '날개' in error:
+                mark['confirmed'] = True       # no wings left: nothing to retry today
+                marks[marker_key(worker)] = mark
+                _save(path, marks)
+                continue
+            retries = mark.get('entry_retries', 0) + 1
+        elif mark.get('day') == today and time.time() - mark.get('tried', 0) < RETRY_SECONDS:
             continue
         reason = eligible(manager, worker)
         if reason:
@@ -94,9 +133,14 @@ def tick(manager, now=None, path=None):
             continue
         try:
             state, message = start_worker(manager, worker)
-            marks[marker_key(worker)] = {'day': today, 'done': True, 'at': time.time(), 'message': message}
+            marks[marker_key(worker)] = {'day': today, 'done': True, 'at': time.time(), 'message': message,
+                                         **({'entry_retries': retries} if retries else {})}
             out[worker.id] = 'started: ' + str(message)
-            LOG.info('%s world arena daily auto start: %s', worker.id, message)
+            if retries:
+                LOG.info('%s world arena daily auto start: entry failed before the lobby, retry %d/%d: %s',
+                         worker.id, retries, ENTRY_RETRY_MAX, message)
+            else:
+                LOG.info('%s world arena daily auto start: %s', worker.id, message)
         except ValueError as exc:
             # Used-up wings end today's attempts; anything else (trade to confirm, entry not ready) retries later.
             done = '날개를 모두 사용' in str(exc) or '목표 승점' in str(exc)
@@ -107,11 +151,15 @@ def tick(manager, now=None, path=None):
             marks[marker_key(worker)] = {'day': today, 'done': False, 'tried': time.time(), 'message': 'error'}
             out[worker.id] = 'error'
             LOG.exception('%s world arena daily auto start failed', worker.id)
-        try:
-            Path(path).write_text(json.dumps(marks, ensure_ascii=False, indent=2), encoding='utf-8')
-        except OSError:
-            LOG.warning('world arena daily auto marker could not be saved')
+        _save(path, marks)
     return out
+
+
+def _save(path, marks):
+    try:
+        Path(path).write_text(json.dumps(marks, ensure_ascii=False, indent=2), encoding='utf-8')
+    except OSError:
+        LOG.warning('world arena daily auto marker could not be saved')
 
 
 def loop(manager, interval=60):

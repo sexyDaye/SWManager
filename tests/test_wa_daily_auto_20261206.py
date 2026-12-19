@@ -65,5 +65,52 @@ class DailyAuto(unittest.TestCase):
         start.assert_not_called()
 
 
+    def test_entry_failure_before_lobby_is_retried(self):
+        """2026-12-19 09:30 옥절: accepted, then the lobby entry halted; the marker said done -> 0 matches all morning."""
+        acc = {'world_arena_daily_auto_from': '09:30'}
+        w = worker('account2', acc)
+        at = datetime(2026, 12, 19, 9, 31, tzinfo=KST)
+        with mock.patch('time.time', return_value=1000.0):
+            self.run_tick([w], at)
+        w.world_cycle.task.update(phase='halted', start_error='현재 화면에서 월드아레나 입장 경로를 확인 중입니다.')
+        with mock.patch('time.time', return_value=1060.0):
+            out, start = self.run_tick([w], at)
+        start.assert_not_called()          # too soon after the accepted start
+        for n, t in ((1, 1200.0), (2, 1400.0), (3, 1600.0)):
+            with mock.patch('time.time', return_value=t):
+                out, start = self.run_tick([w], at)
+            start.assert_called_once()
+            self.assertTrue(out['account2'].startswith('started'))
+        with mock.patch('time.time', return_value=1800.0):
+            out, start = self.run_tick([w], at)
+        start.assert_not_called()          # at most 3 entry retries a day
+
+    def test_running_batch_is_confirmed_and_never_restarted(self):
+        acc = {'world_arena_daily_auto_from': '09:30'}
+        w = worker('account2', acc)
+        at = datetime(2026, 12, 19, 9, 31, tzinfo=KST)
+        with mock.patch('time.time', return_value=1000.0):
+            self.run_tick([w], at)
+        w.world_cycle.active = True
+        with mock.patch('time.time', return_value=1300.0):
+            self.run_tick([w], at)
+        w.world_cycle.active = False       # the user stopped it later that day
+        w.world_cycle.task.update(phase='stopped')
+        with mock.patch('time.time', return_value=5000.0):
+            out, start = self.run_tick([w], at)
+        start.assert_not_called()
+
+    def test_no_wings_entry_error_ends_the_day(self):
+        acc = {'world_arena_daily_auto_from': '09:30'}
+        w = worker('account2', acc)
+        at = datetime(2026, 12, 19, 9, 31, tzinfo=KST)
+        with mock.patch('time.time', return_value=1000.0):
+            self.run_tick([w], at)
+        w.world_cycle.task.update(phase='halted', start_error='월드아레나 날개가 없습니다. 충전하지 않았습니다.')
+        with mock.patch('time.time', return_value=2000.0):
+            out, start = self.run_tick([w], at)
+        start.assert_not_called()
+
+
 if __name__ == '__main__':
     unittest.main()

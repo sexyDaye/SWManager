@@ -577,3 +577,17 @@ DB: `data-runtime/world-arena.sqlite3` `rta_matches(account, day, result='victor
   - 원인: 재기동 전에 보낸 '랭킹전'(queue) 입력이 확인되지 않은 채 남아 있었다. 재기동 뒤에는 밴픽·전투·결과 화면만 그 입력의 확인으로 인정했고, 그 밖에는 `unresolved_input_after_restart`로 입력을 막았다.
   - 변경: 같은 경기(match_id 일치)의 각인 경고창도 queue 입력이 받아들여졌다는 증거로 인정한다(`world_arena_runtime`). 다른 경기의 경고창은 인정하지 않는다.
   - 시험: `test_world_arena_runtime.test_restart_queue_acknowledged_by_engraving_warning_20261216`(40개 통과).
+
+## 2026-12-19 11:2x 매일 자동 시작: 입장 실패 뒤 다시 시도 (v1.12.13)
+- 사용자: "다에 월드아레나 마저해주고 / 옥절은 월드아레나 안한 이유가있어요?"
+- 실제 상황(12-19):
+  - 다에는 26판(11승 15패, 남은 4판)을 했고 11:15 일일미션 확인 정지(`daily_missions_unverified`)로 서 있었다.
+  - 옥절은 09:30 매일 자동 시작이 접수됐다. 그러나 마을에서 끝난 던전 정리와 겹쳐 90초 안에 입장 경로(마을·로비)를 확인하지 못했고, 09:31:45에 `world_arena_entry_screen_required`로 멈췄다. 09:44 자동 복구(재접속)가 관리를 재개했지만 `wa-daily-auto.json`에 이미 `done`이 남아 있어 다시 시작하지 않았다. 그래서 오늘 0판이었다.
+  - 11:24 두 계정에 `queue_command … world_arena`를 넣었다. 다에는 바로 27판째에 들어갔다. 옥절은 끝난 던전 정리 뒤 요청이 다시 사라졌다(`phase=stopped`, 누가 멈췄는지는 로그로 못 찾음, 남은 확인). 11:30 다시 넣자 11:31 로비에 들어가 경기를 시작했다.
+- 원인: 매일 자동은 `start_worker`가 접수만 하면 그날 끝으로 표시했다. 접수 뒤 로비에 들어가 경기가 시작됐는지는 보지 않았다.
+- 변경(`swmanager/wa_daily_auto.py`, 매일 자동을 켠 모든 계정 공통):
+  - 1분마다 도는 확인에서, 오늘 시작 뒤 경기 진행 상태(`cycle.active`)를 한 번이라도 보면 `confirmed`로 표시한다. 그날은 끝이고, 사용자가 낮에 멈춘 것도 다시 켜지 않는다.
+  - 확인 전에 요청이 사라지고(`start_requested` 없음, 진행 아님) 단계가 `halted`·`stopped`·`starting`이면, 접수 2분 뒤부터 다시 시작한다. 하루 3번까지(`entry_retries`)이고, 일시정지·수동정지 계정은 기존대로 건드리지 않는다(자동 복구가 먼저 풀어야 함).
+  - 실패 사유가 날개(`날개`)면 그날 끝.
+- 시험: `tests/test_wa_daily_auto_20261206.py` 6개(새 3개: 입장 실패 재시도·3번 한도, 진행 확인 뒤 재시작 안 함, 날개 없음은 끝) 통과, `test_wa_points_target_20261206` 12개 통과.
+- 남은 확인: [ ] 12-20 09:30 다에·옥절 매일 자동 시작 뒤 로그 `daily auto start`와 경기 진행, [ ] 옥절 11:25 요청이 사라진 원인(끝난 던전 정리·번개 대기와의 순서).
