@@ -591,3 +591,4 @@ DB: `data-runtime/world-arena.sqlite3` `rta_matches(account, day, result='victor
   - 실패 사유가 날개(`날개`)면 그날 끝.
 - 시험: `tests/test_wa_daily_auto_20261206.py` 6개(새 3개: 입장 실패 재시도·3번 한도, 진행 확인 뒤 재시작 안 함, 날개 없음은 끝) 통과, `test_wa_points_target_20261206` 12개 통과.
 - 남은 확인: [ ] 12-20 09:30 다에·옥절 매일 자동 시작 뒤 로그 `daily auto start`와 경기 진행, [ ] 옥절 11:25 요청이 사라진 원인(끝난 던전 정리·번개 대기와의 순서).
+- (v1.12.14) 원인 추적용 기록: `stop_validation`이 기다리는 시작 요청(`start_requested`)이나 진행 중인 일괄을 멈출 때 호출 위치 4단계를 `world_arena stop_validation … by …` 줄로 남긴다(이미 멈춘 일괄의 반복 호출은 생략). 그 시각 enabled=False라 engine 1689 정리 분기·world_arena_live 1368·1481은 해당 없음 → 남은 후보는 `activity.request`(activity.py:73: 시작 요청이 있으면 멈춤)의 호출처(차원 자동·state_reset.start_home·rune_inventory·원격 명령). 시험 `tests/test_stop_validation_log_20261219.py` 2개 통과, 관련 월드아레나·활동 시험 128개는 기존 실패 1개(`test_request_progress_display_uses_total_instead_of_today`, 변경 전에도 실패) 외 통과. 다음 재발 때 그 줄로 호출처 확인 [ ].

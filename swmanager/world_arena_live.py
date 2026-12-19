@@ -631,6 +631,17 @@ class WorldCycle:
         return True
 
     def stop_validation(self):
+        # 2026-12-19 옥절 11:25: a queued start request vanished (phase=stopped) and no caller could be named.
+        # Log who stops a pending start or a running batch (not the repeated no-op calls of an already stopped one).
+        if self.task.get('start_requested') or (self.task.get('enabled') and not self.task.get('no_more_matches')):
+            try:  # diagnostics only: never let the log line break the stop
+                import traceback
+                callers=' <- '.join(f'{Path(fr.filename).name}:{fr.lineno} {fr.name}' for fr in traceback.extract_stack(limit=5)[-2::-1])
+                LOG.info('%s world_arena stop_validation (start_requested=%s enabled=%s) by %s',
+                         getattr(getattr(self,'w',None),'id',None),
+                         bool(self.task.get('start_requested')),bool(self.task.get('enabled')),callers)
+            except Exception:
+                pass
         self.retire_interrupted_match()
         self.task.pop('start_requested',None)
         if self.runtime:self.runtime.queue_blocked=True
